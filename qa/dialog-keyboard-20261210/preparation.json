@@ -8,10 +8,10 @@
   "checks": {
     "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs",
     "platform": "win32",
-    "passed": 9,
+    "passed": 13,
     "failed": 0,
     "skipped": 0,
-    "kind": "Node source/contract/negative/pure checks; no UI"
+    "kind": "Node source/contract/negative/pure/fake-transport checks; no UI"
   },
   "productionBrowser": "NOTRUN",
   "native": "NOTRUN",
@@ -31,28 +31,28 @@
     },
     {
       "path": "qa/dialog-keyboard-20261210/browser-cases.mjs",
-      "bytes": 9695,
-      "sha256": "0ca5b04d46d5c328a992fc005e50cf54d719e2e0b6b03e1d01176e4eec28d927"
+      "bytes": 10567,
+      "sha256": "acc98279b90243fcd93d056f4978f653b42086781edb5b44146bb74b691605b7"
     },
     {
       "path": "qa/dialog-keyboard-20261210/contract.checks.mjs",
-      "bytes": 4734,
-      "sha256": "fd9aa32a102e2255dca6b307cd4f027b824c11986b072b8506b6662de5b29c86"
+      "bytes": 7562,
+      "sha256": "b23c1e5e8f595f0c545731f7df77006afd64da3912b514ba57f37868366c2617"
     },
     {
       "path": "qa/dialog-keyboard-20261210/contract.mjs",
-      "bytes": 2733,
-      "sha256": "ece6d96c31fa1fe327fd6e494f11666fe0969852f4823578ba14b0631dacd4e6"
+      "bytes": 3000,
+      "sha256": "b11846df16e81691c2390af70b72c2a01cdd11c6001c1b3798f4083096efb0de"
     },
     {
       "path": "qa/dialog-keyboard-20261210/entry.mjs",
-      "bytes": 6759,
-      "sha256": "bae054e8d74fe72e104d372a8c207f3899c4bde973bf9c30a76c8f6337732887"
+      "bytes": 7236,
+      "sha256": "6abfaaa94d61a364ed4b40dfa876d8b72bc34932e5604998add962a8f8950074"
     },
     {
       "path": "qa/dialog-keyboard-20261210/README.md",
-      "bytes": 6109,
-      "sha256": "2aead3797036d3864165da5364dba631c8c4d63f93d95d65fcc0bc9106305b37"
+      "bytes": 6718,
+      "sha256": "061ab1f78b94754dbacb6d0ef48c6569eb5c68e5672c6c0cc58e7ec1efad2206"
     },
     {
       "path": "qa/dialog-keyboard-20261210/request.disabled.json",
@@ -64,5 +64,14 @@
       "bytes": 3248,
       "sha256": "9600441b9d0efa76c271ec573ba3a1ca59c75fa4b027e3512b09fefa9e797dd3"
     }
+  ],
+  "previousPreparation": {
+    "commit": "542bcce3ae3e710fe61a4808bccfb895fd7054f8",
+    "sha256": "3946e425ef124d3af6ba50950b28f09c2f48b130f6ef27d41c55bf149add246d"
+  },
+  "reviewDelta": [
+    "HTTP/WS attempts retained; all WS closed before page load without upstream connect",
+    "validateRunRequest enforces 2026-12-10T14:45:00Z upper stop bound",
+    "Original error string/name/message/stack retained in runner/case/page/cleanup evidence"
   ]
 }

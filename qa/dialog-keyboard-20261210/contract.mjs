@@ -10,6 +10,11 @@ export const APP = 'ba7df995831e25f3cce9d7881062e13718dbddc3';
 export const TREE = 'a7c901fc4462c70667e40012f157b606eccea3c0';
 export const CASE_IDS = ['docx', 'xlsx', 'pptx'].flatMap(ext => [`${ext}-save-as`, `${ext}-help`]);
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+export const errorEvidence = error => ({
+  string: String(error), name: error instanceof Error ? error.name : null,
+  message: error instanceof Error ? error.message : null,
+  stack: error instanceof Error && typeof error.stack === 'string' ? error.stack : null,
+});
 export const git = (...args) => execFileSync('git', ['-c', `safe.directory=${ROOT}`, ...args], { cwd: ROOT });
 
 export function validateSource(contract, readGit = path => git('show', `${APP}:${path}`)) {
