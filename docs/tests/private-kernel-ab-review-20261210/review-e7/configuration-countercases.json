@@ -1,0 +1,48 @@
+{
+  "scope": "Actual preflight source evaluated with mocked inventory only; no imports/server/browser/filesystem build or materialization",
+  "cases": [
+    {
+      "name": "no allocation env",
+      "accepted": true,
+      "result": {
+        "modes": [
+          "default",
+          "offscreenReplay0"
+        ],
+        "engineProfile": false,
+        "historyChecks": false,
+        "maxRuntimeMs": 420000,
+        "absoluteEnd": "Infinity"
+      },
+      "expectationForAB": "Should be refused by a closed A/B allocation, although generic legacy diagnostic options are not themselves a product bug."
+    },
+    {
+      "name": "profiling/offscreen mode",
+      "accepted": true,
+      "result": {
+        "modes": [
+          "offscreenReplay0"
+        ],
+        "engineProfile": true,
+        "historyChecks": false,
+        "maxRuntimeMs": 420000,
+        "absoluteEnd": "Infinity"
+      },
+      "expectationForAB": "Should be refused by a closed A/B allocation, although generic legacy diagnostic options are not themselves a product bug."
+    },
+    {
+      "name": "150seconds but no expiry",
+      "accepted": true,
+      "result": {
+        "modes": [
+          "default"
+        ],
+        "engineProfile": false,
+        "historyChecks": false,
+        "maxRuntimeMs": 150000,
+        "absoluteEnd": "Infinity"
+      },
+      "expectationForAB": "Should be refused by a closed A/B allocation, although generic legacy diagnostic options are not themselves a product bug."
+    }
+  ]
+}
