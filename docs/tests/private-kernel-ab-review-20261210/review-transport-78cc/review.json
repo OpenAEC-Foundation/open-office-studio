@@ -1,0 +1,115 @@
+{
+  "schema": "ab-cdp-transport-final-startup-closure-v1",
+  "timestampUtc": "2026-12-10T13:38:21.005Z",
+  "status": "PASS_SOURCE_PURE_TRANSPORT_CLOSURE_ONLY",
+  "commit": "78cc5daa725e0dd54aebce22c1fe777c2e133263",
+  "tree": "278d495c91dd374cbad9ded9f953cc196c5b5733",
+  "closes": {
+    "id": "AB-CDP-LATE-WORKER",
+    "parent": "ab782f352a28955f00436eaee89de35f2b284241",
+    "parentReviewSha256": "0c46d16ffc250bb1c144b2ee87f11efd0c94ca42e80b79c014bf33b49f646e74",
+    "redSha256": "838ca17e3c00cdaa20a75d06872e6bbc6c0fa8e9a7b42f35a4d62747377d6e57",
+    "result": "After actual await observer.stop, errors must be empty, autoAttach disabled, own session detached and every recorded startup worker Network-enabled and resumed. Failed stop propagates before READY_FOR_PASTE/input. Same actual CDP late-attach mock now rejects; positive path preserved."
+  },
+  "canonicalCodeHashes": [
+    {
+      "path": "scripts/writer-kernel-ab.mjs",
+      "sha256": "1284cefa1a02068f2facf35121e81c50dba398297702d667a82bb049e2473609"
+    },
+    {
+      "path": "scripts/meet-writer-paste-diagnostic.mjs",
+      "sha256": "2d56068868d3e134e1b7468ea8084d49865f0ed09734ee58ddb84700c6585dd4"
+    },
+    {
+      "path": "scripts/audit-writer-paste-diagnostic.py",
+      "sha256": "e31bba650751cf2d4237e1d531f4baaba84a8fc262843404d607912eb2a3ab96"
+    },
+    {
+      "path": "scripts/writer-ab-own-command.mjs",
+      "sha256": "dd55b5000d4e5dcfd04d999e503c73f08ad3e582d0220012078a81364f8ff131"
+    },
+    {
+      "path": "scripts/writer-ab-profile.mjs",
+      "sha256": "9e05a68b5a7b2ec55bc9d945d24a2bbdb069f5491caa9fdf4a762fd462da654c"
+    },
+    {
+      "path": "scripts/run-writer-ab.mjs",
+      "sha256": "8be4b0ecd92a4991c014223403358b491c925e8d06c60bdf77f62e84d06a608e"
+    },
+    {
+      "path": "scripts/writer-ab-guards.test.mjs",
+      "sha256": "8a191890bda5d4ef3b5748873d7fb0e70780e103ca7880874a4ae7ef312ed412"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/AB-PLAN.md",
+      "sha256": "09ae23482d376279fe382668ff0cf5f8529c8f93cc8cb6976fc93e87fe73b66b"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/ab-preparation/RECEIPT-CLOSURE.md",
+      "sha256": "f4d3444ba5a2a6c671600dee34ece8c8d7ff86ca5f332b6c27d71387eaacf5f1"
+    },
+    {
+      "path": "docs/tests/writer-paste-performance-20261210/ab-preparation/A4-FOLLOWUP.md",
+      "sha256": "e7d5fc73904aadcc634fbc9f0897e1a82e235fcd8124baec22a5e30c6c91bb03"
+    },
+    {
+      "path": "scripts/writer-ab-network.mjs",
+      "sha256": "280d2e53671466a93336d41ba59108c23e530678c62d09a283af453ff45a269c"
+    },
+    {
+      "path": "scripts/writer-ab-network.test.mjs",
+      "sha256": "7222e0c739292076a6dceb6386ea5f29d60d523c206b9b602f84d94b673b2e69"
+    }
+  ],
+  "byteIdenticalToAB78": [
+    "scripts/writer-ab-network.mjs",
+    "scripts/writer-ab-network.test.mjs",
+    "scripts/meet-writer-paste-diagnostic.mjs",
+    "scripts/writer-kernel-ab.mjs",
+    "scripts/writer-ab-own-command.mjs",
+    "scripts/run-writer-ab.mjs",
+    "scripts/audit-writer-paste-diagnostic.py"
+  ],
+  "tests": {
+    "reviewerActualSourceMockCases": 8,
+    "passed": 8,
+    "raw": {
+      "path": "closure-tests.json",
+      "sha256": "ecdb464e673f648152b8f2dbe6b5869c791d94b282061462551c986441de6ece"
+    },
+    "authorGuardWitness": {
+      "path": "docs/tests/writer-paste-performance-20261210/ab-preparation/transport-closure/late-worker-20-guards.json",
+      "sha256": "1c44246ded069b7448da2c645dfb4c31e560ac4f579847fd60e552233e5d3077",
+      "cases": 20,
+      "qualification": "Read-only witness and exact new AST gate reviewed; unchanged19 guard/controller runtime tests not rerun."
+    },
+    "sourceSyntax": "New profile/network parse via actual module imports; no SDK/app initialization."
+  },
+  "retainedActualSyntheticAudit": {
+    "source": "ab782f352a28955f00436eaee89de35f2b284241",
+    "sha256": "3b9b242011a58ee9d732b8a6ec89ae016b47eab693bfce111fd8177626893eb2",
+    "cases": 4,
+    "wholeReportAndStdoutJoined": true,
+    "elapsedMs": 2853,
+    "supervisorClockMs": 90000,
+    "largeBodyBytes": 24563803,
+    "scope": "Root-authorized actual Chromium page/dedicated-worker transport only, not a new reviewer run or app performance test."
+  },
+  "transportAssessment": [
+    "Uses only public context.newCDPSession(page), own-page Network agent and public nonflattened Target worker relay; responseReceived/loadingFinished/body read remain in the same page or worker session. No private Playwright API, request route/fulfill/refetch or injected WASM bytes.",
+    "64MiB total/32MiB resource buffers are set before own page navigation and before paused worker resume. Body encoded length is bounded; exact role/status/URL/decoded length/SHA remain mandatory. Ready polling has the20s startup deadline and worker command waits are capped5s; asynchronous page-CDP calls are additionally enclosed by the original150s external child clock, not individually proven to return within20s.",
+    "Before timed input the observer must disable autoattach, detach and prove every recorded worker resumed/configured. This is startup instrumentation applied to bothA/B; it is not neutral startup-performance or native acceptance proof.",
+    "Qualification/baseline/materialization/post-run graph/history/SaveAs/fresh-context/150s owned supervisor/output caps remain byte-identical to earlier reviewed closure. Root owns one fresh A/B pair allocation using same verified materialization; no old failed allocation reused."
+  ],
+  "findings": [],
+  "limits": [
+    "Reviewer started no browser, real CDP session, transport probe, preview/server, app, SDK/WASM, build/producer/GET/network or variant creation. Eight current checks use EventEmitter/mocks/AST only.",
+    "Original Allocation1A inspector-eviction failure remains failed before paste, with noB/retry. Old ineffective buffer approach is not relabeled green. Actual app speedup/data/history/cleanup still require the new real pair result.",
+    "The19 previous own Node controller/guard cases and4 previous response-model cases are retained where unchanged; no broad repeated execution or additional ABI audit.",
+    "The synthetic90s fixture proves transport on the retained Chromium build and shape only. Actual app worker arrangement, loaded2kernels and complete resumed/detached startup must still satisfy the new hard gate."
+  ],
+  "cleanup": {
+    "pureCommandsComplete": true,
+    "realAppBrowserCaptureHostResourcesStarted": false
+  }
+}

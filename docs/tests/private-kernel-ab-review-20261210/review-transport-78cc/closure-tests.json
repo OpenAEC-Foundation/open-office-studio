@@ -1,0 +1,134 @@
+{
+  "results": [
+    {
+      "name": "Actual normal source path still permits ready-stop",
+      "passed": true,
+      "snapshot": {
+        "expected": [
+          {
+            "url": "http://127.0.0.1:12345/edit.wasm",
+            "role": "edit",
+            "sha256": "bea4f9939b2594e0acf477f259531a1c8239992b467954e623910a8ebff881af",
+            "bytes": 9
+          },
+          {
+            "url": "http://127.0.0.1:12345/layout.wasm",
+            "role": "layout",
+            "sha256": "b12579fc095acce2080a25d3824c8c971872152abfd80b9fcfaedd91a0c8b048",
+            "bytes": 11
+          }
+        ],
+        "loaded": [
+          {
+            "role": "edit",
+            "sha256": "bea4f9939b2594e0acf477f259531a1c8239992b467954e623910a8ebff881af",
+            "bytes": 9,
+            "url": "http://127.0.0.1:12345/edit.wasm",
+            "status": 200,
+            "transport": "public-CDP-actual-response",
+            "target": "page",
+            "checkedAtEpochMs": 1796909826114
+          },
+          {
+            "role": "layout",
+            "sha256": "b12579fc095acce2080a25d3824c8c971872152abfd80b9fcfaedd91a0c8b048",
+            "bytes": 11,
+            "url": "http://127.0.0.1:12345/layout.wasm",
+            "status": 200,
+            "transport": "public-CDP-actual-response",
+            "target": "page",
+            "checkedAtEpochMs": 1796909826114
+          }
+        ],
+        "errors": [],
+        "startup": {
+          "workerSessions": [],
+          "autoAttachDisabled": true,
+          "sessionDetached": true
+        }
+      }
+    },
+    {
+      "name": "Actual late worker source repro now refuses before input",
+      "passed": true,
+      "snapshot": {
+        "expected": [
+          {
+            "url": "http://127.0.0.1:12345/edit.wasm",
+            "role": "edit",
+            "sha256": "bea4f9939b2594e0acf477f259531a1c8239992b467954e623910a8ebff881af",
+            "bytes": 9
+          },
+          {
+            "url": "http://127.0.0.1:12345/layout.wasm",
+            "role": "layout",
+            "sha256": "b12579fc095acce2080a25d3824c8c971872152abfd80b9fcfaedd91a0c8b048",
+            "bytes": 11
+          }
+        ],
+        "loaded": [
+          {
+            "role": "edit",
+            "sha256": "bea4f9939b2594e0acf477f259531a1c8239992b467954e623910a8ebff881af",
+            "bytes": 9,
+            "url": "http://127.0.0.1:12345/edit.wasm",
+            "status": 200,
+            "transport": "public-CDP-actual-response",
+            "target": "page",
+            "checkedAtEpochMs": 1796909826144
+          },
+          {
+            "role": "layout",
+            "sha256": "b12579fc095acce2080a25d3824c8c971872152abfd80b9fcfaedd91a0c8b048",
+            "bytes": 11,
+            "url": "http://127.0.0.1:12345/layout.wasm",
+            "status": 200,
+            "transport": "public-CDP-actual-response",
+            "target": "page",
+            "checkedAtEpochMs": 1796909826144
+          }
+        ],
+        "errors": [],
+        "startup": {
+          "workerSessions": [
+            {
+              "sessionId": "OWN-LATE-WORKER",
+              "networkEnabled": false,
+              "resumed": false
+            }
+          ],
+          "autoAttachDisabled": true,
+          "sessionDetached": true
+        }
+      }
+    },
+    {
+      "name": "Actual AST stop gate error",
+      "passed": true
+    },
+    {
+      "name": "Actual AST stop gate autoattach",
+      "passed": true
+    },
+    {
+      "name": "Actual AST stop gate detach",
+      "passed": true
+    },
+    {
+      "name": "Actual AST stop gate network",
+      "passed": true
+    },
+    {
+      "name": "Actual AST stop gate resume",
+      "passed": true
+    },
+    {
+      "name": "Actual AST stop gate positive",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "realBrowserStarted": false,
+  "networkStarted": false,
+  "scope": "Actual profile/network with synthetic CDP plus actual AST stop gate; no app/SDK/CDP agent/browser."
+}

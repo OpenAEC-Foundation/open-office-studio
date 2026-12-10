@@ -1,0 +1,92 @@
+{
+  "rootReceiptSHA256": "4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5",
+  "passed": 19,
+  "materialized": false,
+  "appRunStarted": false,
+  "cases": [
+    {
+      "name": "caller-boolean",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "untrusted-receipt-path",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "changed-receipt-bytes",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "changed-whole-archive",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "changed-build-metadata",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "edit-layout-interchange",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "layout-edit-interchange",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "receipt-inside-baseline",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "parent-like-receipt-name",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "parent-like-target-name",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "changed-baseline-frontend",
+      "refusedBeforeCopy": true
+    },
+    {
+      "name": "free-environment-profile",
+      "refused": true
+    },
+    {
+      "name": "partial-materialization",
+      "refused": true
+    },
+    {
+      "name": "expired-absolute-profile",
+      "refused": true
+    },
+    {
+      "name": "post-run-changed-graph-blocks-completion",
+      "refused": true
+    },
+    {
+      "name": "normal",
+      "status": "PASS",
+      "ownedRootExitObserved": true,
+      "receiptPath": ".local/ab-own-child-normal-13196.json"
+    },
+    {
+      "name": "output-cap",
+      "status": "OUTPUT_LIMIT",
+      "ownedRootExitObserved": true,
+      "receiptPath": ".local/ab-own-child-output-cap-13196.json"
+    },
+    {
+      "name": "stderr-cap",
+      "status": "OUTPUT_LIMIT",
+      "ownedRootExitObserved": true,
+      "receiptPath": ".local/ab-own-child-stderr-cap-13196.json"
+    },
+    {
+      "name": "timeout",
+      "status": "TIMEOUT",
+      "ownedRootExitObserved": true,
+      "receiptPath": ".local/ab-own-child-timeout-13196.json"
+    }
+  ]
+}

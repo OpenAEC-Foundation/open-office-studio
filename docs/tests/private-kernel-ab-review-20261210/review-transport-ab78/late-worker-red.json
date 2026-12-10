@@ -1,0 +1,56 @@
+{
+  "status": "RED_CONFIRMED",
+  "scope": "Actual profile/network modules with synthetic CDP EventEmitter only; no browser/session/network/SDK initialized.",
+  "actualStopReturnedSuccessfully": true,
+  "permitsSubsequentInputDespiteUnresumedWorker": true,
+  "snapshot": {
+    "expected": [
+      {
+        "url": "http://127.0.0.1:12345/edit.wasm",
+        "role": "edit",
+        "sha256": "bea4f9939b2594e0acf477f259531a1c8239992b467954e623910a8ebff881af",
+        "bytes": 9
+      },
+      {
+        "url": "http://127.0.0.1:12345/layout.wasm",
+        "role": "layout",
+        "sha256": "b12579fc095acce2080a25d3824c8c971872152abfd80b9fcfaedd91a0c8b048",
+        "bytes": 11
+      }
+    ],
+    "loaded": [
+      {
+        "role": "edit",
+        "sha256": "bea4f9939b2594e0acf477f259531a1c8239992b467954e623910a8ebff881af",
+        "bytes": 9,
+        "url": "http://127.0.0.1:12345/edit.wasm",
+        "status": 200,
+        "transport": "public-CDP-actual-response",
+        "target": "page",
+        "checkedAtEpochMs": 1796909650691
+      },
+      {
+        "role": "layout",
+        "sha256": "b12579fc095acce2080a25d3824c8c971872152abfd80b9fcfaedd91a0c8b048",
+        "bytes": 11,
+        "url": "http://127.0.0.1:12345/layout.wasm",
+        "status": 200,
+        "transport": "public-CDP-actual-response",
+        "target": "page",
+        "checkedAtEpochMs": 1796909650691
+      }
+    ],
+    "errors": [],
+    "startup": {
+      "workerSessions": [
+        {
+          "sessionId": "OWN-LATE-WORKER",
+          "networkEnabled": false,
+          "resumed": false
+        }
+      ],
+      "autoAttachDisabled": true,
+      "sessionDetached": true
+    }
+  }
+}
