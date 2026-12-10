@@ -77,6 +77,10 @@ def main():
     subprocess.run(['patch', '-p1', '--fuzz=0', '--batch', '--forward', '-i', str(patch)], cwd=bronmap, check=True)
     if args.controle:
         subprocess.run(["cargo", "test", "-p", "betteroffice-docx-parse", "--locked", "--test", "office_story_budget"], cwd=bronmap, check=True)
+        # Upstream PR2351: shared UTF-16 indices, both line resolvers and atomic note labels.
+        # Keep every existing core regression group below; these checks are additive.
+        for groep in ['utf16_index::tests', 'shared_offsets_']:
+            subprocess.run(['cargo', 'test', '-p', 'betteroffice-docx-layout', '--locked', '--lib', groep, '--', '--test-threads=2'], cwd=bronmap, check=True)
         subprocess.run(['cargo', 'test', '-p', 'betteroffice-ooxml-text', '--locked', '--lib', 'field_caps'], cwd=bronmap, check=True)
         subprocess.run(['cargo', 'test', '-p', 'betteroffice-ooxml-text', '--locked', '--lib', 'math_image'], cwd=bronmap, check=True)
         subprocess.run(['cargo', 'test', '-p', 'betteroffice-docx-edit', '--locked', '--lib', 'math_preview'], cwd=bronmap, check=True)

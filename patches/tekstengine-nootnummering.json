@@ -5,7 +5,7 @@
   "versie": "0.5.1",
   "bronarchiefSha256": "a773c08b10e0a09e1f4f349cae7889b9f79f2e560ac3f16a0e5b94e25316ade7",
   "patch": "tekstengine-nootnummering.patch",
-  "patchSha256": "2c69ecf9a6e8d177e3a85108c0a3779a3883e16c99a69636587fcb17acae1d15",
+  "patchSha256": "b40985c3ad03a53bb88d4f00147ec9a2f329f3e70d4aec0b6e48d15990a90cc0",
   "rustc": "1.98.1",
   "wasmBindgen": "0.2.129",
   "stand": "Pinned-source Linux build of both Writer kernels, including the story container limit and edit stack configuration. Both JS/WASM contracts match the pinned npm release.",
@@ -16,11 +16,11 @@
     "-O3"
   ],
   "oorspronkelijkWasmSha256": "ff775228796835f0007a20742c67b5926e1e3f1f12d23e69fc295f7ff9511431",
-  "wasmSha256": "728af1f684e9a85119f375445a4904388d8cb52c0c41bd9c978f69cb3f105005",
-  "wasmBytes": 24561040,
+  "wasmSha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+  "wasmBytes": 24563803,
   "oorspronkelijkLayoutWasmSha256": "070296adf0c3940fa75c1cb7dde8a5d3350c742fe8a1cd8f3e9e2cefead2080a",
-  "layoutWasmSha256": "51bd8fede50dd27a1619e8bcb709fbd51328395d6d3109011fac66a2aed51ec9",
-  "layoutWasmBytes": 4372978,
+  "layoutWasmSha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+  "layoutWasmBytes": 4373500,
   "veldHoofdletters374": {
     "scope": "Measure only allCaps field display text, including tracking and Canvas horizontal scaling once; preserve stored field/cache, atomic span1, primary-font policy, original bounds and ordinary non-caps path",
     "upstreamCommit": "4e982c3aea0065578604c3fe7727938533888f66",
@@ -47,6 +47,45 @@
     }
   },
   "kernBuild": {
+    "run": 48545014158,
+    "url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48545014158",
+    "appBronCommit": "1f5091b5ea4a83474818f915567e2ae2526b325c",
+    "artifact": 16406500552,
+    "artifactZipSha256": "83991513704a21f342b4b58d6f7259d83c806a28b7fdd7ce080b01dcad9cb817",
+    "bronCommit": "4e982c3aea0065578604c3fe7727938533888f66",
+    "patchSha256": "b40985c3ad03a53bb88d4f00147ec9a2f329f3e70d4aec0b6e48d15990a90cc0",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "wasmBindgen": "wasm-bindgen 0.2.129",
+    "wasmOpt": "wasm-opt version 132 (version_132)",
+    "kernen": {
+      "docx_edit": {
+        "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+        "bytes": 24563803
+      },
+      "docx_layout": {
+        "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+        "bytes": 4373500
+      }
+    }
+  },
+  "storyContainers400": {
+    "stackSource": "https://github.com/openooxml/betteroffice/pull/2903",
+    "maxContainers": 32,
+    "wasmStackBytes": 8388608
+  },
+  "longParagraphBackportCandidate": {
+    "upstreamCommit": "065ebbaab4416988f37e501505cbb2f648773e40",
+    "upstreamPR": "https://github.com/openooxml/betteroffice/pull/2351",
+    "baseCommit": "4e982c3aea0065578604c3fe7727938533888f66",
+    "basePatchSha256": "2c69ecf9a6e8d177e3a85108c0a3779a3883e16c99a69636587fcb17acae1d15",
+    "backportOnlySha256": "87d73591b0de5d4bdb735591acd43935b1690bcb683b99d4ca28c77725e8fbad",
+    "status": "Pinned producer passed 127 core tests and exact JS/WASM ABI checks; application acceptance is tracked separately in PR evidence",
+    "requiredTestFilters": [
+      "utf16_index::tests",
+      "shared_offsets_"
+    ]
+  },
+  "historischeKernBuild": {
     "run": 45160737859,
     "url": "https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/45160737859",
     "appBronCommit": "31f49c175e956b356b46540d40ab1e1afd8a5061",
@@ -67,10 +106,5 @@
         "bytes": 4373099
       }
     }
-  },
-  "storyContainers400": {
-    "stackSource": "https://github.com/openooxml/betteroffice/pull/2903",
-    "maxContainers": 32,
-    "wasmStackBytes": 8388608
   }
 }
