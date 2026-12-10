@@ -1,0 +1,739 @@
+writer	Set up job	﻿2026-12-10T12:47:34.9271702Z Current runner version: '2.338.2'
+writer	Set up job	2026-12-10T12:47:34.9292977Z ##[group]Runner Image Provisioner
+writer	Set up job	2026-12-10T12:47:34.9293894Z Hosted Compute Agent
+writer	Set up job	2026-12-10T12:47:34.9294384Z Version: 20261111.635
+writer	Set up job	2026-12-10T12:47:34.9295084Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+writer	Set up job	2026-12-10T12:47:34.9295696Z Build Date: 2026-11-11T01:49:01Z
+writer	Set up job	2026-12-10T12:47:34.9296314Z Worker ID: {39e211a5-0775-4a95-b25d-26579565cc72}
+writer	Set up job	2026-12-10T12:47:34.9296931Z Region: westus2
+writer	Set up job	2026-12-10T12:47:34.9297383Z Cloud: Azure
+writer	Set up job	2026-12-10T12:47:34.9297921Z ##[endgroup]
+writer	Set up job	2026-12-10T12:47:34.9299226Z ##[group]Operating System
+writer	Set up job	2026-12-10T12:47:34.9299814Z Ubuntu
+writer	Set up job	2026-12-10T12:47:34.9300300Z 22.04.5
+writer	Set up job	2026-12-10T12:47:34.9300744Z LTS
+writer	Set up job	2026-12-10T12:47:34.9301272Z ##[endgroup]
+writer	Set up job	2026-12-10T12:47:34.9301767Z ##[group]Runner Image
+writer	Set up job	2026-12-10T12:47:34.9302291Z Image: ubuntu-22.04
+writer	Set up job	2026-12-10T12:47:34.9302814Z Version: 20261129.378.1
+writer	Set up job	2026-12-10T12:47:34.9303989Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261129.378/images/ubuntu/Ubuntu2204-Readme.md
+writer	Set up job	2026-12-10T12:47:34.9305506Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261129.378
+writer	Set up job	2026-12-10T12:47:34.9306343Z ##[endgroup]
+writer	Set up job	2026-12-10T12:47:34.9307271Z ##[group]GITHUB_TOKEN Permissions
+writer	Set up job	2026-12-10T12:47:34.9308882Z Contents: read
+writer	Set up job	2026-12-10T12:47:34.9309439Z Metadata: read
+writer	Set up job	2026-12-10T12:47:34.9309915Z ##[endgroup]
+writer	Set up job	2026-12-10T12:47:34.9311647Z Secret source: Actions
+writer	Set up job	2026-12-10T12:47:34.9312465Z Cache mode: write
+writer	Set up job	2026-12-10T12:47:34.9313339Z Prepare workflow directory
+writer	Set up job	2026-12-10T12:47:34.9573488Z Prepare all required actions
+writer	Set up job	2026-12-10T12:47:34.9612723Z Getting action download info
+writer	Set up job	2026-12-10T12:47:35.4489924Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+writer	Set up job	2026-12-10T12:47:35.9054786Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+writer	Set up job	2026-12-10T12:47:36.1184062Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+writer	Set up job	2026-12-10T12:47:36.4027658Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+writer	Set up job	2026-12-10T12:47:36.6061139Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+writer	Set up job	2026-12-10T12:47:37.0059891Z Complete job name: writer
+writer	Run actions/checkout@v4	﻿2026-12-10T12:47:37.0925099Z ##[group]Run actions/checkout@v4
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0926262Z with:
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0927114Z   repository: OpenAEC-Foundation/open-office-studio
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0934250Z   token: ***
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0934992Z   ssh-strict: true
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0935751Z   ssh-user: git
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0936514Z   persist-credentials: true
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0937351Z   clean: true
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0938133Z   sparse-checkout-cone-mode: true
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0939032Z   fetch-depth: 1
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0939807Z   fetch-tags: false
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0940575Z   show-progress: true
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0941354Z   lfs: false
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0942071Z   submodules: false
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0942887Z   set-safe-directory: true
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0943864Z   allow-unsafe-pr-checkout: false
+writer	Run actions/checkout@v4	2026-12-10T12:47:37.0944986Z ##[endgroup]
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.4203290Z Syncing repository: OpenAEC-Foundation/open-office-studio
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.4204430Z ##[group]Getting Git version info
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.4204806Z Working directory is '/home/runner/work/open-office-studio/open-office-studio'
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.4205366Z [command]/usr/bin/git version
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.4986673Z git version 2.56.1
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5001877Z ##[endgroup]
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5013883Z Temporarily overriding HOME='/home/runner/work/_temp/9430e09e-d56d-429e-98fc-7c4602b92c45' before making global git config changes
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5014774Z Adding repository directory to the temporary git global config as a safe directory
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5019030Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-office-studio/open-office-studio
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5051457Z Deleting the contents of '/home/runner/work/open-office-studio/open-office-studio'
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5055515Z ##[group]Initializing the repository
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5058493Z [command]/usr/bin/git init /home/runner/work/open-office-studio/open-office-studio
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5283857Z hint: Using 'master' as the name for the initial branch. This default branch name
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5284587Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5285205Z hint: to use in all of your new repositories, which will suppress this warning,
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5285704Z hint: call:
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5285880Z hint:
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5286150Z hint: 	git config --global init.defaultBranch <name>
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5286412Z hint:
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5286662Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5287265Z hint: 'development'. The just-created branch can be renamed via this command:
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5287742Z hint:
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5288013Z hint: 	git branch -m <name>
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5288306Z hint:
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5288674Z hint: Disable this message with "git config set advice.defaultBranchName false"
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5289188Z Initialized empty Git repository in /home/runner/work/open-office-studio/open-office-studio/.git/
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5292930Z [command]/usr/bin/git remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5324701Z ##[endgroup]
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5325058Z ##[group]Disabling automatic garbage collection
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5327756Z [command]/usr/bin/git config --local gc.auto 0
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5355780Z ##[endgroup]
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5356261Z ##[group]Setting up auth
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5362106Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.5390507Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.7973464Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.8026191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.8231471Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.8262325Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.8491722Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.8529581Z ##[endgroup]
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.8530162Z ##[group]Fetching the repository
+writer	Run actions/checkout@v4	2026-12-10T12:47:38.8537514Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c45a81eed51a530e5acc8cb6e2112fd191f8ac59:refs/remotes/pull/438/merge
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1545521Z From https://github.com/OpenAEC-Foundation/open-office-studio
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1546058Z  * [new ref]         c45a81eed51a530e5acc8cb6e2112fd191f8ac59 -> pull/438/merge
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1549019Z ##[endgroup]
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1549394Z ##[group]Determining the checkout info
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1551339Z ##[endgroup]
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1556589Z [command]/usr/bin/git sparse-checkout disable
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1600882Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1634578Z ##[group]Checking out the ref
+writer	Run actions/checkout@v4	2026-12-10T12:47:46.1635117Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/438/merge
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2014063Z Updating files:  99% (6905/6908)
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2014542Z Updating files: 100% (6908/6908)
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2014874Z Updating files: 100% (6908/6908), done.
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2072476Z Note: switching to 'refs/remotes/pull/438/merge'.
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2072944Z 
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2073689Z You are in 'detached HEAD' state. You can look around, make experimental
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2074217Z changes and commit them, and you can discard any commits you make in this
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2074740Z state without impacting any branches by switching back to a branch.
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2075077Z 
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2075225Z If you want to create a new branch to retain commits you create, you may
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2075741Z do so (now or later) by using -c with the switch command. Example:
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2076019Z 
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2076152Z   git switch -c <new-branch-name>
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2076351Z 
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2076633Z Or undo this operation with:
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2076831Z 
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2076955Z   git switch -
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2077114Z 
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2077365Z Turn off this advice by setting config variable advice.detachedHead to false
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2077787Z 
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2078228Z HEAD is now at c45a81e Merge 06463900c679f0c2780006999f639f19dbdde215 into 9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2179166Z ##[endgroup]
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2222951Z [command]/usr/bin/git log -1 --format=%H
+writer	Run actions/checkout@v4	2026-12-10T12:47:47.2246214Z c45a81eed51a530e5acc8cb6e2112fd191f8ac59
+writer	Run actions/setup-node@v4	﻿2026-12-10T12:47:47.2478598Z ##[group]Run actions/setup-node@v4
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.2478857Z with:
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.2479023Z   node-version: 22
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.2479202Z   always-auth: false
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.2479421Z   check-latest: false
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.2481210Z   token: ***
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.2481384Z ##[endgroup]
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.4221659Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.4226523Z (node:2297) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.4227316Z (Use `node --trace-deprecation ...` to show where the warning was created)
+writer	Run actions/setup-node@v4	2026-12-10T12:47:47.4228920Z ##[group]Environment details
+writer	Run actions/setup-node@v4	2026-12-10T12:47:49.3100301Z node: v22.23.5
+writer	Run actions/setup-node@v4	2026-12-10T12:47:49.3100702Z npm: 10.9.9
+writer	Run actions/setup-node@v4	2026-12-10T12:47:49.3101213Z yarn: 1.22.22
+writer	Run actions/setup-node@v4	2026-12-10T12:47:49.3102398Z ##[endgroup]
+writer	Run pnpm/action-setup@v4	﻿2026-12-10T12:47:49.3240214Z ##[group]Run pnpm/action-setup@v4
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3240467Z with:
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3240652Z   version: 11.25.0
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3240838Z   dest: ~/setup-pnpm
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3241033Z   run_install: null
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3241220Z   cache: false
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3241418Z   cache_dependency_path: pnpm-lock.yaml
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3241672Z   package_json_file: package.json
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3241891Z   standalone: false
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.3242071Z ##[endgroup]
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.4488461Z ##[group]Running self-installer...
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7744364Z (node:2341) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.7745371Z (Use `node --trace-deprecation ...` to show where the warning was created)
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.8850728Z Progress: resolved 1, reused 0, downloaded 0, added 0
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.8915817Z Packages: +1
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:49.8916443Z +
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:50.1741461Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2600120Z 
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2600882Z dependencies:
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2601462Z + pnpm 11.25.0 (12.28.0 is available)
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2601754Z 
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2620809Z Done in 674ms
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2797792Z ##[endgroup]
+writer	Run pnpm/action-setup@v4	2026-12-10T12:47:50.2798470Z Installation Completed!
+writer	Run actions/setup-python@v5	﻿2026-12-10T12:47:50.2940136Z ##[group]Run actions/setup-python@v5
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2940375Z with:
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2940545Z   python-version: 3.12
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2940738Z   check-latest: false
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2942547Z   token: ***
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2942731Z   update-environment: true
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2942934Z   allow-prereleases: false
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2943546Z   freethreaded: false
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2943719Z env:
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2943920Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.2944180Z ##[endgroup]
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.4047531Z ##[group]Installed versions
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.4451036Z (node:2355) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.4452032Z (Use `node --trace-deprecation ...` to show where the warning was created)
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.4452581Z Successfully set up CPython (3.12.16)
+writer	Run actions/setup-python@v5	2026-12-10T12:47:50.4453002Z ##[endgroup]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	﻿2026-12-10T12:47:50.4583658Z ##[group]Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.4584288Z ^[[36;1msudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer^[[0m
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5808902Z shell: /usr/bin/bash -e {0}
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5809145Z env:
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5809391Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5809712Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5810067Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5810397Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5810693Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5810990Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5811280Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.5811536Z ##[endgroup]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.7606626Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.7876208Z Get:6 https://packages.microsoft.com/ubuntu/22.04/prod jammy InRelease [3632 B]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.9023770Z Get:7 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main amd64 Packages [1217 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.9234973Z Get:8 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main armhf Packages [23.8 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.9255535Z Get:9 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main arm64 Packages [925 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.9276246Z Hit:2 http://azure.archive.ubuntu.com/ubuntu jammy InRelease
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.9291226Z Get:3 http://azure.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.9331964Z Get:4 http://azure.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:50.9361400Z Get:5 http://azure.archive.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.0874867Z Get:10 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4087 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.1043584Z Get:11 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [597 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.1076164Z Get:12 http://azure.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7045 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.1373660Z Get:13 http://azure.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1349 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.1433778Z Get:14 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1328 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.1498552Z Get:15 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [341 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.1524409Z Get:16 http://azure.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.3 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.1539889Z Get:17 http://azure.archive.ubuntu.com/ubuntu jammy-updates/multiverse Translation-en [16.4 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.2595292Z Get:18 http://azure.archive.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3829 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.2756113Z Get:19 http://azure.archive.ubuntu.com/ubuntu jammy-security/main Translation-en [532 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.3208799Z Get:20 http://azure.archive.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6800 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.3467938Z Get:21 http://azure.archive.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1303 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.3522336Z Get:22 http://azure.archive.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1097 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.3572450Z Get:23 http://azure.archive.ubuntu.com/ubuntu jammy-security/universe Translation-en [254 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.3592367Z Get:24 http://azure.archive.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [88.5 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:51.3606231Z Get:25 http://azure.archive.ubuntu.com/ubuntu jammy-security/multiverse Translation-en [13.9 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:47:59.4490866Z Fetched 31.3 MB in 3s (10.5 MB/s)
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.0197465Z Reading package lists...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.0822290Z Reading package lists...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.4407599Z Building dependency tree...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.4417546Z Reading state information...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6142993Z The following additional packages will be installed:
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6143803Z   fonts-opensymbol libabsl20210324 libabw-0.1-1 libboost-filesystem1.74.0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6144327Z   libboost-iostreams1.74.0 libboost-locale1.74.0 libboost-thread1.74.0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6145040Z   libclucene-contribs1v5 libclucene-core1v5 libe-book-0.1-1 libeot0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6145476Z   libepubgen-0.1-1 libetonyek-0.1-1 libexttextcat-2.0-0 libexttextcat-data
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6145909Z   libgpgmepp6 libgstreamer-plugins-base1.0-0 libharfbuzz-icu0 libhyphen0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6146486Z   liblangtag-common liblangtag1 libmhash2 libmwaw-0.3-3 libmythes-1.2-0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6146892Z   libodfgen-0.1-1 liborc-0.4-0 liborcus-0.17-0 liborcus-parser-0.17-0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6147276Z   libpoppler118 libraptor2-0 librasqal3 librdf0 libreoffice-base-core
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6147669Z   libreoffice-common libreoffice-core libreoffice-style-colibre
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6148020Z   librevenge-0.0-0 libuno-cppu3 libuno-cppuhelpergcc3-3
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6148420Z   libuno-purpenvhelpergcc3-3 libuno-sal3 libuno-salhelpergcc3-3 libwpd-0.10-10
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6151087Z   libwpg-0.3-3 libwps-0.4-4 libxmlsec1-nss uno-libs-private ure
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6156960Z Suggested packages:
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6157684Z   libvisual-0.4-plugins raptor2-utils rasqal-utils librdf-storage-postgresql
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6158195Z   librdf-storage-mysql librdf-storage-sqlite librdf-storage-virtuoso
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6158700Z   redland-utils libreoffice-base gstreamer1.0-plugins-base
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6159128Z   gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-plugins-bad
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6159625Z   gstreamer1.0-libav fonts-crosextra-caladea fonts-crosextra-carlito
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6160046Z   libreoffice-java-common
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6160269Z Recommended packages:
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6160564Z   gstreamer1.0-plugins-base poppler-data fonts-liberation2
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6160927Z   | ttf-mscorefonts-installer python3-uno libreoffice-math
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6671664Z The following NEW packages will be installed:
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6672860Z   fonts-opensymbol libabsl20210324 libabw-0.1-1 libboost-filesystem1.74.0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6673955Z   libboost-iostreams1.74.0 libboost-locale1.74.0 libboost-thread1.74.0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6674598Z   libclucene-contribs1v5 libclucene-core1v5 libe-book-0.1-1 libeot0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6675199Z   libepubgen-0.1-1 libetonyek-0.1-1 libexttextcat-2.0-0 libexttextcat-data
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6675831Z   libgpgmepp6 libgstreamer-plugins-base1.0-0 libharfbuzz-icu0 libhyphen0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6676464Z   liblangtag-common liblangtag1 libmhash2 libmwaw-0.3-3 libmythes-1.2-0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6677090Z   libodfgen-0.1-1 liborc-0.4-0 liborcus-0.17-0 liborcus-parser-0.17-0
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6677683Z   libpoppler118 libraptor2-0 librasqal3 librdf0 libreoffice-base-core
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6678281Z   libreoffice-common libreoffice-core libreoffice-style-colibre
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6679126Z   libreoffice-writer librevenge-0.0-0 libuno-cppu3 libuno-cppuhelpergcc3-3
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6679803Z   libuno-purpenvhelpergcc3-3 libuno-sal3 libuno-salhelpergcc3-3 libwpd-0.10-10
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6680778Z   libwpg-0.3-3 libwps-0.4-4 libxmlsec1-nss uno-libs-private ure
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6849542Z 0 upgraded, 49 newly installed, 0 to remove and 97 not upgraded.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6850098Z Need to get 89.7 MB of archives.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6850431Z After this operation, 299 MB of additional disk space will be used.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.6850807Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7124793Z Get:2 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 fonts-opensymbol all 2:102.12+LibO7.3.7-0ubuntu0.22.04.13 [103 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7173466Z Get:3 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libabsl20210324 amd64 0~20210324.2-2ubuntu0.3 [386 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7351641Z Get:4 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 librevenge-0.0-0 amd64 0.0.4-6ubuntu7 [209 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7455879Z Get:5 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libabw-0.1-1 amd64 0.1.3-1build3 [102 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7512994Z Get:6 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libboost-filesystem1.74.0 amd64 1.74.0-14ubuntu3 [264 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7599831Z Get:7 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libboost-iostreams1.74.0 amd64 1.74.0-14ubuntu3 [245 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7675279Z Get:8 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libboost-thread1.74.0 amd64 1.74.0-14ubuntu3 [262 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7755005Z Get:9 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libboost-locale1.74.0 amd64 1.74.0-14ubuntu3 [413 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.7869610Z Get:10 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libclucene-core1v5 amd64 2.3.3.4+dfsg-1ubuntu5 [530 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.8130894Z Get:11 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libclucene-contribs1v5 amd64 2.3.3.4+dfsg-1ubuntu5 [96.7 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.8190272Z Get:12 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 liblangtag-common all 0.6.3-2ubuntu1 [193 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.8300636Z Get:13 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 liblangtag1 amd64 0.6.3-2ubuntu1 [53.8 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.8341324Z Get:14 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libe-book-0.1-1 amd64 0.1.3-2build2 [148 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.8423957Z Get:15 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libeot0 amd64 0.01-5+deb13u1build0.22.04.1 [28.8 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.8452896Z Get:16 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libepubgen-0.1-1 amd64 0.1.1-1ubuntu5 [120 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.8516995Z Get:17 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libetonyek-0.1-1 amd64 0.1.10-3build1 [637 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.8821335Z Get:18 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libexttextcat-data all 3.4.5-1build2 [179 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.9372993Z Get:19 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libexttextcat-2.0-0 amd64 3.4.5-1build2 [13.7 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.9390726Z Get:20 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgpgmepp6 amd64 1.16.0-1.2ubuntu4.3 [109 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.9428280Z Get:21 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 liborc-0.4-0 amd64 1:0.4.32-2ubuntu0.1 [228 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.9472463Z Get:22 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgstreamer-plugins-base1.0-0 amd64 1.20.1-1ubuntu0.10 [849 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.9622971Z Get:23 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libharfbuzz-icu0 amd64 2.7.4-1ubuntu3.2 [5890 B]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.9637624Z Get:24 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libhyphen0 amd64 2.8.8-7build2 [28.2 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.9663261Z Get:25 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libmhash2 amd64 0.9.9.9-9build2 [95.9 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:01.9716958Z Get:26 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libmwaw-0.3-3 amd64 0.3.21-1build1 [2375 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.0584708Z Get:27 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libmythes-1.2-0 amd64 2:1.2.4-4build1 [9352 B]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.0609473Z Get:28 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libodfgen-0.1-1 amd64 0.1.8-2build2 [245 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.0702158Z Get:29 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 liborcus-parser-0.17-0 amd64 0.17.2-2 [107 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.0755540Z Get:30 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 liborcus-0.17-0 amd64 0.17.2-2 [393 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.0865018Z Get:31 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpoppler118 amd64 22.02.0-2ubuntu0.15 [1079 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.1159571Z Get:32 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libraptor2-0 amd64 2.0.15-0ubuntu4.1 [172 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.1223987Z Get:33 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 librasqal3 amd64 0.9.33-0.2ubuntu1 [193 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.1303561Z Get:34 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 librdf0 amd64 1.0.17-1.1ubuntu3 [106 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.1359149Z Get:35 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libreoffice-style-colibre all 1:7.3.7-0ubuntu0.22.04.13 [1294 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.1840142Z Get:36 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libuno-sal3 amd64 1:7.3.7-0ubuntu0.22.04.13 [197 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.1918693Z Get:37 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libuno-salhelpergcc3-3 amd64 1:7.3.7-0ubuntu0.22.04.13 [17.0 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.2413074Z Get:38 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libuno-cppu3 amd64 1:7.3.7-0ubuntu0.22.04.13 [87.8 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.2443041Z Get:39 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 uno-libs-private amd64 1:7.3.7-0ubuntu0.22.04.13 [232 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.2517979Z Get:40 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libuno-cppuhelpergcc3-3 amd64 1:7.3.7-0ubuntu0.22.04.13 [343 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.2630981Z Get:41 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libuno-purpenvhelpergcc3-3 amd64 1:7.3.7-0ubuntu0.22.04.13 [15.8 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.2661423Z Get:42 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 ure amd64 1:7.3.7-0ubuntu0.22.04.13 [1312 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.3144414Z Get:43 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libreoffice-common all 1:7.3.7-0ubuntu0.22.04.13 [23.4 MB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:02.9970359Z Get:44 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libxmlsec1-nss amd64 1.2.33-1build2 [67.7 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:03.1083089Z Get:45 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libreoffice-core amd64 1:7.3.7-0ubuntu0.22.04.13 [40.4 MB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:04.2496168Z Get:46 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libreoffice-base-core amd64 1:7.3.7-0ubuntu0.22.04.13 [974 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:04.2791827Z Get:47 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libwpd-0.10-10 amd64 0.10.3-2build1 [209 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:04.2854544Z Get:48 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libwpg-0.3-3 amd64 0.3.3-1build3 [49.9 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:04.2887631Z Get:49 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libwps-0.4-4 amd64 0.4.12-2build1 [812 kB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:04.3241953Z Get:50 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libreoffice-writer amd64 1:7.3.7-0ubuntu0.22.04.13 [10.3 MB]
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.1604863Z Fetched 89.7 MB in 3s (28.4 MB/s)
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.2068637Z Selecting previously unselected package fonts-opensymbol.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3384125Z (Reading database ... 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3384478Z (Reading database ... 5%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3384735Z (Reading database ... 10%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3384946Z (Reading database ... 15%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3385161Z (Reading database ... 20%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3385370Z (Reading database ... 25%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3385560Z (Reading database ... 30%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3385756Z (Reading database ... 35%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3386238Z (Reading database ... 40%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3386433Z (Reading database ... 45%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.3386626Z (Reading database ... 50%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:05.7104756Z (Reading database ... 55%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:06.0384699Z (Reading database ... 60%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:06.2885941Z (Reading database ... 65%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:06.7982291Z (Reading database ... 70%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:07.6205898Z (Reading database ... 75%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:08.5239858Z (Reading database ... 80%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:09.3623012Z (Reading database ... 85%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:10.3568655Z (Reading database ... 90%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.1977659Z (Reading database ... 95%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.1978373Z (Reading database ... 100%
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.1978746Z (Reading database ... 263453 files and directories currently installed.)
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.2041941Z Preparing to unpack .../00-fonts-opensymbol_2%3a102.12+LibO7.3.7-0ubuntu0.22.04.13_all.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.2133097Z Unpacking fonts-opensymbol (2:102.12+LibO7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.2656399Z Selecting previously unselected package libabsl20210324:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.2843616Z Preparing to unpack .../01-libabsl20210324_0~20210324.2-2ubuntu0.3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.2925286Z Unpacking libabsl20210324:amd64 (0~20210324.2-2ubuntu0.3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.3457980Z Selecting previously unselected package librevenge-0.0-0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.3647621Z Preparing to unpack .../02-librevenge-0.0-0_0.0.4-6ubuntu7_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.3657589Z Unpacking librevenge-0.0-0:amd64 (0.0.4-6ubuntu7) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.3979518Z Selecting previously unselected package libabw-0.1-1:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.4168312Z Preparing to unpack .../03-libabw-0.1-1_0.1.3-1build3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.4177185Z Unpacking libabw-0.1-1:amd64 (0.1.3-1build3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.4618374Z Selecting previously unselected package libboost-filesystem1.74.0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.4812360Z Preparing to unpack .../04-libboost-filesystem1.74.0_1.74.0-14ubuntu3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.4820884Z Unpacking libboost-filesystem1.74.0:amd64 (1.74.0-14ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.5175803Z Selecting previously unselected package libboost-iostreams1.74.0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.5367600Z Preparing to unpack .../05-libboost-iostreams1.74.0_1.74.0-14ubuntu3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.5381956Z Unpacking libboost-iostreams1.74.0:amd64 (1.74.0-14ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.5755546Z Selecting previously unselected package libboost-thread1.74.0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.5948608Z Preparing to unpack .../06-libboost-thread1.74.0_1.74.0-14ubuntu3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.5957229Z Unpacking libboost-thread1.74.0:amd64 (1.74.0-14ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.6419126Z Selecting previously unselected package libboost-locale1.74.0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.6613091Z Preparing to unpack .../07-libboost-locale1.74.0_1.74.0-14ubuntu3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.6620650Z Unpacking libboost-locale1.74.0:amd64 (1.74.0-14ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.7155264Z Selecting previously unselected package libclucene-core1v5:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.7349742Z Preparing to unpack .../08-libclucene-core1v5_2.3.3.4+dfsg-1ubuntu5_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.7382950Z Unpacking libclucene-core1v5:amd64 (2.3.3.4+dfsg-1ubuntu5) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.7939457Z Selecting previously unselected package libclucene-contribs1v5:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.8135440Z Preparing to unpack .../09-libclucene-contribs1v5_2.3.3.4+dfsg-1ubuntu5_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.8170910Z Unpacking libclucene-contribs1v5:amd64 (2.3.3.4+dfsg-1ubuntu5) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.8484056Z Selecting previously unselected package liblangtag-common.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.8677237Z Preparing to unpack .../10-liblangtag-common_0.6.3-2ubuntu1_all.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.8685589Z Unpacking liblangtag-common (0.6.3-2ubuntu1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.8985371Z Selecting previously unselected package liblangtag1:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.9176641Z Preparing to unpack .../11-liblangtag1_0.6.3-2ubuntu1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.9186043Z Unpacking liblangtag1:amd64 (0.6.3-2ubuntu1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.9439037Z Selecting previously unselected package libe-book-0.1-1:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.9631198Z Preparing to unpack .../12-libe-book-0.1-1_0.1.3-2build2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:11.9639404Z Unpacking libe-book-0.1-1:amd64 (0.1.3-2build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.0023665Z Selecting previously unselected package libeot0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.0214335Z Preparing to unpack .../13-libeot0_0.01-5+deb13u1build0.22.04.1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.0224259Z Unpacking libeot0:amd64 (0.01-5+deb13u1build0.22.04.1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.0459813Z Selecting previously unselected package libepubgen-0.1-1:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.0652468Z Preparing to unpack .../14-libepubgen-0.1-1_0.1.1-1ubuntu5_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.0661084Z Unpacking libepubgen-0.1-1:amd64 (0.1.1-1ubuntu5) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.1052188Z Selecting previously unselected package libetonyek-0.1-1:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.1241416Z Preparing to unpack .../15-libetonyek-0.1-1_0.1.10-3build1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.1250360Z Unpacking libetonyek-0.1-1:amd64 (0.1.10-3build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.1764452Z Selecting previously unselected package libexttextcat-data.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.1954620Z Preparing to unpack .../16-libexttextcat-data_3.4.5-1build2_all.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.1962206Z Unpacking libexttextcat-data (3.4.5-1build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.2407152Z Selecting previously unselected package libexttextcat-2.0-0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.2599171Z Preparing to unpack .../17-libexttextcat-2.0-0_3.4.5-1build2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.2607285Z Unpacking libexttextcat-2.0-0:amd64 (3.4.5-1build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.2837218Z Selecting previously unselected package libgpgmepp6:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.3027457Z Preparing to unpack .../18-libgpgmepp6_1.16.0-1.2ubuntu4.3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.3035733Z Unpacking libgpgmepp6:amd64 (1.16.0-1.2ubuntu4.3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.3477629Z Selecting previously unselected package liborc-0.4-0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.3672641Z Preparing to unpack .../19-liborc-0.4-0_1%3a0.4.32-2ubuntu0.1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.3685231Z Unpacking liborc-0.4-0:amd64 (1:0.4.32-2ubuntu0.1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.4032700Z Selecting previously unselected package libgstreamer-plugins-base1.0-0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.4220507Z Preparing to unpack .../20-libgstreamer-plugins-base1.0-0_1.20.1-1ubuntu0.10_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.4235593Z Unpacking libgstreamer-plugins-base1.0-0:amd64 (1.20.1-1ubuntu0.10) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.4604225Z Selecting previously unselected package libharfbuzz-icu0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.4796350Z Preparing to unpack .../21-libharfbuzz-icu0_2.7.4-1ubuntu3.2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.4805343Z Unpacking libharfbuzz-icu0:amd64 (2.7.4-1ubuntu3.2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.5146845Z Selecting previously unselected package libhyphen0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.5340243Z Preparing to unpack .../22-libhyphen0_2.8.8-7build2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.5349852Z Unpacking libhyphen0:amd64 (2.8.8-7build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.5574820Z Selecting previously unselected package libmhash2:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.5767837Z Preparing to unpack .../23-libmhash2_0.9.9.9-9build2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.5778540Z Unpacking libmhash2:amd64 (0.9.9.9-9build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.6004880Z Selecting previously unselected package libmwaw-0.3-3:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.6197632Z Preparing to unpack .../24-libmwaw-0.3-3_0.3.21-1build1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.6206197Z Unpacking libmwaw-0.3-3:amd64 (0.3.21-1build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.7045685Z Selecting previously unselected package libmythes-1.2-0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.7237931Z Preparing to unpack .../25-libmythes-1.2-0_2%3a1.2.4-4build1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.7368387Z Unpacking libmythes-1.2-0:amd64 (2:1.2.4-4build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.8146318Z Selecting previously unselected package libodfgen-0.1-1:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.8341313Z Preparing to unpack .../26-libodfgen-0.1-1_0.1.8-2build2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.8350009Z Unpacking libodfgen-0.1-1:amd64 (0.1.8-2build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.8693506Z Selecting previously unselected package liborcus-parser-0.17-0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.8890073Z Preparing to unpack .../27-liborcus-parser-0.17-0_0.17.2-2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.8898666Z Unpacking liborcus-parser-0.17-0:amd64 (0.17.2-2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.9137996Z Selecting previously unselected package liborcus-0.17-0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.9336639Z Preparing to unpack .../28-liborcus-0.17-0_0.17.2-2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.9345613Z Unpacking liborcus-0.17-0:amd64 (0.17.2-2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.9614956Z Selecting previously unselected package libpoppler118:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.9809556Z Preparing to unpack .../29-libpoppler118_22.02.0-2ubuntu0.15_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:12.9817788Z Unpacking libpoppler118:amd64 (22.02.0-2ubuntu0.15) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.0437055Z Selecting previously unselected package libraptor2-0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.0628382Z Preparing to unpack .../30-libraptor2-0_2.0.15-0ubuntu4.1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.0637202Z Unpacking libraptor2-0:amd64 (2.0.15-0ubuntu4.1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.0877024Z Selecting previously unselected package librasqal3:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.1066435Z Preparing to unpack .../31-librasqal3_0.9.33-0.2ubuntu1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.1075370Z Unpacking librasqal3:amd64 (0.9.33-0.2ubuntu1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.1321524Z Selecting previously unselected package librdf0:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.1569322Z Preparing to unpack .../32-librdf0_1.0.17-1.1ubuntu3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.1571809Z Unpacking librdf0:amd64 (1.0.17-1.1ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.2169995Z Selecting previously unselected package libreoffice-style-colibre.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.2364111Z Preparing to unpack .../33-libreoffice-style-colibre_1%3a7.3.7-0ubuntu0.22.04.13_all.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.2540270Z Unpacking libreoffice-style-colibre (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.3044920Z Selecting previously unselected package libuno-sal3.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.3237651Z Preparing to unpack .../34-libuno-sal3_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.3245743Z Unpacking libuno-sal3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.3503705Z Selecting previously unselected package libuno-salhelpergcc3-3.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.3694556Z Preparing to unpack .../35-libuno-salhelpergcc3-3_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.3703064Z Unpacking libuno-salhelpergcc3-3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.4128928Z Selecting previously unselected package libuno-cppu3.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.4323822Z Preparing to unpack .../36-libuno-cppu3_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.4618363Z Unpacking libuno-cppu3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.4827663Z Selecting previously unselected package uno-libs-private.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.5013403Z Preparing to unpack .../37-uno-libs-private_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.5020740Z Unpacking uno-libs-private (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.5257219Z Selecting previously unselected package libuno-cppuhelpergcc3-3.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.5444866Z Preparing to unpack .../38-libuno-cppuhelpergcc3-3_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.5461587Z Unpacking libuno-cppuhelpergcc3-3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.5914392Z Selecting previously unselected package libuno-purpenvhelpergcc3-3.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.6103042Z Preparing to unpack .../39-libuno-purpenvhelpergcc3-3_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.6109889Z Unpacking libuno-purpenvhelpergcc3-3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.6314593Z Selecting previously unselected package ure.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.6501270Z Preparing to unpack .../40-ure_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.6509985Z Unpacking ure (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.6925963Z Selecting previously unselected package libreoffice-common.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.7113899Z Preparing to unpack .../41-libreoffice-common_1%3a7.3.7-0ubuntu0.22.04.13_all.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:13.7323991Z Unpacking libreoffice-common (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:14.5377150Z Selecting previously unselected package libxmlsec1-nss:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:14.5582185Z Preparing to unpack .../42-libxmlsec1-nss_1.2.33-1build2_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:14.5590696Z Unpacking libxmlsec1-nss:amd64 (1.2.33-1build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:14.5822934Z Selecting previously unselected package libreoffice-core.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:14.6015392Z Preparing to unpack .../43-libreoffice-core_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:14.6085980Z Unpacking libreoffice-core (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.5456039Z Selecting previously unselected package libreoffice-base-core.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.5647543Z Preparing to unpack .../44-libreoffice-base-core_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.5717231Z Unpacking libreoffice-base-core (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.6134574Z Selecting previously unselected package libwpd-0.10-10:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.6326632Z Preparing to unpack .../45-libwpd-0.10-10_0.10.3-2build1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.6337918Z Unpacking libwpd-0.10-10:amd64 (0.10.3-2build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.6586982Z Selecting previously unselected package libwpg-0.3-3:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.6779049Z Preparing to unpack .../46-libwpg-0.3-3_0.3.3-1build3_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.6787491Z Unpacking libwpg-0.3-3:amd64 (0.3.3-1build3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.7193521Z Selecting previously unselected package libwps-0.4-4:amd64.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.7382550Z Preparing to unpack .../47-libwps-0.4-4_0.4.12-2build1_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.7389435Z Unpacking libwps-0.4-4:amd64 (0.4.12-2build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.7744213Z Selecting previously unselected package libreoffice-writer.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.7935056Z Preparing to unpack .../48-libreoffice-writer_1%3a7.3.7-0ubuntu0.22.04.13_amd64.deb ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:15.8009051Z Unpacking libreoffice-writer (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.2956677Z Setting up libharfbuzz-icu0:amd64 (2.7.4-1ubuntu3.2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.2980001Z Setting up libgpgmepp6:amd64 (1.16.0-1.2ubuntu4.3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.3002692Z Setting up libhyphen0:amd64 (2.8.8-7build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.3442792Z Setting up libboost-iostreams1.74.0:amd64 (1.74.0-14ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.3849020Z Setting up libraptor2-0:amd64 (2.0.15-0ubuntu4.1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4162230Z Setting up libuno-sal3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4233255Z Setting up libboost-filesystem1.74.0:amd64 (1.74.0-14ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4253521Z Setting up libeot0:amd64 (0.01-5+deb13u1build0.22.04.1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4272869Z Setting up librevenge-0.0-0:amd64 (0.0.4-6ubuntu7) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4291483Z Setting up libpoppler118:amd64 (22.02.0-2ubuntu0.15) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4310747Z Setting up libreoffice-style-colibre (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4373937Z Setting up liborcus-parser-0.17-0:amd64 (0.17.2-2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4391781Z Setting up liborc-0.4-0:amd64 (1:0.4.32-2ubuntu0.1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4411344Z Setting up libclucene-core1v5:amd64 (2.3.3.4+dfsg-1ubuntu5) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4480461Z Setting up libabsl20210324:amd64 (0~20210324.2-2ubuntu0.3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4637274Z Setting up libmhash2:amd64 (0.9.9.9-9build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4658778Z Setting up libmythes-1.2-0:amd64 (2:1.2.4-4build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4677943Z Setting up libxmlsec1-nss:amd64 (1.2.33-1build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4697567Z Setting up libexttextcat-data (3.4.5-1build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4717722Z Setting up libabw-0.1-1:amd64 (0.1.3-1build3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4736712Z Setting up libepubgen-0.1-1:amd64 (0.1.1-1ubuntu5) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4756614Z Setting up libuno-salhelpergcc3-3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4777530Z Setting up liblangtag-common (0.6.3-2ubuntu1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4796329Z Setting up libwpd-0.10-10:amd64 (0.10.3-2build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4817028Z Setting up fonts-opensymbol (2:102.12+LibO7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4836351Z Setting up libodfgen-0.1-1:amd64 (0.1.8-2build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4856487Z Setting up libboost-thread1.74.0:amd64 (1.74.0-14ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4876686Z Setting up libwps-0.4-4:amd64 (0.4.12-2build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4895607Z Setting up libexttextcat-2.0-0:amd64 (3.4.5-1build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4915131Z Setting up librasqal3:amd64 (0.9.33-0.2ubuntu1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4935863Z Setting up libgstreamer-plugins-base1.0-0:amd64 (1.20.1-1ubuntu0.10) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4953850Z Setting up libmwaw-0.3-3:amd64 (0.3.21-1build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.4974641Z Setting up liblangtag1:amd64 (0.6.3-2ubuntu1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5000038Z Setting up liborcus-0.17-0:amd64 (0.17.2-2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5024794Z Setting up libuno-cppu3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5045042Z Setting up librdf0:amd64 (1.0.17-1.1ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5063489Z Setting up libclucene-contribs1v5:amd64 (2.3.3.4+dfsg-1ubuntu5) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5079356Z Setting up libwpg-0.3-3:amd64 (0.3.3-1build3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5097347Z Setting up libboost-locale1.74.0:amd64 (1.74.0-14ubuntu3) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5119864Z Setting up libuno-purpenvhelpergcc3-3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5138030Z Setting up uno-libs-private (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5153982Z Setting up libetonyek-0.1-1:amd64 (0.1.10-3build1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5170606Z Setting up libe-book-0.1-1:amd64 (0.1.3-2build2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5187308Z Setting up libuno-cppuhelpergcc3-3 (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5203000Z Setting up ure (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.5221518Z Setting up libreoffice-common (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.7076655Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:16.7077574Z Creating config file /etc/libreoffice/registry/main.xcd with new version
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.0191166Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.0192125Z Creating config file /etc/libreoffice/registry/pdfimport.xcd with new version
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.2286086Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.2287056Z Creating config file /etc/libreoffice/registry/xsltfilter.xcd with new version
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.4385525Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.4386534Z Creating config file /etc/libreoffice/registry/lingucomponent.xcd with new version
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.6529224Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.6530205Z Creating config file /etc/libreoffice/registry/Langpack-en-US.xcd with new version
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.8552511Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:17.8553769Z Creating config file /etc/libreoffice/registry/res/fcfg_langpack_en-US.xcd with new version
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:21.3968908Z Setting up libreoffice-core (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:21.4026392Z Setting up libreoffice-base-core (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:21.4079747Z Setting up libreoffice-writer (1:7.3.7-0ubuntu0.22.04.13) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:21.5418623Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:21.5419473Z Creating config file /etc/libreoffice/registry/writer.xcd with new version
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:21.6577445Z Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:33.0998819Z Processing triggers for man-db (2.10.2-1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:33.1154455Z Not building database; man-db/auto-update is not 'true'.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:33.1324192Z Processing triggers for shared-mime-info (2.1-2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:34.5315895Z Processing triggers for mailcap (3.70+nmu1ubuntu1.22.04.1) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:34.6552071Z Processing triggers for fontconfig (2.13.1-4.2ubuntu5) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:34.8143293Z Processing triggers for hicolor-icon-theme (0.17-2) ...
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4943773Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4944543Z Running kernel seems to be up-to-date.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4945241Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4945418Z No services need to be restarted.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4945665Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4945844Z No containers need to be restarted.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4946070Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4946301Z No user sessions are running outdated binaries.
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4946544Z 
+writer	Run sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer	2026-12-10T12:48:36.4946908Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+writer	Run pnpm install --frozen-lockfile	﻿2026-12-10T12:48:37.9365200Z ##[group]Run pnpm install --frozen-lockfile
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9365628Z ^[[36;1mpnpm install --frozen-lockfile^[[0m
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9417131Z shell: /usr/bin/bash -e {0}
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9417345Z env:
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9417568Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9417884Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9418222Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9418550Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9418854Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9419147Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9419437Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:37.9419693Z ##[endgroup]
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:38.5025390Z Scope: all 2 workspace projects
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:38.5594201Z ? Verifying lockfile against supply-chain policies (359 entries)...
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:38.5670806Z Lockfile is up to date, resolution step is skipped
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:38.6548105Z Progress: resolved 1, reused 0, downloaded 0, added 0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:38.6984889Z Packages: +298
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:38.6985822Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:39.6670297Z Progress: resolved 298, reused 0, downloaded 3, added 0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:40.6582688Z Packages are hard linked from the content-addressable store to the virtual store.
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:40.6584278Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:40.6585055Z   Virtual store is at:             node_modules/.pnpm
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:40.6675991Z Progress: resolved 298, reused 0, downloaded 65, added 4
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.1183747Z ✓ Lockfile passes supply-chain policies (359 entries in 2.5s)
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.5911088Z Progress: resolved 298, reused 0, downloaded 298, added 298, done
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.6650159Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.7209064Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9651922Z 
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9652451Z dependencies:
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9652723Z + @betteroffice/docx 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9652997Z + @betteroffice/docx-i18n 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9653414Z + @betteroffice/docx-react 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9653640Z + @betteroffice/fonts 0.4.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9653868Z + @betteroffice/fonts-cjk 0.4.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9654121Z + @betteroffice/pptx 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9654344Z + @betteroffice/pptx-i18n 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9654581Z + @betteroffice/pptx-react 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9654809Z + @betteroffice/xlsx 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9655022Z + @betteroffice/xlsx-i18n 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9655364Z + @betteroffice/xlsx-react 0.5.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9655748Z + @fontsource/inter 5.3.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9656040Z + @fontsource/space-grotesk 5.3.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9656626Z + @tauri-apps/api 2.12.4
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9657045Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9657451Z + @xmldom/xmldom 0.9.12
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9657765Z + buffer 6.0.3
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9658028Z + events 3.3.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9658445Z + fflate 0.8.3
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9658817Z + i18next 26.5.3
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9659331Z + lucide-react 0.468.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9659699Z + mathjax-full 3.2.2
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9660011Z + mdast-util-from-markdown 2.1.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9660697Z + mdast-util-gfm 3.1.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9661110Z + mdb-reader 3.2.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9661518Z + micromark-extension-gfm 3.0.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9661914Z + process 0.11.10
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9662180Z + react 19.3.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9662544Z + react-dom 19.3.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9662838Z + react-i18next 17.1.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9677005Z + react-markdown 10.1.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9677344Z + remark-gfm 4.0.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9677649Z + sql.js 1.14.2
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9678285Z + stream-browserify 3.0.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9678484Z 
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9678607Z devDependencies:
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9678903Z + @tauri-apps/cli 2.12.3
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9679208Z + @types/node 22.20.5
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9679494Z + @types/react 19.3.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9679783Z + @types/react-dom 19.3.0
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9680084Z + @types/sql.js 1.4.11
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9680379Z + playwright 1.62.1
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9680642Z + prettier 3.6.2
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9680917Z + typescript 5.9.3
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9681196Z + vite 7.3.7
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9681447Z + vitest 3.2.7
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9681589Z 
+writer	Run pnpm install --frozen-lockfile	2026-12-10T12:48:41.9979238Z Done in 4s using pnpm v11.25.0
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	﻿2026-12-10T12:48:42.1068478Z ##[group]Run pnpm exec vitest run --config scripts/writer-formaten.config.ts --configLoader runner --reporter=verbose --reporter=json --outputFile=.local/writer-formaten-vitest.json
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1069476Z ^[[36;1mpnpm exec vitest run --config scripts/writer-formaten.config.ts --configLoader runner --reporter=verbose --reporter=json --outputFile=.local/writer-formaten-vitest.json^[[0m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1121291Z shell: /usr/bin/bash -e {0}
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1121529Z env:
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1121762Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1122094Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1122452Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1122816Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1123315Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1123639Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1123993Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1124291Z   OPENAEC_CONVERSIE_PROGRAMMA: /usr/bin/soffice
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1124562Z   OOS_WRITER_FORMATEN: odt,ott,fodt,doc,dot
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.1124795Z ##[endgroup]
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.7899706Z 
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.7901242Z ^[[1m^[[46m RUN ^[[49m^[[22m ^[[36mv3.2.7 ^[[39m^[[90m/home/runner/work/open-office-studio/open-office-studio^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:42.7901789Z 
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:51.9996510Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD1: odt → edit → odt^[[33m 8009^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:48:58.3595227Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD2: odt → edit → odt^[[33m 6360^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:04.4631318Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD3: odt → edit → odt^[[33m 6104^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:10.6838840Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD1: ott → edit → ott^[[33m 6219^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:18.1132627Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD2: ott → edit → ott^[[33m 7430^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:24.3514412Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD3: ott → edit → ott^[[33m 6238^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:30.1594222Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD1: fodt → edit → fodt^[[33m 5807^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:36.1820285Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD2: fodt → edit → fodt^[[33m 6023^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:42.0223442Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD3: fodt → edit → fodt^[[33m 5840^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:48.0178433Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD1: doc → edit → doc^[[33m 5995^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:49:54.3279598Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD2: doc → edit → doc^[[33m 6310^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:00.6273848Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD3: doc → edit → doc^[[33m 6299^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:06.7925786Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD1: dot → edit → dot^[[33m 6165^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:12.7902208Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD2: dot → edit → dot^[[33m 5998^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:18.7860388Z  ^[[32m✓^[[39m scripts/test-writer-formaten.ts^[[2m > ^[[22mreal Writer format round trips^[[2m > ^[[22mD3: dot → edit → dot^[[33m 5996^[[2mms^[[22m^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:18.8464405Z 
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:18.8468576Z ^[[2m Test Files ^[[22m ^[[1m^[[32m1 passed^[[39m^[[22m^[[90m (1)^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:18.8469307Z ^[[2m      Tests ^[[22m ^[[1m^[[32m15 passed^[[39m^[[22m^[[90m (15)^[[39m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:18.8469952Z ^[[2m   Start at ^[[22m 12:48:42
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:18.8470876Z ^[[2m   Duration ^[[22m 96.06s^[[2m (transform 542ms, setup 298ms, collect 368ms, tests 95.22s, environment 0ms, prepare 47ms)^[[22m
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:18.8471510Z 
+writer	Open, edit, export and reopen D1–D3 in five Writer formats	2026-12-10T12:50:18.8486340Z JSON report written to /home/runner/work/open-office-studio/open-office-studio/.local/writer-formaten-vitest.json
+writer	Preserve converter outputs, profiles and independent comparisons	﻿2026-12-10T12:50:18.9653578Z ##[group]Run actions/upload-artifact@v4
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9653837Z with:
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9654023Z   name: writer-formaten
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9654292Z   path: .local/writer-formaten
+writer	Preserve converter outputs, profiles and independent comparisons	.local/writer-formaten-vitest.json
+writer	Preserve converter outputs, profiles and independent comparisons	
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9654604Z   include-hidden-files: true
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9654808Z   if-no-files-found: error
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9655002Z   compression-level: 6
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9655181Z   overwrite: false
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9655346Z env:
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9655537Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9655828Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9656150Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9656491Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9656789Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9657079Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9657404Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:18.9657658Z ##[endgroup]
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:19.1074124Z (node:7625) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:19.1074828Z (Use `node --trace-deprecation ...` to show where the warning was created)
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:19.9005451Z Multiple search paths detected. Calculating the least common ancestor of all paths
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:19.9007179Z The least common ancestor is /home/runner/work/open-office-studio/open-office-studio/.local. This will be the root directory of the artifact
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:19.9008129Z With the provided path, there will be 1742 files uploaded
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:19.9011322Z Artifact name is valid!
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:19.9012028Z Root directory input is valid!
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:20.3119184Z Beginning upload of artifact content to blob storage
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:20.9605942Z (node:7625) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:21.6895222Z Uploaded bytes 2123395
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:21.7626653Z Finished uploading artifact content to blob storage!
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:21.7627292Z SHA256 digest of uploaded artifact zip is 25146c153839913347745eb0f59239d943e6a85ca072061c9402346e3b165c0f
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:21.7628675Z Finalizing artifact upload
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:22.1610169Z Artifact writer-formaten.zip successfully finalized. Artifact ID 16407122574
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:22.1611217Z Artifact writer-formaten has been successfully uploaded! Final size is 2123395 bytes. Artifact ID is 16407122574
+writer	Preserve converter outputs, profiles and independent comparisons	2026-12-10T12:50:22.1616781Z Artifact download URL: https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48549265768/artifacts/16407122574
+writer	Post Run actions/setup-python@v5	﻿2026-12-10T12:50:22.1878186Z Post job cleanup.
+writer	Post Run actions/setup-python@v5	2026-12-10T12:50:22.2897703Z (node:7641) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+writer	Post Run actions/setup-python@v5	2026-12-10T12:50:22.2898409Z (Use `node --trace-deprecation ...` to show where the warning was created)
+writer	Post Run pnpm/action-setup@v4	﻿2026-12-10T12:50:22.3005793Z Post job cleanup.
+writer	Post Run pnpm/action-setup@v4	2026-12-10T12:50:22.4298634Z Pruning is unnecessary.
+writer	Post Run actions/setup-node@v4	﻿2026-12-10T12:50:22.4435472Z Post job cleanup.
+writer	Post Run actions/setup-node@v4	2026-12-10T12:50:22.5474346Z (node:7657) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+writer	Post Run actions/setup-node@v4	2026-12-10T12:50:22.5475365Z (Use `node --trace-deprecation ...` to show where the warning was created)
+writer	Post Run actions/checkout@v4	﻿2026-12-10T12:50:22.5640379Z Post job cleanup.
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6354193Z [command]/usr/bin/git version
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6386718Z git version 2.56.1
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6413861Z Temporarily overriding HOME='/home/runner/work/_temp/9301c478-5fad-443f-8152-05702ba55080' before making global git config changes
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6414930Z Adding repository directory to the temporary git global config as a safe directory
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6417730Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/open-office-studio/open-office-studio
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6451308Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6480842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6711827Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6734169Z http.https://github.com/.extraheader
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6744494Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.6775154Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.7004658Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+writer	Post Run actions/checkout@v4	2026-12-10T12:50:22.7034072Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+writer	Complete job	﻿2026-12-10T12:50:22.7386886Z Cleaning up orphan processes
+writer	Complete job	2026-12-10T12:50:22.7709797Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
