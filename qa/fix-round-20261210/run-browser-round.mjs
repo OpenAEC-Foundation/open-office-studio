@@ -19,6 +19,20 @@ const writeJSON = (f, value) => fs.writeFile(f, JSON.stringify(value, null, 2) +
 const detail = e => ({ name: e?.name, message: e?.message ?? String(e), stack: e?.stack ?? null });
 const hardStop = Date.parse("2026-12-10T14:45:00Z");
 
+export async function createRoundDirectories(appRoot, controlRoot) {
+  assert(path.isAbsolute(appRoot) && path.isAbsolute(controlRoot));
+  const base = path.join(appRoot, ".local/fix-round-browser");
+  const presentationBase = path.join(controlRoot, ".local/fix-round-browser");
+  await fs.mkdir(path.dirname(base), { recursive: true });
+  await fs.mkdir(base, { recursive: false });
+  await fs.mkdir(path.join(base, "requests"));
+  if (presentationBase !== base) {
+    await fs.mkdir(path.dirname(presentationBase), { recursive: true });
+    await fs.mkdir(presentationBase, { recursive: false });
+  }
+  return { base, presentationBase };
+}
+
 async function staticServer(dist, receipt, route) {
   const sockets = new Set(), served = [], denied = [];
   const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ttf": "font/ttf" };
@@ -87,10 +101,7 @@ async function main() {
   assert.equal(qaSource, process.env.QA_EXPECTED_QA_SOURCE ?? source); assert.equal(qaGit("status", "--porcelain"), "");
   const start = Date.now(), globalEnd = Math.min(start + 40 * 60000, Date.parse(process.env.QA_WORK_END_UTC ?? ""), hardStop - 10 * 60000);
   assert(Number.isFinite(globalEnd) && globalEnd > start + 60000);
-  const base = path.resolve(".local/fix-round-browser"); await fs.mkdir(base, { recursive: false });
-  await fs.mkdir(path.join(base, "requests"));
-  const presentationBase = path.join(qaRoot, ".local/fix-round-browser");
-  if (presentationBase !== base) await fs.mkdir(presentationBase, { recursive: false });
+  const { base, presentationBase } = await createRoundDirectories(root, qaRoot);
   const python = execFileSync("python", ["-c", "import sys;print(sys.executable)"], { encoding: "utf8", timeout: 10000 }).trim();
   assert(path.isAbsolute(python)); const pythonSha256 = sha(await fs.readFile(python));
   const report = { source, tree, qaSource, qaTree, startedAtUTC: new Date(start).toISOString(), globalEndUTC: new Date(globalEnd).toISOString(), python, pythonSha256, results: [], status: "RUNNING" };
