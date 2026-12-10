@@ -15,7 +15,7 @@ export function authorize(r,now=Date.now()){
 }
 export function keyboardPolicy(platform){
   assert(['win32','linux','darwin'].includes(platform),'Unqualified browser platform');
-  const modifier=platform==='darwin'?'Meta':'Control';return {command:'ControlOrMeta',storyStart:modifier+'+Home',storySelectionEnd:modifier+'+Shift+End'};
+  const modifier=platform==='darwin'?'Meta':'Control';return {command:'ControlOrMeta',storyStart:modifier+'+Home',storyEnd:modifier+'+End',storySelectionEnd:modifier+'+Shift+End'};
 }
 export function validateBrowserPlatform(host,observation){
   keyboardPolicy(host);assert.equal(observation.tauri,false,'Native route forbidden');

@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { sha } from './oracle.mjs';
 import { keyboardPolicy, validateBrowserPlatform } from './authority.mjs';
-import { legacyTextFocus } from './legacy-focus.mjs';
+import { legacyTextFocus, textSelectionKeys } from './legacy-focus.mjs';
 
 /** Host-only boundary mock. No document/model/API mutation and no OS clipboard. */
 export function clipboardSandbox(){
@@ -42,12 +42,12 @@ export async function runCases({browser,origin,route,fixture,replacement,out,ora
   }
   const checkpoint=async(label,expected)=>{const a=await save(label);equalObjects(a.inspection,expected);record(label,{sha256:sha(a.bytes)});return a;};
   const reimport=async(label,state)=>{await fresh(state.bytes,label+'.pptx');const again=await checkpoint(label+'-fresh-reimport',state.inspection);record(label+' fresh browser context and downloaded PPTX preserve drawing/media');return again;};
-  async function selectTextA(){
+  async function selectTextA(mode='all'){
     const b=await canvas().boundingBox();assert(b&&b.width>300);const x=b.width*1600000/12191999,y=b.height*950000/6858000;await canvas().dblclick({position:{x,y}});
     report.focusObservations??=[];
     try{await page.waitForFunction(legacyTextFocus,{readyOnly:true},{timeout:2000});}
     finally{report.focusObservations.push(await page.evaluate(legacyTextFocus,{}));}
-    await page.keyboard.press(keys.storyStart);await page.keyboard.press(keys.storySelectionEnd);
+    for(const key of textSelectionKeys(mode,keys))await page.keyboard.press(key);
   }
   const dialog=async(title)=>{await tab('Arrange');await page.getByRole('button',{name:title,exact:true}).click();const d=page.getByRole('dialog',{name:title,exact:true});await d.waitFor();return d;};
   const pick=async(d,names)=>{for(const box of await d.getByRole('checkbox').all())if(await box.isChecked())await box.uncheck();for(const name of names)await d.getByRole('checkbox',{name,exact:true}).check();};
@@ -56,9 +56,9 @@ export async function runCases({browser,origin,route,fixture,replacement,out,ora
   async function history(label,key,expected){await focusBlank();await page.keyboard.press(key);return checkpoint(label,expected);}
   try{
     const source=oracle.inspect(fixture);await fresh(fixture,'Object-fixture.pptx');const baseline=await checkpoint('preflight-import-save',source);await reimport('preflight',baseline);
-    await selectTextA();await page.keyboard.press('Q');const edited=structuredClone(source);oracle.byName(edited.slides[0],'Shape A').text='Q';oracle.byName(edited.slides[0],'Shape A').bold=[true];
+    await selectTextA('end');await page.keyboard.press('Q');const edited=structuredClone(source);oracle.byName(edited.slides[0],'Shape A').text='ALPHA BRAVOQ';oracle.byName(edited.slides[0],'Shape A').bold=Array.from('ALPHA BRAVOQ',()=>true);
     // The full target XML text and the four unedited drawing/media controls are mandatory.
-    const e=await checkpoint('preflight-real-pointer-keyboard-edit',edited);await selectTextA();await page.keyboard.press('ControlOrMeta+z');await checkpoint('preflight-undo',source);await selectTextA();await page.keyboard.press('ControlOrMeta+y');await checkpoint('preflight-redo',edited);await reimport('preflight-edited',e);
+    const e=await checkpoint('preflight-real-pointer-keyboard-edit',edited);await selectTextA('end');await page.keyboard.press('ControlOrMeta+z');await checkpoint('preflight-undo',source);await selectTextA('end');await page.keyboard.press('ControlOrMeta+y');await checkpoint('preflight-redo',edited);await reimport('preflight-edited',e);
     // A separate fresh fixture keeps text history independent of structural reload actions.
     await fresh(fixture,'Alignment.pptx');let d=await dialog('Objects and position');await pick(d,['Shape A','Shape B','Shape C']);await d.getByRole('button',{name:'Left',exact:true}).click();await d.getByRole('status').filter({hasText:'applied'}).waitFor();await close(d);
     const aligned=structuredClone(source);for(const n of ['Shape A','Shape B','Shape C'])oracle.byName(aligned.slides[0],n).rect.x=600000;

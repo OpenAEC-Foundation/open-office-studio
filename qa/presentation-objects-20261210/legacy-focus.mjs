@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 /** Passive DOM-only observation of the exact legacySyncApi stage used by editors.tsx. */
 export function legacyTextFocus({readyOnly=false}={}){
   const active=document.activeElement,canvas=document.querySelector('[data-testid="pptx-slide-canvas"]'),stage=canvas?.closest('[role="application"]'),frame=canvas?.parentElement,box=canvas?.getBoundingClientRect();
@@ -7,4 +8,8 @@ export function legacyTextFocus({readyOnly=false}={}){
   const qualified=!!canvas&&!!stage&&active===stage&&active.tagName==='DIV'&&active.getAttribute('role')==='application'&&!!active.closest('.office-presentatie')&&!active.closest('[role="dialog"]')&&targetOutline;
   if(readyOnly)return qualified;
   return {qualified,active:{tag:active?.tagName??null,role:active?.getAttribute('role')??null,label:active?.getAttribute('aria-label')??null,testid:active?.getAttribute('data-testid')??null,tabIndex:active?.tabIndex??null},ownedStageFocused:active===stage,expectedShapeA:expected,textOutlines:outlines,targetOutline};
+}
+export function textSelectionKeys(mode,keys){
+  if(mode==='end'){assert.equal(typeof keys.storyEnd,'string');assert(!keys.storyEnd.includes('Shift'));return [keys.storyEnd];}
+  assert.equal(mode,'all','Unknown text selection mode');return [keys.storyStart,keys.storySelectionEnd];
 }
