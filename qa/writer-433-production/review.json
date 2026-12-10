@@ -58,8 +58,30 @@
   "browserConsumer": {
     "executionApproved": false,
     "functionalResult": "NOT_RUN",
-    "oracleChecks": 8,
-    "mode": "Real browser Clipboard API only on root-allocated isolated CI; caller supplies exact combined-production receipt/inventory/parent watchdog"
+    "oracleChecks": 17,
+    "mode": "Real browser Clipboard API only on root-allocated isolated CI; caller supplies exact combined-production receipt/inventory/parent watchdog",
+    "originalOracleChecks": 8,
+    "qaFollowup": {
+      "executionApproved": false,
+      "applicationPin": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "applicationTree": "90c6b16b8f63476bc761d431478e44e867229948",
+      "baseQA": "72d4581b07f74b33d0bf20ffbbef1fc7fd98920a",
+      "caseSha256": "a9e79c045625db0c8d2eace73710d6979e82977a777d9d18c7e8001eacbe322a",
+      "changes": [
+        "Two prefix-only downloaded DOCX exact/plain gates before rich control and fast pair; returned actual body focus and source-qualified document end",
+        "Passive key/paste MIME/focus/timing survives early failures; bounded two-second shared failure evidence window",
+        "Untouched fast download precedes key/gap/semantic assertions; no action between the two paste keyboard calls"
+      ],
+      "ordinaryTypingThenPasteFinding": "OPEN separately: original three OS control failures preserved; not a new #433 fix failure classification",
+      "expectedDownloads": 7,
+      "interactionBudgetMaxMs": 300000,
+      "checkerCommand": "node --test qa/writer-433-production/oracle.check.mjs",
+      "observedExitCode": 0,
+      "testsPassed": 17,
+      "syntaxExitCode": 0,
+      "productFilesChanged": false,
+      "browserExecuted": false
+    }
   },
   "host": {
     "platform": "win32",

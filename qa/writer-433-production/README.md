@@ -52,7 +52,8 @@ await runWriter433({ browser, url, fixture, output, budget, allocation });
   user's OS clipboard locally. Parent owns browser-process/server teardown.
 - `url`: qualified loopback production URL. `fixture`: qualified empty DOCX
   template bytes. `output`: a fresh empty private case directory.
-- `budget`: parent's absolute `{expiresAt, timeout(ms), check()}` budget;
+- `budget`: parent's absolute `{expiresAt, timeout(ms), check()}` budget, capped
+  at the existing five-minute interaction window;
   `allocation`: fresh approved reference/source/tree/receiptSha256/deadlineMs.
   No standalone execution approval is implied by these instructions.
 
@@ -63,22 +64,47 @@ The only page helper records passive trusted keyboard/paste events. Document
 input is actual canvas/keyboard/file-picker UI, with passive body-focus checks;
 no model, React or engine setter.
 
-It first downloads a normal rich control (bold BOLD, italic ITALIC, normal tail).
+Before the normal rich control it types `CONTROL: `, downloads `control-prefix.docx`
+and checks independently that its sole paragraph is exactly that plain prefix.
+It restores actual body ownership by canvas click and the source-qualified
+document-end shortcut, checking the active editable body textarea after that.
+It then downloads a normal rich control (bold BOLD, italic ITALIC, normal tail).
+Before the fast pair it similarly downloads `fast-prefix.docx`, proving the
+unchanged rich control and a second paragraph containing only plain `FAST: `,
+and restores/checks body ownership and document end again. No arbitrary sleep,
+poll until green, failed-control retry or model setter is added. A failed prefix
+gate stops the case. Persisted XML and DOM focus qualify these checkpoints;
+they do not directly observe the engine's session-selection state.
+
 It then performs Ctrl+Shift+V followed immediately by Ctrl+V, measures the actual
 trusted chord gap and downloads untouched fast-result bytes. Gap>=1500ms is
 INCONCLUSIVE/failed, never PASS or an automatic retry. The saved XML must contain
 the plain first contribution and rich second contribution. Undo must change
 the document; Redo must restore exact text/bold/italic projection. No particular
 undo granularity across the rapid pair is assumed. The actual Redo download is
-reopened in a fresh context and saved/checked again. Five DOCX downloads and
+reopened in a fresh context and saved/checked again. Seven DOCX downloads and
 bounded screenshots/report are retained; context cleanup is bounded to5s and
 the parent's absolute deadline. SW/external HTTP/WebSockets are blocked.
+
+Passive key/paste MIME, target/focus and performance/wall-clock observations are
+installed before document input, capped to200 events of synthetic fixture data.
+Per-stage/save times and actual focus witnesses are retained. Even an early
+control failure snapshots the passive log alongside its PNG within the same
+two-second/rest-budget failure-observation window. There is no observation or
+other action between the two paste keyboard calls.
+
+On macOS the actual locked input adapter maps Meta+ArrowUp/ArrowDown to document
+boundaries; Meta+End is not assumed. `navigation-source.json` binds those adapter
+bytes and the application lockfile. A pure extracted-decoder test verifies both
+routes, without importing or controlling an editor. Windows/Linux retain
+Control+Home/End. The original three OS control FAILs remain distinct from this
+unexecuted QA delta; the range/readiness finding is not macOS-specific.
 
 The XML oracle is deliberately fixture-specific: it checks direct bold/italic
 runs for this ASCII fixture, exact text/paragraphs and absence of unexpected
 inline controls, not arbitrary style inheritance or full DOCX fidelity. Root's
 independent XML audit and visual review of actual outputs are still required.
-Eight pure checker/pending-allocation controls pass; they are not UI tests.
+Seventeen pure checker/pending-allocation/shortcut controls pass; they are not UI tests.
 
 ```
 pnpm exec vitest run src/tekst/bewerken/plakintentie.test.ts src/tekst/bewerken/plakopties.test.ts src/klembord.test.ts src/klembord-schrijven.test.ts src/klembord-ipc.test.ts src/klembordBeelden.test.ts src/presentatie/klembord.test.ts src/presentatie/plakkenTekst.test.ts --configLoader runner

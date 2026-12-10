@@ -1,5 +1,12 @@
 # Initial macOS rich-control audit (read-only)
 
+Integration subsequently reported the same early rich-control failure on
+Windows and Linux. This originally audited file remains macOS evidence, not a
+macOS-specific product classification. Reported Windows control SHA256:
+bb851d89201c69ae950615ac56128405fdf4179991202e549af66eda075e4056;
+Linux:8623cb2b143b4d35a90fcb33e9c4f71efbb117a546bf283b4d83263f3d816283.
+Those additional files were not re-downloaded or independently audited here.
+
 The original macOS production-browser run on application d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c stopped before the #433 fast pair. Its FAIL is retained, not replaced by this audit.
 
 Root's verified artifact is 16393685248, 3271784 bytes, SHA256 4c49bb5a87c91fafa8da912dc1b4260a4f7054c63f58feb69f751e310721525a. Existing extracted files were read locally; this author made no GET, browser, clipboard or GUI request. Root's whole-ZIP verification is reused, not independently claimed here.

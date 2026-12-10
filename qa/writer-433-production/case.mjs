@@ -27,13 +27,19 @@ export function readDocument(bytes){
 function rich(chars,start){
   for(let i=0;i<TEXT.length;i++)assert.deepEqual(chars[start+i],{bold:i<4,italic:i>=5&&i<11},`Rich character ${i}`);
 }
+function plain(chars){for(const style of chars)assert.deepEqual(style,{bold:false,italic:false},'Prefix/plain contribution must stay plain');}
+export function documentBoundaryShortcuts(platform){return platform==='darwin'?{start:'Meta+ArrowUp',end:'Meta+ArrowDown'}:{start:'Control+Home',end:'Control+End'};}
+export function assertPrefix(paragraphs,phase){
+  if(phase==='control'){assert.equal(paragraphs.length,1);assert.equal(paragraphs[0].text,'CONTROL: ');plain(paragraphs[0].chars);}
+  else{assert.equal(phase,'fast');assert.equal(paragraphs.length,2);assertControl([paragraphs[0]]);assert.equal(paragraphs[1].text,'FAST: ');plain(paragraphs[1].chars);}
+}
 export function assertControl(paragraphs){
-  assert.equal(paragraphs.length,1);assert.equal(paragraphs[0].text,'CONTROL: '+TEXT);rich(paragraphs[0].chars,9);
+  assert.equal(paragraphs.length,1);assert.equal(paragraphs[0].text,'CONTROL: '+TEXT);plain(paragraphs[0].chars.slice(0,9));rich(paragraphs[0].chars,9);
 }
 export function assertFast(paragraphs){
-  assert.equal(paragraphs.length,2);assert.equal(paragraphs[0].text,'CONTROL: '+TEXT);rich(paragraphs[0].chars,9);
+  assert.equal(paragraphs.length,2);assertControl([paragraphs[0]]);
   const fast=paragraphs[1];assert.equal(fast.text,'FAST: '+TEXT+TEXT);
-  for(const style of fast.chars.slice(6,6+TEXT.length))assert.deepEqual(style,{bold:false,italic:false},'First paste must be plain');
+  plain(fast.chars.slice(0,6+TEXT.length));
   rich(fast.chars,6+TEXT.length);
 }
 
@@ -44,61 +50,86 @@ export async function runWriter433({browser,url,fixture,output,budget,allocation
   for(const key of ['source','tree'])assert.match(allocation[key]??'',/^[a-f0-9]{40}$/);
   assert.match(allocation.receiptSha256??'',/^[a-f0-9]{64}$/);assert(allocation.reference);
   assert(budget.expiresAt<=allocation.deadlineMs&&allocation.deadlineMs>Date.now());budget.check();
+  assert(budget.expiresAt-Date.now()<=300000,'Keep the existing five-minute parent interaction budget');
   const origin=new URL(url).origin;assert(['127.0.0.1','localhost'].includes(new URL(url).hostname));
   const sourceParagraphs=readDocument(fixture);assert.equal(sourceParagraphs.length,1);assert.equal(sourceParagraphs[0].text,'','Qualified empty Writer template required');
   await fs.mkdir(output,{recursive:true});assert.equal((await fs.readdir(output)).length,0,'Fresh private case output');
-  const report={status:'running',allocation,fixtureSha256:hash(fixture),clipboard:'Real Chromium Clipboard API on an isolated CI host; synthetic HTML/plain fixture, no clipboard shim or other native application',files:[],networkAttempts:[],pageErrors:[],cleanup:{},startedAtMs:Date.now(),nativeAcceptance:false};
+  const report={status:'running',allocation,fixtureSha256:hash(fixture),clipboard:'Real Chromium Clipboard API on an isolated CI host; synthetic HTML/plain fixture, no clipboard shim or other native application',files:[],stages:[],focusWitnesses:[],eventSnapshots:[],networkAttempts:[],pageErrors:[],cleanup:{},startedAtMs:Date.now(),nativeAcceptance:false};
   const contexts=new Set();let current,failure;
   const accelerator=process.platform==='darwin'?'Meta':'Control';
-  async function focus(){
+  const boundary=documentBoundaryShortcuts(process.platform),mark=name=>report.stages.push({name,wallMs:Date.now()});
+  report.documentBoundary={platform:process.platform,...boundary};
+  async function focus(label='input'){
     const witness=await current.page.evaluate(()=>{const e=document.activeElement;return {tag:e?.tagName,editor:e?.classList.contains('paged-editor__yrs-input'),story:e?.getAttribute('data-yrs-story'),readOnly:e?.readOnly};});
+    report.focusWitnesses.push({label,wallMs:Date.now(),...witness});
     assert.deepEqual(witness,{tag:'TEXTAREA',editor:true,story:'body',readOnly:false},'Actual editable Writer body owns input');
+  }
+  async function events(label,deadline=Math.min(budget.expiresAt,Date.now()+2000)){
+    if(!current)return;let timer;
+    try{const snapshot=await Promise.race([current.page.evaluate(()=>window.__writer433Log??[]),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Passive event snapshot timeout')),Math.max(1,deadline-Date.now()));})]);report.inputEvents=snapshot;report.eventSnapshots.push({label,wallMs:Date.now(),events:snapshot});}
+    finally{clearTimeout(timer);}
+  }
+  async function bodyEnd(label){
+    mark(label+':restoreFocus');await current.page.locator('.office-tabpaneel:not([hidden]) .canvas-page canvas').first().click({position:{x:200,y:100}});
+    await focus(label+':canvas');await current.page.keyboard.press(boundary.end);await focus(label+':documentEnd');mark(label+':ready');
   }
   async function close(context,deadline=allocation.deadlineMs){
     if(!context)return;let timer;
     try{await Promise.race([context.close(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Own context cleanup timeout')),Math.max(1,Math.min(4000,deadline-Date.now())));})]);contexts.delete(context);}finally{clearTimeout(timer);}
   }
   async function open(bytes,name){
+    mark('open:'+name);
     const context=await browser.newContext({viewport:{width:1440,height:1100},locale:'en-US',serviceWorkers:'block',acceptDownloads:true,permissions:['clipboard-read','clipboard-write']});contexts.add(context);
     await context.route('**/*',route=>{const u=new URL(route.request().url());if(['blob:','data:'].includes(u.protocol)||u.origin===origin)return route.continue();report.networkAttempts.push(u.origin+u.pathname);return route.abort('blockedbyclient');});
     await context.routeWebSocket('**/*',socket=>{report.networkAttempts.push(socket.url());socket.close();});
     const page=await context.newPage();current={context,page};page.setDefaultTimeout(budget.timeout(20000));page.on('pageerror',e=>report.pageErrors.push(String(e)));
+    // Passive DOM/key/clipboard observation only; survives an early control failure.
+    await page.addInitScript(()=>{
+      window.__writer433Log=[];
+      const owner=e=>({tag:e?.tagName,editor:e?.classList?.contains('paged-editor__yrs-input')??false,story:e?.getAttribute?.('data-yrs-story')??null});
+      const record=e=>{if(window.__writer433Log.length>=200)return;const data={kind:e.type,at:performance.now(),wallMs:Date.now(),trusted:e.isTrusted,target:owner(e.target),focus:owner(document.activeElement)};if(e.type==='keydown')Object.assign(data,{key:e.key,code:e.code,plain:e.shiftKey,ctrl:e.ctrlKey,meta:e.metaKey,alt:e.altKey});if(e.type==='paste')Object.assign(data,{types:[...(e.clipboardData?.types??[])],plainText:e.clipboardData?.getData('text/plain')?.slice(0,4096),html:e.clipboardData?.getData('text/html')?.slice(0,4096)});window.__writer433Log.push(data);};
+      document.addEventListener('keydown',record,true);document.addEventListener('paste',record,true);
+    });
     await page.addInitScript(()=>localStorage.setItem('openaec-office-instellingen',JSON.stringify({taal:'en',thema:'light',spelling:{controleren:false,autocorrectie:false}})));
     await page.goto(url);await page.bringToFront();assert.equal(await page.evaluate(()=>Boolean(window.__TAURI_INTERNALS__||window.__writerApis||window.__writerWarmup||document.querySelector('script[src*="/@vite/client"]'))),false,'Production browser route without native/test bridge');
     await page.locator('.office input[type=file]').first().setInputFiles({name,mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:bytes});
     const canvas=page.locator('.office-tabpaneel:not([hidden]) .canvas-page canvas').first();await canvas.waitFor({timeout:budget.timeout(60000)});await page.evaluate(()=>document.fonts.ready);
-    await canvas.click({position:{x:200,y:100}});await focus();await page.keyboard.press(`${accelerator}+Home`);return current;
+    await canvas.click({position:{x:200,y:100}});await focus('open');await page.keyboard.press(boundary.start);mark('opened:'+name);return current;
   }
   async function save(label){
+    mark('save:'+label+':start');
     const {page}=current;await focus();const pending=page.waitForEvent('download',{timeout:budget.timeout(20000)});pending.catch(()=>{});
     const dialog=page.getByRole('dialog',{name:'Save as',exact:true});
     const action=Promise.race([pending.then(()=> 'download'),dialog.waitFor({timeout:budget.timeout(20000)}).then(()=> 'dialog')]);action.catch(()=>{});
     await page.keyboard.press(`${accelerator}+s`);
-    const route=await action;if(route==='dialog'){await dialog.getByLabel(/File name/i).fill(label);await dialog.getByRole('button',{name:'Save',exact:true}).click();}
+    const route=await action;mark('save:'+label+':'+route);if(route==='dialog'){await dialog.getByLabel(/File name/i).fill(label);await dialog.getByRole('button',{name:'Save',exact:true}).click();}
     const download=await pending;assert.match(download.suggestedFilename(),/\.docx$/);await download.saveAs(path.join(output,label+'.docx'));
     (report.saveRoutes??=[]).push({label,route});
-    const bytes=await fs.readFile(path.join(output,label+'.docx'));report.files.push({name:label+'.docx',sha256:hash(bytes)});return bytes;
+    const bytes=await fs.readFile(path.join(output,label+'.docx'));report.files.push({name:label+'.docx',sha256:hash(bytes)});mark('save:'+label+':retained');return bytes;
   }
   try{
     await open(fixture,'Writer433.docx');const page=current.page;
     report.clipboardReadback=await page.evaluate(async({text,html})=>{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);const [item]=await navigator.clipboard.read();return {plain:await(await item.getType('text/plain')).text(),html:await(await item.getType('text/html')).text()};},{text:TEXT,html:HTML});
     assert.equal(report.clipboardReadback.plain,TEXT);assert.match(report.clipboardReadback.html,/<b>BOLD<\/b>/);
-    // Passive trusted event observer only; it never sets editor/engine state.
-    await page.evaluate(()=>{window.__writer433Log=[];document.addEventListener('keydown',e=>{if(e.code==='KeyV'&&(e.ctrlKey||e.metaKey))window.__writer433Log.push({kind:'key',plain:e.shiftKey,at:performance.now(),trusted:e.isTrusted});},true);document.addEventListener('paste',e=>window.__writer433Log.push({kind:'paste',at:performance.now(),trusted:e.isTrusted,types:[...(e.clipboardData?.types??[])]}),true);});
-    await page.keyboard.type('CONTROL: ');await page.keyboard.press(`${accelerator}+v`);assertControl(readDocument(await save('control')));
-    await focus();await page.keyboard.press(`${accelerator}+End`);await page.keyboard.press('Enter');await page.keyboard.type('FAST: ');
+    mark('control:prefixTyping');await page.keyboard.type('CONTROL: ');
+    assertPrefix(readDocument(await save('control-prefix')),'control');mark('control:prefixVerified');await bodyEnd('control-prefix');await events('control-prefix');
+    mark('control:paste');await page.keyboard.press(`${accelerator}+v`);const control=await save('control');await events('control-saved');assertControl(readDocument(control));mark('control:verified');
+    await bodyEnd('fast-prefix-start');await page.keyboard.press('Enter');await page.keyboard.type('FAST: ');
+    assertPrefix(readDocument(await save('fast-prefix')),'fast');mark('fast:prefixVerified');await bodyEnd('fast-prefix');await events('fast-prefix');
+    mark('fast-pair:before');
     await page.keyboard.press(`${accelerator}+Shift+v`);await page.keyboard.press(`${accelerator}+v`);
-    report.inputEvents=await page.evaluate(()=>window.__writer433Log);const keys=report.inputEvents.filter(e=>e.kind==='key');assert.equal(keys.length,3);assert(keys.every(e=>e.trusted));assert.deepEqual(keys.map(e=>e.plain),[false,true,false]);
-    report.chordGapMs=keys[2].at-keys[1].at;
+    mark('fast-pair:after');
     const fast=await save('fast');
+    await events('fast-saved');const keys=report.inputEvents.filter(e=>e.kind==='keydown'&&e.code==='KeyV'&&(e.ctrl||e.meta));assert.equal(keys.length,3);assert(keys.every(e=>e.trusted));assert.deepEqual(keys.map(e=>e.plain),[false,true,false]);
+    report.chordGapMs=keys[2].at-keys[1].at;
     if(!(report.chordGapMs>0&&report.chordGapMs<1500)){report.failureKind='INCONCLUSIVE_TIMING';throw Error('Required fast chord gap not achieved; original DOCX retained, no automatic retry');}
     const expected=readDocument(fast);assertFast(expected);
-    await page.keyboard.press(`${accelerator}+z`);const undo=readDocument(await save('undo'));assert.notDeepEqual(undo,expected,'Undo changes the actual document; no paste-granularity assumption');
-    await page.keyboard.press(`${accelerator}+y`);const redo=await save('redo');assert.deepEqual(readDocument(redo),expected,'Redo restores exact text/bold/italic projection');
+    await focus('undo');await page.keyboard.press(`${accelerator}+z`);const undo=readDocument(await save('undo'));assert.notDeepEqual(undo,expected,'Undo changes the actual document; no paste-granularity assumption');
+    await focus('redo');await page.keyboard.press(`${accelerator}+y`);const redo=await save('redo');assert.deepEqual(readDocument(redo),expected,'Redo restores exact text/bold/italic projection');
     await page.screenshot({path:path.join(output,'after-fast-redo.png'),timeout:budget.timeout(5000)});await close(current.context);current=null;
     await open(redo,'Writer433-reopened.docx');assertFast(readDocument(await save('reopened')));await current.page.screenshot({path:path.join(output,'reopened.png'),timeout:budget.timeout(5000)});
     assert.deepEqual(report.networkAttempts,[]);assert.deepEqual(report.pageErrors,[]);budget.check();report.status='passed';
-  }catch(e){failure=e;report.status='failed';report.error=String(e.stack??e);const remaining=budget.expiresAt-Date.now();if(remaining>0)await current?.page.screenshot({path:path.join(output,'failure.png'),timeout:Math.max(1,Math.min(2000,remaining))}).catch(()=>{});}
+  }catch(e){failure=e;report.status='failed';report.error=String(e.stack??e);mark('failure');const deadline=Math.min(budget.expiresAt,Date.now()+2000);if(current&&deadline>Date.now())await Promise.all([events('failure',deadline).catch(e=>{report.observationError=String(e);}),current.page.screenshot({path:path.join(output,'failure.png'),timeout:Math.max(1,deadline-Date.now())}).catch(e=>{report.screenshotError=String(e);})]);}
   finally{
     const deadline=Math.min(allocation.deadlineMs,Date.now()+5000);report.cleanup.errors=[];
     for(const context of contexts)try{await close(context,deadline);}catch(e){report.cleanup.errors.push(String(e));}
