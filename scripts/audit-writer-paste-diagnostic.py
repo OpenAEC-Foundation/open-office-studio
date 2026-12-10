@@ -37,6 +37,10 @@ if profile:
     materialization = json.loads(receipt_bytes)
     assert materialization['complete'] is True
     assert materialization['qualification']['receiptSHA256'] == profile['rootReceiptSHA256']
+    post = result['postRunBuildVerification']
+    assert post['complete'] is True and post['materializationReceiptSHA256'] == profile['materializationReceiptSHA256']
+    assert post['baselineClosureSHA256'] == materialization['baseline']['closureSHA256']
+    assert post['candidateClosureSHA256'] == materialization['candidate']['closureSHA256']
     audit['comparisonSupervisor'] = supervisor
 for variant in result['variants']:
     assert variant['errors'] == [], variant['errors']

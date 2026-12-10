@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { preview } from "vite";
 import { chromium } from "playwright";
 import { unzipSync, strFromU8 } from "fflate";
-import { inventoryBuild } from "./writer-kernel-ab.mjs";
+import { inventoryBuild, readMaterializedAB } from "./writer-kernel-ab.mjs";
 import { readABProfile, watchABKernelResponses, writeABPartial } from "./writer-ab-profile.mjs";
 
 const ab = process.argv[2] === "--ab" ? readABProfile(process.argv[3]) : null;
@@ -218,6 +218,14 @@ try {
         record.freshContextReopen = await snapshot(next);
       } finally { await reopen.close(); }
     } finally { await context.close(); fs.writeFileSync(`${dir}/results.json`, JSON.stringify(result, null, 2)); }
+  }
+  if (ab) {
+    assert(Date.now() + 5000 < ab.workDeadlineEpochMs, "Remaining clock cannot cover the post-run graph check");
+    const after = readMaterializedAB(ab.materialization.receiptPath, ab.materialization.receiptSHA256);
+    result.postRunBuildVerification = { complete: true, checkedAtEpochMs: Date.now(),
+      materializationReceiptSHA256: after.receiptSHA256,
+      baselineClosureSHA256: after.receipt.baseline.closureSHA256,
+      candidateClosureSHA256: after.receipt.candidate.closureSHA256 };
   }
   result.complete = true;
 } catch (error) {

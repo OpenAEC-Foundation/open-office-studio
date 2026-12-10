@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const sum = bytes => createHash("sha256").update(bytes).digest("hex");
+const isParentRelative = relative => relative === ".." || relative.startsWith(".." + path.sep);
 const oldKernels = {
   edit: "728af1f684e9a85119f375445a4904388d8cb52c0c41bd9c978f69cb3f105005",
   layout: "51bd8fede50dd27a1619e8bcb709fbd51328395d6d3109011fac66a2aed51ec9",
@@ -118,8 +119,8 @@ export function materializeKernelAB(options) {
   const plan = baselinePlan(baseline), destination = localDirectory(target);
   const outputReceiptPath = localDirectory(options.outputReceiptPath ?? `${target}.receipt.json`);
   assert(!fs.existsSync(outputReceiptPath), "Retain earlier materialization receipts");
-  assert(path.relative(destination, outputReceiptPath).startsWith(".."), "Receipt must be outside the served build");
-  assert(path.relative(plan.root, outputReceiptPath).startsWith(".."), "Receipt must not modify the baseline");
+  assert(isParentRelative(path.relative(destination, outputReceiptPath)), "Receipt must be outside the served build");
+  assert(isParentRelative(path.relative(plan.root, outputReceiptPath)), "Receipt must not modify the baseline");
   assert.equal(plan.files.length, 1081);
   assert.equal(plan.closureSHA256, baselineClosure, "Baseline changed since its read-only inventory");
   assert.equal(plan.frontendSHA256, baselineFrontend);
@@ -128,7 +129,7 @@ export function materializeKernelAB(options) {
   assert.equal(sum(fs.readFileSync("patches/tekstengine-nootnummering.patch")), sourceMetadata.patchSha256);
   assert(!fs.existsSync(destination), "Never overwrite an existing diagnostic build");
   const belowBaseline = path.relative(plan.root, destination);
-  assert(belowBaseline.startsWith("..") || path.isAbsolute(belowBaseline), "Candidate cannot be inside the baseline");
+  assert(isParentRelative(belowBaseline), "Candidate cannot be inside the baseline");
   fs.cpSync(plan.root, destination, { recursive: true, errorOnExist: true, force: false });
   for (const kind of ["edit", "layout"]) {
     fs.copyFileSync(qualified[kind].path, path.join(destination, plan.kernels[kind].name));

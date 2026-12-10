@@ -6,15 +6,20 @@ import { readQualifiedKernelReceipt, materializeKernelAB, readMaterializedAB } f
 import { readABProfile } from "./writer-ab-profile.mjs";
 import { superviseWriterCommand } from "./writer-ab-own-command.mjs";
 import { createHash } from "node:crypto";
+import ts from "typescript";
+import vm from "node:vm";
 const root = readQualifiedKernelReceipt();
 const read = fs.readFileSync, same = (a, b) => path.relative(path.resolve(String(a)), path.resolve(String(b))) === "";
 const results = [];
 function blocked(name, intercept, extra = {}) {
-  const target = `.local/ab-guard-must-not-copy-${name}-${process.pid}`;
+  const target = extra.target ?? `.local/ab-guard-must-not-copy-${name}-${process.pid}`;
   assert(!fs.existsSync(target));
+  const copy = fs.cpSync; let copyAttempted = false;
+  fs.cpSync = () => { copyAttempted = true; throw new Error("Guard tests must never copy"); };
   fs.readFileSync = (file, ...args) => intercept?.(file) ?? read(file, ...args);
   try { assert.throws(() => materializeKernelAB({ baseline: ".local/writer-paste-diagnostic", target, ...extra })); }
-  finally { fs.readFileSync = read; }
+  finally { fs.readFileSync = read; fs.cpSync = copy; }
+  assert.equal(copyAttempted, false, "A rejection must occur before a copy attempt");
   assert(!fs.existsSync(target), "A rejection must occur before copy"); results.push({ name, refusedBeforeCopy: true });
 }
 blocked("caller-boolean", null, { qualified: { testsAndABIQualified: true } });
@@ -26,6 +31,9 @@ blocked("edit-layout-interchange", file => same(file, root.receipt.edit.path) ? 
 blocked("layout-edit-interchange", file => same(file, root.receipt.layout.path) ? read(root.receipt.edit.path) : undefined);
 blocked("receipt-inside-baseline", null, { outputReceiptPath: ".local/writer-paste-diagnostic/must-not-write.receipt.json" });
 assert(!fs.existsSync(".local/writer-paste-diagnostic/must-not-write.receipt.json"));
+blocked("parent-like-receipt-name", null, { outputReceiptPath: ".local/writer-paste-diagnostic/..receipt.json" });
+blocked("parent-like-target-name", null, { target: ".local/writer-paste-diagnostic/..target", outputReceiptPath: `.local/ab-guard-target-outside-${process.pid}.json` });
+assert(!fs.existsSync(`.local/ab-guard-target-outside-${process.pid}.json`));
 const html = path.resolve(".local/writer-paste-diagnostic/index.html");
 blocked("changed-baseline-frontend", file => same(file, html) ? Buffer.concat([read(file), Buffer.from("changed")]) : undefined);
 const prior = process.env.OOS_PASTE_FIXTURE;
@@ -42,6 +50,20 @@ fs.writeFileSync(expiredFile, JSON.stringify({ role: "A", label: "guard", materi
   expiryUTC: "2026-12-10T14:35:00Z", partialPath: path.resolve(".local/writer-ab-guard.partial.json"), supervisorPid: process.ppid }), { flag: "wx" });
 assert.throws(() => readABProfile(expiredFile));
 results.push({ name: "expired-absolute-profile", refused: true });
+// Execute just the real post-run guard/completion tail with a failed verifier.
+// This proves a changed graph cannot publish completion, without creating any candidate.
+const source = fs.readFileSync("scripts/meet-writer-paste-diagnostic.mjs", "utf8");
+const parsed = ts.createSourceFile("measurement.mjs", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+const outer = parsed.statements.find(ts.isTryStatement), statements = outer.tryBlock.statements;
+const completeIndex = statements.findIndex(s => ts.isExpressionStatement(s) && ts.isBinaryExpression(s.expression) && s.expression.left.getText(parsed) === "result.complete");
+assert(completeIndex > 0 && ts.isIfStatement(statements[completeIndex - 1]));
+const tail = statements[completeIndex - 1].getText(parsed) + "\n" + statements[completeIndex].getText(parsed);
+const unpublished = {}; let postReads = 0;
+assert.throws(() => vm.runInNewContext(tail, { assert, Date, result: unpublished,
+  ab: { workDeadlineEpochMs: Date.now() + 10000, materialization: { receiptPath: "never-read", receiptSHA256: "never-read" } },
+  readMaterializedAB: () => { postReads++; throw new Error("changed post-run graph"); } }), /changed post-run graph/);
+assert.equal(postReads, 1); assert.notEqual(unpublished.complete, true);
+results.push({ name: "post-run-changed-graph-blocks-completion", refused: true });
 for (const kind of ["normal", "output-cap", "stderr-cap", "timeout"]) {
   const startedEpochMs = Date.now(), receiptPath = `.local/ab-own-child-${kind}-${process.pid}.json`;
   const code = kind === "normal" ? 'process.stdout.write("ok")' : kind === "output-cap" ? 'process.stdout.write("x".repeat(65536));setInterval(()=>{},1000)' : kind === "stderr-cap" ? 'process.stderr.write("x".repeat(65536));setInterval(()=>{},1000)' : 'setInterval(()=>{},1000)';
