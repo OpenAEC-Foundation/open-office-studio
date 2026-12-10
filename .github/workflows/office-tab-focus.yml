@@ -197,7 +197,7 @@ jobs:
           targets: wasm32-unknown-unknown
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm exec playwright install --with-deps chromium
-      - name: Reuse the qualified app dependencies in the QA checkout
+      - name: Qualify the dependency inputs of the separate QA checkout
         working-directory: .
         run: >-
           node -e "const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
@@ -205,8 +205,10 @@ jobs:
           for(const f of ['package.json','pnpm-lock.yaml','scripts/writer-proefbuild.mjs'])
           assert.equal(fs.readFileSync(path.join(a,f),'utf8').replace(/\r\n/g,'\n'),fs.readFileSync(path.join(q,f),'utf8').replace(/\r\n/g,'\n'));
           assert.deepEqual(fs.readFileSync(path.join(a,'scripts/writer-proefbuild.mjs')),fs.readFileSync(path.join(q,'scripts/writer-proefbuild.mjs')));
-          assert(!fs.existsSync(path.join(q,'node_modules')));
-          fs.symlinkSync(path.join(a,'node_modules'),path.join(q,'node_modules'),process.platform==='win32'?'junction':'dir');"
+          assert(!fs.existsSync(path.join(q,'node_modules')));"
+      - name: Materialize QA dependencies from the already populated offline store
+        working-directory: control
+        run: pnpm install --offline --frozen-lockfile --ignore-scripts
       - name: Build only the original app production routes
         run: |
           node scripts/writer-proefbuild.mjs build .local/dist-focus /
