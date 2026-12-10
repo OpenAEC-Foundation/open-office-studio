@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "task": "Shared production-dialog keyboard subset, refs #24; #395 out of scope",
+  "status": "PREPARED_DISABLED",
+  "baseCommit": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "baseTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "version": "2026.50.1",
+  "checks": {
+    "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs",
+    "platform": "win32",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "kind": "Node source/contract/negative/pure checks; no UI"
+  },
+  "productionBrowser": "NOTRUN",
+  "native": "NOTRUN",
+  "sourceReview": "PENDING_INTEGRATION_REVIEW",
+  "combinedFrontend": "PENDING_ROOT_FREEZE",
+  "productFinding": "NONE_INFERRED_FROM_PREPARATION",
+  "mainChanged": false,
+  "ciDispatch": false,
+  "build": false,
+  "download": false,
+  "ownBrowserOrCaptureStarted": false,
+  "files": [
+    {
+      "path": "qa/dialog-keyboard-20261210/.gitattributes",
+      "bytes": 14,
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/browser-cases.mjs",
+      "bytes": 9695,
+      "sha256": "0ca5b04d46d5c328a992fc005e50cf54d719e2e0b6b03e1d01176e4eec28d927"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/contract.checks.mjs",
+      "bytes": 4734,
+      "sha256": "fd9aa32a102e2255dca6b307cd4f027b824c11986b072b8506b6662de5b29c86"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/contract.mjs",
+      "bytes": 2733,
+      "sha256": "ece6d96c31fa1fe327fd6e494f11666fe0969852f4823578ba14b0631dacd4e6"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/entry.mjs",
+      "bytes": 6759,
+      "sha256": "bae054e8d74fe72e104d372a8c207f3899c4bde973bf9c30a76c8f6337732887"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/README.md",
+      "bytes": 6109,
+      "sha256": "2aead3797036d3864165da5364dba631c8c4d63f93d95d65fcc0bc9106305b37"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/request.disabled.json",
+      "bytes": 288,
+      "sha256": "7ac06a9ddd45fa824a0c2508301116322fe91b12d87de0ede09c585aaadb4548"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/source-contract.json",
+      "bytes": 3248,
+      "sha256": "9600441b9d0efa76c271ec573ba3a1ca59c75fa4b027e3512b09fefa9e797dd3"
+    }
+  ]
+}

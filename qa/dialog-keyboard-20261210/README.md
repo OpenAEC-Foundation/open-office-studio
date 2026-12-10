@@ -1,0 +1,103 @@
+# Dialog keyboard subset — 10 December 2026
+
+Preparation on `ba7df995831e25f3cce9d7881062e13718dbddc3`, tree
+`a7c901fc4462c70667e40012f157b606eccea3c0`, version 2026.50.1.
+Only this QA directory changes. No product fix, issue status change, build,
+browser launch, download, native host or main write is part of preparation.
+
+## Scoped production cases
+
+| Module/fixture | Actual opener | Dialog and initial field | Expected cancellation |
+|---|---|---|---|
+| Writer / `public/templates/nieuw.docx` | F12 | Save as / filename | Original filename on reopen |
+| Spreadsheet / `public/templates/nieuw.xlsx` | F12 | Save as / filename | Original filename on reopen |
+| Presentation / `public/templates/nieuw.pptx` | F12 | Save as / filename | Original filename on reopen |
+| Each of those three modules | F1 | Keyboard shortcuts / Search keyboard shortcuts | Empty search on reopen |
+
+Each case uses a fresh module context, the real production file input, active
+document tab and ribbon readiness, then a real click and Tab to establish the
+opener. The production dialog must assign initial field focus itself. Type a
+synthetic unfinished draft using real keyboard events, traverse the entire
+enabled visible control ring in both directions, and require the same draft,
+stable controls, focus inside, and `:focus-visible`. Escape must close and restore
+the exact connected opener. Reopen, verify the draft was canceled, and Escape
+again. No Save/Enter/format-change command is issued. File chooser, download,
+popup, tab/name/dirty UI changes or page errors fail the case.
+
+This is the supported **browser** input route. It does not prove a native file
+picker, native shortcuts, saved document bytes, persistence, screen reader
+behavior, focus-indicator contrast or every dialog in #24. CSS `:focus-visible`
+is recorded as keyboard-modality evidence, not a visual contrast measurement.
+Save-as uses its own implementation; Help exercises `Dialoog`. `Modal`, nested
+modals, modeless Spreadsheet panels and all app-special dialogs remain NOTRUN.
+#395 is co-editing and has no acceptance coverage here.
+
+## Source qualification
+
+`source-contract.json` binds canonical Git bytes for the real opener, save-as
+cancel/return-focus logic, `Dialoog`, `Modal`, dialog stack, focus utilities,
+Help/search, English labels, existing focus tests and all three template bytes.
+Relevant paths are `OfficeStudio.tsx:595` (capture previous focus),
+`OpslaanAlsDialoog.tsx:112` (initial/return focus), `:266` (Tab/Escape),
+`useTabSneltoetsen.ts:50` (F12), `Werkruimtehulp.tsx:22` (F1),
+`SneltoetsenOverzicht.tsx:104` (real search), `Dialoog.tsx:40` (inert/return focus),
+`:93` (Tab/Escape), and `focus.ts:26` (visible enabled controls).
+Line numbers are navigation aids; pinned bytes are authoritative.
+
+The runner reuses `scripts/writer-proefbuild.mjs:verifyBuildReceipt` before and
+after the test: clean actual app source/tree, dependency lock, builder identity
+and **all** frontend output bytes. A combined candidate may have another exact
+commit/tree only through root's explicit request and matching build receipt;
+every relevant pinned dialog/fixture source byte must still match. If a dialog
+source changes, stop and review a new source contract. Do not silently rebind.
+
+## Commands
+
+Safe now (no browser dependency or server):
+
+```text
+node --test qa/dialog-keyboard-20261210/contract.checks.mjs
+node qa/dialog-keyboard-20261210/entry.mjs
+```
+
+The default entry validates source and the committed **disabled** request. There
+is no automatic execution, CI workflow or generated live authority.
+
+After integration review, root supplies an absolute `.local` request path, one
+already built production frontend/receipt, a fresh proof output directory with
+an existing parent, and a real absolute stop time. No rebuild inside this runner:
+
+```text
+node qa/dialog-keyboard-20261210/entry.mjs --run --appRoot <absolute-checkout> --dist <absolute-dist> --receipt <absolute-build-receipt.json> --route /office/ --output <absolute-new-proof-directory> --stopAtUTC <2026-12-10T...Z> --request <absolute-root-local-request.json>
+```
+
+Repeat on `/` only against that route's own matching receipt. The request names
+the same CLI fields plus `enabled:true`, `allowBrowser:true`,
+`allowBuild/allowNative/allowMain/allowPublish:false`, exact `appCommit`, `appTree`,
+`receiptSha256`, exact reviewed `qaCommit` and integer `maxDurationMs` (30 seconds to 8 minutes inclusive).
+All authority stays in root's local file. No nonce/admin protocol is added.
+The hard user stop is **15:45 CET**; root must choose an earlier `stopAtUTC` with
+time for proof and cleanup. The runner reserves 15 seconds from its original
+absolute budget and does not reset it per case. Root CI retains its own outer
+timeout. Both Playwright and Vite are resolved from the actual app checkout;
+`OOS_PLAYWRIGHT_MODULE` may supply an installed test-tool module path.
+
+Only loopback production requests are permitted; external requests are blocked.
+Settings init-script selects English and disables spelling only. No injected
+controls, DOM `.focus()`, model setter, IndexedDB patch or clipboard operation.
+Each own browser context closes in `finally`; own browser and server close in
+the outer `finally`. There is no local CUA/recording session to dispose.
+
+## Verified now / still pending
+
+Nine Node tests passed on Windows: canonical bindings, disabled entry, source
+tampering/duplicates, explicit CLI, supported routes, absolute deadline clipping,
+rights/path/hash/expired-budget negatives and bounded ring arithmetic. These
+are static/pure checks, **not UI acceptance**. Existing Vitest focus/stack suites
+have been read but not rerun in this dependency-free worktree. Linux local test
+environment and actual Chromium browser cases are not run here.
+
+Pending: integration-owned combined source and frontend receipts for `/` and
+`/office/`, source review of this consumer, actual browser allocation and the six
+production cases. All native Windows/Linux/macOS editing/saving controls remain
+outside this browser-only task. No product defect is inferred from preparation.
