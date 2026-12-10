@@ -1,0 +1,190 @@
+{
+  "schema": "integration-qa-dual-root-independent-review-v1",
+  "timestampUtc": "2026-12-10T10:31:50.453Z",
+  "status": "PASS_SOURCE_PURE_FOLLOWUP_ONLY",
+  "qaCommit": "6094affce16dddcbc63a1bd8f1977b2049420158",
+  "qaTree": "897fe60a1cee3395c59793af7c18d0ef0bd0e076",
+  "applicationCommit": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+  "applicationTree": "90c6b16b8f63476bc761d431478e44e867229948",
+  "inputs": [
+    {
+      "path": ".github/workflows/office-tab-focus.yml",
+      "gitBlob": "a5a51fb960ab8eebe5cad5becfa758222cbdb8ab",
+      "sha256": "686f7b11844d2923cc542bb0a89f6b7f2601848dff13f066fcba7da35273ebb6",
+      "bytes": 10162
+    },
+    {
+      "path": "qa/fix-round-20261210/qualify-dual-source.mjs",
+      "gitBlob": "6dac525e8d38b45f5d5d95d7daf7bd9002f7424d",
+      "sha256": "38e9509eb6fb79a1e5b6f86b53616c18e185782a0bd1c8cbb7851d2fb528ddfa",
+      "bytes": 2221
+    },
+    {
+      "path": "qa/fix-round-20261210/qualify-dual-source.node-test.mjs",
+      "gitBlob": "d29561958e3c702ec1f0a4c4d961fb6d7cd62e50",
+      "sha256": "80fb85ae60103c6b1fbb0c0ee34f8b59a7572e8450d7e1c152108885ffc88cff",
+      "bytes": 1514
+    },
+    {
+      "path": "qa/fix-round-20261210/run-browser-round.mjs",
+      "gitBlob": "f0f6268050d83e0e24922ac88739a47c86a7aa03",
+      "sha256": "a91d1f37125049e7497f804cc23826852be53204e67f9d06f4bb64563b2f3fa4",
+      "bytes": 13857
+    },
+    {
+      "path": "qa/fix-round-20261210/execution-guard.mjs",
+      "gitBlob": "0e2d9efe7fd6c8238e8df673d623c4d036499268",
+      "sha256": "0b72464db250a2ebad38014f2741d5bb9e05a8ca3f4098a3fb1c08296ee0aaac",
+      "bytes": 2631
+    },
+    {
+      "path": "qa/fix-round-20261210/own-command.mjs",
+      "gitBlob": "8801413734e2a82f64bd02cae9a550aaccd3a443",
+      "sha256": "ead46e273d621879060c780fbcba80c0f45c84d4d498c85e6cf147330f7e7613",
+      "bytes": 3324
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/entry.mjs",
+      "gitBlob": "97736371ceb38c05dc044ad091c9225f71118d6a",
+      "sha256": "8348e5d50aca559634e58894166e2144bb41ed301ac8a7e15ec992231b451e21",
+      "bytes": 8320
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/contract.mjs",
+      "gitBlob": "f7530193c14a9033dbd579b2e467bcd89ea4b333",
+      "sha256": "41d152d464fe53ad79b4e399d5ae0b04e90b61bbec9a748188d149a9d4e4ec40",
+      "bytes": 3575
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/module-contract.mjs",
+      "gitBlob": "b623801c1a6743af8ab0c1a85dff1da177d065e1",
+      "sha256": "5b2619db7cb73a8a56cfc95f64da896c54eee24c8852ba67c4bc6c9155d34385",
+      "bytes": 1186
+    },
+    {
+      "path": "qa/writer-433-production/case.mjs",
+      "gitBlob": "4735f7460db8f91398f5687068e4517f442a2352",
+      "sha256": "a9e79c045625db0c8d2eace73710d6979e82977a777d9d18c7e8001eacbe322a",
+      "bytes": 14162
+    },
+    {
+      "path": "qa/writer-433-production/navigation-source.json",
+      "gitBlob": "0d06aacf037a1e7bd54a47aeda9077caa94e9062",
+      "sha256": "68e9e5363b1ad25d5628de80ee1f8b12072e69e92b831820fc19f1f7cd8e88e3",
+      "bytes": 515
+    },
+    {
+      "path": "qa/paste-special-20261210/browser.mjs",
+      "gitBlob": "ff39f4b94abe5463b553ef538f7ddbf851b06e59",
+      "sha256": "5f56ec4d8e668a49f27a70e9503059a82970ed6bd1a2ea449d6050864aa5f421",
+      "bytes": 21679
+    },
+    {
+      "path": "qa/presentation-objects-20261210/run.mjs",
+      "gitBlob": "b427d3c61ccac5dab801016db73425becc344563",
+      "sha256": "86c3cf3122f54e622c90a5fce4a21ab82ed0b51e2d3beb7a4c7d55a52e96e7d1",
+      "bytes": 8887
+    }
+  ],
+  "initialFinding": {
+    "commit": "1f908bb0c550c08d121379e069fa8603db3a8b8c",
+    "id": "DUAL-SHELL-1",
+    "finding": "The new qualifier used Bash environment expansion in the Windows default PowerShell shell, so plain APP_SOURCE/QA_SOURCE variables would be unset.",
+    "closure": "6094 adds only shell:bash to that exact qualifier step; YAML parsed successfully with unique keys, original source/private authority unchanged."
+  },
+  "sourceSeparation": {
+    "unchangedInputs": 6957,
+    "qaOnlyChanges": [
+      ".github/workflows/office-tab-focus.yml",
+      "qa/dialog-keyboard-20261210/README.md",
+      "qa/dialog-keyboard-20261210/entry.mjs",
+      "qa/dialog-keyboard-20261210/preparation.json",
+      "qa/fix-round-20261210/run-browser-round.mjs",
+      "qa/writer-433-production/README.md",
+      "qa/writer-433-production/case.mjs",
+      "qa/writer-433-production/evidence-hashes.json",
+      "qa/writer-433-production/oracle.check.mjs",
+      "qa/writer-433-production/review.json",
+      "qa/dialog-keyboard-20261210/fixtures/module-cjs.cjs",
+      "qa/dialog-keyboard-20261210/fixtures/module-esm.mjs",
+      "qa/dialog-keyboard-20261210/fixtures/module-invalid.mjs",
+      "qa/dialog-keyboard-20261210/module-contract.mjs",
+      "qa/dialog-keyboard-20261210/module-failure-reference.json",
+      "qa/dialog-keyboard-20261210/module.checks.mjs",
+      "qa/fix-round-20261210/qualify-dual-source.mjs",
+      "qa/fix-round-20261210/qualify-dual-source.node-test.mjs",
+      "qa/writer-433-production/audit/README.md",
+      "qa/writer-433-production/audit/macos-initial.json",
+      "qa/writer-433-production/navigation-source.json"
+    ],
+    "productChanged": false,
+    "identity": "git ls-tree mode/type/blob records, including additions/removals; no text/EOL normalization or app rebuild from QA."
+  },
+  "checks": [
+    {
+      "topic": "workflow",
+      "result": "PASS_SOURCE",
+      "detail": "APP checkout app/ uses qa_application_source; control/ uses github.sha; source/deadline guard runs in control, strict dual-source qualifier before dependency install. Official builder executes from app with OFFICE_TEST_SOURCE=APP. Consumer executes control script with app cwd, separate expected APP and QA sources; outputs/receipts retained from both roots."
+    },
+    {
+      "topic": "module-resolution",
+      "result": "PASS_IMPORT_ONLY",
+      "detail": "Qualified app dependencies are linked into control only after package/lock/verifier equality and exact verifierbytes. Actual installed Vite named preview and Playwright default.chromium resolved to callable APIs without preview/launch; malformed/ambiguous fixtures rejected."
+    },
+    {
+      "topic": "dual-root-children",
+      "result": "PASS_SOURCE",
+      "detail": "Writer internal child checks APP git via cwd and QA git via module root. Dialog git uses its control ROOT while verifyBuildReceipt/source-fixture reads explicit appRoot. Paste resolves its oracle/source fixture from control HERE, producer/receipt/output from app. Presentation verifies its control manifest/HEAD, explicit appRoot/dependency-realpaths and stores output beneath required control .local. Actual parent PID/env expiry and original deadlines unchanged."
+    },
+    {
+      "topic": "writer-preflight",
+      "result": "PASS_SOURCE_PURE",
+      "detail": "Prefix-only save and XML assert precede ordinary-rich paste; canvas/document-end routes restore focus with platform-qualified chords. Ordinary control still demands exact rich text and plain prefix. Fast prefix is independently saved before pair; pair itself remains exactly two consecutive awaited keyboard.press calls, then saved before event/oracle validation; trusted3keys/gap(0,1500), firstplain/secondrich, undo/redo/reimport unchanged or stricter. Prefix changes are a driver candidate, not an explanation of the old control failure."
+    }
+  ],
+  "pureTests": {
+    "totalPassed": 31,
+    "failed": 0,
+    "dualTree": 9,
+    "toolingModule": 5,
+    "writerOracleAndNavigation": 17,
+    "raw": {
+      "path": "targeted.tap",
+      "bytes": 6230,
+      "sha256": "c435d95b51051558a4b5b9c3a13719d13f8ffa5cef879e69ce6c0add3a3c2e55"
+    },
+    "actualToolingImport": {
+      "paths": {
+        "vite": "preview",
+        "playwright": "default.chromium"
+      },
+      "previewType": "function",
+      "chromiumLaunchType": "function",
+      "viteModule": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\node_modules\\.pnpm\\vite@7.3.7_@types+node@22.20.5\\node_modules\\vite\\dist\\node\\index.js",
+      "playwrightModule": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\node_modules\\.pnpm\\playwright@1.62.1\\node_modules\\playwright\\index.js",
+      "launched": false
+    },
+    "yaml": {
+      "errors": 0,
+      "shell": "bash",
+      "jobTimeout": 60,
+      "defaultWorkingDirectory": "app",
+      "parser": {
+        "file": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-integratie-2026-11-16-9635\\node_modules\\.pnpm\\playwright-core@1.62.1\\node_modules\\playwright-core\\lib\\utilsBundle.js",
+        "sha256": "580f571bf063e2256b51b3946a035bc452fc0e22808d5547b198baea39923a32"
+      }
+    }
+  },
+  "findings": [],
+  "limits": [
+    "No app/frontend build, browser launch, server, clipboard, host, CI, SDK or native execution. Import-only Node tooling is not browser readiness or platform acceptance.",
+    "Initial C1 ordinary-rich control failures on all3 browser hosts and Dialog CJS failure remain historical failures; fast pair NOT RUN there. Native433 ordinary-rich failure with no native HTML readback also remains unqualified for cause.",
+    "Fixed APP C1 remains separate from this QA successor. Nothing about this review proves #433 functional fixed status; actual two-route results must independently meet every original ordinary/fast/persist criterion.",
+    "Earlier d4ae budget/cleanup review reused only where modules unchanged. Root is sole allocator; no execution authority issued by reviewer."
+  ],
+  "cleanup": {
+    "pureCommandsComplete": true,
+    "appBrowserCaptureHostResourcesStarted": false,
+    "sharedProcessesTouched": false
+  }
+}
