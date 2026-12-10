@@ -30,7 +30,7 @@ import { isSjabloon, OOXML_SJABLONEN, sjabloonNaarDocument } from "./sjabloon";
 import { openIfcx } from "../ifcx/dossier";
 import { bronMacros } from "./bronmacros";
 import { conversieZonderInhoud } from "./conversieinhoud";
-import { odfBronverlies } from "./odfverlies";
+import { inspecteerOdfBron } from "./odfverlies";
 import { presentatieVariant } from "../presentatie/bestandsvariant";
 import {
   VerkeerdWachtwoord,
@@ -507,10 +507,18 @@ async function bereidOnversleuteld(
           }),
         },
       ];
-    const odfVerlies = odfBronverlies(bytes, ext);
+    const odfInspectie = inspecteerOdfBron(bytes, ext);
+    const odfVerlies = odfInspectie.status === "volledig" ? odfInspectie.verlies : [];
+    const zelfstandigeKopie = odfInspectie.status === "onbekend" || odfVerlies.length > 0;
+    if (odfInspectie.status === "onbekend")
+      bronregels = [...bronregels, {
+        id: "native-odf-inspection-incomplete",
+        onderdeel: i18next.t("import:report.parts.conversion"),
+        gevolg: i18next.t("import:report.open.odfInspectionIncomplete"),
+      }];
     return {
       soort,
-      ...(odfVerlies.length > 0 && { alsNieuw: true }),
+      ...(zelfstandigeKopie && { alsNieuw: true }),
       naam: metExtensie(naam, soort),
       bytes: omgezet,
       gewijzigd: true,
@@ -527,7 +535,7 @@ async function bereidOnversleuteld(
       // Oude binaire formaten (DOC, XLS, PPT, …): standaardvoorstel is het
       // eigen formaat; opslaan als het oude formaat kan, met een waarschuwing.
       exportFormaat:
-        odfVerlies.length > 0
+        zelfstandigeKopie
           ? soort
           : Object.hasOwn(bestandstypen[soort].uitvoer, ext) && !OUD_BINAIR.has(ext)
             ? ext
