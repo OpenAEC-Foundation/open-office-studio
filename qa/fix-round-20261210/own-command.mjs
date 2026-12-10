@@ -40,4 +40,3 @@ export function superviseOwnCommand({command,args,cwd,env,deadlineEpochMs,receip
     child.once('exit',(code,signal)=>{rootExited=true;finish(code,signal);});
   });
 }
-
