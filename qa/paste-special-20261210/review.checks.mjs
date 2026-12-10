@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
-import { cli, gate, within, platformCommands, pressCommand, blockWebSockets, abortClipboard, point as actualProbe, requirePoint, requireSelection, clickOnce, navigate } from './browser.mjs';
+import { cli, gate, within, platformCommands, pressCommand, downloadForSave, blockWebSockets, abortClipboard, point as actualProbe, requirePoint, requireSelection, clickOnce, navigate } from './browser.mjs';
 
 const at = Date.parse('2026-12-10T10:00:00Z');
 const options = { run: true, appRoot: '/repo', request: '/repo/.local/request.json', output: '/repo/.local/output',
@@ -152,4 +152,63 @@ test('missing WS API or registration failure stops, while close failure stays in
     connectToServer: () => assert.fail('Must never connect') });
   assert.equal(attempts.length, 1); assert.equal(attempts[0].closed, false);
   assert.match(attempts[0].error, /close failed/);
+});
+function saveTransport(mode) {
+  const events = [], first = Error('first save observation failure'), button = {};
+  let resolveDownload, rejectDownload, resolveDialog, rejectDialog;
+  const pending = new Promise((resolve, reject) => { resolveDownload = resolve; rejectDownload = reject; });
+  const dialog = new Promise((resolve, reject) => { resolveDialog = resolve; rejectDialog = reject; });
+  const download = { suggestedFilename: () => mode === 'wrong-file' ? 'unexpected.txt' : 'Saved.xlsx' };
+  const page = {
+    waitForEvent: (name, options) => {
+      assert.equal(name, 'download'); assert.equal(options.timeout, 8000); events.push('download-armed'); return pending;
+    },
+    getByRole: (role, options) => {
+      assert.equal(role, 'dialog'); assert.equal(options.name, 'Save as');
+      return { waitFor: options => { assert.equal(options.timeout, 8000); events.push('dialog-armed'); return dialog; },
+        getByRole: (role, options) => { assert.equal(role, 'button'); assert.equal(options.name, 'Save'); return button; } };
+    },
+    keyboard: { press: async key => {
+      events.push(key); assert.deepEqual(events.slice(0, 2), ['download-armed', 'dialog-armed']);
+      if (mode === 'command-error') throw first;
+      if (mode === 'download-error') rejectDownload(first);
+      else if (mode === 'dialog-error') { rejectDialog(first); queueMicrotask(() => resolveDownload(download)); }
+      else if (mode === 'dialog' || mode === 'submit-error' || mode === 'after-dialog-timeout') resolveDialog();
+      else resolveDownload(download);
+    } },
+  };
+  const submit = async (_, actual) => {
+    assert.equal(actual, button); events.push('submit');
+    if (mode === 'submit-error') throw first;
+    if (mode === 'after-dialog-timeout') rejectDownload(first); else resolveDownload(download);
+  };
+  return { page, submit, events, first };
+}
+test('actual save helper captures immediate direct download without a dialog click or second save', async () => {
+  const t = saveTransport('direct');
+  const result = await downloadForSave(t.page, platformCommands('linux'), () => {}, t.submit);
+  assert.equal(result.saveRoute, 'direct-download');
+  assert.deepEqual(t.events, ['download-armed', 'dialog-armed', 'Control+s']);
+});
+test('actual save helper accepts observed Save as then exactly one guarded submit', async () => {
+  const t = saveTransport('dialog');
+  const result = await downloadForSave(t.page, platformCommands('darwin'), () => {}, t.submit);
+  assert.equal(result.saveRoute, 'save-as');
+  assert.deepEqual(t.events, ['download-armed', 'dialog-armed', 'Meta+s', 'submit']);
+});
+test('first observation, command or submit failure stays terminal despite later download; no save retry', async () => {
+  for (const mode of ['command-error', 'download-error', 'dialog-error', 'submit-error', 'after-dialog-timeout']) {
+    const t = saveTransport(mode);
+    await assert.rejects(downloadForSave(t.page, platformCommands('linux'), () => {}, t.submit), e => e === t.first);
+    assert.equal(t.events.filter(e => e === 'Control+s').length, 1);
+    assert.equal(t.events.filter(e => e === 'submit').length, ['submit-error', 'after-dialog-timeout'].includes(mode) ? 1 : 0);
+  }
+});
+test('save helper refuses expired work before keys and rejects an unexpected download type', async () => {
+  const expired = saveTransport('direct');
+  await assert.rejects(downloadForSave(expired.page, platformCommands('linux'), () => { throw Error('expired'); }, expired.submit), /expired/);
+  assert.deepEqual(expired.events, []);
+  const bad = saveTransport('wrong-file');
+  await assert.rejects(downloadForSave(bad.page, platformCommands('linux'), () => {}, bad.submit));
+  assert.equal(bad.events.filter(e => e === 'Control+s').length, 1);
 });
