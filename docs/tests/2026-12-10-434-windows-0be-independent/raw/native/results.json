@@ -1,0 +1,72 @@
+{
+  "source": "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300",
+  "tree": "388f49ab8f8e81bbc7f34a009fbb5ee928d79ff1",
+  "run": 48531487600,
+  "attempt": 1,
+  "windowsJob": 149099758238,
+  "createdUTC": "2026-12-10T11:27:00.968805+00:00",
+  "fixtures": [
+    {
+      "name": "large.ods",
+      "bytes": 5395,
+      "sha256": "2d91aafcea5318e5d7e71012df4e0064f88a9a0d686dfcf87fabc9df8d506497",
+      "mtimeNs": 1796902020963802800
+    },
+    {
+      "name": "large.odp",
+      "bytes": 5302,
+      "sha256": "31e5ae56ebe8092de3e9d8551b8fdcbac0441447be8b4a9b9acc8fdfd20ed1ed",
+      "mtimeNs": 1796902020966801900
+    }
+  ],
+  "verdict": "BOUNDED_PASS",
+  "cases": {
+    "ODS": {
+      "A1": "42",
+      "outputSHA": "9a2a1468987c4eb13b564e5d45b7358d69c6c4c6768aa5bb36b2438895003cb5",
+      "sourceSHAUnchanged": true,
+      "sourceMtimeUnchanged": true
+    },
+    "ODP": {
+      "text": "Preserve masters",
+      "outputSHA": "ba8be5939dfc0d199aae6a7db40bc670b9407d88325bd6145690fb7760caef01",
+      "sourceSHAUnchanged": true,
+      "sourceMtimeUnchanged": true
+    }
+  },
+  "newProcessReopen": {
+    "pid": 15292,
+    "odsVisible": "A1 = 42",
+    "odpVisible": "Preserve masters"
+  },
+  "normalExits": [
+    {
+      "Id": 29276,
+      "Path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-10-0be1dd25\\open-office-studio.exe",
+      "StartUTC": "2026-12-10T11:27:24.1580022Z",
+      "HandleOpened": true,
+      "WaitForExit": true,
+      "HasExited": true,
+      "ExitCode": 0
+    },
+    {
+      "Id": 15292,
+      "Path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-10-0be1dd25\\open-office-studio.exe",
+      "StartUTC": "2026-12-10T11:31:26.4503796Z",
+      "HandleOpened": true,
+      "WaitForExit": true,
+      "HasExited": true,
+      "ExitCode": 0
+    }
+  ],
+  "cleanup": {
+    "ownAppWindowsAbsent": true,
+    "nodeReplResetConfirmed": true,
+    "yellowBorderDisappearanceIndependentlyConfirmed": false
+  },
+  "limits": [
+    "Only copy safety and basic OOXML content; no master/chart fidelity claim",
+    "Windows native on exact PR436 package only; no other-platform acceptance",
+    "Earlier process-watch timeout retained, final separate observation ExitCode 0"
+  ]
+}
