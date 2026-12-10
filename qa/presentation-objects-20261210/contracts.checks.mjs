@@ -11,8 +11,20 @@ import {oracleFactory,sha} from './oracle.mjs';
 import {makeFixture} from './fixture.mjs';
 import {clipboardSandbox} from './cases.mjs';
 import {legacyTextFocus,textSelectionKeys} from './legacy-focus.mjs';
+import {selectSlideReference} from './reference-select.mjs';
 
 const results=[];function check(name,work){work();results.push({name,passed:true});}
+async function checkAsync(name,work){await work();results.push({name,passed:true});}
+function referenceFixture(settings={}){
+  const writes=[],groupNames=settings.groupNames??['Align and distribute'],controlRoles=settings.controlRoles??['combobox'];let current=settings.current??'selectie';
+  const optionRows=settings.options??[{value:'selectie',textContent:'Selection'},{value:'dia',textContent:'Slide'}];
+  const control={count:async()=>controlRoles.filter(r=>r==='combobox').length,locator:name=>{assert.equal(name,'option');return {evaluateAll:async fn=>fn(optionRows)};},inputValue:async()=>current,selectOption:async value=>{writes.push(value);current=settings.readback??value;return settings.selectionResult??[value];}};
+  const group={count:async()=>groupNames.filter(n=>n==='Align and distribute').length,getByRole:role=>{assert.equal(role,'combobox');return control;}};
+  const dialog={getByRole:(role,options)=>{assert.equal(role,'group');assert.deepEqual(options,{name:'Align and distribute',exact:true});return group;}};return {dialog,writes};
+}
+await checkAsync('Actual reference-selector function qualifies exact group/control/options/current value and one dia selection/readback',async()=>{const f=referenceFixture(),r=await selectSlideReference(f.dialog);assert.deepEqual(f.writes,['dia']);assert.equal(r.before,'selectie');assert.equal(r.after,'dia');assert.deepEqual(r.options,[{value:'selectie',text:'Selection'},{value:'dia',text:'Slide'}]);});
+for(const[name,settings]of [['missing group',{groupNames:[]}],['wrong group',{groupNames:['Position and size']}],['duplicate group',{groupNames:['Align and distribute','Align and distribute']}],['missing control',{controlRoles:[]}],['wrong control role',{controlRoles:['listbox']}],['duplicate control',{controlRoles:['combobox','combobox']}],['missing option',{options:[{value:'selectie',textContent:'Selection'}]}],['wrong option value',{options:[{value:'selectie',textContent:'Selection'},{value:'slide',textContent:'Slide'}]}],['wrong option text',{options:[{value:'selectie',textContent:'Select'},{value:'dia',textContent:'Slide'}]}],['duplicate/extra option',{options:[{value:'selectie',textContent:'Selection'},{value:'dia',textContent:'Slide'},{value:'dia',textContent:'Slide'}]}],['wrong initial value',{current:'dia'}]])await checkAsync('Reference selector rejects '+name+' before any UI change',async()=>{const f=referenceFixture(settings);await assert.rejects(selectSlideReference(f.dialog));assert.deepEqual(f.writes,[]);});
+for(const[name,settings]of [['unchanged readback',{readback:'selectie'}],['wrong selection result',{selectionResult:['selectie']}]])await checkAsync('Reference selector rejects '+name+' after exactly one selection, no retry',async()=>{const f=referenceFixture(settings);await assert.rejects(selectSlideReference(f.dialog));assert.deepEqual(f.writes,['dia']);});
 check('Actual Vitest default include matches former filename and excludes standalone checks filename',()=>{assert(configDefaults.include.some(g=>path.matchesGlob('qa/presentation-objects-20261210/contracts.test.mjs',g)));assert(configDefaults.include.every(g=>!path.matchesGlob('qa/presentation-objects-20261210/contracts.checks.mjs',g)));});
 const tools=oracleFactory({unzipSync,DOMParser}),fixture=makeFixture(fs.readFileSync('public/templates/nieuw.pptx'),{unzipSync,zipSync});
 const intake=JSON.parse(fs.readFileSync(new URL('./source-intake.json',import.meta.url))),qualification=intake.keyboardQualification,sdkRaw=fs.readFileSync('node_modules/@betteroffice/pptx-react/dist/'+qualification.relativeToEntry);
