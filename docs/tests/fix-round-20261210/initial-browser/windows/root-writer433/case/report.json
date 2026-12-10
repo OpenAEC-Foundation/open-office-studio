@@ -1,0 +1,40 @@
+{
+  "status": "failed",
+  "allocation": {
+    "executionApproved": true,
+    "source": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+    "tree": "90c6b16b8f63476bc761d431478e44e867229948",
+    "receiptSha256": "874b957a84889bf35e8777dd1918f7517738329dfb7400eaadeff5649718e505",
+    "reference": "48520513608/1/root",
+    "deadlineMs": 1796897804667
+  },
+  "fixtureSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+  "clipboard": "Real Chromium Clipboard API on an isolated CI host; synthetic HTML/plain fixture, no clipboard shim or other native application",
+  "files": [
+    {
+      "name": "control.docx",
+      "sha256": "bb851d89201c69ae950615ac56128405fdf4179991202e549af66eda075e4056"
+    }
+  ],
+  "networkAttempts": [],
+  "pageErrors": [],
+  "cleanup": {
+    "errors": [],
+    "contextsClosed": true,
+    "desktopRecordingStarted": false
+  },
+  "startedAtMs": 1796897505774,
+  "nativeAcceptance": false,
+  "clipboardReadback": {
+    "plain": "BOLD ITALIC tail",
+    "html": "<p><b>BOLD</b> <i>ITALIC</i> tail</p>"
+  },
+  "saveRoutes": [
+    {
+      "label": "control",
+      "route": "dialog"
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: Rich character 0\n+ actual - expected\n\n  {\n+   bold: false,\n-   bold: true,\n    italic: false\n  }\n\n    at rich (file:///D:/a/open-office-studio/open-office-studio/qa/writer-433-production/case.mjs:28:40)\n    at assertControl (file:///D:/a/open-office-studio/open-office-studio/qa/writer-433-production/case.mjs:31:87)\n    at runWriter433 (file:///D:/a/open-office-studio/open-office-studio/qa/writer-433-production/case.mjs:88:89)\n    at async writerChild (file:///D:/a/open-office-studio/open-office-studio/qa/fix-round-20261210/run-browser-round.mjs:63:19)\n    at async file:///D:/a/open-office-studio/open-office-studio/qa/fix-round-20261210/run-browser-round.mjs:143:45",
+  "finishedAtMs": 1796897509267
+}

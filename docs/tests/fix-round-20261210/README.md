@@ -28,6 +28,42 @@ De handmatige opdrachten zijn eenmalig, attempt 1, met bron- en deadlinecontrole
 
 ## Grenzen en afsluiting
 
+## Eerste resultaten en aparte QA-opvolger
+
+De eerste desktoprun is afgerond: Windows en macOS SUCCESS, Linux FAILURE in
+de editorbatch bij het wachten op A2 na formulebalkinvoer, vóór Spreadsheet Save.
+De Linux Rust-ODF-groep heeft 15 tests doorlopen; deze uitvoerbestanden zijn niet
+in het officiële artifact bewaard. Een geslaagde pakketjob bewijst geen volledige
+native bediening. De afzonderlijke platformkwalificaties leggen die grenzen vast.
+
+De eerste nieuwe browserproeven blijven FAIL: alle drie gewone rich-paste-controls
+hebben correcte tekst maar verkeerde opmaak vóór de snelle #433-toetsreeks.
+`initial-browser/independent-xml-audit.json` bevat de werkelijke verschillende
+Windows- en Linux/macOS-runindices. De hele oorspronkelijke ZIPs zijn behouden.
+De oorzaak is niet vastgesteld; een mogelijke verkeerde selectie-/plakrange is
+alleen voor de macOS-opmaak bronmatig gereproduceerd. De aparte Playwright
+CJS-importfout blokkeerde de dialoogtest vóór browserstart. Latere families zijn
+in die run niet uitgevoerd.
+
+Een onafhankelijk gereviewde QA-opvolger op `6094affc` controleert twee echte
+prefix-Save/XML-checkpoints en kwalificeert de tooling-exports. De native appbron
+blijft exact `d4ae9aeb`; de twee-checkoutcontrole bewijst 6.957 ongewijzigde inputs
+en uitsluitend afgebakende QA-wijzigingen. Nieuwe browserrun
+[48526083304](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/48526083304)
+is een afzonderlijke eenmalige toewijzing, geen automatische rerun. Er is hiervoor
+geen native apppakket opnieuw gebouwd. Resultaten volgen uit de nieuwe originele
+bewijzen; deze voorbereiding verklaart geen nieuwe functionaliteit als PASS.
+
+De lokale Windows-proef heeft de grote ODS- en ODP-bronnen als zelfstandige
+OOXML-kopie opgeslagen, met A1=42 respectievelijk `Preserve masters` en gelijke
+bronhashes/tijdstempels. Onafhankelijke XML-bronveiligheidsaudit: `c204787d`.
+Normale afsluiting/PID-wissel zijn daarbij testerattestaties. De #433-nativeproef
+bleef geblokkeerd op een gewone controle die alleen platte tekst opleverde;
+native Clipboard-HTML is niet onafhankelijk gelezen. Fast keys en history zijn
+dus NOTRUN, geen oorzaak of regressie uit deze waarneming afgeleid.
+
+## Grenzen en afsluiting
+
 Hard stop op 10 december: **15:45 CET / 14:45 UTC**; vanaf 15:25 geen werk dat niet past, afbouw uiterlijk 15:35. De lokale Windows-operator is exclusief toegewezen wanneer een gekwalificeerd nieuw pakket beschikbaar is. Root en andere auteurs bedienen de lokale pc niet gelijktijdig.
 
 De aanvullende Windows-proef met de fictieve, gelicenseerde projectvoorbeelden staat onder `supplemental-ba7-windows`. Die is expliciet oude ba7-baseline, geen bewijs voor de nieuwe fixes. De oorspronkelijke #366-fixture en een geautoriseerde set van negen echte documenten zijn niet aangetoond; er is geen willekeurige privéfolderzoektocht of upload gedaan.
