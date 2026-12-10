@@ -1,0 +1,165 @@
+{
+  "schema": "issue403-current-save-recovery-review-v1",
+  "source": "ba7df995831e25f3cce9d7881062e13718dbddc3",
+  "tree": "a7c901fc4462c70667e40012f157b606eccea3c0",
+  "version": "2026.50.1",
+  "testCommit": "03c15accd3f273b589879dffaecbac3c0c4572b6",
+  "productionChangesByReviewer": false,
+  "onlyAddedTest": "src/opslag-review403.test.ts",
+  "verdict": "NO_BLOCKING_PRODUCT_FINDING_IN_BOUNDED_REVIEW_ORIGINAL_CAUSAL_AC_OPEN",
+  "originalC3FailurePreserved": true,
+  "dec4B1ResultPreserved": "NOT_REPRODUCED, no fix claim",
+  "productDeltas": [
+    {
+      "pr": 427,
+      "merge": "cc917843243439968c555e69f16be24e1e7ec388",
+      "behavior": "Retry calls the current document serializer without discarding or reloading edits; captured DocumentOpslag instance/documentId prevents retrying a replacement",
+      "source": [
+        "src/OfficeStudio.tsx:447",
+        "src/OfficeStudio.tsx:471",
+        "src/OfficeStudio.tsx:482"
+      ]
+    },
+    {
+      "pr": 429,
+      "merge": "3bd722e7ff94c6c6c4ea7b1cbeb6371649177442",
+      "behavior": "Clear registered serializer before application-driven editor replacement; reject incomplete/incorrect PPTX main or slide parts before write; rich notes still serialize after underlying API save",
+      "source": [
+        "src/editors.tsx:179",
+        "src/editors.tsx:182",
+        "src/editors.tsx:545",
+        "src/presentatie/dianummers.ts:59"
+      ]
+    },
+    {
+      "pr": 430,
+      "merge": "21008ceab29ed416a3b7138228448189a324781c",
+      "behavior": "Ignore stale completed/failing results; successful saves replace the same tab save error/retry group, cancelled attempts retain that error",
+      "source": [
+        "src/OfficeStudio.tsx:490",
+        "src/OfficeStudio.tsx:539",
+        "src/meldingenWinkel.ts:64"
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "fact": "Serialization/preparation errors do not call the writer or clear dirty revision; busy flag is released, later edits/retry remain possible",
+      "source": "src/opslag.ts:80"
+    },
+    {
+      "fact": "Document identity checked before and after serialization; stale completion/error never marks the replacement clean",
+      "source": "src/opslag.ts:85"
+    },
+    {
+      "fact": "Registered PPTX save awaits flushPendingInput and runs rich-note postprocessing then strict PPTX shape validation before filesystem callback",
+      "source": "src/editors.tsx:544"
+    },
+    {
+      "fact": "Current pinned SDK legacy save rejects a non-current handle and pending-input state; WASM renderer saveBytes remains version0.5.1",
+      "source": "node_modules/@betteroffice/pptx-react/dist/chunk-MCMFIO5A.js byte67297"
+    }
+  ],
+  "tests": {
+    "existing": {
+      "passed": 66,
+      "files": 5,
+      "reportSha256": "c8e265ea1332465193415d4fc687941c3b6a9c7a8ebcaa083e528e739e234222",
+      "scopes": [
+        "17 DocumentOpslag",
+        "10 notification store",
+        "21 rich notes with actual PPTX WASM",
+        "14 slide-number/output validation with actual WASM",
+        "4 exact pinned SDK dispatcher/transform contracts"
+      ]
+    },
+    "added": {
+      "passed": 3,
+      "reportSha256": "8fe47d4abf65c65751824832e9b939cc250add5773a8d0d076b2e3a13a4d901d",
+      "scopes": [
+        "late serializer failure from replaced document",
+        "late writer failure from replaced document",
+        "rich notes survive controlled serialization failure, retain last saved bytes, accept further edits and retry through actual WASM+postprocessing"
+      ]
+    },
+    "fullTypecheck": {
+      "exit": 0,
+      "logBytes": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "environment": {
+      "OS": "Windows local Node unit tests, no app GUI",
+      "node": "24.22.3",
+      "pnpm": "11.25.0",
+      "dependencies": "own node_modules; offline frozen lock install,298 reused,0 downloaded, scripts ignored"
+    },
+    "testSetupFailures": "Two new-test reader misuses retained: bytes instead of Pakket, then numeric index instead of slide path. The first overlapping typecheck saw the initial reader type error. Correct public API resolved both; final3 tests and final full TSC pass. These are author test bugs, not product failures."
+  },
+  "sdk": {
+    "package": "@betteroffice/pptx and pptx-react0.5.1",
+    "actualWASMBytes": 6302176,
+    "actualWASMSha256": "3a4be9329de1bca77437137ce6417c7910e35c1c7c0e78571bb81f9fe16e5563",
+    "sameAsFrozenB1Asset": true,
+    "rawReactChunkSha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+    "transformedReactChunkSha256": "c1c16e2e0461fced13a8d2081b6eee905f3e801a22cb33b05859738bbc5aa222",
+    "transform": "pinned snapshot/input/word-boundary JS only, not a new serializer WASM",
+    "nativePackageWASMBinding": "Not independently extracted/downloaded by this reviewer; raw Linux package audit belongs to owner8020"
+  },
+  "concreteQALimits": [
+    {
+      "file": "scripts/proef-native-editorbatch.py",
+      "line": 250,
+      "fact": "Controlled save failure is a temporary JS API.save replacement throwing PPTX retry control. It does not enter/reproduce the original WASM trap."
+    },
+    {
+      "file": "scripts/proef-native-editorbatch.py",
+      "line": 294,
+      "fact": "Retry recovery uses knop.click() in execute/sync. This proves native-process recovery handler, not physical pointer/keyboard activation or Retry focus."
+    },
+    {
+      "file": "scripts/proef-native-editorbatch.py",
+      "line": 285,
+      "fact": "Separate CtrlS recovery does use real WebDriver key input; both branches check last-file bytes/dirty state after failure, further editable text, error dismissal and fresh-process output."
+    }
+  ],
+  "remainingAcceptance": [
+    {
+      "criterion": "Triggering serializer state/sequence and passing/failing causal controls",
+      "status": "OPEN; no deterministic cause or new product serializer fix established"
+    },
+    {
+      "criterion": "Trigger-specific corrected native save, full exit/newPID/reopened OOXML",
+      "status": "OPEN for the original trigger; healthy and injected-error recovery are narrower controls"
+    },
+    {
+      "criterion": "Failed serializer preserves editable pending changes and last saved file",
+      "status": "Bounded source/unit support plus controlled-error CI script; original WASM error branch on current pin remains unexercised"
+    },
+    {
+      "criterion": "One causal correction pin with applicable Windows/Linux/macOS/browser evidence",
+      "status": "OPEN; desktop jobs all success on tree-identical7fa, not causal acceptance; advisor owns Windows GUI,8020 audits Linux raw, no new browser/macOS native test here"
+    }
+  ],
+  "CI": {
+    "run": 48366380668,
+    "head": "7fa6bc1b634994b7d73bc1e05f9b7ce86f2d6c9d",
+    "treeEqualToSource": true,
+    "jobs": {
+      "windows": 148526356305,
+      "linux": 148526357150,
+      "macOS": 148526357223
+    },
+    "allJobSuccess": true,
+    "evidence": "Official metadata retained; no artifact download or raw-native audit duplicated"
+  },
+  "provenance": "Canonical Git hashes and actual working CRLF hashes both recorded. Selected source/lock differences are solely CRLF→LF; no byte-identical checkout claim. Installed SDK chunk/WASM and actual transformed input hashes are exact.",
+  "issueStateChanged": false,
+  "mainTagReleasePublicationChanged": false,
+  "cleanup": {
+    "allOwnToolCommandsEnded": true,
+    "noNewAppNativeHostBrowserGUIRecordingComputerUseOrServer": true,
+    "actualNodeWASMTestsCompleted": true,
+    "localNodeModulesAndIgnoredReceiptsRemainInert": true
+  },
+  "noFurtherHealthyRepeatOrFixProposed": true
+}
