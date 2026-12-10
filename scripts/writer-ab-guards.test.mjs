@@ -64,6 +64,15 @@ assert.throws(() => vm.runInNewContext(tail, { assert, Date, result: unpublished
   readMaterializedAB: () => { postReads++; throw new Error("changed post-run graph"); } }), /changed post-run graph/);
 assert.equal(postReads, 1); assert.notEqual(unpublished.complete, true);
 results.push({ name: "post-run-changed-graph-blocks-completion", refused: true });
+// Execute the actual stop gate against an attach arriving during observer.stop().
+const profileSource = fs.readFileSync("scripts/writer-ab-profile.mjs", "utf8");
+const profileAST = ts.createSourceFile("profile.mjs", profileSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+const watcher = profileAST.statements.find(s => ts.isFunctionDeclaration(s) && s.name?.text === "watchABKernelResponses");
+const stopGate = watcher.body.statements.find(ts.isReturnStatement).expression.properties.find(p => p.name?.getText(profileAST) === "stop").getText(profileAST);
+const delayedObserver = { errors: [], startup: { autoAttachDisabled: true, sessionDetached: true, workerSessions: [] },
+  async stop() { this.startup.workerSessions.push({ networkEnabled: true, resumed: false }); } };
+await assert.rejects(vm.runInNewContext(`({${stopGate}}).stop()`, { assert, observer: delayedObserver }), /Every startup worker must be resumed/);
+results.push({ name: "late-unresumed-worker-blocks-input", refused: true });
 for (const kind of ["normal", "output-cap", "stderr-cap", "timeout"]) {
   const startedEpochMs = Date.now(), receiptPath = `.local/ab-own-child-${kind}-${process.pid}.json`;
   const code = kind === "normal" ? 'process.stdout.write("ok")' : kind === "output-cap" ? 'process.stdout.write("x".repeat(65536));setInterval(()=>{},1000)' : kind === "stderr-cap" ? 'process.stderr.write("x".repeat(65536));setInterval(()=>{},1000)' : 'setInterval(()=>{},1000)';

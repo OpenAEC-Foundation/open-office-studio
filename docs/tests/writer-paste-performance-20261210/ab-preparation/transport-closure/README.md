@@ -9,3 +9,5 @@ The sole authorized 90s synthetic preflight completed in 2.8s on Chromium151.0.7
 Protocol: https://chromedevtools.github.io/devtools-protocol/tot/Network/ .
 
 The separately authorized public-CDP follow-up completed at13:27:03Z in2.85s (owned PID23892). Exact startup receipts show worker Network.enable and resume succeeded; autoattach disabled and own observer session detached in all four cases, before subsequent input. Same startup instrumentation applies to A/B; no open-speed claim. Allocation1 remains closed.
+
+Peer follow-up: stop now requires zero observer errors, autoAttachDisabled and sessionDetached, plus every recorded startup worker networkEnabled and resumed, AFTER awaited observer.stop. A pure test executes the actual AST stop method with a worker attached during stop and resumed=false: input is refused. 20 pure/owned-child guards PASS; no additional browser probe or app run. Historical CHANGES_REQUIRED retained.

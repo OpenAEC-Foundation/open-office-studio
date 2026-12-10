@@ -60,6 +60,15 @@ export async function watchABKernelResponses(context, page, origin, profile) {
       assert.equal(observer.loaded.length, 2, "Both actual loaded WASM roles required");
       assert(profile.workDeadlineEpochMs > Date.now() + reserveMs, "Required phase does not fit remaining clock");
     },
-    stop: () => observer.stop(),
+    async stop() {
+      await observer.stop();
+      assert.equal(observer.errors.length, 0, observer.errors.join("\n"));
+      assert.equal(observer.startup.autoAttachDisabled, true, "Startup autoattach must be disabled before input");
+      assert.equal(observer.startup.sessionDetached, true, "Own observer must be detached before input");
+      for (const worker of observer.startup.workerSessions) {
+        assert.equal(worker.networkEnabled, true, "Every startup worker must have its network observer configured");
+        assert.equal(worker.resumed, true, "Every startup worker must be resumed before input");
+      }
+    },
   };
 }
