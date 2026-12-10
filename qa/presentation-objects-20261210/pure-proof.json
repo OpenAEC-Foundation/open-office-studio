@@ -2,7 +2,7 @@
   "schema": "presentation-objects-pure-contracts-v1",
   "source": "ba7df995831e25f3cce9d7881062e13718dbddc3",
   "fixtureSha256": "5bf589831f66abe2d80b43786c08892badd1c0aa691a9e1009b7d82696f90e8a",
-  "checks": 52,
+  "checks": 56,
   "passed": true,
   "browserStarted": false,
   "engineInitialized": false,
@@ -61,6 +61,22 @@
     },
     {
       "name": "Actual legacy SDK stage, keydown and story endpoint fragments are unchanged",
+      "passed": true
+    },
+    {
+      "name": "win32 append preflight sends only source-qualified storyEnd without selection",
+      "passed": true
+    },
+    {
+      "name": "linux append preflight sends only source-qualified storyEnd without selection",
+      "passed": true
+    },
+    {
+      "name": "darwin append preflight sends only source-qualified storyEnd without selection",
+      "passed": true
+    },
+    {
+      "name": "Append selection adapter rejects unknown mode and shifted endpoint",
       "passed": true
     },
     {
@@ -216,5 +232,5 @@
       "passed": true
     }
   ],
-  "qaCodeCommit": "204968b018d8a32f4bfaf819054344f91a39de2a"
+  "qaCodeCommit": "7fc38ec0fa26a0701ecb1b766aa5f404f8243fc5"
 }
