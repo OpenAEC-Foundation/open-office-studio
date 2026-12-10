@@ -6,16 +6,16 @@
   "baseTree": "a7c901fc4462c70667e40012f157b606eccea3c0",
   "version": "2026.50.1",
   "checks": {
-    "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs qa/dialog-keyboard-20261210/module.checks.mjs",
+    "command": "node --test qa/dialog-keyboard-20261210/contract.checks.mjs qa/dialog-keyboard-20261210/module.checks.mjs qa/dialog-keyboard-20261210/radio.checks.mjs",
     "platform": "win32",
-    "passed": 19,
+    "passed": 23,
     "failed": 0,
     "skipped": 0,
-    "kind": "Node canonical/negative/fake-transport/real Git-history and actual synthetic CJS/ESM import checks; no UI"
+    "kind": "Node canonical/negative/Git-history/module and source-modeled radio Tab-order checks; no new UI"
   },
   "productionBrowser": "NOTRUN",
   "native": "NOTRUN",
-  "sourceReview": "PENDING_INTEGRATION_REVIEW",
+  "sourceReview": "PENDING_ROOT_DELTA_REVIEW",
   "combinedFrontend": "Existing coordinator-frozen app/frontend reused only after separate new QA binding/review; no app retarget/rebuild in this correction",
   "productFinding": "NONE_INFERRED_FROM_PREPARATION",
   "mainChanged": false,
@@ -26,13 +26,13 @@
   "files": [
     {
       "path": "qa/dialog-keyboard-20261210/.gitattributes",
-      "bytes": 14,
-      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+      "bytes": 32,
+      "sha256": "c8cff573b790a3b5432194cb6da3597a260a19716fb2bda9b32a9d2a6fe96a97"
     },
     {
       "path": "qa/dialog-keyboard-20261210/browser-cases.mjs",
-      "bytes": 10567,
-      "sha256": "acc98279b90243fcd93d056f4978f653b42086781edb5b44146bb74b691605b7"
+      "bytes": 13313,
+      "sha256": "91997498b2ffd2411fd9540e71212521349614dfbbe252dda07d9bf70b39793d"
     },
     {
       "path": "qa/dialog-keyboard-20261210/contract.checks.mjs",
@@ -80,14 +80,54 @@
       "sha256": "22f5fd43fcabd919570c0ad8bb0612c247e3464656a1a6d1b6cd083fb2403e31"
     },
     {
+      "path": "qa/dialog-keyboard-20261210/radio-boundary-audit.json",
+      "bytes": 2444,
+      "sha256": "8d0851ff6296c905b5301eab94d4a75006faed7e9572db46e7cdaebb14fe607a"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/radio.checks.mjs",
+      "bytes": 2650,
+      "sha256": "788edce53381c2c6778fd518893baec9f3a7676ce7bc9d1c5aa6f9cc3ef91bff"
+    },
+    {
       "path": "qa/dialog-keyboard-20261210/README.md",
-      "bytes": 8339,
-      "sha256": "979dba8618a7d04f6b32436ff5cc1bd47ffc629e37c9f10bb327a3780732364a"
+      "bytes": 10251,
+      "sha256": "04cc861b8b0e1543ea9895c0ecfb770c1ee6f537597ad88d6c484678d08a03c7"
     },
     {
       "path": "qa/dialog-keyboard-20261210/request.disabled.json",
       "bytes": 288,
       "sha256": "7ac06a9ddd45fa824a0c2508301116322fe91b12d87de0ede09c585aaadb4548"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/retained/q3-linux/hosted-dialogs/dialog-report.json",
+      "bytes": 25161,
+      "sha256": "486d25e14fa2dfb02b41a261cf68ad47ac5c05fb05d0eef76c5d8f7f07065f05"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/retained/q3-linux/hosted-dialogs/docx-failure.png",
+      "bytes": 169291,
+      "sha256": "eef3e85fcba6c87c8d034d07fd8e7b5d6e4e1ec79980897c92542337ae644d9f"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/retained/q3-linux/hosted-dialogs/runner-report.json",
+      "bytes": 1644,
+      "sha256": "d1f0bea075079ee351fe6af9699dfedca51e1e690b190ddf889473604b268569"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/retained/q3-linux/root-dialogs/dialog-report.json",
+      "bytes": 25408,
+      "sha256": "e3a5da913c16879d4b43fe5815b61c65dbdf0675b5e686c0fb76f1c093c9d7c6"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/retained/q3-linux/root-dialogs/docx-failure.png",
+      "bytes": 169291,
+      "sha256": "eef3e85fcba6c87c8d034d07fd8e7b5d6e4e1ec79980897c92542337ae644d9f"
+    },
+    {
+      "path": "qa/dialog-keyboard-20261210/retained/q3-linux/root-dialogs/runner-report.json",
+      "bytes": 1644,
+      "sha256": "a5b712e6deb20284e7481c8613014cd249ba719c5ec2e28ed3dc96440673a319"
     },
     {
       "path": "qa/dialog-keyboard-20261210/source-contract.json",
@@ -104,7 +144,8 @@
     "validateRunRequest enforces 2026-12-10T14:45:00Z upper stop bound",
     "Original error string/name/message/stack retained in runner/case/page/cleanup evidence",
     "Default DISABLED inspection qualifies current HEAD exact18 relevant blobs and records compatibleHead/tree; real history rejects all18 unstaged/staged/committed mutations",
-    "Separate follow-up QA branch resolves and asserts actual named/default tooling functions before any start; resource attempted/created/closeAttempted/closed and NOT_STARTED case/native NOTRUN evidence"
+    "Separate follow-up QA branch resolves and asserts actual named/default tooling functions before any start; resource attempted/created/closeAttempted/closed and NOT_STARTED case/native NOTRUN evidence",
+    "Only native Save-as radio-group sequential order uses current checked member; all raw controls retained, exact fresh group/selection/owner/tree checks and explicit-controls policy unchanged"
   ],
   "previousClosure": {
     "commit": "0cf9d4ef02771d258effebc52b9ae2f7e2bc7d16",
@@ -115,5 +156,7 @@
     "commit": "33b195367f3a95e69532d42f2b9872b6a0ce6f42",
     "preparationSha256": "d2c16b4962ebdf8126a9fb497b369cecd9219d350e5a6af4967def00f3feffac"
   },
-  "coordinatorActualFailureReference": "module-failure-reference.json"
+  "coordinatorActualFailureReference": "module-failure-reference.json",
+  "previousFocusQa": "415225292520b34cb2f8d89dd442d8bbfca11f1f",
+  "radioFailureReference": "radio-boundary-audit.json"
 }

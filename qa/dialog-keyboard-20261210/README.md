@@ -18,7 +18,7 @@ Each case uses a fresh module context, the real production file input, active
 document tab and ribbon readiness, then a real click and Tab to establish the
 opener. The production dialog must assign initial field focus itself. Type a
 synthetic unfinished draft using real keyboard events, traverse the entire
-enabled visible control ring in both directions, and require the same draft,
+qualified sequential Tab ring in both directions, and require the same draft,
 stable controls, focus inside, and `:focus-visible`. Escape must close and restore
 the exact connected opener. Reopen, verify the draft was canceled, and Escape
 again. No Save/Enter/format-change command is issued. File chooser, download,
@@ -58,6 +58,7 @@ Safe now (no browser dependency or server):
 ```text
 node --test qa/dialog-keyboard-20261210/contract.checks.mjs
 node --test qa/dialog-keyboard-20261210/module.checks.mjs
+node --test qa/dialog-keyboard-20261210/radio.checks.mjs
 node qa/dialog-keyboard-20261210/entry.mjs
 ```
 
@@ -114,7 +115,7 @@ the outer `finally`. There is no local CUA/recording session to dispose.
 
 ## Verified now / still pending
 
-Nineteen Node tests passed on Windows: canonical bindings, disabled entry, source
+Twenty-three Node tests passed on Windows: canonical bindings, disabled entry, source
 tampering/duplicates, explicit CLI, supported routes, absolute deadline clipping,
 rights/path/hash/expired-budget negatives, direct hard-stop enforcement, bounded
 ring arithmetic, fake HTTP/WS policy/availability and exact error-stack retention.
@@ -132,3 +133,31 @@ app/frontend receipts for `/` and `/office/`, review of the narrow module delta,
 any fresh explicitly allocated browser run and the six
 production cases. All native Windows/Linux/macOS editing/saving controls remain
 outside this browser-only task. No product defect is inferred from preparation.
+
+## Q3 sequential-radio correction
+
+Both retained Linux routes on app `d4ae9aeb` / QA `415225292520b34cb2f8d89dd442d8bbfca11f1f`
+stopped at the second forward Tab: raw candidate index 1 (checked Word-format
+radio) moved to index 9 (password checkbox), while the old test expected index 2
+(unchecked IFCX radio). Both original PNGs/reports remain retained unchanged.
+The Save-as source binds these native inputs to the same `name` and one `checked`
+format; the raw list included eight format radios as if each were a sequential
+Tab stop. The screenshot confirms selected Word and focused password checkbox.
+This establishes a QA expectation defect at that boundary, not a full product
+dialog pass. Escape, reverse/wrap and later cases were not reached in Q3.
+
+Only the explicit Save-as policy qualifies named native radio groups: fresh DOM
+reads record name/form/tree, all peer membership, exactly one checked member,
+eligibility and whether the whole group stays inside the owned dialog. Missing,
+unselected, multiply selected, hidden/disabled selected, external or ambiguous
+groups stop rather than guessing a first radio. Positive tabindex also stops.
+The expected sequential indices use only that selected radio; all raw controls
+and checked/group metadata remain in each unchanged fingerprint/ledger.
+The explicit-controls Help policy is unchanged. Arrow-key format selection is
+not covered. The loop performs exactly one forward and reverse qualified ring,
+never additional Tabs until success. Focus containment/visibility, draft,
+source/build/hash/time/cleanup and opener restoration criteria stay unchanged.
+
+Four pure radio-policy checks cover the source-modeled Q3 shape (not a replay
+with newly invented DOM facts), raw immutability and refusal cases. Historical
+Q3 remains FAIL and cannot become fresh action proof; no rerun is performed.
