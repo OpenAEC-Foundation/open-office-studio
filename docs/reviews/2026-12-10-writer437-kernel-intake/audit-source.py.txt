@@ -1,0 +1,67 @@
+import ast, hashlib, json, pathlib, re, subprocess, zipfile
+R=pathlib.Path(__file__).resolve().parents[1]
+W=pathlib.Path('C:/Users/alper/Desktop/Documents/ChatGPT/code slaafjes')
+C='06463900c679f0c2780006999f639f19dbdde215'
+B='9d58401a8ea582a8c2dfdbc80e4e46a966bb2d23'
+P='ff0c63c3a1171a3a9b396e63ca99397d92507fed'
+Q='1f5091b5ea4a83474818f915567e2ae2526b325c'
+D=R/'docs/reviews/2026-12-10-writer437-kernel-intake'
+D.mkdir(parents=True,exist_ok=True)
+def sha(b): return hashlib.sha256(b).hexdigest()
+def git(*a): return subprocess.check_output(['git',*a],cwd=R)
+def blob(ref,p): return git('show',ref+':'+p)
+def j(ref,p): return json.loads(blob(ref,p))
+checks=[]
+def ok(name,value):
+    assert value,name
+    checks.append(name)
+ok('exact candidate tree',git('rev-parse',C+'^{tree}').decode().strip()=='1a641900267f261000bb933d31d55b801e47613c')
+ok('fetched origin/main still exact intake base',git('rev-parse','origin/main').decode().strip()==B)
+paths=git('diff','--name-only',B,C).decode().splitlines()
+docs='docs/tests/writer-paste-performance-20261210/backport-proposal/'
+expected=['patches/tekstengine-nootnummering.json','patches/tekstengine-nootnummering.patch','scripts/bouw-tekstkern.py','vendor/tekstengine/docx_edit_bg.wasm','vendor/tekstengine/docx_layout_bg.wasm']+[docs+x for x in ['.gitattributes','README.md','backport-only.patch','base-receipt.json','combined-apply-receipt.json','kernel-intake.json']]
+ok('exact eleven allowed paths; no src, routing, locks, workflows or research scripts',sorted(paths)==sorted(expected))
+inv=[{'path':p,'bytes':len(blob(C,p)),'gitBlob':git('rev-parse',C+':'+p).decode().strip(),'sha256':sha(blob(C,p))} for p in paths]
+m=j(C,'patches/tekstengine-nootnummering.json'); old=j(B,'patches/tekstengine-nootnummering.json')
+patch=blob(C,'patches/tekstengine-nootnummering.patch'); oldpatch=blob(B,'patches/tekstengine-nootnummering.patch'); backport=blob(C,docs+'backport-only.patch')
+ok('entire previous patch remains exact byte prefix',patch.startswith(oldpatch))
+ok('appended backport is exact disclosed patch with one separator newline',patch[len(oldpatch):]==b'\n'+backport)
+ok('combined, baseline and appended SHA metadata exact',sha(patch)==m['patchSha256'] and sha(oldpatch)==m['longParagraphBackportCandidate']['basePatchSha256'] and sha(backport)==m['longParagraphBackportCandidate']['backportOnlySha256'])
+ok('only five appended Rust paths',re.findall(rb'^diff --git a/(\S+) b/\S+',backport,re.M)==[('crates/docx-layout/src/'+x).encode() for x in ['display_list.rs','lib.rs','place.rs','resolve_lines.rs','utf16_index.rs']])
+for p in ['patches/tekstengine-nootnummering.patch','scripts/bouw-tekstkern.py']:
+    ok(p+' canonical bytes equal proposal and actual producer',blob(C,p)==blob(P,p)==blob(Q,p))
+for p in ['README.md','backport-only.patch','base-receipt.json','combined-apply-receipt.json']:
+    ok('historical proposal '+p+' exact',blob(C,docs+p)==blob(P,docs+p))
+ok('historical kernBuild retained verbatim as object',m['historischeKernBuild']==old['kernBuild'])
+changed={'patchSha256','wasmSha256','wasmBytes','layoutWasmSha256','layoutWasmBytes','kernBuild','longParagraphBackportCandidate','historischeKernBuild'}
+ok('all other metadata fields preserved',all(m.get(k)==v for k,v in old.items() if k not in changed))
+ok('archive/source/toolchain pinned; no SDK bump',m['commit']==old['commit']=='4e982c3aea0065578604c3fe7727938533888f66' and m['versie']==old['versie']=='0.5.1')
+oldtree=ast.parse(blob(B,'scripts/bouw-tekstkern.py')); newtree=ast.parse(blob(C,'scripts/bouw-tekstkern.py'))
+fn=next(x for x in newtree.body if isinstance(x,ast.FunctionDef) and x.name=='main')
+ctrl=next(x for x in fn.body if isinstance(x,ast.If) and ast.unparse(x.test)=='args.controle')
+extra=ctrl.body[1]
+ok('added exactly two real locked layout test filters',isinstance(extra,ast.For) and ast.literal_eval(extra.iter)==['utf16_index::tests','shared_offsets_'] and "'--locked'" in ast.unparse(extra) and "'betteroffice-docx-layout'" in ast.unparse(extra))
+del ctrl.body[1]
+ok('entire old builder AST unchanged after removing additive loop',ast.dump(oldtree)==ast.dump(newtree))
+rawq=(W/'.local/fix-round-20261210/kernel-qualified.json').read_bytes(); q=json.loads(rawq)
+ok('exact root-qualified kernel receipt',sha(rawq)=='4b1fcf2264e19cb5f2e3a01eea557b93568383838f8f1e5c2ab8ab2beee21ff5')
+ok('metadata binds actual producer source/run/artifact',m['kernBuild']['appBronCommit']==q['source']==Q and m['kernBuild']['run']==q['run']==48545014158 and m['kernBuild']['artifact']==q['artifact']==16406500552 and m['kernBuild']['artifactZipSha256']==q['artifactSHA256'])
+ok('build object and kernel identities exact',all(m['kernBuild'][k]==v for k,v in q['build'].items()))
+for kind,n in [('edit','docx_edit'),('layout','docx_layout')]:
+    p='vendor/tekstengine/'+n+'_bg.wasm'; b=blob(C,p); local=pathlib.Path(q[kind]['path']).read_bytes()
+    ok(kind+' actual vendor equals producer bytes and metadata size/SHA',b==local and len(b)==q[kind]['bytes'] and sha(b)==q[kind]['sha256']==m['kernBuild']['kernen'][n]['sha256'])
+    ok(kind+' WASM header',b[:8]==b'\0asm\1\0\0\0')
+ok('test receipt only core/ABI, no speedup claimed',q['status']=='PASS_ACTUAL_CORE_TESTS_AND_ABI_ONLY' and q['tests']['groups']==13 and q['tests']['passed']==127 and q['tests']['failed']==0 and q['appSpeedup']=='NOT_MEASURED')
+monitor=W/'.local/fix-round-20261210/kernel-monitor/48545014158'
+run=json.loads((monitor/'run.json').read_bytes()); jobs=json.loads((monitor/'jobs.json').read_bytes()); arts=json.loads((monitor/'artifacts.json').read_bytes())
+ok('retained official run success/source/attempt',run['id']==48545014158 and run['head_sha']==Q and run['run_attempt']==1 and run['conclusion']=='success')
+job=next(x for x in jobs['jobs'] if x['id']==149146743090)
+ok('retained official job success/source',job['head_sha']==Q and job['conclusion']=='success')
+art=next(x for x in arts['artifacts'] if x['id']==16406500552)
+ok('retained official artifact digest and size',art['digest']=='sha256:'+q['artifactSHA256'] and art['size_in_bytes']==q['artifactBytes'])
+for name,raw in [('kernel-qualified.json',rawq),('prior-source-review.json',(W/'.local/fix-round-20261210/performance-source-review.json').read_bytes()),('producer-run.json',(monitor/'run.json').read_bytes()),('producer-jobs.json',(monitor/'jobs.json').read_bytes()),('producer-artifacts.json',(monitor/'artifacts.json').read_bytes())]:
+    (D/'raw').mkdir(exist_ok=True); (D/'raw'/name).write_bytes(raw)
+review={'status':'PASS_SOURCE_INTAKE_CONDITIONAL_APPLICATION_ACCEPTANCE','candidate':C,'tree':git('rev-parse',C+'^{tree}').decode().strip(),'base':B,'checks':checks,'findings':[],'canonicalIntake':inv,'sourceReviewReused':{'candidate':P,'receiptSHA256':sha((D/'raw/prior-source-review.json').read_bytes()),'scope':'Prior full five-file source/apply/Unicode/ownership review; current exact patch/builder equality checked independently.'},'coreProducerReceipt':{'sha256':sha(rawq),'run':q['run'],'job':q['job'],'artifact':q['artifact'],'coreTests':127,'groups':13,'qualification':'Reused retained actual producer results; not rerun by reviewer.'},'limits':['No application speedup has been measured by this review. A/B evidence and project checks remain necessary before main readiness.','No new Rust/WASM/app build, native UI, browser UI, package install, API GET or CI dispatch.','Existing Node real kernel open/edit/save/fresh-session control was reported PASS by root on this exact candidate; not independently rerun or relabeled as native UI.','Prior source-only README and historical kernBuild/field metadata remain historical context; kernel-intake and current kernBuild bind actual new artifacts.','No full document fidelity, glyph-delay resolution, cross-platform native or stable release claim.','This is a docs-only review branch above candidate, not an execution or merge authorization.']}
+(D/'review.json').write_text(json.dumps(review,indent=2)+'\n',encoding='utf-8',newline='\n')
+(D/'canonical-intake.json').write_text(json.dumps(inv,indent=2)+'\n',encoding='utf-8',newline='\n')
+print(json.dumps({'status':review['status'],'checks':len(checks),'reviewSHA256':sha((D/'review.json').read_bytes())}))
