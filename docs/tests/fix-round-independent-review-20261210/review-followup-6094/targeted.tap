@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: real Node CJS import resolves the actual default namespace without launch
+ok 1 - real Node CJS import resolves the actual default namespace without launch
+  ---
+  duration_ms: 3.9934
+  type: 'test'
+  ...
+# Subtest: real Node ESM import resolves named tooling exports without launch
+ok 2 - real Node ESM import resolves named tooling exports without launch
+  ---
+  duration_ms: 1.254
+  type: 'test'
+  ...
+# Subtest: real imported malformed Chromium module refuses before either start function
+ok 3 - real imported malformed Chromium module refuses before either start function
+  ---
+  duration_ms: 1.8036
+  type: 'test'
+  ...
+# Subtest: missing/nonfunction/ambiguous tooling exports refuse; identical aliases are allowed
+ok 4 - missing/nonfunction/ambiguous tooling exports refuse; identical aliases are allowed
+  ---
+  duration_ms: 1.0094
+  type: 'test'
+  ...
+# Subtest: preflight refusal leaves resource attempts/creation/closure explicitly absent
+ok 5 - preflight refusal leaves resource attempts/creation/closure explicitly absent
+  ---
+  duration_ms: 0.2722
+  type: 'test'
+  ...
+# Subtest: only a separate reviewed QA change leaves every application blob unchanged
+ok 6 - only a separate reviewed QA change leaves every application blob unchanged
+  ---
+  duration_ms: 0.8599
+  type: 'test'
+  ...
+# Subtest: refuses changed/deleted/mode-drift app input src/OfficeStudio.tsx
+ok 7 - refuses changed/deleted/mode-drift app input src/OfficeStudio.tsx
+  ---
+  duration_ms: 0.6315
+  type: 'test'
+  ...
+# Subtest: refuses changed/deleted/mode-drift app input vendor/edit.wasm
+ok 8 - refuses changed/deleted/mode-drift app input vendor/edit.wasm
+  ---
+  duration_ms: 0.1318
+  type: 'test'
+  ...
+# Subtest: refuses changed/deleted/mode-drift app input package.json
+ok 9 - refuses changed/deleted/mode-drift app input package.json
+  ---
+  duration_ms: 0.1106
+  type: 'test'
+  ...
+# Subtest: refuses changed/deleted/mode-drift app input scripts/writer-proefbuild.mjs
+ok 10 - refuses changed/deleted/mode-drift app input scripts/writer-proefbuild.mjs
+  ---
+  duration_ms: 0.1518
+  type: 'test'
+  ...
+# Subtest: refuses new path outside the bounded QA delta src/new.ts
+ok 11 - refuses new path outside the bounded QA delta src/new.ts
+  ---
+  duration_ms: 0.1522
+  type: 'test'
+  ...
+# Subtest: refuses new path outside the bounded QA delta public/input.docx
+ok 12 - refuses new path outside the bounded QA delta public/input.docx
+  ---
+  duration_ms: 0.1099
+  type: 'test'
+  ...
+# Subtest: refuses new path outside the bounded QA delta qa/unreviewed-family/new.mjs
+ok 13 - refuses new path outside the bounded QA delta qa/unreviewed-family/new.mjs
+  ---
+  duration_ms: 0.098
+  type: 'test'
+  ...
+# Subtest: refuses new path outside the bounded QA delta .github/workflows/release.yml
+ok 14 - refuses new path outside the bounded QA delta .github/workflows/release.yml
+  ---
+  duration_ms: 0.1141
+  type: 'test'
+  ...
+# Subtest: fixture-specific direct-format control is recognized
+ok 15 - fixture-specific direct-format control is recognized
+  ---
+  duration_ms: 48.4274
+  type: 'test'
+  ...
+# Subtest: fast plain-then-rich fixture is recognized
+ok 16 - fast plain-then-rich fixture is recognized
+  ---
+  duration_ms: 18.0361
+  type: 'test'
+  ...
+# Subtest: actual bug shape with both fast contributions plain is rejected
+ok 17 - actual bug shape with both fast contributions plain is rejected
+  ---
+  duration_ms: 18.6982
+  type: 'test'
+  ...
+# Subtest: accidental rich formatting on the first plain contribution is rejected
+ok 18 - accidental rich formatting on the first plain contribution is rejected
+  ---
+  duration_ms: 14.4585
+  type: 'test'
+  ...
+# Subtest: changed text is rejected even when formatting still looks rich
+ok 19 - changed text is rejected even when formatting still looks rich
+  ---
+  duration_ms: 16.3283
+  type: 'test'
+  ...
+# Subtest: missing ordinary second paste is rejected
+ok 20 - missing ordinary second paste is rejected
+  ---
+  duration_ms: 13.8157
+  type: 'test'
+  ...
+# Subtest: hidden inline tab is rejected
+ok 21 - hidden inline tab is rejected
+  ---
+  duration_ms: 30.1965
+  type: 'test'
+  ...
+# Subtest: pending allocation rejects before any browser or output side effect
+ok 22 - pending allocation rejects before any browser or output side effect
+  ---
+  duration_ms: 1.1451
+  type: 'test'
+  ...
+# Subtest: control prefix must be exactly persisted and plain
+ok 23 - control prefix must be exactly persisted and plain
+  ---
+  duration_ms: 14.3392
+  type: 'test'
+  ...
+# Subtest: fast prefix retains the exact rich control and plain second prefix
+ok 24 - fast prefix retains the exact rich control and plain second prefix
+  ---
+  duration_ms: 13.7285
+  type: 'test'
+  ...
+# Subtest: prefix checkpoint rejects premature paste content
+ok 25 - prefix checkpoint rejects premature paste content
+  ---
+  duration_ms: 15.1942
+  type: 'test'
+  ...
+# Subtest: prefix checkpoint rejects leaked style on the prefix
+ok 26 - prefix checkpoint rejects leaked style on the prefix
+  ---
+  duration_ms: 13.9847
+  type: 'test'
+  ...
+# Subtest: fast checkpoint rejects a shortened prefix or changed control
+ok 27 - fast checkpoint rejects a shortened prefix or changed control
+  ---
+  duration_ms: 31.6955
+  type: 'test'
+  ...
+# Subtest: control rejects the original misplaced prefix style even if pasted text is rich
+ok 28 - control rejects the original misplaced prefix style even if pasted text is rich
+  ---
+  duration_ms: 13.1902
+  type: 'test'
+  ...
+# Subtest: original start0 mapping failure is rejected without changing its acceptance criteria
+ok 29 - original start0 mapping failure is rejected without changing its acceptance criteria
+  ---
+  duration_ms: 14.646
+  type: 'test'
+  ...
+# Subtest: Mac document-boundary chords match the actual locked input adapter
+ok 30 - Mac document-boundary chords match the actual locked input adapter
+  ---
+  duration_ms: 133.5898
+  type: 'test'
+  ...
+# Subtest: Windows/Linux keep their established document-boundary chords
+ok 31 - Windows/Linux keep their established document-boundary chords
+  ---
+  duration_ms: 0.1084
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 729.2136
