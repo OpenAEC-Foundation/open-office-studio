@@ -6,6 +6,27 @@ on:
       - "scripts/proef-writer-thema-windows.mjs"
   workflow_dispatch:
     inputs:
+      purpose:
+        description: Explicit manual purpose; legacy theme acceptance is unchanged
+        default: theme
+        type: choice
+        options: [theme, writer435-c2-native]
+      confirm435:
+        description: Disabled unless the sole coordinator supplies RUN435 after source review
+        default: ""
+        type: string
+      qa_commit:
+        description: Exact independently reviewed QA head
+        default: ""
+        type: string
+      request_nonce:
+        description: Fresh coordinator allocation nonce
+        default: ""
+        type: string
+      deadline_utc:
+        description: Absolute end, at most created+35min and never after 2026-12-11T14:05Z
+        default: ""
+        type: string
       release_tag:
         description: Exact release tag to verify
         default: v2026.46.1
@@ -23,8 +44,10 @@ on:
         type: string
 permissions:
   contents: read
+  actions: read
 jobs:
   installed-release:
+    if: github.event_name != 'workflow_dispatch' || inputs.purpose != 'writer435-c2-native'
     runs-on: windows-latest
     timeout-minutes: 12
     steps:
@@ -88,3 +111,53 @@ jobs:
           path: .local/writer-thema-windows/*.png
           include-hidden-files: true
           if-no-files-found: ignore
+  writer435-c2:
+    if: github.event_name == 'workflow_dispatch' && inputs.purpose == 'writer435-c2-native' && inputs.confirm435 == 'RUN435'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CONFIRM435: ${{ inputs.confirm435 }}
+      QA_COMMIT: ${{ inputs.qa_commit }}
+      REQUEST_NONCE: ${{ inputs.request_nonce }}
+      DEADLINE_UTC: ${{ inputs.deadline_utc }}
+    steps:
+      - name: First absolute clock before checkout or setup
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_ACTOR -ne 'jungle-diff' -or $env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:GITHUB_REF -ne 'refs/heads/codex/writer435-native-ci-20261211' -or $env:QA_COMMIT -ne $env:GITHUB_SHA) { throw 'Unapproved QA actor/ref/attempt' }
+          if ($env:REQUEST_NONCE -notmatch '^[a-f0-9]{64}$') { throw 'Fresh nonce required' }
+          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Actual creation clock unavailable' }
+          $created = [DateTimeOffset]::Parse($run.created_at)
+          $end = [DateTimeOffset]::Parse($env:DEADLINE_UTC)
+          if ($end -gt $created.AddMinutes(35) -or $end -gt [DateTimeOffset]::Parse('2026-12-11T14:05:00Z') -or $end -lt [DateTimeOffset]::UtcNow.AddMinutes(15)) { throw 'Outside bounded allocation' }
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 16
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - run: pnpm install --frozen-lockfile
+      - name: Public contracts only
+        run: node --test qa/writer435-native-windows/contracts.test.mjs
+      - name: Exact existing C2 package; one native case, no application build
+        run: node qa/writer435-native-windows/main.mjs
+      - name: Restore only owned runtime resources
+        if: always()
+        timeout-minutes: 2
+        shell: pwsh
+        run: ./qa/writer435-native-windows/cleanup.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        timeout-minutes: 3
+        with:
+          name: writer435-native-c2-${{ github.run_id }}
+          path: .local/writer435-native-windows/
+          include-hidden-files: true
+          if-no-files-found: warn
