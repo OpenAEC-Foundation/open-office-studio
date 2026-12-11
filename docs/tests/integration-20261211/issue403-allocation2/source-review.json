@@ -1,0 +1,181 @@
+{
+  "schema": "issue403-driver-contract-independent-review-v1",
+  "reviewedAtUtc": "2026-12-11T10:41:46.534927+00:00",
+  "source": "dec07104f9c833830f3173d68e00fc3a17c0ced8",
+  "tree": "d89fc06a1b77cef8948ae393be220897314f6f43",
+  "status": "SOURCEPASS_WITH_RUNTIME_LIMITS",
+  "findingsRemaining": [],
+  "sourceChecks": {
+    "source": "dec07104f9c833830f3173d68e00fc3a17c0ced8",
+    "tree": "d89fc06a1b77cef8948ae393be220897314f6f43",
+    "manifestSha256": "f32bf02a7c2c9ff64bf0b324dbdf066d9cdc694a01ae8a6cc9d7412e8c8da46a",
+    "canonicalInputsVerified": 71,
+    "unchangedReviewInputs": {
+      ".github/workflows/desktop.yml": true,
+      "qa/issue403-ci-20261211/authority.py": true,
+      "qa/issue403-ci-20261211/processes.py": true,
+      "qa/issue403-ci-20261211/fingerprint.py": true,
+      "qa/issue403-ci-20261211/native-entry.py": true,
+      "qa/issue403-research-20261211/frontend.py": true,
+      "qa/issue403-research-20261211/frontend.js": true,
+      "qa/issue403-research-20261211/launcher.py": true,
+      "src/editors.tsx": true,
+      "src/opslag.ts": true,
+      "src/OfficeStudio.tsx": true,
+      "src/werkbestand.ts": true,
+      "src/presentatie/saveTrace.ts": true,
+      "scripts/issue403-save-trace.ts": true,
+      "vite.config.ts": true,
+      "package.json": true,
+      "src-tauri/Cargo.toml": true,
+      "src-tauri/tauri.conf.json": true,
+      "pnpm-lock.yaml": true
+    },
+    "consumerAfterWebKitByteEqual": true,
+    "controllerFunctionsChanged": [
+      "source_gate",
+      "prepare",
+      "native"
+    ],
+    "pureTests": [
+      {
+        "count": 33,
+        "exit": 0,
+        "output": "producer-tests.txt",
+        "sha256": "2d9bf0683877746271a3e4e494e7bc0c3720c023d083b183c3512cd69839e5e1"
+      },
+      {
+        "count": 20,
+        "exit": 0,
+        "output": "consumer-driver-tests.txt",
+        "sha256": "f4f9bba4f131974a397c1eff77ffef3bfa365480384a9761acdd08813fdd68b7"
+      }
+    ],
+    "totalPureMethods": 53,
+    "retainedArtifact": {
+      "bytes": 1099125,
+      "sha256": "644f121f93cec43b4f9aa4f8364ba01c74cb765248208b76fc4656800a21c2f8",
+      "CRCVerified": true
+    },
+    "retainedInstallOffline": {
+      "schema": "TAURI_DRIVER_CARGO_PROVENANCE_V1",
+      "crate": "tauri-driver",
+      "version": "2.1.0",
+      "registry": "https://github.com/rust-lang/crates.io-index",
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "release",
+      "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binaryPath": "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/tools/bin/tauri-driver",
+      "binarySHA256": "2162ac4bcd92e79a55d85240bbe9c3836f0e1f73b87c23874564f9be788db56b",
+      "binaryBytes": 2395872,
+      "witnesses": {
+        "crates2": {
+          "bytes": 475,
+          "sha256": "c9776282a6605218bb3cfbc8b423a2d2eb0f2ca910a5eec3b21b0858936eef07"
+        },
+        "crates1": {
+          "bytes": 101,
+          "sha256": "d8661b6800872f3a88350aab676af47b6eab3a839b786de95bb38ec00d03021d"
+        },
+        "installReceipt": {
+          "bytes": 954,
+          "sha256": "25bdb807ee8e91a1776bd8a1f570fd2a98b1af70ecbda7f13826257ac4a86281"
+        },
+        "installStdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "installStderr": {
+          "bytes": 5911,
+          "sha256": "3e8efd2b4431ba1f5931420de6ede0f80edf7ed3e73c25559dba557f7b672fe0"
+        }
+      },
+      "qualification": "Owned Cargo install receipt and matching metadata/binary; not an independent reproducible build"
+    },
+    "originalFirstError": {
+      "argv": [
+        "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/tools/bin/tauri-driver",
+        "--version"
+      ],
+      "error": "CalledProcessError(1, ['/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/tools/bin/tauri-driver', '--version'])",
+      "stdout": "",
+      "stderr": "Error: unused arguments left: [\"--version\"]\nUSAGE: tauri-driver [FLAGS] [OPTIONS]\n\nFLAGS:\n  -h, --help              Prints help information\n\nOPTIONS:\n  --port NUMBER           Sets the tauri-driver intermediary port\n  --native-port NUMBER    Sets the port of the underlying WebDriver\n  --native-host HOST      Sets the host of the underlying WebDriver (Linux only)\n  --native-driver PATH    Sets the path to the native WebDriver binary\n\n"
+    },
+    "originalCleanupFacts": {
+      "closed": true,
+      "remaining": [],
+      "unknown": []
+    },
+    "helpStreamPureChecks": {
+      "stdoutOnlyAccepted": true,
+      "stderrOnlyAccepted": true,
+      "nonzeroRejected": true,
+      "actualSuccessfulHelpExecuted": false
+    },
+    "ELFExecuted": false,
+    "networkGET": false,
+    "actualHost": false
+  },
+  "previousSourceReviewReused": {
+    "source": "870f762252a54912dc0e6c68d43326b8792b55fc",
+    "receiptSha256": "2313175f777717896d892a6fc0cc2bce246d5e7430696dc27a399fb64a81ef7a",
+    "basis": "Exact Git byte equality for process/lease, workflow, authority, fingerprint, native entry, observer/product files; consumer bytes from actual_webkit onward equal."
+  },
+  "evidence": {
+    "independent-checks.json": "4e682c4cb489f6ac15578e29394845c00ad00a13ee3da9db659e2e6d7fdb03b3",
+    "producer-tests.txt": "2d9bf0683877746271a3e4e494e7bc0c3720c023d083b183c3512cd69839e5e1",
+    "consumer-driver-tests.txt": "f4f9bba4f131974a397c1eff77ffef3bfa365480384a9761acdd08813fdd68b7"
+  },
+  "conclusions": [
+    "Unsupported tauri-driver --version calls were removed from both producer and native preflight; Cargo install --version 2.1.0 remains as an exact supported Cargo argv field.",
+    "One shared pure reader qualifies both Cargo metadata representations, exact registry/version/target/features/compiler, full raw install receipt/stdout/stderr hashes and actual private binary header/hash/path. Closed ownership/normal/ack/exit0/no remaining nonce scope is required; incomplete receipts or log mutation reject.",
+    "Only the exact installed-message token ignores standard Cargo SGR. Metadata and original log bytes retain their actual hashes. This is owned Cargo-install provenance, not an independent reproducible build.",
+    "Producer requires a successful supervised --help receipt. The help contract checks zero status and bounded UTF-8 output on stdout AND stderr together, with hashes for both. Independent actual-function controls confirm both stdout-only and stderr-only success are accepted and nonzero fails; no stdout-only assumption remains.",
+    "Native preflight executes only supported --help, rereads metadata/receipts/binary itself, compares fresh output hashes to producer help, and deep-compares the entire resulting provenance object to root-sealed host.tauriDriverProvenance before app input. No producer boolean or old B1 version-output field substitutes for this.",
+    "Independent actual retained install replay exactly matches driver-cli-correction.json retainedInstall, including driver SHA2162ac4b and all original witness hashes. Original failed --version usage confirms the token syntax, not successful help execution.",
+    "All53 current pure methods passed:33producer,11consumer,9driver-provenance. All71 canonical input hashes/sizes match f32bf02a manifest; named allowlist changes are limited to the reviewed research helper/preflight/policy/tests.",
+    "Version50.1/privateQA403 namespace, original65-minute first clock, no retry/renewal, ownership-lease correction and first-failure/trace-first/read-after-terminal/save/lifecycle behavior remain intact."
+  ],
+  "historicalAllocation": {
+    "run": 48763128265,
+    "attempt": 1,
+    "job": 149907910619,
+    "artifact": 16511756962,
+    "zipBytes": 1099125,
+    "zipSha256": "644f121f93cec43b4f9aa4f8364ba01c74cb765248208b76fc4656800a21c2f8",
+    "status": "FAIL_PREPARE_UNSUPPORTED_VERSION_UNCHANGED",
+    "appBuild": false,
+    "appInput": false,
+    "successfulHelp": false,
+    "cleanup": {
+      "closed": true,
+      "remaining": [],
+      "unknown": []
+    },
+    "nonceConsumed": true,
+    "notA403ProductFix": true
+  },
+  "runtimeLimits": [
+    "Source PASS is not root allocation, host/CI approval, retry permission or an actual driver CLI pass. New immutable request and fresh nonce/time/authority remain mandatory.",
+    "Actual supported --help status and streams on the future host must still pass; no Linux driver binary was executed during this review.",
+    "Actual current-source SuiteDEB build/install/payload/ELF, readonly fingerprint/config/UA/frontend/normal close, four consumer lifetimes/trace/save/XML and whole owned cleanup remain OPEN.",
+    "Historical successful prerequisite and nine closed-command receipts remain bound only to allocation1. They are not borrowed as fresh current-host proof.",
+    "No product403 fix/cause, stable-release, native-functional or cross-platform acceptance follows; other PC remains release owner and root remains sole CI operator."
+  ],
+  "actions": {
+    "sourceEdits": false,
+    "actualHost": false,
+    "OSSignals": false,
+    "ProcfsRead": false,
+    "ELFExecuted": false,
+    "build": false,
+    "CI": false,
+    "GUI": false,
+    "SDKWASM": false,
+    "networkGET": false,
+    "packageDownload": false,
+    "main": false,
+    "publication": false,
+    "captureStarted": false
+  }
+}
