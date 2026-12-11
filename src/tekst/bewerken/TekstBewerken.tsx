@@ -508,6 +508,7 @@ export function TekstBewerken({
       if (!recent.current.zichtbaar || !recent.current.bewerkbaar) return;
       const ref = api();
       const begin = huidigBereik(ref);
+(globalThis as any).__writer435Stage?.("before", { begin });
       if (!ref || !begin) return;
       // Zonder HTML op het klembord levert de RTF de opmaak.
       const inhoud = leesPlakTekst((soort) => e.clipboardData?.getData(soort));
@@ -574,9 +575,11 @@ export function TekstBewerken({
   ) {
     await ref.flushPendingInput();
     const eind = ref.getEditorRef()?.getYrsSession()?.selection()?.head;
+(globalThis as any).__writer435Stage?.("afterFlush", { eind });
     if (!eind || eind.story !== start.story) return;
     const gelezen = await ref.readParagraphs({ story: start.story, view: "accepted" });
     if (!gelezen.ok) return;
+(globalThis as any).__writer435Stage?.("afterRead", { gelezen });
     const i = gelezen.paragraphs.findIndex((p) => p.paraId === start.paraId);
     const j = gelezen.paragraphs.findIndex((p) => p.paraId === eind.paraId);
     if (i < 0 || j < i) return;
