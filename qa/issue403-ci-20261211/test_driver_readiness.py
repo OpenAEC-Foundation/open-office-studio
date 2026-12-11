@@ -1,6 +1,9 @@
 """Actual readiness functions, fake owned identities and own loopback HTTP only; no ELF/app launch."""
-import copy,errno,http.client,json,pathlib,socket,tempfile,threading,time,unittest,importlib.util
+import copy,errno,http.client,json,pathlib,socket,tempfile,threading,time,unittest,importlib.util,os,ast,subprocess
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
 from http.server import BaseHTTPRequestHandler,HTTPServer
+from contextlib import contextmanager
 from urllib.error import URLError
 from unittest.mock import patch
 import driver_readiness as ready
@@ -21,8 +24,8 @@ class Readiness(unittest.TestCase):
         def read(url,timeout):
             calls.append((url,timeout));event=events.pop(0) if len(events)>1 else events[0]
             if isinstance(event,BaseException):raise event
-            if callable(event):return event(clock)
-            return event
+            if callable(event):event=event(clock)
+            return (*event,url) if len(event)==2 else event
         def run():return ready.wait_ready('http://127.0.0.1:12345/status',process or Process(),DRIVER,inspect or (lambda _:dict(DRIVER)),deadline,session or (lambda:False),rows.append,read=read,now=clock.now,sleep=clock.sleep,endpoint_check=endpoint or (lambda:{'ready':True}))
         return run,rows,calls,clock
     def test_actual_loop_accepts_only_positive_ready_after_refused_disconnect_and_readyfalse(self):
@@ -89,6 +92,81 @@ class Readiness(unittest.TestCase):
                 else:self.assertEqual(invoke()['outcome'],'READY');self.assertEqual(len(calls),3)
                 self.assertTrue(all(x==('GET','/status') for x in calls))
             finally:server.shutdown();server.server_close();thread.join(2);self.assertFalse(thread.is_alive())
+@contextmanager
+def proxy_environment(values):
+    # Touch only these synthetic proxy keys; clearing/rebuilding all Windows environ loses empty Git-config values.
+    previous={key:os.environ.get(key) for key in values}
+    try:
+        for key,value in values.items():os.environ[key]=value
+        yield
+    finally:
+        for key,value in previous.items():
+            if value is None:os.environ.pop(key,None)
+            else:os.environ[key]=value
+
+@contextmanager
+def own_http(handler):
+    server=HTTPServer(('127.0.0.1',0),handler);thread=threading.Thread(target=server.serve_forever);thread.start()
+    try:yield server
+    finally:
+        server.shutdown();server.server_close();thread.join(2)
+        assert not thread.is_alive(),'Own loopback server must close'
+class HttpBoundary(unittest.TestCase):
+    def handlers(self,code,origin_calls,target_calls):
+        class Target(BaseHTTPRequestHandler):
+            def do_GET(self):
+                target_calls.append(self.path);self.send_response(200);self.send_header('Content-Length',str(len(GOOD)));self.end_headers();self.wfile.write(GOOD)
+            def log_message(self,*_):pass
+        class Redirect(BaseHTTPRequestHandler):
+            destination=None
+            def do_GET(self):
+                origin_calls.append(self.path);self.send_response(code);self.send_header('Location',self.destination);self.send_header('Content-Length','0');self.end_headers()
+            def log_message(self,*_):pass
+        return Redirect,Target
+    def test_actual_status302_and307_are_terminal_without_any_second_request(self):
+        for code in [302,307]:
+            origin_calls=[];target_calls=[];redirect,target=self.handlers(code,origin_calls,target_calls)
+            with own_http(target) as other,own_http(redirect) as own:
+                redirect.destination='http://127.0.0.1:'+str(other.server_port)+'/status';url='http://127.0.0.1:'+str(own.server_port)+'/status';rows=[]
+                with self.assertRaises(AssertionError):ready.wait_ready(url,Process(),DRIVER,lambda _:dict(DRIVER),time.time()+2,lambda:False,rows.append,endpoint_check=lambda:{'ready':True})
+            self.assertEqual(origin_calls,['/status']);self.assertEqual(target_calls,[]);self.assertEqual(len(rows),1);self.assertEqual(rows[0]['httpStatus'],code);self.assertEqual(rows[0]['effectiveURL'],url);self.assertEqual(rows[0]['outcome'],'TERMINAL')
+    def test_actual_status_ignores_environment_proxy_and_no_proxy_settings(self):
+        direct=[];proxy=[]
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                direct.append(self.path);self.send_response(200);self.send_header('Content-Length',str(len(GOOD)));self.end_headers();self.wfile.write(GOOD)
+            def log_message(self,*_):pass
+        class Trap(Handler):
+            def do_GET(self):proxy.append(self.path);super().do_GET()
+        with own_http(Trap) as trap,own_http(Handler) as server:
+            proxy_url='http://127.0.0.1:'+str(trap.server_port);url='http://127.0.0.1:'+str(server.server_port)+'/status'
+            values={name:proxy_url for name in ['http_proxy','HTTP_PROXY','https_proxy','HTTPS_PROXY','all_proxy','ALL_PROXY']};values.update(no_proxy='',NO_PROXY='')
+            with proxy_environment(values):code,raw,effective=ready.read_status(url,2)
+        self.assertEqual((code,raw,effective),(200,GOOD,url));self.assertEqual(proxy,[]);self.assertEqual(direct,['/status'])
+    def test_actual_reader_and_loop_refuse_a_foreign_effective_response_url(self):
+        class Response:
+            status=200
+            bodyRead=False
+            def geturl(self):return 'http://127.0.0.1:29999/status'
+            def read(self,*_):self.bodyRead=True;return GOOD
+            def __enter__(self):return self
+            def __exit__(self,*_):pass
+        response=Response()
+        class Opener:
+            def open(self,*args,**kwargs):return response
+        with patch.object(ready,'build_opener',return_value=Opener()):
+            with self.assertRaisesRegex(AssertionError,'Foreign effective'):ready.read_status('http://127.0.0.1:12345/status',1)
+        self.assertFalse(response.bodyRead)
+        run,rows,calls,_=Readiness().run_case([(200,GOOD,'http://127.0.0.1:29999/status')])
+        with self.assertRaisesRegex(AssertionError,'Foreign effective'):run()
+        self.assertEqual(len(calls),1);self.assertEqual(rows[0]['effectiveURL'],'http://127.0.0.1:29999/status');self.assertEqual(rows[0]['outcome'],'TERMINAL')
+    def test_exact_old_b9_reader_false_positive_is_preserved_in_own_redirect_model(self):
+        root=pathlib.Path(__file__).resolve().parents[2];old=subprocess.check_output(['git','show','b9b685636822684c45d16ca6db21e7daa2e7be65:qa/issue403-ci-20261211/driver_readiness.py'],cwd=root).decode();tree=ast.parse(old);function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='read_status');source=ast.get_source_segment(old,function);namespace={'urlopen':urlopen,'Request':Request,'HTTPError':HTTPError};exec(source,namespace)
+        origin_calls=[];target_calls=[];redirect,target=self.handlers(302,origin_calls,target_calls)
+        with own_http(target) as other,own_http(redirect) as own:
+            redirect.destination='http://127.0.0.1:'+str(other.server_port)+'/status';url='http://127.0.0.1:'+str(own.server_port)+'/status'
+            with proxy_environment({'no_proxy':'127.0.0.1','NO_PROXY':'127.0.0.1'}):code,raw=namespace['read_status'](url,2)
+        self.assertEqual((code,raw),(200,GOOD));self.assertEqual(origin_calls,['/status']);self.assertEqual(target_calls,['/status'])
 class PreflightEntry(unittest.TestCase):
     def run_model(self,directory,failure=None):
         path=pathlib.Path(__file__).with_name('driver-preflight.py');spec=importlib.util.spec_from_file_location('driver_preflight_model',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)

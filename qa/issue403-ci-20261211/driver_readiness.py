@@ -2,7 +2,7 @@
 import base64,errno,http.client,json,time,pathlib
 from urllib.error import URLError,HTTPError
 from urllib.parse import urlsplit
-from urllib.request import Request,urlopen
+from urllib.request import Request,build_opener,ProxyHandler,HTTPRedirectHandler
 from processes import same,identity
 
 def inspect_driver(pid):
@@ -16,12 +16,18 @@ def owner(process,expected,inspect):
     assert current.get('exe')==expected.get('exe') and expected.get('exe'),'Driver executable identity changed'
     return current
 
+class RefuseStatusRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):return None
+
 def read_status(url,timeout):
-    try:response=urlopen(Request(url,method='GET'),timeout=timeout)
+    address=urlsplit(url);assert address.scheme=='http' and address.hostname=='127.0.0.1' and address.port and address.path=='/status' and not address.query and not address.fragment and address.username is None and address.password is None
+    opener=build_opener(ProxyHandler({}),RefuseStatusRedirect())
+    try:response=opener.open(Request(url,method='GET'),timeout=timeout)
     except HTTPError as error:response=error
     with response:
+        effective=response.geturl();assert effective==url,'Foreign effective driver status URL: '+repr(effective)+' requested '+repr(url)
         raw=response.read(32769);assert len(raw)<=32768,'Bounded driver status body'
-        return response.status,raw
+        return response.status,raw,effective
 
 def status_schema(code,raw):
     assert type(code) is int and code==200,'Non-success driver status'
@@ -60,7 +66,8 @@ def wait_ready(url,process,expected,inspect,deadline,session_started,record,read
                 row['outcome']='WAIT_OWN_ENDPOINTS';retry=True
             else:
                 row['httpAttempted']=True
-                code,raw=read(url,min(2,deadline-now()));row.update(httpStatus=code,rawBase64=base64.b64encode(raw).decode())
+                code,raw,effective=read(url,min(2,deadline-now()));row.update(httpStatus=code,rawBase64=base64.b64encode(raw).decode(),effectiveURL=effective)
+                assert effective==url,'Foreign effective driver status URL: '+repr(effective)+' requested '+repr(url)
                 row['driverAfter']=owner(process,expected,inspect)
                 assert not session_started(),'Session started during readiness'
                 assert now()<deadline,'Original driver readiness deadline'

@@ -1,0 +1,28 @@
+{
+  "status": "HTTP_BOUNDARY_SOURCE_CLOSURE_PENDING_INDEPENDENT_REVIEW",
+  "rejectedSource": "b9b685636822684c45d16ca6db21e7daa2e7be65",
+  "peerReceiptSHA256": "2eb8c2f5b216d7dc26555c4312e9b72cf533d1492d0a3537719a2907fd995a77",
+  "peerProof": "1dab8cab1c4277ed44580a4bdc26e8c156cc449a",
+  "oldActualFunctionSHA256": "00bb86ff17562fcf9b800155f4fc418e43338d5730766adacd788cc3fdcee662",
+  "oldFalsePositiveReproduced": true,
+  "oldObservation": "Exact b9 read_status followed own synthetic302 redirect to a second unbound loopback server and returned200ready payload",
+  "correction": "Per-call local opener with empty ProxyHandler and refused redirects; exact effective URL required and recorded by read_status and readiness loop. No global opener installation; other calls unchanged.",
+  "actualControls": [
+    "302 and307 produce one original request, zero second-endpoint requests, terminal status",
+    "Foreign effective response URL rejected before body read and by loop",
+    "HTTP_PROXY/HTTPS_PROXY/ALL_PROXY upper/lower plus empty NO_PROXY cannot route through own synthetic proxy trap",
+    "Exact b9 false positive retained as separate reproduction"
+  ],
+  "tests": {
+    "currentReadiness": 18,
+    "currentStockImports": 3,
+    "original53MethodsReused": true,
+    "rawSHA256": "97bcc267b60a70bd87057e31d3dd14e441fc4e5c068670fe80e25962d784b291",
+    "loopbackServersClosedAndJoined": true,
+    "externalNetwork": false,
+    "actualDriverELFOrAppOrHost": false
+  },
+  "testFixtureCorrection": "Proxy-env test changes/restores only synthetic proxy keys. Whole environ patch.dict lost an empty unrelated Git-config value on Windows; no production guard was weakened.",
+  "unchanged": "All ownership/driver-preflight/fingerprint/native/controller/lease/clock/workflow source bytes unchanged fromb9",
+  "executionApproved": false
+}
