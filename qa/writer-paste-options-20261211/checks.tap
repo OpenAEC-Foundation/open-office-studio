@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: real C2 empty fixture resolves Normal Cambria11 independently
+ok 1 - real C2 empty fixture resolves Normal Cambria11 independently
+  ---
+  duration_ms: 0.7565
+  type: 'test'
+  ...
+# Subtest: exact destination-normal synthetic result is accepted
+ok 2 - exact destination-normal synthetic result is accepted
+  ---
+  duration_ms: 91.6536
+  type: 'test'
+  ...
+# Subtest: independent source-rich synthetic control is accepted
+ok 3 - independent source-rich synthetic control is accepted
+  ---
+  duration_ms: 66.0722
+  type: 'test'
+  ...
+# Subtest: retained bold is rejected
+ok 4 - retained bold is rejected
+  ---
+  duration_ms: 46.6441
+  type: 'test'
+  ...
+# Subtest: retained italic is rejected
+ok 5 - retained italic is rejected
+  ---
+  duration_ms: 43.6888
+  type: 'test'
+  ...
+# Subtest: source-font leak without bold/italic is rejected
+ok 6 - source-font leak without bold/italic is rejected
+  ---
+  duration_ms: 44.1997
+  type: 'test'
+  ...
+# Subtest: source-size leak without bold/italic is rejected
+ok 7 - source-size leak without bold/italic is rejected
+  ---
+  duration_ms: 39.1939
+  type: 'test'
+  ...
+# Subtest: plain control cannot masquerade as default rich preservation
+ok 8 - plain control cannot masquerade as default rich preservation
+  ---
+  duration_ms: 44.1894
+  type: 'test'
+  ...
+# Subtest: prefix, missing content and duplicate paste are rejected
+ok 9 - prefix, missing content and duplicate paste are rejected
+  ---
+  duration_ms: 116.3153
+  type: 'test'
+  ...
+# Subtest: second paragraph is rejected
+ok 10 - second paragraph is rejected
+  ---
+  duration_ms: 40.2313
+  type: 'test'
+  ...
+# Subtest: hidden inline tab and break are rejected
+ok 11 - hidden inline tab and break are rejected
+  ---
+  duration_ms: 73.2051
+  type: 'test'
+  ...
+# Subtest: inherited Normal bold is not ignored
+ok 12 - inherited Normal bold is not ignored
+  ---
+  duration_ms: 52.1624
+  type: 'test'
+  ...
+# Subtest: missing theme or duplicate Normal definition cannot qualify a fixture
+ok 13 - missing theme or duplicate Normal definition cannot qualify a fixture
+  ---
+  duration_ms: 77.2503
+  type: 'test'
+  ...
+# Subtest: pending allocation rejects before browser/output side effects
+ok 14 - pending allocation rejects before browser/output side effects
+  ---
+  duration_ms: 0.6035
+  type: 'test'
+  ...
+# Subtest: actual C2 choice function dispatches tekst and retains the actual session/basis
+ok 15 - actual C2 choice function dispatches tekst and retains the actual session/basis
+  ---
+  duration_ms: 46.7233
+  type: 'test'
+  ...
+# Subtest: actual choice without paste session does not invent an action
+ok 16 - actual choice without paste session does not invent an action
+  ---
+  duration_ms: 12.1795
+  type: 'test'
+  ...
+# Subtest: UI names and mode mapping are qualified from actual C2 source
+ok 17 - UI names and mode mapping are qualified from actual C2 source
+  ---
+  duration_ms: 2.668
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1160.775

@@ -1,0 +1,49 @@
+{
+  "application": "55944b6442c90074f53e9c02659993582a575710",
+  "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+  "execution": "NOT_RUN",
+  "checks": {
+    "nodePureAndActualDispatch": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "observedExitCode": 0,
+    "rawSha256": "e2c22cb4a52aa40ce26d9d51891152d0071a8a1a99e9a233f3532b26ee157327",
+    "syntax": "PASS",
+    "node": "v24.24.0"
+  },
+  "runtimeClosure": [
+    "qa/writer-paste-options-20261211/consumer.mjs",
+    "qa/writer-paste-options-20261211/oracle.mjs"
+  ],
+  "interface": "runWriterPasteOptions({browser,url,fixture,output,budget,allocation})",
+  "reuse": {
+    "reference": "ed515093:qa/writer-433-production/case.mjs",
+    "patterns": [
+      "file-input/canvas-body-focus",
+      "real clipboard write/readback and ordinary keyboard paste",
+      "Save dialog/download race",
+      "bounded own context close"
+    ],
+    "kind": "Adapted small UI closures; no import/change to old consumer or new process/client manager"
+  },
+  "constraints": {
+    "originalParentClock": true,
+    "maxInputMs": 300000,
+    "ownBuildServerCDP": false,
+    "prefixOrPrechoiceSave": false,
+    "independentControlContext": true,
+    "ordinaryPasteNoShim": true
+  },
+  "currentEvidenceBoundary": "Integration reported native Windows C2 UI Text Only exact text +16 false b/i and separate rich control PASS. This is coordination evidence, not independently re-audited here. Conditional SDK basis risk is not an actual demonstrated C2 regression; no automatic extra CI/build or revalidation requirement.",
+  "cleanup": {
+    "browserStarted": false,
+    "hostStarted": false,
+    "clipboardTouched": false,
+    "serverStarted": false,
+    "captureStarted": false,
+    "ownCommandSessionsExited": true
+  },
+  "stopCET": "15:20",
+  "automaticResume": false
+}
