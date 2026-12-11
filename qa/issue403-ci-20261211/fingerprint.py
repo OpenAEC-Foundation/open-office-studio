@@ -4,6 +4,8 @@ from urllib.request import Request,urlopen
 from authority import load
 from controller import ROOT,RESEARCH,OUT,file_hash,dump,source_gate,app_metadata
 from processes import identity,same,running_elf
+from driver_readiness import wait_ready,owner,inspect_driver
+from driver_ownership import endpoint_check as bind_endpoints
 sys.path.insert(0,str(RESEARCH))
 from frontend import qualify_frontend
 from policy import profile_snapshot
@@ -32,7 +34,9 @@ def main():
     dump(out/'profile-before.json',profile_snapshot(profile,True))
     env={**os.environ,'XDG_CONFIG_HOME':str(profile/'config'),'XDG_DATA_HOME':str(profile/'data'),'XDG_CACHE_HOME':str(profile/'cache'),'OOS_403_APP':str(app),'OOS_403_ELF_SHA':ledger['elfSha256'],'OOS_403_RECEIPTS':str(receipts)}
     end=min(time.time()+170,p['qualifyEndMs']/1000);report=dict(functionalPass=False,tracePass=False,initPass=False,normalExit=False,driverClosed=False,frontendQualified=False,profile=str(profile))
-    with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
+    with socket.socket() as proxy,socket.socket() as backend:
+        proxy.bind(('127.0.0.1',0));backend.bind(('127.0.0.1',0));port=proxy.getsockname()[1];native_port=backend.getsockname()[1]
+    assert port!=native_port
     stock,report['importModules']=load_stock()
     class Driver(stock.WebKit):
         def vraag(self,method,path,data=None):
@@ -51,10 +55,16 @@ def main():
             if x:return x
             time.sleep(.2)
         raise RuntimeError('Original fingerprint deadline')
-    item=None;d=Driver(port,'');driver=None
+    item=None;d=Driver(port,'');driver=None;driver_identity=None
     try:
-        driver=subprocess.Popen(['tauri-driver','--port',str(port)],env=env,stdout=(out/'driver.stdout').open('xb'),stderr=(out/'driver.stderr').open('xb'))
-        wait(d.gereed)
+        driver=subprocess.Popen([tools['tauri-driver']['path'],'--port',str(port),'--native-port',str(native_port),'--native-driver',tools['WebKitWebDriver']['path']],env=env,stdout=(out/'driver.stdout').open('xb'),stderr=(out/'driver.stderr').open('xb'))
+        driver_identity=inspect_driver(driver.pid);assert driver_identity and driver_identity['uid']==os.getuid() and driver_identity['exe']==tools['tauri-driver']['path']
+        report['driverIdentity']=driver_identity;report['driverPorts']=dict(proxy=port,native=native_port)
+        report['runningDriverELF']=running_elf(driver_identity,pathlib.Path(tools['tauri-driver']['path']),tools['tauri-driver']['sha256'])
+        endpoints=bind_endpoints(driver_identity,tools,p['request']['nonce'],port,native_port,end)
+        def ready_record(row):
+            with (out/'protocol.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
+        report['readyStatus']=wait_ready(d.adres+'/status',driver,driver_identity,inspect_driver,end,lambda:bool(d.sessie),ready_record,endpoint_check=endpoints)
         created=d.vraag('POST','/session',{'capabilities':{'alwaysMatch':{'tauri:options':{'application':str(RESEARCH/'launcher.py'),'args':[str(fixture)]}}}});d.sessie='/session/'+created['sessionId']
         wait(lambda:d.js("return !!document.querySelector('[data-testid=pptx-slide-canvas]')"))
         actual=d.js("return {platform:navigator.platform,ua:navigator.userAgent,tauri:'__TAURI_INTERNALS__' in window}")
@@ -98,9 +108,9 @@ def main():
         except BaseException as e:report['sessionCleanupError']=repr(e)
         if driver:
             try:
-                if driver.poll() is None:driver.terminate()
+                if driver.poll() is None:owner(driver,driver_identity,inspect_driver);driver.terminate()
                 try:driver.wait(timeout=3)
-                except subprocess.TimeoutExpired:driver.kill();driver.wait(timeout=2)
+                except subprocess.TimeoutExpired:owner(driver,driver_identity,inspect_driver);driver.kill();driver.wait(timeout=2)
                 report['driverClosed']=driver.poll() is not None;report['driverExitCode']=driver.returncode
             except BaseException as e:report['driverCleanupError']=repr(e)
         if report['normalExit'] and report['driverClosed']:

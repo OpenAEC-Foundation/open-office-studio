@@ -149,7 +149,10 @@ def prepare(p):
     sys.path.insert(0,str(RESEARCH));from driver_provenance import qualify_driver
     driver=qualify_driver(OUT,pathlib.Path(tools['tauri-driver']['path']),tools['tauri-driver']['sha256'],toolchain['rustc'])
     dump(OUT/'driver-provenance.json',driver)
-    dump(OUT/'prepared.json',dict(complete=True,assets=asset_contract(),tauriDriverProvenance=driver))
+    assert int(time.time()*1000)+35000<p['setupEndMs'],'Full no-app driver preflight and own closure reserve unavailable'
+    run(p,'setup','driver-interface-preflight',['dbus-run-session','--','xvfb-run','-a','-s','-screen 0 1600x1200x24',sys.executable,str(HERE/'driver-preflight.py')],{'PATH':envpath,'GDK_BACKEND':'x11','LIBGL_ALWAYS_SOFTWARE':'1','WEBKIT_DISABLE_DMABUF_RENDERER':'1','TAURI_WEBVIEW_AUTOMATION':'true'},35)
+    preflight=json.loads((OUT/'driver-preflight/report.json').read_bytes());assert preflight['ready'] and preflight['driverExitNormal'] and preflight['driverClosed'] and preflight['appLaunched'] is False and preflight['sessionCreated'] is False
+    dump(OUT/'prepared.json',dict(complete=True,assets=asset_contract(),tauriDriverProvenance=driver,driverInterfacePreflight=preflight))
 def build(p):
     assert json.loads((OUT/'prepared.json').read_bytes())['complete'];source_gate(p)
     run(p,'build','suite-deb-build',['pnpm','exec','tauri','build','--bundles','deb','--config',str(RESEARCH/'overlay.proposed.json'),'--','--locked'],{'VITE_STUDIO_VARIANT':'office','VITE_PPTX_SAVE_TRACE':'1','OOS_LETTERTYPEN_OFFLINE':'1','OOS_WOORDENBOEKEN_OFFLINE':'1'},1500)
