@@ -1,0 +1,325 @@
+{
+  "status": "QUALIFIED_FAILED_ALLOCATION_BEFORE_FRONTEND_QUALIFICATION",
+  "sourceCommit": "85991f1f317bf6ac81898f4ca6a82f0af9594bdd",
+  "sourceTree": "f7a9e758ee5cc7cd41c146c984ffe716fd071123",
+  "run": 48779861160,
+  "attempt": 1,
+  "job": 149965168765,
+  "artifact": 16521011061,
+  "archive": {
+    "localRetained": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\integration-20261211\\issue403-allocation4\\original-proof.zip",
+    "bytes": 75568328,
+    "sha256": "6d95513df58d3649a38dcf1943c012b7cfc68b3417c2e3ced62a01af54e0807b",
+    "members": 82,
+    "allMemberCRCHashAndUnpackedBytesVerified": true,
+    "retainedOfficialMetadataOnly": true
+  },
+  "transport": {
+    "nonOverlapping206Ranges": [
+      {
+        "part": 0,
+        "start": 0,
+        "end": 26214399,
+        "started": "2026-12-11T12:19:41.001Z",
+        "finished": "2026-12-11T12:20:57.639Z",
+        "ownedGhPid": 19404,
+        "code": 0,
+        "signal": null,
+        "timedOut": false,
+        "error": null,
+        "header": {
+          "status": 206,
+          "range": "Content-Range: bytes 0-26214399/75568328\r"
+        },
+        "bytes": 26214400,
+        "sha256": "e322c29670c373722bd559df07d848d7aae25a4f64dcd83b66ee5fcd09b3f580",
+        "persistedBytes": 26214400,
+        "stderr": ""
+      },
+      {
+        "part": 1,
+        "start": 26214400,
+        "end": 52428799,
+        "started": "2026-12-11T12:20:57.642Z",
+        "finished": "2026-12-11T12:21:07.458Z",
+        "ownedGhPid": 17928,
+        "code": 0,
+        "signal": null,
+        "timedOut": false,
+        "error": null,
+        "header": {
+          "status": 206,
+          "range": "Content-Range: bytes 26214400-52428799/75568328\r"
+        },
+        "bytes": 26214400,
+        "sha256": "a1688ec172edc9f76b7481cb81a086ed39b717484eb68d9e7d680655ede10803",
+        "persistedBytes": 52428800,
+        "stderr": ""
+      },
+      {
+        "part": 2,
+        "start": 52428800,
+        "end": 75568327,
+        "started": "2026-12-11T12:21:07.459Z",
+        "finished": "2026-12-11T12:21:42.579Z",
+        "ownedGhPid": 5620,
+        "code": 0,
+        "signal": null,
+        "timedOut": false,
+        "error": null,
+        "header": {
+          "status": 206,
+          "range": "Content-Range: bytes 52428800-75568327/75568328\r"
+        },
+        "bytes": 23139528,
+        "sha256": "4c2f6dfce9151d6afcd0198e15861f5be6bb76ed7abdcd05b4228bfa2f1e90ab",
+        "persistedBytes": 75568328,
+        "stderr": ""
+      }
+    ],
+    "completeWholeFiles": 1,
+    "automaticRetry": false,
+    "reviewerAcquisitionCalls": 0,
+    "underlyingWireRedirectCountNotObserved": true
+  },
+  "package": {
+    "debBytes": 74328764,
+    "debSha256": "6c54d0eb350b85051a93cb0bcb6b66b300f58af9e3d71d873bc5df659c5fdeb6",
+    "control": "Package: open-office-studio-qa403-shared-context\nVersion: 2026.50.1\nArchitecture: amd64\nInstalled-Size: 82055\nMaintainer: OpenAEC Foundation\nPriority: optional\nDepends: zenity, libwebkit2gtk-4.1-0, libgtk-3-0\nDescription: Local OpenAEC office environment\n (none)\n",
+    "independentlyReadPayloadELFBytes": 83661144,
+    "independentlyReadPayloadELFSha256": "942cb9f45cfadc782536ef371cd85fc9f6cf62b7557fe7d58c0be90aae4066cd",
+    "installedAndRunningEquality": "Producer receipts; no live installed/running ELF read or execution by reviewer"
+  },
+  "preBuildDriver": {
+    "ready": true,
+    "driverExitNormal": true,
+    "driverClosed": true,
+    "heldDriverPID": 5743,
+    "closureAlsoCommandLeaseClosed": true
+  },
+  "fingerprint": {
+    "ready": true,
+    "runningPID": 14153,
+    "runningELFSha256": "942cb9f45cfadc782536ef371cd85fc9f6cf62b7557fe7d58c0be90aae4066cd",
+    "applicationMetadata": {
+      "identifier": "org.openaec.office-studio.qa403",
+      "tauriVersion": "2.12.4",
+      "version": "2026.50.1"
+    },
+    "actualEnvironment": {
+      "XDG_CONFIG_HOME": "/home/runner/work/_temp/qa403-fingerprint-profile-f11565e42c289c884af7c2e0e5ee193b/config",
+      "XDG_DATA_HOME": "/home/runner/work/_temp/qa403-fingerprint-profile-f11565e42c289c884af7c2e0e5ee193b/data",
+      "XDG_CACHE_HOME": "/home/runner/work/_temp/qa403-fingerprint-profile-f11565e42c289c884af7c2e0e5ee193b/cache",
+      "OOS_SCOPE": "f11565e42c289c884af7c2e0e5ee193b",
+      "GDK_BACKEND": "x11",
+      "LIBGL_ALWAYS_SOFTWARE": "1",
+      "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
+      "TAURI_WEBVIEW_AUTOMATION": "true",
+      "DISPLAY": ":99",
+      "XAUTHORITY": "/tmp/xvfb-run.pn422z/Xauthority",
+      "DBUS_SESSION_BUS_ADDRESS": "unix:abstract=/tmp/dbus-oZAiaG1oGI,guid=bc3047eb7724b1086388758a6b1be9e4"
+    },
+    "frontend": {
+      "loadedLiteral": "/assets/index-C9cJ532S.js",
+      "ua": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "indexURL": "tauri://localhost/index.html",
+      "loadedURL": "tauri://localhost/assets/index-C9cJ532S.js",
+      "tauri": true,
+      "error": "Error: embedded index bytes differ",
+      "platform": "Linux x86_64",
+      "ok": false,
+      "responses": [
+        {
+          "status": 200,
+          "url": "tauri://localhost/index.html",
+          "redirected": false
+        }
+      ],
+      "windowHref": "tauri://localhost",
+      "windowPID": {
+        "pid": 14153,
+        "ppid": 14151,
+        "pgid": 14027,
+        "sid": 14027,
+        "start": 44622,
+        "uid": 1001,
+        "state": "S"
+      },
+      "deadline": 1796991630.6899748,
+      "readAt": 1796991462.7004893,
+      "indexSha256": "4423372b7453564e0bea0ff8405710a12e2f7ae6d70dfb357704f03d2d96d13a",
+      "indexBytes": 439,
+      "moduleSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "moduleBytes": 0
+    },
+    "primaryError": {
+      "message": "",
+      "stack": "Traceback (most recent call last):\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/fingerprint.py\", line 93, in main\n    qualify_frontend(d,out,'readonly',item,end,ledger['frontend']);report['frontendQualified']=True\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-research-20261211/frontend.py\", line 53, in qualify_frontend\n    validate(value, index, module, contract)\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-research-20261211/frontend.py\", line 21, in validate\n    assert value[\"ok\"] and value[\"tauri\"] and value[\"platform\"].startswith(\"Linux\") and \"AppleWebKit/\" in value[\"ua\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    "moduleFetchReached": false,
+    "frontendQualified": false,
+    "initPass": false,
+    "functionalPass": false,
+    "tracePass": false,
+    "normalExit": false,
+    "driverClosed": true,
+    "driverExitCode": 0,
+    "indexExpectedSha256": "9e8072e090c86ff148815df73d789cc796ee28e9b0503d66d1a1bbe30d18a427",
+    "indexActualSha256": "4423372b7453564e0bea0ff8405710a12e2f7ae6d70dfb357704f03d2d96d13a",
+    "indexActualBytes": 439,
+    "loadedModuleLiteralExact": true
+  },
+  "supportedHelpAndCargoProvenanceFreshMatch": true,
+  "commands": [
+    {
+      "name": "apt-install.json",
+      "sha256": "f8ce94e76d872633aaf3b621ece716b6d13ff3a7b2f9851864358407e03a0aac",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "apt-update.json",
+      "sha256": "17c4ee78cfc564bf3867f626466cc1b22ce572daa8f635838f0c163f7316d630",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "dictionaries.json",
+      "sha256": "b5d95171603e64ab30e7a6ed7dd1ae8498ae55568ec947cb418e8d261591ea8e",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "driver-interface-preflight.json",
+      "sha256": "512bd4f9c2c054624bfd89855931471359b2b89190bdb18c5b6ace55f57c2f3e",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "fonts.json",
+      "sha256": "a1cac226c5d13583e7329337180f1d7ee961360b29676b5945857da8c231b1ca",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "fresh-fingerprint.json",
+      "sha256": "12704e6332938572b31f0b2e06c4f7ca4f2b47e238a876f7db6c560696a7758b",
+      "normal": false,
+      "actualReturnCode": 1
+    },
+    {
+      "name": "fresh-package-versions.json",
+      "sha256": "71fbc2f74cf052f9d49aafe71e28944cf265d65adef9028103aefed477f5e55b",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "independent-deb-extract.json",
+      "sha256": "630ad6ca5b3bbd08d0787bef1a795fc4788245f7cb8a346d94de778dfa6af4c1",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "install-own-deb.json",
+      "sha256": "3942c00379354be83ccf2efb5591c81dccaf7c7a3d13302ab6a8971fef9d6ea2",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "keyring-package-verify.json",
+      "sha256": "23134a1d2709756ac81711b130d755a94e9518e21931ea88c15504701c13c8f3",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "pnpm-install.json",
+      "sha256": "852a6b35106e43dda7e8d605ddaa7c9f151f0e71126b92cc452128346bad856a",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "suite-deb-build.json",
+      "sha256": "77c22eebb6342ee107ceffcf9ef4da77615125c65940710d43c50784bb74c822",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "tauri-driver-help.json",
+      "sha256": "48af34ef0a21ddf3420c59ecb0acaeddf252acc406bb1b0f58b464925c0bbd33",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "tauri-driver.json",
+      "sha256": "c395a8a93194bce54c0b4af9c8219d6c72d8c33279b8856cbe67920251440a76",
+      "normal": true,
+      "actualReturnCode": 0
+    },
+    {
+      "name": "ubuntu-main.json",
+      "sha256": "48f4794b7edd2765fc115b9be3d832d2e1502be2242b8f1bbc7bf269c660e0b5",
+      "normal": true,
+      "actualReturnCode": 0
+    }
+  ],
+  "cleanup": {
+    "commands": [],
+    "alreadyClosedReceipts": [
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/apt-install.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/apt-update.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/dictionaries.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/driver-interface-preflight.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/fonts.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/fresh-fingerprint.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/fresh-package-versions.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/independent-deb-extract.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/install-own-deb.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/keyring-package-verify.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/pnpm-install.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/suite-deb-build.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/tauri-driver-help.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/tauri-driver.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/ubuntu-main.json"
+    ],
+    "unknownScopedProcesses": [],
+    "remaining": [],
+    "closed": true,
+    "finishedMs": 1796991462855,
+    "executionComplete": false
+  },
+  "limits": [
+    "No HTTP/host/app/ELF/signals performed by reviewer; only retained bytes and Git objects read.",
+    "App launch, node presence, metadata and driver ready do not certify editor initialization or functional403acceptance.",
+    "First frontend mismatch preserved; module fetching and four native input lifecycles not reached.",
+    "No HTML semantic equivalence, transformation cause or general normalization accepted here.",
+    "Historical four failed allocations/consumed nonces remain; source closure for any correction requires separate exact pin."
+  ],
+  "sidecarHashes": {
+    "artifact.json": "fa143a630ae520a3b7aabdbab573bc588d47d9680b124249daa80f74bc214118",
+    "artifacts.json": "196fd79a668d1b2dfd3aa079e5097303b5823a72ae9c1056f7cf574ca36c79df",
+    "dispatch-result.json": "68425ff8ac7142adcef977fddafe92caa2415eb814c45569f1b408c21776b11c",
+    "dispatch.json": "30c8bb637d01fb030f45bd74ef3245a708c1385000a89cc06453dc46b417d5ca",
+    "intent.json": "91995f1116de9dc47b425e4419eb1d962c977da8fb1192cad06dae7d342c9d86",
+    "job.json": "c1308a00e45fc7b19558dd9e4eab05e0b364617787b1a520a6170b08af453679",
+    "main-since-tested-C2.json": "ec4fdedafc6b56379bc350f6a422afd640c612f0462586bb063d35e528fff7d6",
+    "members.json": "492e8313590de3365e32f6b9caa95326d6c3d0983b0c27fdadcaeb18f7b2e92e",
+    "queue-before.json": "bc9ac1af2cc05cb0c12f4a09ddb7b0d8b6a600cf2c557934180b3313a46e8f0d",
+    "range-part-0.json": "2024ce7d271256eee8d95bfb10bb9c44ac76b8d167c83fbbc70a7e39e542d981",
+    "range-part-1.json": "dfc4e846d976d0023dac8e62fbfad8117758a56ac2264078ded20697c32cf101",
+    "range-part-2.json": "bb6f2620a134c330c3266204ec07ac459ac7606c0fc3c78d719d4a9c17c443ad",
+    "request.json": "7125c984c9f930b151ecde252de6b06dcff0da9c9a137c8d9e8b03b1b5b62e9d",
+    "run.json": "ee06c1f3cd4208ee9433e9298b62abaf86c4336d88120293c22554343ac42ab1",
+    "runs-before.json": "6d55a435d838e5250311ca4b406d9926e8b9b1352f2f386f092485e1ba217404",
+    "whole-zip.json": "265bad96a80d538780d929cf712e272127360b601854a2327431e98e18286c96"
+  },
+  "importantMemberHashes": {
+    "source.json": "a97856aba8dba1f6a42cee6304588d5f951c31e0c896bc8b4538e014c7d4efed",
+    "package-ledger.json": "b16d996f245ce35e65b90473996c65b69b51ace5d9bd2ea7211999ddaf8ee7de",
+    "driver-provenance.json": "35908d63a73d638b827f239ed61e8f5f8f7170df077b8653b59bdef2fc0130e0",
+    "driver-preflight\\report.json": "e14fad25fb0ad40f3650b2ee965756de8270cc530cf24e69f279525075de2fe8",
+    "fingerprint\\report.json": "8e4b100c3bd547ae3875faec1c75150c29a61cd279d9f171a153b3cb691d06ad",
+    "fingerprint\\protocol.jsonl": "acd8c15c3039ad0213d758f7e9cdf28d1554b81a7b80ef2854e2c0201e901c0b",
+    "fingerprint\\readonly-frontend.json": "c69c93dc32e5fd2578f7f7c56ee28af31a202451d548b5587d8ee4520264cf87",
+    "cleanup.json": "1fc8e4df30e756e98f84e716905ce8a36d4031be72cc5c2752fac8761278f88b"
+  }
+}
