@@ -1,0 +1,84 @@
+{
+  "head": "35c87cb7750f00ad43a6964989a57d0b081b7068",
+  "tree": "3971dc6527fe04ae4041261f3bf11d736f302a1e",
+  "status": "PASS_STATIC_AND_TARGETED_PURE_ONLY",
+  "findings": [],
+  "application": {
+    "source": "bfedbe04ceb19c9017c3bf2221ff29515fc08a06",
+    "tree": "584cc2ef05650980e0376b625b6ce572ec9395b5",
+    "basis": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+    "changedFiles": [
+      "src/tekst/bewerken/TekstBewerken.tsx"
+    ],
+    "addedCalls": [
+      "(globalThis as any).__writer435Stage?.(\"before\", { begin });",
+      "(globalThis as any).__writer435Stage?.(\"afterFlush\", { eind });",
+      "(globalThis as any).__writer435Stage?.(\"afterRead\", { gelezen });"
+    ],
+    "baseSHA256": "f0191003cf7994e9d3a57ba4cf96f439a6af8504031b2a3a361d6559f0249664",
+    "instrumentedSHA256": "f1cae9db580c7673c5eaee9bd1b3bea026aa20f46a5b03c1271fd4241237e57c",
+    "inverseExact": true,
+    "extraSDKMethodReadAwaitFlushInput": false,
+    "normalBuilderConfigLockTemplateUnchanged": true
+  },
+  "sourceClosure": {
+    "manifestSHA256": "5eee41a1ddbac75b665e21fae29c26d47b3d529eddc07b315571e071369e74ed",
+    "manifestEntries": 40,
+    "fullAppInputsUnchanged": 6909,
+    "qaOnlyChanges": 59,
+    "productInputsBetweenAppAndQAChanged": false,
+    "caseObserveCompletionExact88aa": true
+  },
+  "privateAuthority": {
+    "ref": "refs/heads/codex/writer435-diagnostic-20261211",
+    "purpose": "baseline435 only",
+    "platform": "static Linux only",
+    "routes": [
+      "/"
+    ],
+    "acceptance": false,
+    "requestDefaultsDisabled": true,
+    "genericAcceptanceStub": "Disabled/null APP and rejected by this authority; not an executable diagnostic request",
+    "actualAppAndTreeRequired": true,
+    "actualInstrumentedBuildReceiptRequired": true,
+    "normalBrowserJobBytePreserved": true
+  },
+  "runtimeContract": {
+    "oneOrdinaryPaste": true,
+    "firstRawAndOneLaterCheckpointUnchanged": true,
+    "firstFailureNeverPromoted": true,
+    "parentClockAndFiveMinuteLeafBudgetAndCleanupUnchanged": true,
+    "collection": "diagnostic:true records the existing callback snapshots"
+  },
+  "tests": {
+    "actualTargetedTests": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "groups": "3 completion+5 contract+14 authority/result+2 production-verifier+4 diagnostic inverse/source/ref guards",
+    "appTypecheck": "Author-reported PASS, not independently rerun",
+    "original6vs3FixtureMismatch": "Preserved; transform test now reads frozen6b while independent inverse test qualifies actual3-call source"
+  },
+  "limitations": [
+    "This distinct source-instrumented APP cannot borrow ordinary6b production receipts or functional acceptance.",
+    "No explicit extra SDK method/read invocation is introduced; snapshot serialization accesses captured values/properties and may invoke toJSON/getters, add timing cost or throw. It is not transparent instrumentation.",
+    "Callback timestamps are observer-entry samples, not exact SDK read or receiver acknowledgement times.",
+    "Actual diagnostics may change timing/failure behavior; even matching failure/logs alone do not prove a production root cause.",
+    "No producer build/browser/host/GUI/clipboard/runtime execution by reviewer.",
+    "Imported earlier root-assembly/results/control receipts remain historical; this exact diagnostic source and new manifest are the qualified inputs.",
+    "Root alone issues a fresh exact allocation; no automatic retry/main/tag/release/publication."
+  ],
+  "cleanup": {
+    "testsOwnTemporaryGitDisposed": true,
+    "browser": false,
+    "GUI": false,
+    "SDKInitialized": false,
+    "clipboard": false,
+    "host": false,
+    "build": false,
+    "capture": false,
+    "download": false,
+    "main": false,
+    "publication": false
+  }
+}
