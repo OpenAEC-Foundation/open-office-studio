@@ -2,9 +2,7 @@ import type { DocxEditorRef } from "@betteroffice/docx-react";
 import type { YrsLoc, YrsSession, YrsStickyPosition } from "@betteroffice/docx/yrs";
 import { tekstEditorFoutVersie } from "./plakBewaking";
 
-type Editor = NonNullable<ReturnType<DocxEditorRef["getEditorRef"]>>;
 export interface PlakBron {
-  editor: Editor;
   sessie: YrsSession;
   versie: string;
   story: string;
@@ -27,7 +25,7 @@ export function onthoudPlakBron(ref: DocxEditorRef, story: string, tekst: string
     selectie.anchor.offset < 0 || selectie.head.offset < 0 || selectie.anchor.offset > spans[a].length || selectie.head.offset > spans[h].length) return null;
   const rechts = a > h || (a === h && selectie.anchor.offset > selectie.head.offset) ? selectie.anchor : selectie.head;
   try {
-    return { editor, sessie, story, tekst, versie: sessie.version(),
+    return { sessie, story, tekst, versie: sessie.version(),
       anker: sessie.encodeStickyPosition(rechts), foutVersie: tekstEditorFoutVersie(ref) };
   } catch { return null; }
 }
@@ -55,7 +53,7 @@ export function exactePlakStukken(alineas: readonly Alinea[], eind: YrsLoc, teks
 
 /** Same document, accepted version, collapsed caret and exact plaintext must all agree. */
 export async function leesPlakStukken(ref: DocxEditorRef, bron: PlakBron, geldig: () => boolean): Promise<PlakMeting | null> {
-  const zelfde = () => geldig() && ref.getEditorRef() === bron.editor && bron.editor.getYrsSession() === bron.sessie &&
+  const zelfde = () => geldig() && ref.getEditorRef()?.getYrsSession() === bron.sessie &&
     tekstEditorFoutVersie(ref) === bron.foutVersie;
   if (!zelfde()) return null;
   await ref.flushPendingInput();

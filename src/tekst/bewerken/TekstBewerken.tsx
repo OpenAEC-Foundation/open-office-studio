@@ -588,7 +588,7 @@ export function TekstBewerken({
       const modus = store.getState("editingMode").value;
       if (modus === "viewing") return;
       const actueel = bewaking.begin(e);
-      const geldig = () => actueel() && recent.current.zichtbaar && recent.current.bewerkbaar && api()?.getEditorRef() === bron.editor &&
+      const geldig = () => actueel() && recent.current.zichtbaar && recent.current.bewerkbaar && api()?.getEditorRef()?.getYrsSession() === bron.sessie &&
         doel.isConnected && !doel.readOnly && !doel.disabled && store.getState("editingMode").value === modus;
       const stop = bron.sessie.onUpdate((_, oorsprong) => { if (oorsprong !== "local") bewaking.verander(); });
       volgers.add(stop);

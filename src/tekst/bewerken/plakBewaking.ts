@@ -25,9 +25,10 @@ export function inOpslaanAls(doel: unknown): boolean {
 const fouten = new WeakMap<object, number>();
 
 function foutEigenaar(ref: DocxEditorRef): object {
-  // The outer ref can be replaced while the same paged editor stays mounted.
+  // Both outer and paged-editor handles can be replaced by a normal layout render.
+  // The document session remains the same until the actual document is replaced.
   // Reporting an existing error must also keep working in a viewer/unmounted state.
-  try { return ref.getEditorRef() ?? ref; }
+  try { return ref.getEditorRef()?.getYrsSession() ?? ref; }
   catch { return ref; }
 }
 
