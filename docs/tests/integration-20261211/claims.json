@@ -1,9 +1,13 @@
 {
   "date": "2026-12-11",
-  "status": "C2_MERGED_403_DRIVER_READINESS_SOURCE_FIX_NO_ACTIVE_HOST",
+  "status": "C2_MERGED_403_ALLOCATION4_PREBUILD_READINESS_GATE",
   "main": {
-    "commit": "f8d273c3325d0d1fe860d8edb3619210f0463d92",
-    "tree": "daa88666552ce6194da294643d77d0e9c0b1616a"
+    "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+    "tree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
+    "version": "2026.50.2",
+    "observedAtUTC": "2026-12-11T11:57:47.174Z",
+    "otherComputerVersionPr": 442,
+    "rootAcceptance": "C2 source remains ancestral/unchanged; no new-version package acceptance borrowed"
   },
   "controlBranch": "codex/integration-control-20261211",
   "controlPath": "C:/Users/alper/.codex/worktrees/integration-control-20261211/open-office-studio",
@@ -11,58 +15,55 @@
   "claims": {
     "403": {
       "owner": "/root/browser_evidence_audit",
-      "scope": "Private Linux instrumented research only; no product cause/fix claim",
-      "source": "40e623a3714ac0881591a788285d2b8b0d5841ee",
-      "status": "ALLOCATION3_CONSUMED_FAIL_FIRST_DRIVER_STATUS_BEFORE_APP_START",
-      "run": 48770704493,
-      "job": 149933798681,
-      "actualHostStart": "2026-12-11T11:11:16Z",
-      "requestSHA256": "e05a7c079b2534fad958dc15b1afb5c934d3b52e22e536d04965e234823be880",
-      "reviewSHA256": "814d6d72ff4a2b7be61a7c043742bc586e5f10278ce2da951cd2edaff349d54f",
-      "inputStopAtUTC": "2026-12-11T12:21:10Z",
-      "stopAtUTC": "2026-12-11T12:26:10Z",
-      "priorRun": {
-        "run": 48763128265,
-        "result": "FAIL_PREPARE_UNSUPPORTED_VERSION",
-        "consumed": true,
-        "appBuild": false,
-        "appInput": false,
-        "cleanupClosed": true
-      },
-      "automaticRetry": false,
-      "appBuild": "PASS_CURRENT_HOST_RECORDED",
-      "installedPayload": "PASS_CURRENT_HOST_RECORDED",
-      "actualSupportedDriverHelp": "PASS",
-      "fingerprintAppLaunch": false,
-      "functionalSharedContextPair": "NOT_RUN",
-      "cleanup": {
-        "closed": true,
-        "driverClosed": true,
-        "driverExitCode": 0,
-        "unknown": [],
-        "remaining": []
-      },
-      "artifact": {
-        "id": 16517443384,
-        "bytes": 75558296,
-        "sha256": "16a2a97ba8331201ef4ee80155a612813750eefcc3f1be7014886b099b4141c0",
-        "members": 72,
-        "completedWholeDownloads": 1,
-        "requests": 3,
-        "rangeResume": true
-      },
-      "next": "Narrow bounded pre-session/pre-build readiness source fix and same-peer review; no fresh allocation yet",
+      "scope": "Private Linux instrumented Presentation research only",
+      "status": "ALLOCATION4_ACTUAL_HOST_STARTED_PREBUILD_READY_GATE_PENDING",
+      "source": "85991f1f317bf6ac81898f4ca6a82f0af9594bdd",
+      "tree": "f7a9e758ee5cc7cd41c146c984ffe716fd071123",
+      "manifestSHA256": "f424538946ef06691d3525aaf31c059bd33e00c0abf0ca75cd8bcd442a1d0b75",
+      "run": 48779861160,
+      "job": 149965168765,
+      "actualHostStart": "2026-12-11T12:10:31Z",
+      "requestSHA256": "7125c984c9f930b151ecde252de6b06dcff0da9c9a137c8d9e8b03b1b5b62e9d",
+      "reviewSHA256": "8b31f27b4b21f15a6347970cd12da8ddb3cfca275fac1baaee7c66413bd3246c",
       "researchProductBase": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
-      "currentMainNowIncludesC2": "f8d273c3325d0d1fe860d8edb3619210f0463d92",
-      "researchIsNotC2Acceptance": true,
+      "researchVersion": "2026.50.1",
+      "mainAtAllocation": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+      "currentReleaseAcceptance": false,
+      "inputStopAtUTC": "2026-12-11T13:20:25Z",
+      "stopAtUTC": "2026-12-11T13:25:25Z",
+      "preBuildDriverReadiness": "NOT_YET_OBSERVED",
+      "appBuild": "PENDING_CURRENT_HOST",
+      "installedPayload": "PENDING_CURRENT_HOST",
+      "fingerprint": "PENDING_CURRENT_HOST",
+      "functionalPair": "NOT_YET_OBSERVED",
+      "cleanup": "PENDING_CURRENT_JOB",
+      "artifact": null,
       "priorConsumedRuns": [
         48763128265,
-        48766743386
+        48766743386,
+        48770704493
       ],
-      "currentFunctionalAcceptance": "NOT_RUN",
-      "currentFingerprint": "FAIL_PRE_SESSION_DRIVER_STATUS",
-      "failure": "First GET/status RemoteDisconnected; tauri proxy logs backend Connect/refused111; no POST/session or app launcher receipt",
-      "eventualBackendReadiness": "NOT_PROVEN"
+      "priorAllocation3": {
+        "artifact": {
+          "id": 16517443384,
+          "bytes": 75558296,
+          "sha256": "16a2a97ba8331201ef4ee80155a612813750eefcc3f1be7014886b099b4141c0",
+          "members": 72,
+          "completedWholeDownloads": 1,
+          "requests": 3,
+          "rangeResume": true
+        },
+        "failure": "First GET/status RemoteDisconnected; tauri proxy logs backend Connect/refused111; no POST/session or app launcher receipt",
+        "cleanup": {
+          "closed": true,
+          "driverClosed": true,
+          "driverExitCode": 0,
+          "unknown": [],
+          "remaining": []
+        }
+      },
+      "automaticRetry": false,
+      "next": "Observe actual prebuild readiness and closure before build; follow one run to original proof and cleanup"
     },
     "433": {
       "owner": "existing Writer433 author",
@@ -132,8 +133,8 @@
     "original366ClosureNotAltered": true
   },
   "preservedHistory": ".local/history/integration-pointer-before-20261211.json",
-  "updatedAtUTC": "2026-12-11T11:33:28.629Z",
-  "evidenceHead": "a5b5462f4d88312d65b40a4a0d6cc03982ba5058",
+  "updatedAtUTC": "2026-12-11T12:11:49.396Z",
+  "evidenceHead": "72fc0c379562203d53da4645dfc45042b81e922e",
   "pipeline": {
     "owner": "root",
     "branch": "codex/writer-paste-ci-20261211",
@@ -189,7 +190,12 @@
     "nativeWindows": "PASS_BOUNDED_433_HISTORY_REOPEN_AND_KEEP_TEXT; immediate435 input DELIVERY_NOT_QUALIFIED",
     "nativeReview": "PASS_BOUNDED_WINDOWS_NATIVE_433_DATA_AND_IDENTITY_WITH_LIMITS",
     "nativeReviewCommit": "56cf77a8a5eca3f30bbdf1bba9c5cb40e719cccf",
-    "nativeReviewSHA256": "3c1804c90a2ba1a31e78cec9723a6048d5b26dcffbbb667918f3eb2674e28221"
+    "nativeReviewSHA256": "3c1804c90a2ba1a31e78cec9723a6048d5b26dcffbbb667918f3eb2674e28221",
+    "laterMainVersionQualification": "candidate-C2/later-main-release-version/qualification.json"
   },
-  "manualResumeAtUTC": "2026-12-11T09:38:16.469Z"
+  "manualResumeAtUTC": "2026-12-11T09:38:16.469Z",
+  "mainAtC2Merge": {
+    "commit": "f8d273c3325d0d1fe860d8edb3619210f0463d92",
+    "tree": "daa88666552ce6194da294643d77d0e9c0b1616a"
+  }
 }

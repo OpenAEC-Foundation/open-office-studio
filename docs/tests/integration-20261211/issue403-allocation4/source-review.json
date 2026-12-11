@@ -1,0 +1,134 @@
+{
+  "status": "SOURCEPASS_WITH_RUNTIME_LIMITS",
+  "sourceCommit": "85991f1f317bf6ac81898f4ca6a82f0af9594bdd",
+  "sourceTree": "f7a9e758ee5cc7cd41c146c984ffe716fd071123",
+  "parent": "b9b685636822684c45d16ca6db21e7daa2e7be65",
+  "reviewScope": "Closure of own-loopback HTTP redirect/environment-proxy boundary only; other source checks reused only through exact Git-byte equality.",
+  "manifestSha256": "f424538946ef06691d3525aaf31c059bd33e00c0abf0ca75cd8bcd442a1d0b75",
+  "canonicalGitInputsVerified": 84,
+  "workingCheckout": "Canonical hashes independently verified. Windows text working copies equal canonical bytes or explicit CRLF-to-LF projection; this is not a Linux runtime source-gate pass.",
+  "previousReview": {
+    "commit": "1dab8cab1c4277ed44580a4bdc26e8c156cc449a",
+    "receiptPath": "docs/tests/issue403-readiness-review-b9b68563/receipt.json",
+    "receiptSha256": "2eb8c2f5b216d7dc26555c4312e9b72cf533d1492d0a3537719a2907fd995a77",
+    "historicalCHANGES_REQUIREDPreserved": true
+  },
+  "findingClosure": {
+    "perCallProxyHandlerEmpty": true,
+    "refuseRedirectHandler": true,
+    "globalOpenerUnchanged": true,
+    "exactEffectiveURLBeforeBody": true,
+    "exactEffectiveURLAtLoopQualification": true,
+    "effectiveURLRecorded": true,
+    "redirect301302303307308Terminal": true,
+    "redirectFollowUpCalls": 0,
+    "rawBodyAndStatusCriteriaRetained": true,
+    "noRuntimeOrCauseClaim": true
+  },
+  "independentTests": {
+    "offlineActualModelMethods": 17,
+    "additionalRealOpenerFakeTerminalTransportCases": 6,
+    "httpStatusCases": [
+      200,
+      301,
+      302,
+      303,
+      307,
+      308
+    ],
+    "foreignEffectiveUrlRejectedBeforeReadAndLoop": true,
+    "upperLowerEnvironmentProxiesWithEmptyNoProxyDisabled": true,
+    "actualHTTPCalls": 0,
+    "actualAppDriverLaunches": 0,
+    "actualSignals": 0,
+    "actualELFExecution": false,
+    "gitReadCommandsPerformed": true
+  },
+  "authorEvidence": {
+    "path": "qa/issue403-ci-20261211/driver-readiness-tests.txt",
+    "canonicalSha256": "97bcc267b60a70bd87057e31d3dd14e441fc4e5c068670fe80e25962d784b291",
+    "reportedReadinessMethods": 18,
+    "reportedImportMethods": 3,
+    "reviewerDidNotRepeatLoopbackGET": true,
+    "serversJoinedIsAuthorEvidenceOnly": true
+  },
+  "byteIdenticalReuse": [
+    {
+      "path": "qa/issue403-ci-20261211/controller.py",
+      "sha256": "7f733a4b019685e743c5a51796c65e7d4ac93c0bd61e5ba842e6a6cfdc7d70b3",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-ci-20261211/fingerprint.py",
+      "sha256": "8183aa1ffeeb392dbee42695a459a15a962d33ea19a5711529b2360af0e41e45",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-ci-20261211/driver-preflight.py",
+      "sha256": "15ea2eaf9f2a3b661c395b24fcc16bcf9614b2588bd0b90e9b4f151e73ce5f2d",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-ci-20261211/driver_ownership.py",
+      "sha256": "56c4e1576a6ced1261055c8d33013e563145408eb9e58b1f60e9b5f929ea7185",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-ci-20261211/processes.py",
+      "sha256": "358b896bf97284b39c81ae2cf75dca8953080a905dad0ab964efa491c56f8b2a",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-ci-20261211/authority.py",
+      "sha256": "43ab8829e50faff3e152e5bb2872fe44fe68f7ae3d6cf7f1a8464e5d236783eb",
+      "parentByteIdentical": true
+    },
+    {
+      "path": ".github/workflows/desktop.yml",
+      "sha256": "cc928a443e04e1e968a7c628ee3672414d018e385a265f080fa344001912b5b0",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-research-20261211/native.py",
+      "sha256": "164ebe4e2a2ecbba5511996c8dae3b9ab1041d838c2079230a54800b84f27db3",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-research-20261211/policy.py",
+      "sha256": "39cf791305560a3d186e6d9a3dc2fd036389eb1856b3dfc78c6cfc222d41ba94",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-research-20261211/driver_provenance.py",
+      "sha256": "86a449ae82c37dd9dc88aa0062e7eadee677ed2eb54d81fbd510ce86adb85c71",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-ci-20261211/native-entry.py",
+      "sha256": "a6be8c2b0c122faf6d7dd6a2c7a3e9d116910ab6fea38bc6a6b5be7fbfcfc80a",
+      "parentByteIdentical": true
+    }
+  ],
+  "runtimeLimits": [
+    "No host/allocation/GET/app/driver/ELF/signals by reviewer.",
+    "Actual supported driver/WebKit own-endpoint readiness and PRE-build normal driver/backend closure must pass on fresh allocation or STOP; no eventual readiness or temporary-race assumption.",
+    "Original same deadlines, no renewal/restart, strict W3Creadybool and first post-session error STOP remain.",
+    "Fingerprint app/session/frontend and four native lifecycles/trace/disk XML/cleanup remain unproven for this source.",
+    "Original allocation1/2/3 failures and consumed nonces stay immutable; no product403cause/fix acceptance.",
+    "Root alone decides fresh allocation inside full original reserves."
+  ],
+  "proof": {
+    "http-boundary-model.json": {
+      "bytes": 3624,
+      "sha256": "29f9c75ecd0b05f570f298074d0a84ed068615fc55f94c8b499179293478b11d"
+    },
+    "independent-tests.txt": {
+      "bytes": 3615,
+      "sha256": "b1a2d31234e061891da574f5067a78708c478b92e48181e1a3fe9adb6506c89e"
+    },
+    "offline_review.py": {
+      "bytes": 4685,
+      "sha256": "d014609d62a16002c739dcd0e792d2719f6f93807b358b81ca27e3717eeeb390"
+    }
+  }
+}
