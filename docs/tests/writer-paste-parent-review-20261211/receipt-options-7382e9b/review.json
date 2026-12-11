@@ -1,0 +1,50 @@
+{
+  "head": "7382e9b4d2abc9eb95d542ce4944b9af034e889d",
+  "tree": "f3e71eea29697e42980126aa77dda34597b53811",
+  "status": "PASS_STATIC_AND_TARGETED_PURE_ONLY",
+  "findings": [],
+  "canonicalManifestSha256": "341663b8b5f1225d798c78ccbf14b2c8f9d763899f6c8b15c717eb682b030d50",
+  "canonicalEntries": 36,
+  "changedPaths": [
+    "qa/writer-paste-round-20261211/build-options-closure.json",
+    "qa/writer-paste-round-20261211/build-options.node-test.mjs",
+    "qa/writer-paste-round-20261211/manifest.json",
+    "qa/writer-paste-round-20261211/run.mjs"
+  ],
+  "actualTests": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "coverage": [
+      "Actual production verifier reproduces old TypeError on both routes",
+      "Exact adapter accepts clean temporary Git/build receipts for parent and child shapes",
+      "Actual stale output bytes are rejected",
+      "All two parent sites and child use same adapter"
+    ],
+    "runtimeExecution": false
+  },
+  "historicalFailure": {
+    "run": 48749335348,
+    "job": 149860862759,
+    "attempt": 1,
+    "qaSource": "c1a562e91adf31d76e072253e0a2e71510f4c207",
+    "status": "FAIL_INFRA_BEFORE_BROWSER_INPUT",
+    "routes": [],
+    "archiveSha256": "c93544b931b1e20be366bd139f207a546ece029c813bfac1e7f4d3f09b62cc9f",
+    "archiveBytes": 482206,
+    "all18CRCAndMemberHashes": true,
+    "sourceBoundBuildSupervisor": "PASS",
+    "functionalReproduction": "NOT_RUN",
+    "reviewerAcknowledgement": "The prior static review missed the dist/outDir interface mismatch; actual verifier regressions now directly cover it."
+  },
+  "unchanged": [
+    "Product/application/dependency/builder bytes",
+    "Workflow/authority/default-disabled inputs/clock/own supervisor",
+    "Both consumer modules and cleanup/result contracts"
+  ],
+  "limits": [
+    "No host/build/browser/native input or retry was executed by reviewer.",
+    "This closes the exact parent verifier argument blocker only, not #435 functionality.",
+    "Root must issue a fresh request binding this new QA tree and manifest; old request/run remains failed and consumed."
+  ]
+}

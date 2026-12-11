@@ -1,0 +1,27 @@
+{
+  "status": "PASS_ARCHIVE_NOT_FUNCTIONAL",
+  "bytes": 482206,
+  "sha256": "c93544b931b1e20be366bd139f207a546ece029c813bfac1e7f4d3f09b62cc9f",
+  "members": 18,
+  "allCRCAndMemberHashes": true,
+  "originalFailure": {
+    "status": "FAILED_DIAGNOSTIC_BASELINE435",
+    "source": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+    "tree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+    "qaSource": "c1a562e91adf31d76e072253e0a2e71510f4c207",
+    "purpose": "baseline435",
+    "acceptance": false,
+    "requestSha256": "09efa2f8edada8292d786d912595c7277402b705c5424491de9fff7b515c8063",
+    "startedAtMs": 1796979477197,
+    "firstStepAtMs": 1796979373280,
+    "workEndMs": 1796981473280,
+    "routes": [],
+    "error": {
+      "name": "TypeError",
+      "message": "The \"paths[1]\" argument must be of type string. Received undefined",
+      "stack": "TypeError [ERR_INVALID_ARG_TYPE]: The \"paths[1]\" argument must be of type string. Received undefined\n    at resolve (node:path:1272:7)\n    at verifyBuildReceipt (file:///home/runner/work/open-office-studio/open-office-studio/app/scripts/writer-proefbuild.mjs:79:33)\n    at async main (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/writer-paste-round-20261211/run.mjs:149:23)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/control/qa/writer-paste-round-20261211/run.mjs:192:48"
+    },
+    "finishedAtMs": 1796979477198
+  },
+  "newGETs": 0
+}
