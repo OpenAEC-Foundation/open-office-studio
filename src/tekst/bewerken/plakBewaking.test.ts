@@ -90,9 +90,10 @@ describe("paste event delivery and later activity", () => {
 });
 
 it("keeps SDK errors associated with the same editor and forwards the exact error once", () => {
-  const editorA = {}, editorB = {};
+  const sessionA = {}, sessionB = {};
+  const editorA = { getYrsSession: () => sessionA }, editorB = { getYrsSession: () => sessionB };
   const a = { getEditorRef: () => editorA } as unknown as DocxEditorRef;
-  const alias = { getEditorRef: () => editorA } as unknown as DocxEditorRef;
+  const alias = { getEditorRef: () => ({ getYrsSession: () => sessionA }) } as unknown as DocxEditorRef;
   const b = { getEditorRef: () => editorB } as unknown as DocxEditorRef;
   const error = new Error("Synthetic rejected paste"), report = vi.fn();
   expect(tekstEditorFoutVersie(a)).toBe(0);

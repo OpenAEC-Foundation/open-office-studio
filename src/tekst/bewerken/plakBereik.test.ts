@@ -82,12 +82,22 @@ describe("document, position and error witnesses", () => {
     expect(f.ref.flushPendingInput).not.toHaveBeenCalled();
   });
   it("checks identity before flushing and again after reading", async () => {
-    const f = queued(); f.ref.getEditorRef = () => ({ ...f.editor });
+    const f = queued(); f.ref.getEditorRef = () => ({ getYrsSession: () => ({ ...f.session }) });
     expect(await leesPlakStukken(f.api, f.bron, () => true)).toBeNull();
     expect(f.ref.flushPendingInput).not.toHaveBeenCalled();
     const g = queued(), read = g.ref.readParagraphs;
     g.ref.readParagraphs = vi.fn(async () => { const result = await read(); g.session.version = () => "changed"; return result; });
     expect(await leesPlakStukken(g.api, g.bron, () => true)).toBeNull();
+  });
+  it("keeps the same document when normal layout renders renew the paged-editor handle", async () => {
+    const f = queued();
+    f.ref.getEditorRef = () => ({ getYrsSession: () => f.session });
+    const result = await leesPlakStukken(f.api, f.bron, () => true);
+    expect(result?.stukken).toEqual([{ paraId: "p", begin: 9, eind: 25, tekst: TEXT }]);
+    expect(result?.nogGeldig()).toBe(true);
+    meldTekstEditorFout({ getEditorRef: () => ({ getYrsSession: () => f.session }) } as unknown as DocxEditorRef,
+      new Error("Same session, renewed handle"), () => {});
+    expect(result?.nogGeldig()).toBe(false);
   });
   it("rejects hidden raw offsets and inline objects in the apparent payload", async () => {
     const f = queued(); f.session.paragraphSpans = () => [{ paraId: "p", length: 27 }];
