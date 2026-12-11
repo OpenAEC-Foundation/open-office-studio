@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_REVIEW_PASS_SAVEAS_DELTA_ONLY",
+  "sourceCommit": "a74d92a7c89751fc9445908890915177d2e1084b",
+  "reviewedScope": "The three-file Save As guard delta only; preceding 92df product review remains separately bounded.",
+  "files": [
+    {"path": "src/tekst/bewerken/TekstBewerken.tsx", "sha256": "994454a1cf8a76d1d45fa81c02e53a2b7dafdb9e37da6ecf1a786d16a6a8bc42"},
+    {"path": "src/tekst/bewerken/plakBewaking.ts", "sha256": "d90d90d66af23a6bd15289ccb51d37e969194cc7bf3e28a0856cfdbf69b2996a"},
+    {"path": "src/tekst/bewerken/plakBewaking.test.ts", "sha256": "1b00628cf7d16c8e80a3a97c123742f1bacf36f5c689e2a56bf50deef58b9260"}
+  ],
+  "findings": [],
+  "sourceChecks": [
+    "Nearest role=dialog ancestor must have both office-dialoog and opslaanals classes; a nearer foreign/nested dialog refuses the exemption.",
+    "Confirmed the actual OpslaanAlsDialoog.tsx section carries precisely that role and those classes; filename and option inputs update export UI state.",
+    "Save As key, input, paste, pointer and composition handling does not invalidate the pending document paste or contaminate plain-paste intent.",
+    "Document activity, foreign dialogs, existing error/identity/anchor/final-version guards remain guarded.",
+    "A prior document composition already invalidated its request; filename composition ending cannot revive the old token.",
+    "Listener identities and existing timer/subscription/listener disposal remain unchanged by the delta."
+  ],
+  "validation": {
+    "sourceReview": "PASS",
+    "newTestsInspected": 4,
+    "testsExecutedByReviewer": false,
+    "rootReportedTargetedVitest": "65 PASS; not independently rerun",
+    "latestTypecheck": "Pending root result at review time",
+    "productionRuntime": "NOT RUN by reviewer",
+    "nativeAcceptance": "NOT RUN by reviewer"
+  },
+  "limits": [
+    "Event delivery still is not an insertion commit receipt.",
+    "This review does not qualify late-input/batch rich-paste behavior or add platform acceptance.",
+    "No GUI, browser, test, build, CI, publication or product edits were performed by this reviewer."
+  ]
+}

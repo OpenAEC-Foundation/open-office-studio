@@ -1,0 +1,144 @@
+{
+  "status": "PASS_SOURCE_WITH_LIMITS",
+  "head": "55944b6442c90074f53e9c02659993582a575710",
+  "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+  "basis": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "findings": [],
+  "sourceFiles": [
+    {
+      "path": "docs/tests/integration-20261211/CANDIDATE-C2.md",
+      "bytes": 3180,
+      "gitBlob": "47407a1ab9f7c8e92ad99180869e4dc020d4eb70",
+      "sha256": "ca006289af1b21e7416f52482613e997817abcb4ba5970a9b2a487f25d83281b"
+    },
+    {
+      "path": "docs/tests/integration-20261211/CANDIDATE-NOT-READY.md",
+      "bytes": 1785,
+      "gitBlob": "cd4a777a083f728d9a0e4b1f23f7a36979c80dce",
+      "sha256": "d9fe2556a0256aa00929059e60c183c054c3391538192a4f362d8d6aa1ca1725"
+    },
+    {
+      "path": "src/editors.tsx",
+      "bytes": 34851,
+      "gitBlob": "0d801e7e529c1882b5620943dd537907b3a11388",
+      "sha256": "2c2371643e04fe5525e3d7bb58743ec8c2d445b92131766632231c7475490caa"
+    },
+    {
+      "path": "src/tekst/bewerken/TekstBewerken.tsx",
+      "bytes": 43192,
+      "gitBlob": "7389f3008a23ca845653d1625b8d69fc695ba95c",
+      "sha256": "220f8425801a6b376e36f1b98476554f14ceb2019375f5ba146b2fdde7ae48ea"
+    },
+    {
+      "path": "src/tekst/bewerken/plakBereik.test.ts",
+      "bytes": 10280,
+      "gitBlob": "b84639b5e95871ccac31898602900aee8d33915f",
+      "sha256": "2b3edeb92b10526733ed59a37bbc8ae5ecec20dc4900031b05edb545ef11ef8b"
+    },
+    {
+      "path": "src/tekst/bewerken/plakBereik.ts",
+      "bytes": 5519,
+      "gitBlob": "cc69280c1e76673b5bf3fda2592d02fb0005f03c",
+      "sha256": "db343c6b480706fc340f7eac828478cb49958bf43b722abedbb852532723cd96"
+    },
+    {
+      "path": "src/tekst/bewerken/plakBewaking.test.ts",
+      "bytes": 6680,
+      "gitBlob": "4927fc3343e2e6d3d98a1ef39ff2c152b7a013b4",
+      "sha256": "79ac2a9eeb3608632d24cc4787c035041f9f4ce7820078a1ab9fa75383b5df06"
+    },
+    {
+      "path": "src/tekst/bewerken/plakBewaking.ts",
+      "bytes": 3489,
+      "gitBlob": "484ca7be63f5b274b854fc2d3624b040166eef33",
+      "sha256": "5f45c2d746ec064f05ecbfa6c28a33def8ea69b682cf15cf564547d170577d07"
+    },
+    {
+      "path": "src/tekst/bewerken/plakintentie.test.ts",
+      "bytes": 16867,
+      "gitBlob": "93da4bf33d901164bfaec63a52fa2aa1acaa5dee",
+      "sha256": "18679ce17e36a2d60418978b58551841a477651d65f1a99783b17e22c8b9518e"
+    }
+  ],
+  "sourceComposition": {
+    "implementationFiles": 4,
+    "testFiles": 3,
+    "docsOnlyFreezeAfterTestedCode": true,
+    "all12TestedImplementationAndTestFilesExact": true,
+    "privateQAWorkflowObserverSDKVendorLockVersionUnchanged": true,
+    "latestSessionHelpersAndErrorForwarderExact6a": true,
+    "alternative1edaNotIntaken": true
+  },
+  "reviewedMechanism": [
+    "Original connected writable textarea and same live document session gate entry; wrapper identity is deliberately not document identity.",
+    "A typed original right sticky anchor must resolve to the qualified post-flush collapsed caret, preventing a search for a duplicate payload elsewhere.",
+    "Exact suffix is sliced backward from committed end, preserving prefix/suffix and LF/UTF16 offsets; no generic string search.",
+    "Accepted version, unchanged session/version/selection, raw span length/order, no selected atoms, error epoch and final synchronous check all qualify formatting.",
+    "Native paste insertion is retained; no SDK clipboard decode, input replay or synthetic success is introduced. Existing HTML-only normalization remains unchanged.",
+    "One-shot nullable plain intent is consumed once after existing rich-only redistribution; ordinary paste/ShiftInsert, invalid targets, Save As key/paste and disposal clear it.",
+    "Nearest existing role=dialog plus both Save As application classes is the sole passive export-UI exemption; nested/foreign dialog and subsequent document activity remain guarded.",
+    "Remote updates, changed editing mode, composition, SDK/window errors, replaced session and disposal invalidate the pending formatter. Existing error object is forwarded once.",
+    "Timers, session subscriptions and all event listeners are disposed; unresolved work cannot qualify after disposal."
+  ],
+  "testEvidence": {
+    "rootReportSHA256": "cd9d75298bb9a68de52e0e6eb894c99b2ca47facd7e7a7138d785dc2b467123d",
+    "rootReportedPassed": 135,
+    "failed": 0,
+    "skipped": 0,
+    "testFiles": 8,
+    "actualEffectTests": 45,
+    "rangeTests": 21,
+    "guardTests": 21,
+    "realNodeWasmSubcases": 8,
+    "typecheck": "Root-reported full tsc --noEmit exit0; not rerun by reviewer",
+    "reusedExactSource": true,
+    "independentNewCheck": "Actual installed tm factory replay confirms different layout handles, same session and replacement-session following; no SDK initialization."
+  },
+  "SDK": {
+    "version": "0.5.1",
+    "primaryFile": "node_modules/@betteroffice/docx-react/dist/index.mjs",
+    "primarySHA256": "d17b7a630163623e99d73b8c4b3678397ec0598e332237df1e4737767799e58d",
+    "factorySHA256": "c96c0175a73aa295c72a639178893160d582b5c5147c4f7b7d9dbd15f635d624",
+    "independentResultSHA256": "17c3e3e2e51e00298506350c1c98d7f8f1b3b21775142e65d9f5bec79ced9ee4",
+    "typedContracts": [
+      "getYrsSession: live authoritative session",
+      "flushPendingInput: commits accepted input and selection; waits for IME",
+      "readParagraphs: flushes then returns paragraph texts with version",
+      "onUpdate: committed local and applied-remote updates with unsubscribe",
+      "sticky encode/resolve and raw paragraph inline lengths; Node contracts qualify the tested locked implementation"
+    ],
+    "nativePasteHandlerPreventDefaultWithoutStopPropagation": true
+  },
+  "limits": [
+    "Source review is not application, real browser/native clipboard, save/reopen, package or release acceptance.",
+    "Root must run both existing #433 and #435 production cases on root and /office/ for the exact final Windows/Linux/macOS candidate; build alone is insufficient.",
+    "Mac functional CDP intent coverage is distinct from physical/native shortcut qualification.",
+    "Later document input and multiple pending rich pastes deliberately cancel uncertain formatting; this is not universal rich-paste acceptance.",
+    "Original raw/accepted tracked-deletion mismatches, inline atoms and uncertain session/version/anchors fail closed; this does not add unsupported editing guarantees.",
+    "getEditorRef is deprecated/internal in public SDK declarations; source/factory behavior is qualified only for the locked SDK0.5.1 bytes and requires review on upgrade.",
+    "Event defaultPrevented/window-bubble delivery is necessary evidence, not proof a document mutation committed; guards and actual functional checks remain necessary.",
+    "The ordinary baseline failure and separate instrumented trace remain historical; the final whole diagnostic audit stopped PRELIMINARY and is not promoted here.",
+    "Author legacy a74/39ad receipts alone did not cover the wrapper finding; only current combined source and new6a/factory evidence are used."
+  ],
+  "cleanup": {
+    "candidateWorktreeReadOnly": true,
+    "productEdits": false,
+    "browser": false,
+    "GUI": false,
+    "CI": false,
+    "host": false,
+    "SDKorWasmInitializationByReviewer": false,
+    "build": false,
+    "clipboard": false,
+    "capture": false,
+    "download": false,
+    "main": false,
+    "publication": false
+  },
+  "stop": {
+    "hardStopCET": "15:20",
+    "windDownCET": "15:00",
+    "proofCET": "15:10",
+    "automaticResume": false
+  }
+}
