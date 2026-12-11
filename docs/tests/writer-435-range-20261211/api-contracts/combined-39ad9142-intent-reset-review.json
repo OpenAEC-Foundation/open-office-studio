@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_ONLY_PASS_TWO_SAVEAS_INTENT_RESETS",
+  "baseCommit": "99ae4f39dab9f0f8424be5ad66ebb2d0b7ba5a6b",
+  "reviewedCommit": "39ad9142eae361ad68944f56359f6c546cc1a43b",
+  "tree": "ad7d8ae2d3d69d8e460ea5c6972d08248a9b03eb",
+  "scope": "Only the two added plain-paste intent resets before the existing Save As early returns, plus surrounding combined 433/435 context.",
+  "path": "src/tekst/bewerken/TekstBewerken.tsx",
+  "gitBlob": "e5d1c1f1af66dad2e71d470f77e94eb87de4b9f7",
+  "canonicalGitBytesSha256": "17dc15afbc62462a567e7b7e3eb84bde61e78cab788eff9ae4df788185421b56",
+  "actualDelta": {"files": 1, "insertions": 8, "deletions": 2},
+  "findings": [],
+  "confirmed": [
+    "The Save As keyboard branch resets plakAlsTekst.current to null before returning.",
+    "The Save As paste branch resets plakAlsTekst.current to null before returning.",
+    "Both branches still return before document-format guard invalidation, preserving the intended passive Save As handling.",
+    "The native insertion path and existing HTML-only DataTransfer replay remain unchanged by this delta.",
+    "The combined downstream actual-paste consumption still checks the nullable intent and consumes it once."
+  ],
+  "limits": [
+    "The a74 review alone did not establish the combined 433/435 cross-composition guarantee; this receipt covers only these two concrete reset changes.",
+    "No independent runtime, unit tests, GUI, build or CI was started for this review.",
+    "Actual-effect regression validation remains with root.",
+    "Alternative commit 1eda was not adopted or layered; this review applies only to the 99ae4f39 to 39ad9142 delta."
+  ]
+}
