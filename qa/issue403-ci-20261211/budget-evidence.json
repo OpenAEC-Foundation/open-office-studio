@@ -1,0 +1,51 @@
+{
+  "scope": "Historical timing evidence only; NOT current403 acceptance, cold-cache guarantee, keyring/Zenity/native pass",
+  "observations": [
+    {
+      "run": 48531487600,
+      "job": 149099757871,
+      "jobSource": "0be1dd258d75c10cc030fa4bc3d7ecc304bc0300",
+      "jobConclusion": "success",
+      "metadataSHA256": "a70764f2fef0b3e96a8dd4c9b4916f2a8aad31778255a00c6e9b111ed8f34143",
+      "step": {
+        "name": "Linux-pakket bouwen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 30,
+        "started_at": "2026-12-10T11:13:23Z",
+        "completed_at": "2026-12-10T11:24:13Z"
+      },
+      "seconds": 650.0
+    },
+    {
+      "run": 48520507938,
+      "job": 149061756918,
+      "jobSource": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+      "jobConclusion": "failure",
+      "metadataSHA256": "73df48a4bb0f184c9ae946e31b92bb22a73a63537b4f9f5986855ead5181ba84",
+      "step": {
+        "name": "Linux-pakket bouwen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 31,
+        "started_at": "2026-12-10T10:09:37Z",
+        "completed_at": "2026-12-10T10:19:49Z"
+      },
+      "seconds": 612.0
+    }
+  ],
+  "phaseMinutes": {
+    "setup": 15,
+    "SuiteDebBuild": 25,
+    "qualifyIncludingFingerprint": 5,
+    "consumerWork": 15,
+    "consumerCleanup": 1,
+    "upload": 4
+  },
+  "totalFirstClockMinutes": 65,
+  "jobTimeoutMinutes": 70,
+  "inputWinddownUTC": "2026-12-11T14:00:00Z",
+  "evidenceUTC": "2026-12-11T14:10:00Z",
+  "latestFirstStartUTC": "2026-12-11T13:00:00Z",
+  "claim": "Build envelope is >2x observed612/650seconds; slow setup/build must stop, no second build/retry."
+}

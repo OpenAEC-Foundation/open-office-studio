@@ -3,6 +3,20 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
+    inputs:
+      private403:
+        description: Private Linux Suite403 research only; explicit root allocation required
+        required: false
+        type: boolean
+        default: false
+      issue403_request_base64:
+        description: Exact root-issued fresh approved request as canonical base64
+        required: false
+        type: string
+      issue403_request_sha256:
+        description: SHA256 of root request bytes
+        required: false
+        type: string
 concurrency:
   group: desktop-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -10,7 +24,7 @@ permissions:
   contents: read
 jobs:
   desktop:
-    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
+    if: (github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft) && !(github.event_name == 'workflow_dispatch' && inputs.private403)
     strategy:
       fail-fast: false
       matrix:
@@ -227,5 +241,192 @@ jobs:
           path: |
             .local/native-linux-basis
             .local/native-editorbatch
+          include-hidden-files: true
+          if-no-files-found: warn
+  private403:
+    if: github.event_name == 'workflow_dispatch' && inputs.private403 == true
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env:
+      ISSUE403_REQUEST_BASE64: ${{ inputs.issue403_request_base64 }}
+      ISSUE403_REQUEST_SHA256: ${{ inputs.issue403_request_sha256 }}
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Root authority and first whole-job clock BEFORE checkout
+        timeout-minutes: 1
+        env:
+          ISSUE403_BOOTSTRAP: '1'
+        run: |
+          python3 - <<'ISSUE403_AUTHORITY'
+          """Pure default-off root authority. Embedded verbatim before checkout."""
+          import base64, datetime, hashlib, json, os, pathlib, re, time
+          REF = 'refs/heads/codex/issue403-ci-20261211'
+          OBSERVER = '60eb71bdd9fb5b21feefe0c6658a01ac06021fe4'
+          DAY = '2026-12-11'
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def utc(s):
+              assert isinstance(s,str) and re.fullmatch(DAY+r'T\d{2}:\d{2}:\d{2}Z',s)
+              d=datetime.datetime.fromisoformat(s.replace('Z','+00:00'));assert d.isoformat().replace('+00:00','Z')==s
+              return int(d.timestamp()*1000)
+          def decode(raw):
+              def pairs(xs):
+                  d={}
+                  for k,v in xs: assert k not in d,'Duplicate request key';d[k]=v
+                  return d
+              return json.loads(raw,object_pairs_hook=pairs)
+          def authorize(raw,digest,env,now):
+              assert isinstance(raw,bytes) and 0<len(raw)<=16384 and re.fullmatch('[a-f0-9]{64}',digest or '') and sha(raw)==digest
+              r=decode(raw)
+              assert set(r)==set('schema executionApproved reviewApproved allocationApproved allowBuild allowNative allowFingerprint allowRetry allowMain allowPublish sourceCommit sourceTree observerBase nonce issuedAtUTC latestStartUTC stopAtUTC inputStopAtUTC manifestSha256'.split())
+              assert r['schema']=='ISSUE403_PRIVATE_PRODUCER_V1'
+              for k in ['executionApproved','reviewApproved','allocationApproved','allowBuild','allowNative','allowFingerprint']:assert r[k] is True,'Closed '+k
+              for k in ['allowRetry','allowMain','allowPublish']:assert r[k] is False
+              for k in ['sourceCommit','sourceTree']:assert re.fullmatch('[a-f0-9]{40}',r[k] or '')
+              assert r['observerBase']==OBSERVER and re.fullmatch('[a-f0-9]{32}',r['nonce'] or '') and re.fullmatch('[a-f0-9]{64}',r['manifestSha256'] or '')
+              expected={'CI':'true','GITHUB_ACTIONS':'true','RUNNER_ENVIRONMENT':'github-hosted','RUNNER_OS':'Linux','GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_JOB':'private403','GITHUB_RUN_ATTEMPT':'1','GITHUB_ACTOR':'jungle-diff','GITHUB_TRIGGERING_ACTOR':'jungle-diff','GITHUB_REPOSITORY':'OpenAEC-Foundation/open-office-studio','GITHUB_REF':REF,'GITHUB_SHA':r['sourceCommit'],'GITHUB_WORKFLOW_SHA':r['sourceCommit'],'GITHUB_WORKFLOW_REF':'OpenAEC-Foundation/open-office-studio/.github/workflows/desktop.yml@'+REF}
+              for k,v in expected.items():assert env.get(k)==v,k
+              assert re.fullmatch('[1-9][0-9]*',env.get('GITHUB_RUN_ID',''))
+              issued=utc(r['issuedAtUTC']);latest=utc(r['latestStartUTC']);stop=utc(r['stopAtUTC']);winddown=utc(r['inputStopAtUTC'])
+              assert issued<=now<=latest<=issued+300000,'Expired queue/latest-start authority'
+              assert latest<=utc(DAY+'T13:00:00Z') and winddown<=utc(DAY+'T14:00:00Z') and stop<=utc(DAY+'T14:10:00Z')
+              assert now+60*60000<=winddown and now+65*60000<=stop,'Full setup/build/native/cleanup/upload reserves unavailable'
+              return dict(schema='ISSUE403_FIRST_CLOCK_V1',request=r,requestSha256=digest,firstMs=now,setupEndMs=now+15*60000,buildEndMs=now+40*60000,qualifyEndMs=now+45*60000,nativeEndMs=now+60*60000,cleanupEndMs=now+61*60000,uploadEndMs=now+65*60000,run=env['GITHUB_RUN_ID'])
+          def verify(p,raw,digest,env,now,phase='setup',reserve=0):
+              assert p==authorize(raw,digest,env,p['firstMs']),'Original clock/authority changed'
+              assert now>=p['firstMs'] and datetime.datetime.fromtimestamp(now/1000,datetime.timezone.utc).date().isoformat()==DAY
+              key={'setup':'setupEndMs','build':'buildEndMs','qualify':'qualifyEndMs','native':'nativeEndMs','cleanup':'cleanupEndMs','upload':'uploadEndMs'}[phase]
+              assert now+reserve<p[key],'Original '+phase+' budget exhausted'
+              return p[key]
+          def load(phase='setup',reserve=0):
+              raw=base64.b64decode(os.environ['ISSUE403_REQUEST_BASE64'],validate=True)
+              p=decode(pathlib.Path(os.environ['ISSUE403_PLAN']).read_bytes())
+              verify(p,raw,os.environ['ISSUE403_REQUEST_SHA256'],os.environ,int(time.time()*1000),phase,reserve);return p
+          if os.getenv('ISSUE403_BOOTSTRAP')=='1':
+              raw=base64.b64decode(os.environ['ISSUE403_REQUEST_BASE64'],validate=True);assert base64.b64encode(raw).decode()==os.environ['ISSUE403_REQUEST_BASE64']
+              p=authorize(raw,os.environ['ISSUE403_REQUEST_SHA256'],os.environ,int(time.time()*1000));temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+              plan=temp/'issue403-first-clock.json';request=temp/'issue403-root-request.json'
+              with plan.open('x') as f:json.dump(p,f,indent=2)
+              with request.open('xb') as f:f.write(raw)
+              with open(os.environ['GITHUB_ENV'],'a') as f:f.write('ISSUE403_PLAN='+str(plan)+'\nISSUE403_RAW_REQUEST='+str(request)+'\n')
+              print(json.dumps({k:v for k,v in p.items() if k!='request'}))
+          ISSUE403_AUTHORITY
+      - uses: actions/checkout@v4
+        timeout-minutes: 3
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        timeout-minutes: 2
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        timeout-minutes: 2
+        with:
+          version: 11.25.0
+      - uses: dtolnay/rust-toolchain@stable
+        timeout-minutes: 3
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-python@v5
+        timeout-minutes: 2
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        timeout-minutes: 2
+        with:
+          path: .local/lettertypen-cache
+          key: lettertypen-${{ hashFiles('assets/lettertypen.json') }}
+      - uses: actions/cache@v4
+        timeout-minutes: 2
+        with:
+          path: .local/woordenboeken-cache
+          key: woordenboeken-${{ hashFiles('assets/woordenboeken.json') }}
+      - name: Fresh owned prerequisites and exact assets under setup deadline
+        run: python qa/issue403-ci-20261211/controller.py prepare
+      - name: One full Suite DEB with exact readonly403 observer flag and QA identity
+        run: python qa/issue403-ci-20261211/controller.py build
+      - name: Whole DEB, independent payload and installed ELF qualification
+        run: python qa/issue403-ci-20261211/controller.py package
+      - name: Separate readonly native fingerprint then unchanged shared-context pair
+        run: python qa/issue403-ci-20261211/controller.py native
+      - name: Close only recorded owned sessions and retain cleanup status
+        if: always() && env.ISSUE403_PLAN != ''
+        timeout-minutes: 2
+        run: python qa/issue403-ci-20261211/controller.py cleanup
+      - name: Require original full upload reserve even after failure
+        if: always() && env.ISSUE403_PLAN != ''
+        id: issue403_upload
+        run: |
+          python3 - <<'ISSUE403_UPLOAD_AUTHORITY'
+          """Pure default-off root authority. Embedded verbatim before checkout."""
+          import base64, datetime, hashlib, json, os, pathlib, re, time
+          REF = 'refs/heads/codex/issue403-ci-20261211'
+          OBSERVER = '60eb71bdd9fb5b21feefe0c6658a01ac06021fe4'
+          DAY = '2026-12-11'
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def utc(s):
+              assert isinstance(s,str) and re.fullmatch(DAY+r'T\d{2}:\d{2}:\d{2}Z',s)
+              d=datetime.datetime.fromisoformat(s.replace('Z','+00:00'));assert d.isoformat().replace('+00:00','Z')==s
+              return int(d.timestamp()*1000)
+          def decode(raw):
+              def pairs(xs):
+                  d={}
+                  for k,v in xs: assert k not in d,'Duplicate request key';d[k]=v
+                  return d
+              return json.loads(raw,object_pairs_hook=pairs)
+          def authorize(raw,digest,env,now):
+              assert isinstance(raw,bytes) and 0<len(raw)<=16384 and re.fullmatch('[a-f0-9]{64}',digest or '') and sha(raw)==digest
+              r=decode(raw)
+              assert set(r)==set('schema executionApproved reviewApproved allocationApproved allowBuild allowNative allowFingerprint allowRetry allowMain allowPublish sourceCommit sourceTree observerBase nonce issuedAtUTC latestStartUTC stopAtUTC inputStopAtUTC manifestSha256'.split())
+              assert r['schema']=='ISSUE403_PRIVATE_PRODUCER_V1'
+              for k in ['executionApproved','reviewApproved','allocationApproved','allowBuild','allowNative','allowFingerprint']:assert r[k] is True,'Closed '+k
+              for k in ['allowRetry','allowMain','allowPublish']:assert r[k] is False
+              for k in ['sourceCommit','sourceTree']:assert re.fullmatch('[a-f0-9]{40}',r[k] or '')
+              assert r['observerBase']==OBSERVER and re.fullmatch('[a-f0-9]{32}',r['nonce'] or '') and re.fullmatch('[a-f0-9]{64}',r['manifestSha256'] or '')
+              expected={'CI':'true','GITHUB_ACTIONS':'true','RUNNER_ENVIRONMENT':'github-hosted','RUNNER_OS':'Linux','GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_JOB':'private403','GITHUB_RUN_ATTEMPT':'1','GITHUB_ACTOR':'jungle-diff','GITHUB_TRIGGERING_ACTOR':'jungle-diff','GITHUB_REPOSITORY':'OpenAEC-Foundation/open-office-studio','GITHUB_REF':REF,'GITHUB_SHA':r['sourceCommit'],'GITHUB_WORKFLOW_SHA':r['sourceCommit'],'GITHUB_WORKFLOW_REF':'OpenAEC-Foundation/open-office-studio/.github/workflows/desktop.yml@'+REF}
+              for k,v in expected.items():assert env.get(k)==v,k
+              assert re.fullmatch('[1-9][0-9]*',env.get('GITHUB_RUN_ID',''))
+              issued=utc(r['issuedAtUTC']);latest=utc(r['latestStartUTC']);stop=utc(r['stopAtUTC']);winddown=utc(r['inputStopAtUTC'])
+              assert issued<=now<=latest<=issued+300000,'Expired queue/latest-start authority'
+              assert latest<=utc(DAY+'T13:00:00Z') and winddown<=utc(DAY+'T14:00:00Z') and stop<=utc(DAY+'T14:10:00Z')
+              assert now+60*60000<=winddown and now+65*60000<=stop,'Full setup/build/native/cleanup/upload reserves unavailable'
+              return dict(schema='ISSUE403_FIRST_CLOCK_V1',request=r,requestSha256=digest,firstMs=now,setupEndMs=now+15*60000,buildEndMs=now+40*60000,qualifyEndMs=now+45*60000,nativeEndMs=now+60*60000,cleanupEndMs=now+61*60000,uploadEndMs=now+65*60000,run=env['GITHUB_RUN_ID'])
+          def verify(p,raw,digest,env,now,phase='setup',reserve=0):
+              assert p==authorize(raw,digest,env,p['firstMs']),'Original clock/authority changed'
+              assert now>=p['firstMs'] and datetime.datetime.fromtimestamp(now/1000,datetime.timezone.utc).date().isoformat()==DAY
+              key={'setup':'setupEndMs','build':'buildEndMs','qualify':'qualifyEndMs','native':'nativeEndMs','cleanup':'cleanupEndMs','upload':'uploadEndMs'}[phase]
+              assert now+reserve<p[key],'Original '+phase+' budget exhausted'
+              return p[key]
+          def load(phase='setup',reserve=0):
+              raw=base64.b64decode(os.environ['ISSUE403_REQUEST_BASE64'],validate=True)
+              p=decode(pathlib.Path(os.environ['ISSUE403_PLAN']).read_bytes())
+              verify(p,raw,os.environ['ISSUE403_REQUEST_SHA256'],os.environ,int(time.time()*1000),phase,reserve);return p
+          if os.getenv('ISSUE403_BOOTSTRAP')=='1':
+              raw=base64.b64decode(os.environ['ISSUE403_REQUEST_BASE64'],validate=True);assert base64.b64encode(raw).decode()==os.environ['ISSUE403_REQUEST_BASE64']
+              p=authorize(raw,os.environ['ISSUE403_REQUEST_SHA256'],os.environ,int(time.time()*1000));temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+              plan=temp/'issue403-first-clock.json';request=temp/'issue403-root-request.json'
+              with plan.open('x') as f:json.dump(p,f,indent=2)
+              with request.open('xb') as f:f.write(raw)
+              with open(os.environ['GITHUB_ENV'],'a') as f:f.write('ISSUE403_PLAN='+str(plan)+'\nISSUE403_RAW_REQUEST='+str(request)+'\n')
+              print(json.dumps({k:v for k,v in p.items() if k!='request'}))
+
+          raw=base64.b64decode(os.environ['ISSUE403_REQUEST_BASE64'],validate=True)
+          p=decode(pathlib.Path(os.environ['ISSUE403_PLAN']).read_bytes())
+          verify(p,raw,os.environ['ISSUE403_REQUEST_SHA256'],os.environ,int(time.time()*1000),'upload',240000)
+          ISSUE403_UPLOAD_AUTHORITY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.issue403_upload.outcome == 'success'
+        timeout-minutes: 4
+        with:
+          name: issue403-private-linux-suite-deb
+          path: |
+            .local/issue403-ci/
+            ${{ env.ISSUE403_PLAN }}
+            ${{ env.ISSUE403_RAW_REQUEST }}
           include-hidden-files: true
           if-no-files-found: warn
