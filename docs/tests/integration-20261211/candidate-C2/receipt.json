@@ -1,0 +1,71 @@
+{
+  "schema": "writer-c2-targeted-tests-v1",
+  "at": "2026-12-11T10:05:49.324Z",
+  "appSource": "55944b6442c90074f53e9c02659993582a575710",
+  "appTree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+  "testedCodeSource": "4428651df1e784d87fb24239d7b372faa45666fe",
+  "documentationOnlySinceTests": true,
+  "sourcePaths": [
+    {
+      "path": "src/editors.tsx",
+      "gitBlob": "0d801e7e529c1882b5620943dd537907b3a11388",
+      "sha256": "2c2371643e04fe5525e3d7bb58743ec8c2d445b92131766632231c7475490caa"
+    },
+    {
+      "path": "src/tekst/bewerken/TekstBewerken.tsx",
+      "gitBlob": "7389f3008a23ca845653d1625b8d69fc695ba95c",
+      "sha256": "220f8425801a6b376e36f1b98476554f14ceb2019375f5ba146b2fdde7ae48ea"
+    },
+    {
+      "path": "src/tekst/bewerken/plakBereik.test.ts",
+      "gitBlob": "b84639b5e95871ccac31898602900aee8d33915f",
+      "sha256": "2b3edeb92b10526733ed59a37bbc8ae5ecec20dc4900031b05edb545ef11ef8b"
+    },
+    {
+      "path": "src/tekst/bewerken/plakBereik.ts",
+      "gitBlob": "cc69280c1e76673b5bf3fda2592d02fb0005f03c",
+      "sha256": "db343c6b480706fc340f7eac828478cb49958bf43b722abedbb852532723cd96"
+    },
+    {
+      "path": "src/tekst/bewerken/plakBewaking.test.ts",
+      "gitBlob": "4927fc3343e2e6d3d98a1ef39ff2c152b7a013b4",
+      "sha256": "79ac2a9eeb3608632d24cc4787c035041f9f4ce7820078a1ab9fa75383b5df06"
+    },
+    {
+      "path": "src/tekst/bewerken/plakBewaking.ts",
+      "gitBlob": "484ca7be63f5b274b854fc2d3624b040166eef33",
+      "sha256": "5f45c2d746ec064f05ecbfa6c28a33def8ea69b682cf15cf564547d170577d07"
+    },
+    {
+      "path": "src/tekst/bewerken/plakintentie.test.ts",
+      "gitBlob": "93da4bf33d901164bfaec63a52fa2aa1acaa5dee",
+      "sha256": "18679ce17e36a2d60418978b58551841a477651d65f1a99783b17e22c8b9518e"
+    }
+  ],
+  "targeted": {
+    "passed": 135,
+    "failed": 0,
+    "skipped": 0,
+    "files": 8,
+    "reportSHA256": "cd9d75298bb9a68de52e0e6eb894c99b2ca47facd7e7a7138d785dc2b467123d",
+    "command": "pnpm exec vitest run src/tekst/bewerken/plakintentie.test.ts src/tekst/bewerken/plakBereik.test.ts src/tekst/bewerken/plakBewaking.test.ts src/tekst/bewerken/plakopties.test.ts src/klembord.test.ts src/klembord-schrijven.test.ts src/klembord-ipc.test.ts src/klembordBeelden.test.ts --reporter=json --outputFile=.local/writer-combined-4428651d.json"
+  },
+  "typecheck": {
+    "command": "pnpm exec tsc --noEmit",
+    "exitCode": 0,
+    "recordedToolSession": 82201,
+    "finalOutputChunk": "62acda",
+    "stdout": "empty; no fabricated process log"
+  },
+  "host": "Windows local CLI; no browser, clipboard or native app",
+  "platformAcceptance": "PENDING",
+  "independentCombinedReview": "PENDING",
+  "main": false,
+  "publication": false,
+  "previousFailure": {
+    "source": "99ae4f39",
+    "passed": 68,
+    "failed": 7,
+    "reason": "Save-as host fixture lacked required source role/classes/parent; retained as historical fixture failure, not product failure after repair"
+  }
+}
