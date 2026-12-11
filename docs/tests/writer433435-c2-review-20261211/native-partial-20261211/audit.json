@@ -1,0 +1,190 @@
+{
+  "status": "PASS_BOUNDED_RETAINED_OUTPUTS_ONLY",
+  "claimedAppSource": "55944b6442c90074f53e9c02659993582a575710",
+  "claimedAppTree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+  "independentExecutableIdentity": "PENDING_OWNER_EVIDENCE",
+  "cleanup": "PENDING_OWNER_EVIDENCE",
+  "documents": [
+    {
+      "name": "435-delayed-rich-control.docx",
+      "sha256": "078671f1075d1a7abed01dba1b5a928641047030998be7220687e8d4c9658398",
+      "bytes": 36719,
+      "members": 17,
+      "xmlParts": 16,
+      "relationships": 13,
+      "usedStyles": [
+        "Normal"
+      ],
+      "defaults": {},
+      "paragraphs": [
+        {
+          "text": "CONTROL:BOLD ITALIC tail",
+          "bold": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "italic": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ],
+      "characters": 24,
+      "runs": [
+        {
+          "text": "CONTROL:",
+          "explicitFonts": null,
+          "explicitHalfPointSize": null
+        },
+        {
+          "text": "BOLD",
+          "explicitFonts": {
+            "ascii": "Times New Roman",
+            "hAnsi": "Times New Roman"
+          },
+          "explicitHalfPointSize": null
+        },
+        {
+          "text": " ",
+          "explicitFonts": {
+            "ascii": "Times New Roman",
+            "hAnsi": "Times New Roman"
+          },
+          "explicitHalfPointSize": null
+        },
+        {
+          "text": "ITALIC",
+          "explicitFonts": {
+            "ascii": "Times New Roman",
+            "hAnsi": "Times New Roman"
+          },
+          "explicitHalfPointSize": null
+        },
+        {
+          "text": " tail",
+          "explicitFonts": {
+            "ascii": "Times New Roman",
+            "hAnsi": "Times New Roman"
+          },
+          "explicitHalfPointSize": null
+        }
+      ],
+      "defaultHalfPointSize": "22"
+    },
+    {
+      "name": "435-keep-text-native.docx",
+      "sha256": "c93e4ca195b550378ae9391a3e5d110f0982f602e12df81659364ce790d0f1ba",
+      "bytes": 36680,
+      "members": 17,
+      "xmlParts": 16,
+      "relationships": 13,
+      "usedStyles": [
+        "Normal"
+      ],
+      "defaults": {},
+      "paragraphs": [
+        {
+          "text": "BOLD ITALIC tail",
+          "bold": [],
+          "italic": []
+        }
+      ],
+      "characters": 16,
+      "runs": [
+        {
+          "text": "BOLD",
+          "explicitFonts": {
+            "ascii": "Cambria",
+            "hAnsi": "Cambria"
+          },
+          "explicitHalfPointSize": null
+        },
+        {
+          "text": " ",
+          "explicitFonts": {
+            "ascii": "Cambria",
+            "hAnsi": "Cambria"
+          },
+          "explicitHalfPointSize": null
+        },
+        {
+          "text": "ITALIC",
+          "explicitFonts": {
+            "ascii": "Cambria",
+            "hAnsi": "Cambria"
+          },
+          "explicitHalfPointSize": null
+        },
+        {
+          "text": " tail",
+          "explicitFonts": {
+            "ascii": "Cambria",
+            "hAnsi": "Cambria"
+          },
+          "explicitHalfPointSize": null
+        }
+      ],
+      "defaultHalfPointSize": "22"
+    },
+    {
+      "name": "435-input-driver-failed.docx",
+      "sha256": "36ffb11ce41fa30f52c75743c0e99149b80c86fd8faef298bbbe5cf53a6166d1",
+      "bytes": 36636,
+      "members": 17,
+      "xmlParts": 16,
+      "relationships": 13,
+      "usedStyles": [
+        "Normal"
+      ],
+      "defaults": {},
+      "paragraphs": [
+        {
+          "text": "CONTROL: CONTROL: ",
+          "bold": [],
+          "italic": []
+        }
+      ],
+      "characters": 18,
+      "runs": [
+        {
+          "text": "CONTROL: CONTROL: ",
+          "explicitFonts": null,
+          "explicitHalfPointSize": null
+        }
+      ],
+      "defaultHalfPointSize": "22"
+    }
+  ],
+  "classifications": {
+    "435-delayed-rich-control.docx": "Delayed ordinary rich control; not immediate435 acceptance",
+    "435-keep-text-native.docx": "No-prefix native Keep Text Only output: exact text and absent effective b/i",
+    "435-input-driver-failed.docx": "Delivery-failed duplicated prefix, not a product cause or an accepted paste"
+  },
+  "imageReview": [
+    {
+      "name": "delayed-prefix-rich-control.jpg",
+      "observed": "Visible CONTROL:BOLD ITALIC tail without prefix space. Mouse highlight partly covers the prefix; saved XML is the precise character/style oracle."
+    },
+    {
+      "name": "no-prefix-rich-before-options.jpg",
+      "observed": "Visible no-prefix BOLD/ITALIC rich contribution and Paste Options; toolbar shows Times New Roman, size11."
+    },
+    {
+      "name": "no-prefix-after-keep-text.jpg",
+      "observed": "Same phrase visibly plain; toolbar shows Cambria, size11."
+    }
+  ],
+  "fontSizeLimits": [
+    "Delayed rich output has explicit Times New Roman for pasted runs; retained Keep Text output has explicit Cambria.",
+    "Both documents have default half-point size22 and no explicit run-size override. The images also show11, so no distinguishing size-reset test is proved.",
+    "The no-prefix before-options state has a retained image but no paired saved DOCX in this intake. No clipboard HTML/font readback, pixel-font measurement or general source-format preservation is established.",
+    "Pure conditional SDK after-insert evidence is not substituted for the actual native HTML clipboard route."
+  ],
+  "execution": "Offline ZIP/XML/image audit only. No GUI, clipboard, browser, SDK, CI, host, input or download by this reviewer."
+}
