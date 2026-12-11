@@ -84,7 +84,7 @@ import { beeldNaam, klembordBestanden, plakbareBeelden } from "../../klembordBee
 import { leesBeeld } from "../afbeelding/AfbeeldingGroepen";
 import { voegBeeldenInBijCursor } from "../afbeelding/neerzetten";
 import { onthoudPlakBron, leesPlakStukken, type PlakBron } from "./plakBereik";
-import { PlakBewaking } from "./plakBewaking";
+import { inOpslaanAls, PlakBewaking } from "./plakBewaking";
 import { DatumTijdDialoog } from "./DatumTijdDialoog";
 import { ontbrekendeStijl } from "../stijlen/model";
 import { metHeleAlinea } from "../stijlen/toepassen";
@@ -510,6 +510,7 @@ export function TekstBewerken({
       vorigeModus = modus;
     });
     const toets = (e: KeyboardEvent) => {
+      if (inOpslaanAls(e.target)) return;
       bewaking.toets(e);
       if (!(e.target instanceof HTMLElement) || !e.target.classList.contains("paged-editor__yrs-input") || !recent.current.zichtbaar || !recent.current.bewerkbaar) {
         plakAlsTekst.current = null;
@@ -520,6 +521,7 @@ export function TekstBewerken({
       else if (past("Ctrl+V", e) || past("Shift+Insert", e)) plakAlsTekst.current = null;
     };
     const plakken = (e: ClipboardEvent) => {
+      if (inOpslaanAls(e.target)) return;
       bewaking.verander();
       const doel = e.target;
       if (!(doel instanceof HTMLTextAreaElement) || !doel.classList.contains("paged-editor__yrs-input") || !recent.current.zichtbaar || !recent.current.bewerkbaar) {
@@ -594,10 +596,13 @@ export function TekstBewerken({
       timers.add(timer);
     };
     const geleverd = (e: ClipboardEvent) => bewaking.geleverd(e);
-    const invoer = (e: Event) => { if (e instanceof InputEvent) bewaking.invoer(e); else bewaking.verander(); };
-    const verplaats = () => bewaking.verander();
-    const beginCompositie = () => bewaking.samenstellen(true);
-    const eindCompositie = () => bewaking.samenstellen(false);
+    const invoer = (e: Event) => {
+      if (inOpslaanAls(e.target)) return;
+      if (e instanceof InputEvent) bewaking.invoer(e); else bewaking.verander();
+    };
+    const verplaats = (e: Event) => bewaking.veranderDoorGebeurtenis(e);
+    const beginCompositie = (e: Event) => bewaking.samenstellen(true, e.target);
+    const eindCompositie = (e: Event) => bewaking.samenstellen(false, e.target);
     const scriptFout = (e: Event) => { if (e instanceof ErrorEvent || e.type === "unhandledrejection") bewaking.verander(); };
     window.addEventListener("keydown", toets, true);
     document.addEventListener("paste", plakken, true);
