@@ -510,14 +510,12 @@ export function TekstBewerken({
       vorigeModus = modus;
     });
     const toets = (e: KeyboardEvent) => {
-      if (inOpslaanAls(e.target)) return;
       bewaking.toets(e);
       // Ctrl+Shift+V: de browser plakt zelf als platte tekst; geen plakopties toepassen.
-      if (past("Ctrl+Shift+V", e)) plakAlsTekst.current = Date.now();
+      if (!inOpslaanAls(e.target) && past("Ctrl+Shift+V", e)) plakAlsTekst.current = Date.now();
     };
     const plakken = (e: ClipboardEvent) => {
-      if (inOpslaanAls(e.target)) return;
-      bewaking.verander();
+      if (!inOpslaanAls(e.target)) bewaking.verander();
       const doel = e.target;
       if (!(doel instanceof HTMLTextAreaElement) || !doel.classList.contains("paged-editor__yrs-input")) return;
       if (!recent.current.zichtbaar || !recent.current.bewerkbaar) return;
