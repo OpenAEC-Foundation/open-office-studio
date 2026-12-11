@@ -5,6 +5,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {DOMParser} from '@xmldom/xmldom';
 import {unzipSync,strFromU8} from 'fflate';
+import {installCompletionObserver} from './completion.mjs';
 export const TEXT='BOLD ITALIC tail',HTML='<p><b>BOLD</b> <i>ITALIC</i> tail</p>';
 const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -68,14 +69,10 @@ export async function runWriter435({browser,url,fixture,output,budget,allocation
     await context.route('**/*',route=>{const u=new URL(route.request().url());if(['blob:','data:'].includes(u.protocol)||u.origin===origin)return route.continue();report.networkAttempts.push(u.origin+u.pathname);return route.abort('blockedbyclient');});
     await context.routeWebSocket('**/*',socket=>{report.networkAttempts.push(socket.url());socket.close();});
     const page=await context.newPage();current={context,page};page.setDefaultTimeout(budget.timeout(20000));page.on('pageerror',e=>report.pageErrors.push(String(e)));
+    await page.addInitScript({content:`(${installCompletionObserver.toString()})();`});
     // Passive DOM/key/clipboard observation only; survives an early control failure.
     await page.addInitScript(()=>{
       window.__writer435Log=[];window.__writer435Stages=[];
-      window.__writer435Completion=null;
-      document.addEventListener('DOMContentLoaded',()=>{
-        const note=()=>{if(!window.__writer435Completion&&document.querySelector('.tekst-plakopties-knop'))window.__writer435Completion={at:performance.now(),wallMs:Date.now(),selector:'.tekst-plakopties-knop'};};
-        const observer=new MutationObserver(note);observer.observe(document.documentElement,{childList:true,subtree:true});note();
-      },{once:true});
       window.__writer435Stage=(point,value)=>{if(window.__writer435Stages.length<100)window.__writer435Stages.push({point,at:performance.now(),value:JSON.parse(JSON.stringify(value))});};
       const owner=e=>({tag:e?.tagName,editor:e?.classList?.contains('paged-editor__yrs-input')??false,story:e?.getAttribute?.('data-yrs-story')??null});
       const record=e=>{if(window.__writer435Log.length>=200)return;const data={kind:e.type,at:performance.now(),wallMs:Date.now(),trusted:e.isTrusted,target:owner(e.target),focus:owner(document.activeElement)};if(e.type==='keydown')Object.assign(data,{key:e.key,code:e.code,plain:e.shiftKey,ctrl:e.ctrlKey,meta:e.metaKey,alt:e.altKey});if(e.type==='input'||e.type==='beforeinput')Object.assign(data,{inputType:e.inputType,data:e.data});if(e.type==='paste')Object.assign(data,{types:[...(e.clipboardData?.types??[])],plainText:e.clipboardData?.getData('text/plain')?.slice(0,4096),html:e.clipboardData?.getData('text/html')?.slice(0,4096)});window.__writer435Log.push(data);};
