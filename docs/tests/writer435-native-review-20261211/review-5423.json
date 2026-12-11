@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "5423c9ab0853b618779c387ae44cca383d2a3a1a",
+  "reviewedAt": "2026-12-11T13:27:05.823Z",
+  "status": "BLOCKED",
+  "scope": [
+    "native consumer/OS CF_HTML readback/input delivery",
+    "source/package/installed PE identity",
+    "first DOCX oracle",
+    "process/policy cleanup",
+    "manual workflow/absolute deadline"
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "file": "qa/writer435-native-windows/contracts.mjs",
+      "lines": [
+        26,
+        29
+      ],
+      "problem": "Projection ignores extra rendered w:tab/w:br: incorrect output accepted",
+      "counterexamples": [
+        "extra-tab.docx",
+        "extra-break.docx"
+      ]
+    },
+    {
+      "id": "R2",
+      "file": "qa/writer435-native-windows/contracts.mjs",
+      "lines": [
+        26,
+        29
+      ],
+      "problem": "Only direct rPr checked: inherited bold paragraph style incorrectly accepted",
+      "counterexamples": [
+        "inherited-bold.docx"
+      ]
+    },
+    {
+      "id": "R3",
+      "owner": "integration root separate workflow review",
+      "file": ".github/workflows/writer-thema-windows.yml",
+      "problem": "Setup pnpm install not guarded by absolute request deadline before consumer starts",
+      "status": "BLOCKED reported separately by root"
+    }
+  ],
+  "checks": {
+    "existingPureTests": {
+      "passed": 20,
+      "failed": 0
+    },
+    "fourCompleteNormalTemplateCounterexamples": [
+      {
+        "case": "valid",
+        "file": "C:\\Users\\alper\\.codex\\worktrees\\writer-paste-options-20261211\\open-office-studio\\.local\\review-writer435-native-20261211\\valid.docx",
+        "sha256": "a16c2c360a9f8eaa4e3f50397d23c60f91ea0cab4b48770de4f59a3b4dea03f5",
+        "actual": "ACCEPTED"
+      },
+      {
+        "case": "extra-tab",
+        "file": "C:\\Users\\alper\\.codex\\worktrees\\writer-paste-options-20261211\\open-office-studio\\.local\\review-writer435-native-20261211\\extra-tab.docx",
+        "sha256": "90d3f9b1464db1897826f49aba9c6bb83b631a187f8605c6368251922b8982f8",
+        "actual": "ACCEPTED"
+      },
+      {
+        "case": "extra-break",
+        "file": "C:\\Users\\alper\\.codex\\worktrees\\writer-paste-options-20261211\\open-office-studio\\.local\\review-writer435-native-20261211\\extra-break.docx",
+        "sha256": "4a5f65cbbd6f10679705e9f1e3ccc19b783abfad83d58b075ac14be65759e236",
+        "actual": "ACCEPTED"
+      },
+      {
+        "case": "inherited-bold",
+        "file": "C:\\Users\\alper\\.codex\\worktrees\\writer-paste-options-20261211\\open-office-studio\\.local\\review-writer435-native-20261211\\inherited-bold.docx",
+        "sha256": "d5003cbf634a90bc45fab068f68160f5e8ff148e6e5bc0d622798360695ad36a",
+        "actual": "ACCEPTED"
+      }
+    ],
+    "otherMaterialBlockersFound": 0
+  },
+  "limits": [
+    "Pure review only; no GUI, clipboard, host, downloads or native test execution"
+  ],
+  "cleanup": {
+    "noResourcesStarted": true,
+    "noLocalClipboard": true,
+    "noCapture": true,
+    "noCI": true,
+    "noAppBuild": true,
+    "noDownload": true,
+    "reviewFilesLocalOnly": true
+  }
+}
