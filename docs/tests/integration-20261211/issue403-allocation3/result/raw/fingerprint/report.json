@@ -1,0 +1,56 @@
+{
+  "functionalPass": false,
+  "tracePass": false,
+  "initPass": false,
+  "normalExit": false,
+  "driverClosed": true,
+  "frontendQualified": false,
+  "profile": "/home/runner/work/_temp/qa403-fingerprint-profile-d391116ee75bf85b3eec78403671453b",
+  "importModules": {
+    "scripts/proef-native-editorbatch.py": {
+      "bytes": 28234,
+      "sha256": "beed456446a145529bb1080c9ed3f3e6b4f52a549fb01bf9716fd59910a22071",
+      "stat": [
+        2049,
+        9038600,
+        28234,
+        1796987510772073264
+      ]
+    },
+    "scripts/matrix_kenmerken.py": {
+      "bytes": 18098,
+      "sha256": "0aa797bf3a88f8111a3d18d9dd1c13bf6610e55b1bb8a0dc76823654a344c59d",
+      "stat": [
+        2049,
+        9038562,
+        18098,
+        1796987510770073339
+      ]
+    },
+    "scripts/writer_glyphs.py": {
+      "bytes": 2895,
+      "sha256": "58befb32a39ad5a96d45a4967d090b8be38346c8e8126dfcb0973d91d1e44234",
+      "stat": [
+        2049,
+        9039084,
+        2895,
+        1796987510793072473
+      ]
+    },
+    "scripts/vergelijk_pakketten.py": {
+      "bytes": 3916,
+      "sha256": "7557d1e4c43614f3e390ca12ac349d5127516309833dff4cd89c0bc57e1387fb",
+      "stat": [
+        2049,
+        9039062,
+        3916,
+        1796987510792072510
+      ]
+    }
+  },
+  "primaryError": {
+    "message": "Remote end closed connection without response",
+    "stack": "Traceback (most recent call last):\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/fingerprint.py\", line 57, in main\n    wait(d.gereed)\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/fingerprint.py\", line 50, in wait\n    x=fn()\n      ^^^^\n  File \"/home/runner/work/open-office-studio/open-office-studio/scripts/proef-native-editorbatch.py\", line 51, in gereed\n    return self.vraag(\"GET\", \"/status\")[\"ready\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/fingerprint.py\", line 43, in vraag\n    with urlopen(req,timeout=min(5,remaining)) as response:v=json.load(response)['value']\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 515, in open\n    response = self._open(req, data)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 532, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 1386, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 1361, in do_open\n    r = h.getresponse()\n        ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 1478, in getresponse\n    response.begin()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 343, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py\", line 312, in _read_status\n    raise RemoteDisconnected(\"Remote end closed connection without\"\nhttp.client.RemoteDisconnected: Remote end closed connection without response\n"
+  },
+  "driverExitCode": 0
+}

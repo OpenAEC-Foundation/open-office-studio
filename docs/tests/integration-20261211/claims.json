@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "status": "C2_MERGED_403_ALLOCATION3_BUILDING",
+  "status": "C2_MERGED_403_DRIVER_READINESS_SOURCE_FIX_NO_ACTIVE_HOST",
   "main": {
     "commit": "f8d273c3325d0d1fe860d8edb3619210f0463d92",
     "tree": "daa88666552ce6194da294643d77d0e9c0b1616a"
@@ -13,7 +13,7 @@
       "owner": "/root/browser_evidence_audit",
       "scope": "Private Linux instrumented research only; no product cause/fix claim",
       "source": "40e623a3714ac0881591a788285d2b8b0d5841ee",
-      "status": "ALLOCATION3_ACTUAL_HOST_BUILDING",
+      "status": "ALLOCATION3_CONSUMED_FAIL_FIRST_DRIVER_STATUS_BEFORE_APP_START",
       "run": 48770704493,
       "job": 149933798681,
       "actualHostStart": "2026-12-11T11:11:16Z",
@@ -30,23 +30,28 @@
         "cleanupClosed": true
       },
       "automaticRetry": false,
-      "appBuild": "PASS",
-      "installedPayload": "PASS",
+      "appBuild": "PASS_CURRENT_HOST_RECORDED",
+      "installedPayload": "PASS_CURRENT_HOST_RECORDED",
       "actualSupportedDriverHelp": "PASS",
       "fingerprintAppLaunch": false,
       "functionalSharedContextPair": "NOT_RUN",
       "cleanup": {
         "closed": true,
+        "driverClosed": true,
+        "driverExitCode": 0,
         "unknown": [],
         "remaining": []
       },
       "artifact": {
-        "id": 16514205743,
-        "bytes": 75554448,
-        "sha256": "ad1d7cb19a8176dce1d35fc234811e5b54d5cfca3920923113aab854fb1ffc70",
-        "members": 68
+        "id": 16517443384,
+        "bytes": 75558296,
+        "sha256": "16a2a97ba8331201ef4ee80155a612813750eefcc3f1be7014886b099b4141c0",
+        "members": 72,
+        "completedWholeDownloads": 1,
+        "requests": 3,
+        "rangeResume": true
       },
-      "next": "Monitor this one immutable-source run to proof/cleanup; no automatic retry",
+      "next": "Narrow bounded pre-session/pre-build readiness source fix and same-peer review; no fresh allocation yet",
       "researchProductBase": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
       "currentMainNowIncludesC2": "f8d273c3325d0d1fe860d8edb3619210f0463d92",
       "researchIsNotC2Acceptance": true,
@@ -54,8 +59,10 @@
         48763128265,
         48766743386
       ],
-      "currentFunctionalAcceptance": "NOT_YET_OBSERVED",
-      "currentFingerprint": "NOT_YET_OBSERVED"
+      "currentFunctionalAcceptance": "NOT_RUN",
+      "currentFingerprint": "FAIL_PRE_SESSION_DRIVER_STATUS",
+      "failure": "First GET/status RemoteDisconnected; tauri proxy logs backend Connect/refused111; no POST/session or app launcher receipt",
+      "eventualBackendReadiness": "NOT_PROVEN"
     },
     "433": {
       "owner": "existing Writer433 author",
@@ -125,8 +132,8 @@
     "original366ClosureNotAltered": true
   },
   "preservedHistory": ".local/history/integration-pointer-before-20261211.json",
-  "updatedAtUTC": "2026-12-11T11:13:49.980Z",
-  "evidenceHead": "3cdcb6c8fdb9ea0822b46b7eac6889fa992de887",
+  "updatedAtUTC": "2026-12-11T11:33:28.629Z",
+  "evidenceHead": "a5b5462f4d88312d65b40a4a0d6cc03982ba5058",
   "pipeline": {
     "owner": "root",
     "branch": "codex/writer-paste-ci-20261211",

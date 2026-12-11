@@ -1,0 +1,6 @@
+{
+  "phase": "native",
+  "type": "AssertionError",
+  "message": "First command failure",
+  "stack": "Traceback (most recent call last):\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/controller.py\", line 224, in main\n    {'prepare':prepare,'build':build,'package':package,'native':native,'cleanup':cleanup}[phase](p)\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/controller.py\", line 182, in native\n    run(p,'qualify','fresh-fingerprint',['dbus-run-session','--','xvfb-run','-a','-s','-screen 0 1600x1200x24',sys.executable,str(HERE/'fingerprint.py')],env,180)\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/controller.py\", line 65, in run\n    result=execute(argv,ROOT,{**os.environ,'OOS_SCOPE':plan['request']['nonce'],**(extra or {})},deadline,OUT/'commands'/label)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/processes.py\", line 93, in execute\n    state['exitCode']=child.wait();assert state['exitCode']==0,'First command failure'\n                                          ^^^^^^^^^^^^^^^^^^^^\nAssertionError: First command failure\n"
+}
