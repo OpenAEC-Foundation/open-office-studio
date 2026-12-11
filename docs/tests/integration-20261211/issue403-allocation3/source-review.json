@@ -1,0 +1,102 @@
+{
+  "schema": "issue403-fingerprint-import-independent-review-v1",
+  "reviewedAtUtc": "2026-12-11T11:08:40.060456+00:00",
+  "source": "40e623a3714ac0881591a788285d2b8b0d5841ee",
+  "tree": "c689c21f1ca8373b117f7f17ad983745305be0d5",
+  "verdict": "SOURCEPASS",
+  "status": "SOURCEPASS_WITH_RUNTIME_LIMITS",
+  "findingsRemaining": [],
+  "sourceChecks": {
+    "source": "40e623a3714ac0881591a788285d2b8b0d5841ee",
+    "tree": "c689c21f1ca8373b117f7f17ad983745305be0d5",
+    "canonicalInputs": 77,
+    "manifestSha256": "d1b94f7e3b307e5c3a490c60aaa3032b5de91f332fe5421a603dc63e89e65609",
+    "unchangedRuntimeInputs": {
+      "qa/issue403-ci-20261211/controller.py": true,
+      "qa/issue403-ci-20261211/authority.py": true,
+      "qa/issue403-ci-20261211/processes.py": true,
+      "qa/issue403-ci-20261211/native-entry.py": true,
+      ".github/workflows/desktop.yml": true,
+      "qa/issue403-research-20261211/native.py": true,
+      "qa/issue403-research-20261211/policy.py": true,
+      "qa/issue403-research-20261211/driver_provenance.py": true,
+      "qa/issue403-research-20261211/frontend.py": true,
+      "qa/issue403-research-20261211/frontend.js": true,
+      "qa/issue403-research-20261211/launcher.py": true,
+      "src/editors.tsx": true,
+      "src/opslag.ts": true,
+      "src/OfficeStudio.tsx": true,
+      "src/werkbestand.ts": true,
+      "src/presentatie/saveTrace.ts": true,
+      "scripts/issue403-save-trace.ts": true,
+      "vite.config.ts": true,
+      "package.json": true,
+      "src-tauri/tauri.conf.json": true,
+      "src-tauri/Cargo.toml": true,
+      "pnpm-lock.yaml": true
+    },
+    "fingerprintMainDeltaOnlyImportCall": true,
+    "tests": 3,
+    "testExit": 0,
+    "testOutputSha256": "6301e0d0f5576183136a0aa6868df73d444370424d608ebbbef2840565431433",
+    "actualModuleLoadOnly": true,
+    "actualPopen": false,
+    "actualNetwork": false
+  },
+  "pathAndCacheControls": {
+    "modeledForeignSymlinkResolutionRejected": true,
+    "testHarnessRestoresSysPath": true,
+    "testHarnessRestoresTargetModuleCache": true,
+    "realSymlinkCreated": false,
+    "realPopen": false,
+    "realNetwork": false,
+    "productionPathScope": "One trusted scripts-path insertion in an isolated fingerprint process; no claim that load_stock itself restores global path. Uncaught origin/import errors terminate the trial before driver/app, so no recovery arm uses this failed process."
+  },
+  "evidence": {
+    "independent-checks.json": "e64cb06311b257c7da32c4a750bb62a63016091d47bf370d27af104f5e816d6c",
+    "independent-import-tests.txt": "6301e0d0f5576183136a0aa6868df73d444370424d608ebbbef2840565431433",
+    "path-controls.json": "0ffba29cc4ed82a235588991333553f25141a7e7e41d0dd7f3928e96bccfcbc1",
+    ".gitattributes": "2adb46a08d9b28e9a7a6650d5ce2afbc561805f3ead3937910e88e8582a1e613"
+  },
+  "allocation2Evidence": {
+    "docsCommit": "f10c8ab6f72caac852fa1cf17819c7b42e2a763c",
+    "receiptPath": "docs/tests/issue403-allocation2-review-20261211/receipt.json",
+    "receiptSha256": "31216e5e55e526e45b52b7e170b1cb28c6b0c5e7c7320127f09883cbf18ad0c8",
+    "source": "dec07104f9c833830f3173d68e00fc3a17c0ced8",
+    "status": "FAIL_UNCHANGED_IMPORT_BEFORE_APP",
+    "oldNonceConsumed": true,
+    "packageReusedForNewSource": false
+  },
+  "conclusions": [
+    "Exact dec->40e delta is confined to the source-reviewed import leaf and its QA/manifest/docs. Existing controller, native consumer, policy, driver provenance, cleanup leases, authority/workflow/clocks and product/observer bytes remain exact dec bytes.",
+    "Fingerprint main changes only its dynamic-stock-import statement into load_stock(); no driver/app invocation, key/edit/Save, trace, close action or failure recovery was added.",
+    "load_stock prepends the exact resolved ROOT/scripts path, loads the stock module and checks resolved actual __file__ for stock, matrix_kenmerken, writer_glyphs and matrix.pakketten (the actual private vergelijk_pakketten module). Foreign cached origins, missing files and modeled foreign symlink-file resolution fail before driver/app use.",
+    "The exact old dec statement raises the same missing matrix_kenmerken error in the actual module-load regression. Corrected module loading and foreign cached-origin negatives pass without Popen/network. The fixture verifies real helper source hashes; runtime full canonical Git byte checks remain required and unchanged.",
+    "Independent checks confirm the test harness restores sys.path and both targeted cached modules. The production loader intentionally retains one trusted path insertion in its isolated fingerprint process; an import/origin error remains uncaught at this point and terminates the trial, with no second arm/retry. No claim is made that load_stock itself globally restores imports.",
+    "All77 canonical Git input hashes/sizes match d1b94f7e manifest. Three targeted actual-module-load tests pass; the author test-log SHA5274f7bd matches. Prior source/lease/driver/policy checks are reused only where exact Git byte equality was confirmed."
+  ],
+  "runtimeLimits": [
+    "This SOURCEPASS is not host or allocation3 approval. Root must issue a new immutable request/fresh nonce/deadlines under the unchanged first clock; no retry or clock renewal is authorized by review.",
+    "Allocation2 proves its own actual prerequisites, help and package phase only. It remains FAIL at fingerprint import; driver/app/fingerprint UI/observer/native input/normal app close/four-PID pair did not run.",
+    "No dec package or old hashes/nonce become new-source proof. Actual new-source package/installed/running binding, readonly fingerprint metadata/FD-ELF/frontend and normal close plus all four native lifetimes/traces/save/XML/cleanup remain OPEN.",
+    "No actual Linux ELF, host process, SDK/WASM, UI, signals or new API GET was used in this review. A modeled path resolution check is not a real host symlink/permission test.",
+    "No cause/fix/main/release/publication claim; root remains the sole CI operator and other PC remains release owner. Existing latest13:00UTC/input14:00/evidence14:10/hard14:20 bounds remain."
+  ],
+  "actions": {
+    "sourceEdits": false,
+    "actualHost": false,
+    "OSSignals": false,
+    "ProcfsRead": false,
+    "ELFExecuted": false,
+    "build": false,
+    "CI": false,
+    "GUI": false,
+    "SDKWASM": false,
+    "networkGET": false,
+    "packageDownload": false,
+    "main": false,
+    "publication": false,
+    "captureStarted": false
+  },
+  "rawTestLogBinding": "Original Windows subprocess log bytes are intentionally -text and preserved including CRLF. Earlier pushed docs commit normalized only its Git representation; this follow-up preserves the original raw bytes matching the original SHA. Source/runtime results are unchanged."
+}
