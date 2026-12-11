@@ -71,6 +71,8 @@ def validate_request(path, app_root, app, deb, elf_sha, entry, deadline_ms):
         assert sha(canonical) == r["files"][name] and (root / name).read_bytes() == canonical
     assert sha((root / "tests/fixtures/presentatie-403.pptx").read_bytes()) == SOURCE
     package = r["package"]
+    from index_contract import validate_package
+    validate_package(package["frontend"],package,root,r["nonce"])
     assert package["sourceCommit"] == r["sourceCommit"] and package["sourceTree"] == r["sourceTree"]
     assert package["traceFlag"] == "1" and package["identity"] == "org.openaec.office-studio.qa403"
     assert package["elfSha256"] == elf_sha == sha(pathlib.Path(app).read_bytes())

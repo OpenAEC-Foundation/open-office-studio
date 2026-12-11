@@ -22,6 +22,8 @@ def load_stock():
 
 def main():
     p=load('qualify');source_gate(p);ledger=json.loads((OUT/'package-ledger.json').read_bytes())
+    from index_contract import validate_package
+    validate_package(ledger['frontend'],ledger,ROOT,p['request']['nonce'])
     tools=json.loads((OUT/'tools.json').read_bytes())
     for name in ['tauri-driver','WebKitWebDriver']:
         actual=pathlib.Path(shutil.which(name) or '').resolve(strict=True)

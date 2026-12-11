@@ -1,6 +1,6 @@
 """Pure default-off root authority. Embedded verbatim before checkout."""
 import base64, datetime, hashlib, json, os, pathlib, re, time
-REF = 'refs/heads/codex/issue403-ci-20261211'
+REF = 'refs/heads/codex/qa403-index-contract-20261211'
 OBSERVER = '60eb71bdd9fb5b21feefe0c6658a01ac06021fe4'
 DAY = '2026-12-11'
 def sha(b): return hashlib.sha256(b).hexdigest()

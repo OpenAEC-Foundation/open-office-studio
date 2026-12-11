@@ -45,7 +45,7 @@ def source_gate(plan):
     assert git('rev-parse','HEAD^{tree}').decode().strip()==r['sourceTree']
     assert not git('status','--porcelain').strip()
     paths=git('diff','--name-only',OBSERVER,'HEAD').decode().splitlines()
-    assert all(p=='.github/workflows/desktop.yml' or p in ['qa/issue403-research-20261211/overlay.proposed.json','qa/issue403-research-20261211/driver_provenance.py','qa/issue403-research-20261211/native.py','qa/issue403-research-20261211/policy.py','qa/issue403-research-20261211/test_driver_provenance.py'] or p.startswith('qa/issue403-ci-20261211/') for p in paths),'Frozen observer/product input changed'
+    assert all(p=='.github/workflows/desktop.yml' or p in ['qa/issue403-research-20261211/overlay.proposed.json','qa/issue403-research-20261211/driver_provenance.py','qa/issue403-research-20261211/native.py','qa/issue403-research-20261211/policy.py','qa/issue403-research-20261211/test_driver_provenance.py','qa/issue403-research-20261211/frontend.py','qa/issue403-research-20261211/index_contract.py','qa/issue403-research-20261211/test_index_contract.py','qa/issue403-research-20261211/test_consumer.py'] or p.startswith('qa/issue403-ci-20261211/') for p in paths),'Frozen observer/product input changed'
     manifest=git('show','HEAD:qa/issue403-ci-20261211/manifest.json');assert sha(manifest)==r['manifestSha256']
     for row in json.loads(manifest)['inputs']:
         canonical=git('show','HEAD:'+row['path']);assert sha(canonical)==row['sha256'] and len(canonical)==row['bytes']
@@ -155,13 +155,26 @@ def prepare(p):
     dump(OUT/'prepared.json',dict(complete=True,assets=asset_contract(),tauriDriverProvenance=driver,driverInterfacePreflight=preflight))
 def build(p):
     assert json.loads((OUT/'prepared.json').read_bytes())['complete'];source_gate(p)
-    run(p,'build','suite-deb-build',['pnpm','exec','tauri','build','--bundles','deb','--config',str(RESEARCH/'overlay.proposed.json'),'--','--locked'],{'VITE_STUDIO_VARIANT':'office','VITE_PPTX_SAVE_TRACE':'1','OOS_LETTERTYPEN_OFFLINE':'1','OOS_WOORDENBOEKEN_OFFLINE':'1'},1500)
-    source_gate(p);dump(OUT/'frontend.json',frontend_contract());dump(OUT/'frontend-files.json',inventory(ROOT/'dist'));dump(OUT/'built-assets.json',asset_contract())
+    sys.path.insert(0,str(RESEARCH));from index_contract import source_snapshot
+    source_snapshot(ROOT)
+    for key in ['TAURI_CONFIG','TAURI_ENV_DEBUG','CARGO_BUILD_TARGET','CARGO_TARGET_DIR','RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTC_WRAPPER','RUSTC_WORKSPACE_WRAPPER']:assert not os.getenv(key),'Unknown compile environment '+key
+    run(p,'build','suite-deb-build',['pnpm','exec','tauri','build','--bundles','deb','--config',str(RESEARCH/'overlay.proposed.json'),'--','--locked','--message-format=json-render-diagnostics'],{'VITE_STUDIO_VARIANT':'office','VITE_PPTX_SAVE_TRACE':'1','OOS_LETTERTYPEN_OFFLINE':'1','OOS_WOORDENBOEKEN_OFFLINE':'1'},1500)
+    source_gate(p);front=frontend_contract();dump(OUT/'frontend.json',front);dump(OUT/'frontend-files.json',inventory(ROOT/'dist'));dump(OUT/'built-assets.json',asset_contract())
     candidates=list((ROOT/'src-tauri/target/release/bundle/deb').glob('*.deb'));assert len(candidates)==1
     original=file_hash(candidates[0])
     deb=OUT/'package/original.deb';deb.parent.mkdir();shutil.copyfile(candidates[0],deb)
     assert file_hash(deb)['sha256']==original['sha256'] and file_hash(candidates[0])==original
-    dump(OUT/'built-package.json',dict(debPath=str(deb),**file_hash(deb),frontend=frontend_contract()))
+    assert frontend_contract()==front,'Frontend changed during whole-package retention'
+    assert int(time.time()*1000)+100000<p['buildEndMs'],'No original helper compile/derive reserve'
+    for key in ['TAURI_CONFIG','TAURI_ENV_DEBUG','CARGO_BUILD_TARGET','CARGO_TARGET_DIR','RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTC_WRAPPER','RUSTC_WORKSPACE_WRAPPER']:assert not os.getenv(key),'Unknown serializer compile environment '+key
+    sys.path.insert(0,str(RESEARCH));from index_contract import source_snapshot,compiler_features,derive,MINI
+    source_snapshot(ROOT);compiler_features((OUT/'commands/suite-deb-build.stdout').read_bytes(),ROOT)
+    work=OUT/'index-contract';work.mkdir(exist_ok=False);target=OUT/'index-qualifier-target';tool=target/'debug/native-index-qualifier'
+    run(p,'build','index-helper-build',['cargo','build','--offline','--locked','--manifest-path',str(ROOT/MINI/'Cargo.toml'),'--target-dir',str(target)],max_seconds=90)
+    run(p,'build','index-helper-derive',[str(tool),str(ROOT/'dist/index.html'),str(work/'embedded-index.html'),front['moduleLiteral']],max_seconds=5)
+    record=derive(ROOT,front,p['request']['nonce']);dump(work/'derivation.json',record)
+    assert frontend_contract()==front,'Frontend drift after one serializer derivation'
+    dump(OUT/'built-package.json',dict(debPath=str(deb),**file_hash(deb),frontend=front))
 def package(p):
     source_gate(p);b=json.loads((OUT/'built-package.json').read_bytes());deb=pathlib.Path(b['debPath']);assert file_hash(deb)['sha256']==b['sha256']
     field=lambda name:capture(['dpkg-deb','--field',str(deb),name]).decode().strip()
@@ -175,6 +188,9 @@ def package(p):
     installed=pathlib.Path('/usr/bin/open-office-studio');assert file_hash(installed)['sha256']==payload['sha256']
     actual=capture(['dpkg-query','-W','-f=${Package}\t${Version}\n',package_name]).decode();assert actual.strip()==package_name+'\t2026.50.1'
     ledger=dict(sourceCommit=p['request']['sourceCommit'],sourceTree=p['request']['sourceTree'],version='2026.50.1',identity='org.openaec.office-studio.qa403',traceFlag='1',debSha256=b['sha256'],debBytes=b['bytes'],elfSha256=payload['sha256'],elfBytes=payload['bytes'],elfHeader=header,installed=str(installed),frontend=b['frontend'],dpkgInstalled=actual)
+    from index_contract import bind,derive
+    record=derive(ROOT,b['frontend'],p['request']['nonce']);assert record==json.loads((OUT/'index-contract/derivation.json').read_bytes()),'Stale/recomputed derivation drift'
+    ledger['frontend']=bind(b['frontend'],record,ledger);dump(OUT/'frontend-qualified.json',ledger['frontend'])
     dump(OUT/'package-ledger.json',ledger)
 def native(p):
     ledger=json.loads((OUT/'package-ledger.json').read_bytes());tools=json.loads((OUT/'tools.json').read_bytes())

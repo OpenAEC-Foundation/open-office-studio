@@ -59,8 +59,8 @@ class Contracts(unittest.TestCase):
         self.assertLess(ast.unparse(saved).index("wait(terminal"), ast.unparse(saved).index("read_after_terminal"))
 
     def test_identity_frontend_positive_and_wrong_resource_rejected(self):
-        index, module = b"<html/>", b"// fixture only"
-        c = {"moduleLiteral": "/assets/frozen.js", "indexSha256": sha(index), "moduleSha256": sha(module), "indexBase64": base64.b64encode(index).decode()}
+        from test_index_contract import fixture_contract
+        c, _, module = fixture_contract();index=base64.b64decode(c["embeddedIndex"]["base64"])
         v = {"ok": True, "tauri": True, "platform": "Linux x86_64", "ua": "AppleWebKit/synthetic", "windowHref": "tauri://localhost/", "indexURL": "tauri://localhost/index.html", "loadedLiteral": c["moduleLiteral"], "indexLiteral": c["moduleLiteral"], "loadedURL": "tauri://localhost" + c["moduleLiteral"], "moduleURL": "tauri://localhost" + c["moduleLiteral"]}
         validate(v, index, module, c)
         for key, wrong in [("moduleURL", "https://example.test/foreign.js"), ("loadedLiteral", "/assets/old.js"), ("tauri", False)]:
