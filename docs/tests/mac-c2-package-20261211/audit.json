@@ -1,0 +1,659 @@
+{
+  "status": "BOUNDED_CURRENT_MAC_OPEN_RENDER_EVIDENCE_QUALIFIED",
+  "source": {
+    "commit": "55944b6442c90074f53e9c02659993582a575710",
+    "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+    "version": "2026.50.1"
+  },
+  "run": 48761149346,
+  "attempt": 1,
+  "macJob": 149901111161,
+  "pr": 441,
+  "producerContext": {
+    "workflowEventValue": "4c1920118246d54ba8214b7521d3e41441f96d47",
+    "actualCheckout": "55944b6442c90074f53e9c02659993582a575710",
+    "actualTree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+    "eventAPI": "pull_request",
+    "checkoutPolicy": "Explicit PR-head checkout; actual git HEAD/tree witness matches PR441 API head",
+    "eventObjectTree": "Not available locally; not fetched; no tree-equality assertion"
+  },
+  "cachedApi": {
+    "runStatus": "completed",
+    "runConclusion": "success",
+    "macJobConclusion": "success",
+    "macJobStarted": "2026-12-11T10:10:47Z",
+    "macJobCompleted": "2026-12-11T10:30:09Z",
+    "runSha256": "78bef8c04220543597996309a5c6b9dd6fe8a7f523374459db9ce2d2fdd4bf28",
+    "jobSha256": "e976c7084c57801342e6833f2772116c2f387e4a20605bcb80266608abca8a95",
+    "artifactSha256": "4a3c266d04328b8b34e7bca2c5037bb00784d62dd57592ff27df30b2771192e8",
+    "selectedSteps": [
+      {
+        "name": "macOS-pakket bouwen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 32,
+        "started_at": "2026-12-11T10:11:39Z",
+        "completed_at": "2026-12-11T10:24:58Z"
+      },
+      {
+        "name": "Werkelijke macOS-bundelidentiteit en handtekening vastleggen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 40,
+        "started_at": "2026-12-11T10:28:09Z",
+        "completed_at": "2026-12-11T10:28:12Z"
+      },
+      {
+        "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 41,
+        "started_at": "2026-12-11T10:28:12Z",
+        "completed_at": "2026-12-11T10:28:13Z"
+      },
+      {
+        "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42,
+        "started_at": "2026-12-11T10:28:13Z",
+        "completed_at": "2026-12-11T10:29:59Z"
+      },
+      {
+        "name": "Pakketrapport bewaren",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 46,
+        "started_at": "2026-12-11T10:30:02Z",
+        "completed_at": "2026-12-11T10:30:03Z"
+      }
+    ]
+  },
+  "proof": {
+    "id": 16511653410,
+    "bytes": 1302720,
+    "sha256": "27d5ee9d02ee8b6d18fb6f443fe6355c7349f2d4d65f3c7f5103d1b4f1f68a45",
+    "members": 26,
+    "crc": "All 26 current members read/CRC checked",
+    "memberHashes": [
+      {
+        "path": "pakketcontrole-macOS-openen.json",
+        "bytes": 10574,
+        "sha256": "81328db90fbcfd508fbb69f1b01adbca358f3bf9115f4e4a7f11a7b54238e18a"
+      },
+      {
+        "path": "pakketcontrole-macOS-signature.json",
+        "bytes": 15219,
+        "sha256": "6387101f7428d21723439bf3371d94f0aa5a89f9fc165cdc3a96aec1a85962c4"
+      },
+      {
+        "path": "pakketcontrole-macOS.json",
+        "bytes": 539,
+        "sha256": "80da930708b9159b9db5590babe37b013e650df199c60318972cfc31034d810a"
+      },
+      {
+        "path": "writer-docx-heropen-eerste.png",
+        "bytes": 21133,
+        "sha256": "6dd988f142565bf27819dc3b2b13ad107206f8c31708e59fcab6884241a9b19e"
+      },
+      {
+        "path": "writer-docx-heropen-lint.png",
+        "bytes": 85282,
+        "sha256": "6923883ccdb927ae440574ca0c8f6aebdd07b102e8eb4fc2dd700ea190ef424e"
+      },
+      {
+        "path": "writer-docx-heropen-scherm-0.png",
+        "bytes": 16801,
+        "sha256": "32ed73a462667355bbe52ce7a4016c57940098a7fddaea13efb3459c88fa7037"
+      },
+      {
+        "path": "writer-docx-heropen-scherm-1.png",
+        "bytes": 80749,
+        "sha256": "8d10ff64da09cbb7d1cd2865662eb0df0a3b4e36f03243c1ff05a8a85ca48a97"
+      },
+      {
+        "path": "writer-docx-heropen-scherm-2.png",
+        "bytes": 84370,
+        "sha256": "d4b354e01a07a421fee95906dddeebb1fc0fd70e3cce1ac75c1562450cf685ad"
+      },
+      {
+        "path": "writer-docx-heropen.png",
+        "bytes": 89539,
+        "sha256": "a843463d1d1ee6062565abd242055388c22f5fde016db20815ffb62632e0b292"
+      },
+      {
+        "path": "writer-docx-open-eerste.png",
+        "bytes": 21133,
+        "sha256": "6dd988f142565bf27819dc3b2b13ad107206f8c31708e59fcab6884241a9b19e"
+      },
+      {
+        "path": "writer-docx-open-lint.png",
+        "bytes": 97797,
+        "sha256": "482e900ffc9103e9a08b8a9c433524dd55cfa736e4de1d4014839ce3131f0929"
+      },
+      {
+        "path": "writer-docx-open-scherm-0.png",
+        "bytes": 17392,
+        "sha256": "c135cfd9ca7e1e3e52c4776aa0ebeb3677109c9c41131294128a66c8c5e5cf1c"
+      },
+      {
+        "path": "writer-docx-open-scherm-1.png",
+        "bytes": 95017,
+        "sha256": "8f1e96dfab8f00b85de6fea7099194b8672685c77f5ad3dc6d886b1599326355"
+      },
+      {
+        "path": "writer-docx-open.png",
+        "bytes": 97797,
+        "sha256": "482e900ffc9103e9a08b8a9c433524dd55cfa736e4de1d4014839ce3131f0929"
+      },
+      {
+        "path": "writer-odt-heropen-eerste.png",
+        "bytes": 21133,
+        "sha256": "6dd988f142565bf27819dc3b2b13ad107206f8c31708e59fcab6884241a9b19e"
+      },
+      {
+        "path": "writer-odt-heropen-lint.png",
+        "bytes": 97289,
+        "sha256": "70450e0ce59eb93cb05033a0e5312c9cb2d642e7949b559f80465ef930b1ae67"
+      },
+      {
+        "path": "writer-odt-heropen-scherm-0.png",
+        "bytes": 16801,
+        "sha256": "32ed73a462667355bbe52ce7a4016c57940098a7fddaea13efb3459c88fa7037"
+      },
+      {
+        "path": "writer-odt-heropen-scherm-1.png",
+        "bytes": 147349,
+        "sha256": "c7a13efaaca96a6d5c2c7372ae7c5af6f28fd30f64cac7e9697f4b60e1ce6587"
+      },
+      {
+        "path": "writer-odt-heropen-scherm-2.png",
+        "bytes": 91867,
+        "sha256": "b12718b1792630ff9e8c5cf9a0a7c2d3931c1f18a9bfc550a54bdd882ffa8827"
+      },
+      {
+        "path": "writer-odt-heropen.png",
+        "bytes": 97289,
+        "sha256": "70450e0ce59eb93cb05033a0e5312c9cb2d642e7949b559f80465ef930b1ae67"
+      },
+      {
+        "path": "writer-odt-open-eerste.png",
+        "bytes": 21133,
+        "sha256": "6dd988f142565bf27819dc3b2b13ad107206f8c31708e59fcab6884241a9b19e"
+      },
+      {
+        "path": "writer-odt-open-lint.png",
+        "bytes": 97279,
+        "sha256": "a5022f4617de0a5e4af5998eb1e4ca734e87e8feb992b937389b1ddaa5552b9d"
+      },
+      {
+        "path": "writer-odt-open-scherm-1.png",
+        "bytes": 44213,
+        "sha256": "ddceb80cb32a3826569afb8d2a7787040efddfdbf0402969f225064d366335dc"
+      },
+      {
+        "path": "writer-odt-open-scherm-2.png",
+        "bytes": 91848,
+        "sha256": "66b82205e8a121ebedde7abf5e3246a298b0aecb4580e6edef4f23b555084a8e"
+      },
+      {
+        "path": "writer-odt-open-scherm-0.png",
+        "bytes": 16801,
+        "sha256": "32ed73a462667355bbe52ce7a4016c57940098a7fddaea13efb3459c88fa7037"
+      },
+      {
+        "path": "writer-odt-open.png",
+        "bytes": 97279,
+        "sha256": "a5022f4617de0a5e4af5998eb1e4ca734e87e8feb992b937389b1ddaa5552b9d"
+      }
+    ],
+    "artifactMetadataSource": "Retained official selected artifact, job and run JSON; rehashed offline without new API call",
+    "createdAt": "2026-12-11T10:30:04Z",
+    "expiresAt": "2027-03-11T10:10:45Z",
+    "uploadTimeContract": "Own gates <= own upload start <= upload completion <= job completion; artifact created in own upload-start/job-completion interval"
+  },
+  "identity": {
+    "infoSha256": "97a8ade645c9c2fc0b2d25ba96cec6f8a2b70cb13e32ff7ffaafe1914ae4f8c4",
+    "mainMachO": {
+      "path": "Contents/MacOS/open-office-studio",
+      "bytes": 80266304,
+      "sha256": "3850a3cf3b1d08289c80caeaff553fe43b096f88bf156efc9060f13f4f4b13df",
+      "magicHex": "cffaedfe",
+      "recognizedMachOMagic": true
+    },
+    "inventorySha256": "272aa78c8096c3088cb500fc24d5888d33b2feca80b8c1bd9afedb625bc8f467",
+    "entries": [
+      {
+        "path": ".",
+        "mode": 493,
+        "kind": "directory"
+      },
+      {
+        "path": "Contents",
+        "mode": 493,
+        "kind": "directory"
+      },
+      {
+        "path": "Contents/Info.plist",
+        "mode": 420,
+        "kind": "file",
+        "bytes": 4333,
+        "sha256": "97a8ade645c9c2fc0b2d25ba96cec6f8a2b70cb13e32ff7ffaafe1914ae4f8c4"
+      },
+      {
+        "path": "Contents/MacOS",
+        "mode": 493,
+        "kind": "directory"
+      },
+      {
+        "path": "Contents/MacOS/open-office-studio",
+        "mode": 493,
+        "kind": "file",
+        "bytes": 80266304,
+        "sha256": "3850a3cf3b1d08289c80caeaff553fe43b096f88bf156efc9060f13f4f4b13df"
+      },
+      {
+        "path": "Contents/Resources",
+        "mode": 493,
+        "kind": "directory"
+      },
+      {
+        "path": "Contents/Resources/icon.icns",
+        "mode": 420,
+        "kind": "file",
+        "bytes": 1062992,
+        "sha256": "e2be709c0437b3e36a8d0f68ba197d57fdca88f0cb005ce99554b0de03c14ca9"
+      }
+    ],
+    "witnessBeforeAfterEqual": true,
+    "cdhashFull": "dc6b27c13eba6ff4a21af4bf766ad89a7d6e800b63e9ee05be62f11d4b963885",
+    "bytesScope": "Main file hashes reported by producer and joined to inventory; full Mach-O not downloaded to this audit"
+  },
+  "signature": {
+    "status": "FAIL_UNSEALED_CI_LINKER_SIGNATURE",
+    "verifyExit": 1,
+    "displayExit": 0,
+    "team": "not set",
+    "rawVerify": {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=2",
+        "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "base64": "",
+        "utf8": ""
+      },
+      "stderr": {
+        "bytes": 186,
+        "sha256": "34cd84ec623e4fc694121a406d5c65316ca1a16e327ca05dd501be80459a53d4",
+        "base64": "L1VzZXJzL3J1bm5lci93b3JrL29wZW4tb2ZmaWNlLXN0dWRpby9vcGVuLW9mZmljZS1zdHVkaW8vc3JjLXRhdXJpL3RhcmdldC9yZWxlYXNlL2J1bmRsZS9tYWNvcy9PcGVuIE9mZmljZSBTdHVkaW8uYXBwOiBjb2RlIGhhcyBubyByZXNvdXJjZXMgYnV0IHNpZ25hdHVyZSBpbmRpY2F0ZXMgdGhleSBtdXN0IGJlIHByZXNlbnQK",
+        "utf8": "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app: code has no resources but signature indicates they must be present\n"
+      },
+      "durationSeconds": 0.23271158399984415
+    },
+    "rawDisplay": {
+      "argv": [
+        "/usr/bin/codesign",
+        "--display",
+        "--verbose=4",
+        "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "base64": "",
+        "utf8": ""
+      },
+      "stderr": {
+        "bytes": 946,
+        "sha256": "20e9452fc45508eb60389c07d1a73810c8c884a9057cc52097beddb5a3f9da14",
+        "base64": "RXhlY3V0YWJsZT0vVXNlcnMvcnVubmVyL3dvcmsvb3Blbi1vZmZpY2Utc3R1ZGlvL29wZW4tb2ZmaWNlLXN0dWRpby9zcmMtdGF1cmkvdGFyZ2V0L3JlbGVhc2UvYnVuZGxlL21hY29zL09wZW4gT2ZmaWNlIFN0dWRpby5hcHAvQ29udGVudHMvTWFjT1Mvb3Blbi1vZmZpY2Utc3R1ZGlvCklkZW50aWZpZXI9b3Blbl9vZmZpY2Vfc3R1ZGlvCkZvcm1hdD1hcHAgYnVuZGxlIHdpdGggTWFjaC1PIHRoaW4gKGFybTY0KQpDb2RlRGlyZWN0b3J5IHY9MjA0MDAgc2l6ZT02MjIzNjAgZmxhZ3M9MHgyMDAwMihhZGhvYyxsaW5rZXItc2lnbmVkKSBoYXNoZXM9MTk0NDUrMCBsb2NhdGlvbj1lbWJlZGRlZApWZXJzaW9uUGxhdGZvcm09MQpWZXJzaW9uTWluPTcyMDg5NgpWZXJzaW9uU0RLPTE3MDUyMTYKSGFzaCB0eXBlPXNoYTI1NiBzaXplPTMyCkNhbmRpZGF0ZUNESGFzaCBzaGEyNTY9ZGM2YjI3YzEzZWJhNmZmNGEyMWFmNGJmNzY2YWQ4OWE3ZDZlODAwYgpDYW5kaWRhdGVDREhhc2hGdWxsIHNoYTI1Nj1kYzZiMjdjMTNlYmE2ZmY0YTIxYWY0YmY3NjZhZDg5YTdkNmU4MDBiNjNlOWVlMDViZTYyZjExZDRiOTYzODg1Ckhhc2ggY2hvaWNlcz1zaGEyNTYKQ01TRGlnZXN0PWRjNmIyN2MxM2ViYTZmZjRhMjFhZjRiZjc2NmFkODlhN2Q2ZTgwMGI2M2U5ZWUwNWJlNjJmMTFkNGI5NjM4ODUKQ01TRGlnZXN0VHlwZT0yCkV4ZWN1dGFibGUgU2VnbWVudCBiYXNlPTAKRXhlY3V0YWJsZSBTZWdtZW50IGxpbWl0PTc5MDM2NDE2CkV4ZWN1dGFibGUgU2VnbWVudCBmbGFncz0weDEKUGFnZSBzaXplPTQwOTYKQ0RIYXNoPWRjNmIyN2MxM2ViYTZmZjRhMjFhZjRiZjc2NmFkODlhN2Q2ZTgwMGIKU2lnbmF0dXJlPWFkaG9jCkluZm8ucGxpc3Q9bm90IGJvdW5kClRlYW1JZGVudGlmaWVyPW5vdCBzZXQKU2VhbGVkIFJlc291cmNlcz1ub25lCkludGVybmFsIHJlcXVpcmVtZW50cz1ub25lCg==",
+        "utf8": "Executable=/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app/Contents/MacOS/open-office-studio\nIdentifier=open_office_studio\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=622360 flags=0x20002(adhoc,linker-signed) hashes=19445+0 location=embedded\nVersionPlatform=1\nVersionMin=720896\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=dc6b27c13eba6ff4a21af4bf766ad89a7d6e800b\nCandidateCDHashFull sha256=dc6b27c13eba6ff4a21af4bf766ad89a7d6e800b63e9ee05be62f11d4b963885\nHash choices=sha256\nCMSDigest=dc6b27c13eba6ff4a21af4bf766ad89a7d6e800b63e9ee05be62f11d4b963885\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=79036416\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=dc6b27c13eba6ff4a21af4bf766ad89a7d6e800b\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+      },
+      "durationSeconds": 0.020645000000058644
+    },
+    "notarization": "NOT_PROVEN",
+    "entitlements": "NOT_RETAINED",
+    "releaseAcceptance": false
+  },
+  "associations": {
+    "status": "PASS_RETAINED_32_EXTENSION_MAP",
+    "extensions": [
+      "accdb",
+      "doc",
+      "docm",
+      "docx",
+      "dot",
+      "dotm",
+      "dotx",
+      "ics",
+      "ifcx",
+      "mdb",
+      "odp",
+      "ods",
+      "odt",
+      "otp",
+      "ots",
+      "ott",
+      "pot",
+      "potm",
+      "potx",
+      "pps",
+      "ppsx",
+      "ppt",
+      "pptm",
+      "pptx",
+      "rtf",
+      "xls",
+      "xlsb",
+      "xlsm",
+      "xlsx",
+      "xlt",
+      "xltm",
+      "xltx"
+    ]
+  },
+  "native": {
+    "status": "BOUNDED_PASS_ONLY_OPEN_AND_RENDER",
+    "launchServices": [
+      {
+        "naam": "Rekenblad met spaties %.xlsx",
+        "sha256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544",
+        "viaLaunchServicesVerwerkt": true,
+        "eenAppProces": true,
+        "bronOngewijzigd": true
+      },
+      {
+        "naam": "Tweede document.docx",
+        "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+        "viaLaunchServicesVerwerkt": true,
+        "eenAppProces": true,
+        "bronOngewijzigd": true
+      }
+    ],
+    "writer": [
+      {
+        "format": "docx",
+        "phase": "open",
+        "pid": 38555,
+        "fixtureReportedSha256": "b05f090e192b29ec8d0b5a024ebd48ee89f2f68a860d9ba668c3ecc408fdacc0",
+        "firstCaptureReadable": false,
+        "firstRibbon": {
+          "seconden": 7.79,
+          "lint": true,
+          "documenttekst": true,
+          "axTitelNaOpname": "Document.docx — Open Office Studio (Tekst)",
+          "sha256": "482e900ffc9103e9a08b8a9c433524dd55cfa736e4de1d4014839ce3131f0929",
+          "scherm": {
+            "seconden": 8.02,
+            "regio": "12,31,1000,668",
+            "lintlezer": "Tesseract",
+            "lint": true,
+            "documenttekst": true,
+            "sha256": "8f1e96dfab8f00b85de6fea7099194b8672685c77f5ad3dc6d886b1599326355"
+          }
+        },
+        "firstReadableObservation": {
+          "seconden": 7.79,
+          "lint": true,
+          "documenttekst": true,
+          "axTitelNaOpname": "Document.docx — Open Office Studio (Tekst)",
+          "sha256": "482e900ffc9103e9a08b8a9c433524dd55cfa736e4de1d4014839ce3131f0929",
+          "scherm": {
+            "seconden": 8.02,
+            "regio": "12,31,1000,668",
+            "lintlezer": "Tesseract",
+            "lint": true,
+            "documenttekst": true,
+            "sha256": "8f1e96dfab8f00b85de6fea7099194b8672685c77f5ad3dc6d886b1599326355"
+          }
+        },
+        "readableSeconds": 7.79,
+        "image": "writer-docx-open.png",
+        "imageSha256": "482e900ffc9103e9a08b8a9c433524dd55cfa736e4de1d4014839ce3131f0929",
+        "priorStop": "NSRunningApplication.terminate",
+        "unretainedIntermediateImageHashes": []
+      },
+      {
+        "format": "docx",
+        "phase": "heropen",
+        "pid": 38897,
+        "fixtureReportedSha256": "b05f090e192b29ec8d0b5a024ebd48ee89f2f68a860d9ba668c3ecc408fdacc0",
+        "firstCaptureReadable": false,
+        "firstRibbon": {
+          "seconden": 5.17,
+          "lint": true,
+          "documenttekst": false,
+          "axTitelNaOpname": "Document.docx — Open Office Studio (Tekst)",
+          "sha256": "6923883ccdb927ae440574ca0c8f6aebdd07b102e8eb4fc2dd700ea190ef424e",
+          "scherm": {
+            "seconden": 5.83,
+            "regio": "12,31,1000,668",
+            "lintlezer": "Vision",
+            "lint": true,
+            "documenttekst": false,
+            "sha256": "8d10ff64da09cbb7d1cd2865662eb0df0a3b4e36f03243c1ff05a8a85ca48a97"
+          }
+        },
+        "firstReadableObservation": {
+          "seconden": 11.81,
+          "lint": true,
+          "documenttekst": true,
+          "axTitelNaOpname": "Document.docx — Open Office Studio (Tekst)",
+          "sha256": "a843463d1d1ee6062565abd242055388c22f5fde016db20815ffb62632e0b292",
+          "scherm": {
+            "seconden": 12.04,
+            "regio": "12,31,1000,668",
+            "lintlezer": "Tesseract",
+            "lint": true,
+            "documenttekst": true,
+            "sha256": "d4b354e01a07a421fee95906dddeebb1fc0fd70e3cce1ac75c1562450cf685ad"
+          }
+        },
+        "readableSeconds": 11.81,
+        "image": "writer-docx-heropen.png",
+        "imageSha256": "a843463d1d1ee6062565abd242055388c22f5fde016db20815ffb62632e0b292",
+        "priorStop": "NSRunningApplication.terminate",
+        "unretainedIntermediateImageHashes": []
+      },
+      {
+        "format": "odt",
+        "phase": "open",
+        "pid": 39688,
+        "fixtureReportedSha256": "41fc04f79445cd1a802313882c9bdbceb82a7043456fd31c59164c9cceeeea8e",
+        "firstCaptureReadable": false,
+        "firstRibbon": {
+          "seconden": 12.63,
+          "lint": true,
+          "documenttekst": true,
+          "axTitelNaOpname": "Document.docx • — Open Office Studio (Tekst)",
+          "sha256": "a5022f4617de0a5e4af5998eb1e4ca734e87e8feb992b937389b1ddaa5552b9d",
+          "scherm": {
+            "seconden": 12.81,
+            "regio": "12,31,1000,668",
+            "lintlezer": "Vision",
+            "lint": true,
+            "documenttekst": true,
+            "sha256": "66b82205e8a121ebedde7abf5e3246a298b0aecb4580e6edef4f23b555084a8e"
+          }
+        },
+        "firstReadableObservation": {
+          "seconden": 12.63,
+          "lint": true,
+          "documenttekst": true,
+          "axTitelNaOpname": "Document.docx • — Open Office Studio (Tekst)",
+          "sha256": "a5022f4617de0a5e4af5998eb1e4ca734e87e8feb992b937389b1ddaa5552b9d",
+          "scherm": {
+            "seconden": 12.81,
+            "regio": "12,31,1000,668",
+            "lintlezer": "Vision",
+            "lint": true,
+            "documenttekst": true,
+            "sha256": "66b82205e8a121ebedde7abf5e3246a298b0aecb4580e6edef4f23b555084a8e"
+          }
+        },
+        "readableSeconds": 12.63,
+        "image": "writer-odt-open.png",
+        "imageSha256": "a5022f4617de0a5e4af5998eb1e4ca734e87e8feb992b937389b1ddaa5552b9d",
+        "priorStop": "NSRunningApplication.terminate",
+        "unretainedIntermediateImageHashes": [
+          "33cc9722be42fdd2a0c1c5d69c4fc8895d2fa7e01e7d47228dfb1bcdadfea825"
+        ]
+      },
+      {
+        "format": "odt",
+        "phase": "heropen",
+        "pid": 40061,
+        "fixtureReportedSha256": "41fc04f79445cd1a802313882c9bdbceb82a7043456fd31c59164c9cceeeea8e",
+        "firstCaptureReadable": false,
+        "firstRibbon": {
+          "seconden": 8.04,
+          "lint": true,
+          "documenttekst": true,
+          "axTitelNaOpname": "Document.docx • — Open Office Studio (Tekst)",
+          "sha256": "70450e0ce59eb93cb05033a0e5312c9cb2d642e7949b559f80465ef930b1ae67",
+          "scherm": {
+            "seconden": 8.24,
+            "regio": "12,31,1000,668",
+            "lintlezer": "Vision",
+            "lint": true,
+            "documenttekst": true,
+            "sha256": "b12718b1792630ff9e8c5cf9a0a7c2d3931c1f18a9bfc550a54bdd882ffa8827"
+          }
+        },
+        "firstReadableObservation": {
+          "seconden": 8.04,
+          "lint": true,
+          "documenttekst": true,
+          "axTitelNaOpname": "Document.docx • — Open Office Studio (Tekst)",
+          "sha256": "70450e0ce59eb93cb05033a0e5312c9cb2d642e7949b559f80465ef930b1ae67",
+          "scherm": {
+            "seconden": 8.24,
+            "regio": "12,31,1000,668",
+            "lintlezer": "Vision",
+            "lint": true,
+            "documenttekst": true,
+            "sha256": "b12718b1792630ff9e8c5cf9a0a7c2d3931c1f18a9bfc550a54bdd882ffa8827"
+          }
+        },
+        "readableSeconds": 8.04,
+        "image": "writer-odt-heropen.png",
+        "imageSha256": "70450e0ce59eb93cb05033a0e5312c9cb2d642e7949b559f80465ef930b1ae67",
+        "priorStop": "SIGTERM",
+        "unretainedIntermediateImageHashes": [
+          "70598965f58f6ffbf6a05750a333232846b1af3d6a8ee7f2b21d19c5ec2af3fd"
+        ]
+      }
+    ],
+    "visualReview": "Four current original final PNGs independently viewed; three exact generator marker lines and ribbon visible",
+    "normalCommandQ": "NOTRUN",
+    "keyboardEdit": "NOTRUN",
+    "save": "NOTRUN",
+    "savedBytesNewPIDReopen": "NOTRUN",
+    "performanceAB": "NOTRUN_BY_THIS_AUDIT",
+    "currentCandidateClipboardPasteSemantics": "NOT_ACCEPTED_FROM_ASCII_SMOKE",
+    "strictFocusTarget": "NOT_PROVEN"
+  },
+  "cleanup": {
+    "retainedOwnAppClosed": true,
+    "method": "NSRunningApplication.terminate; SIGTERM for ODT reopen and final cleanup",
+    "normalLifecycleAcceptance": false,
+    "localOperatorStarted": false
+  },
+  "largeArchive": {
+    "downloaded": false,
+    "metadata": "NOT_SUPPLIED_FOR_THIS_AUDIT",
+    "innerDMG": "NOT_VERIFIED",
+    "mountedCopyPostInventory": "NOT_VERIFIED"
+  },
+  "sourceFiles": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "75e596ff75ee20aa0e461b28ba041ce37f7ed8f47d0d931f0899a4c4a83840f9"
+    },
+    {
+      "path": "package.json",
+      "sha256": "6be8c47c78c4a169013f4df6c2f6629188411a2695211daf0b8ca5bed799466f"
+    },
+    {
+      "path": ".github/workflows/desktop.yml",
+      "sha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha256": "56b87b97670ec221efb4462b23ca61c1658450c73d67a028939f22b92efc6909"
+    },
+    {
+      "path": "scripts/proef-macos-openen.py",
+      "sha256": "51010c90be1db101c7d41ab43360db6616eda13d1c8d65074a3fb9daa1712927"
+    },
+    {
+      "path": "scripts/writer_glyphs.py",
+      "sha256": "58befb32a39ad5a96d45a4967d090b8be38346c8e8126dfcb0973d91d1e44234"
+    },
+    {
+      "path": "scripts/writer-glyphs-macos.swift",
+      "sha256": "0aec339626f6f2640fa540e1ae13da6bd550b93f67902e35820cede0cab1dd2a"
+    },
+    {
+      "path": "scripts/registreer-macos-pakketidentiteit.py",
+      "sha256": "5caf82e18424b5395be6e6fed9f76d335b720503724e2861533653c8e822ed19"
+    },
+    {
+      "path": "public/templates/nieuw.docx",
+      "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74"
+    },
+    {
+      "path": "public/templates/nieuw.xlsx",
+      "sha256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544"
+    }
+  ],
+  "reusableAudit": {
+    "reused": "Only generic stream_checks from pinned prior audit; no old result inherited",
+    "sourceSha256": "5e3356d38289948773de89f1a59acc1cb57d52e57fc11bb609bda0aab2aafa87",
+    "helperBytesSame": [
+      "scripts/proef-macos-openen.py",
+      "scripts/writer_glyphs.py",
+      "scripts/writer-glyphs-macos.swift",
+      "scripts/registreer-macos-pakketidentiteit.py"
+    ],
+    "helperCompatibilityReference": "d4ae9aeb17d2790354eb8b9be82d47a86e98cd5c",
+    "retainedGenericStreamHelperCommit": "9e7bef11220aebcd733e1cea26b1f29830678a59",
+    "retainedGenericStreamHelperPath": "qa/mac-c1-proof-20261210/audit.py"
+  },
+  "limits": [
+    "Inventory equality covers witness interval before native launch only, not post-native resource closure",
+    "Built .app path qualified by same source/job; no installed DMG acceptance",
+    "First two LaunchServices rows retain source/process-count assertions but no raw receiver acknowledgement or first-two PIDs",
+    "Generated Writer fixture bytes not retained; reported hashes/generator/current PNGs retained",
+    "Some intermediate window images were overwritten; actual missing hashes recorded without fabricating bytes",
+    "Helper uses AX window size/position setters, dark preference and casefold/whitespace OCR checks",
+    "All four initial captures unreadable; absolute later readability timings are not controlled performance comparison",
+    "Different current native core/producer proof; no C1/ba7/native-save/old-cause or release approval inherited",
+    "C2 clipboard/paste/dialog and other platform outcomes stay with their assigned operators"
+  ],
+  "newDownload": false,
+  "newBrowserOrHost": false,
+  "newBuild": false,
+  "mainChanged": false,
+  "verification": {
+    "kind": "Offline evidence qualification only",
+    "newProductTests": false,
+    "privateVerifierSha256": "b5307562fae65408a6bb5971d9c081b40b2e853aeed1bbe32a40c9eec5c76b73",
+    "completeOriginalArchiveRetained": true,
+    "rawMetadataCopiedWithoutReencoding": true,
+    "firstRibbonIsNotFirstReadableBody": true,
+    "officialApiReads": "Cached original bytes only; no new API request",
+    "nativeImageReview": "Four current final original PNGs visually inspected locally, without capture/app interaction"
+  }
+}
