@@ -1,0 +1,64 @@
+{
+  "status": "IMPORT_PATH_SOURCE_CORRECTION_ONLY_PENDING_REVIEW",
+  "originalSource": "dec07104f9c833830f3173d68e00fc3a17c0ced8",
+  "actualRun": 48766743386,
+  "attempt": 1,
+  "job": 149920281932,
+  "artifact": 16514205743,
+  "rootVerifiedOriginalZip": {
+    "bytes": 75554448,
+    "sha256": "ad1d7cb19a8176dce1d35fc234811e5b54d5cfca3920923113aab854fb1ffc70",
+    "redownloadedByAuthor": false,
+    "rehashedByAuthor": false
+  },
+  "originalFailure": "Fingerprint stock dynamic import lacks exact scripts sibling path; ModuleNotFoundError matrix_kenmerken before driver/app Popen",
+  "rawStdoutSHA256": "263405fbb03b2d66076547c00bacdc4103e9f1cc36895c05b559795990ee846d",
+  "packageLedgerSHA256": "17894f83a2ee945444298568f260fc4184037e38eac196eb46df60680e162f5a",
+  "historicalPackageFields": {
+    "sourceCommit": "dec07104f9c833830f3173d68e00fc3a17c0ced8",
+    "sourceTree": "d89fc06a1b77cef8948ae393be220897314f6f43",
+    "version": "2026.50.1",
+    "debSha256": "7803a56f22249af0b137055b66cc7c90a605e8c48533b5a5112151380a5f5999",
+    "debBytes": 74328778,
+    "elfSha256": "942cb9f45cfadc782536ef371cd85fc9f6cf62b7557fe7d58c0be90aae4066cd",
+    "elfBytes": 83661144
+  },
+  "cleanupSHA256": "37867ffed9ceacff2b7ebe9c2f0f3027f4fd3b8a218286d08462daf84206f843",
+  "cleanupClosed": true,
+  "originalRunRemainsFAIL": true,
+  "oldNonceConsumed": true,
+  "packageReused": false,
+  "nativeOrHost": false,
+  "sourceOnlyTests": {
+    "methods": 3,
+    "originalFailureReproduced": true,
+    "correctedActualDynamicImport": true,
+    "foreignCachedModuleOriginRefused": true,
+    "driverOrAppOrNetworkLaunched": false,
+    "testLogSHA256": "5274f7bd152d822f1a9b04fdef06b95b1472e8fa08be0bcd9bcfacd7d63a5a67"
+  },
+  "trustedGitClosure": {
+    "scripts/proef-native-editorbatch.py": {
+      "bytes": 28234,
+      "sha256": "beed456446a145529bb1080c9ed3f3e6b4f52a549fb01bf9716fd59910a22071"
+    },
+    "scripts/matrix_kenmerken.py": {
+      "bytes": 18098,
+      "sha256": "0aa797bf3a88f8111a3d18d9dd1c13bf6610e55b1bb8a0dc76823654a344c59d"
+    },
+    "scripts/writer_glyphs.py": {
+      "bytes": 2895,
+      "sha256": "58befb32a39ad5a96d45a4967d090b8be38346c8e8126dfcb0973d91d1e44234"
+    },
+    "scripts/vergelijk_pakketten.py": {
+      "bytes": 3916,
+      "sha256": "7557d1e4c43614f3e390ca12ac349d5127516309833dff4cd89c0bc57e1387fb"
+    }
+  },
+  "unchanged": "All fingerprint main body except its stock import call; controller, native consumer, lease, clock, config, product inputs unchanged",
+  "remaining": [
+    "Independent immutable source review",
+    "Fresh root allocation if appropriate",
+    "Actual fingerprint normal app lifetime and unchanged4PID native pair remain unexecuted"
+  ]
+}

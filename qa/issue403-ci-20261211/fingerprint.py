@@ -7,6 +7,17 @@ from processes import identity,same,running_elf
 sys.path.insert(0,str(RESEARCH))
 from frontend import qualify_frontend
 from policy import profile_snapshot
+def load_stock():
+    # Match the existing native consumer's exact trusted sibling-import environment.
+    scripts=(ROOT/'scripts').resolve(strict=True);sys.path.insert(0,str(scripts))
+    spec=importlib.util.spec_from_file_location('stock403',scripts/'proef-native-editorbatch.py');stock=importlib.util.module_from_spec(spec);spec.loader.exec_module(stock)
+    closure={'proef-native-editorbatch.py':stock,'matrix_kenmerken.py':sys.modules['matrix_kenmerken'],'writer_glyphs.py':sys.modules['writer_glyphs'],'vergelijk_pakketten.py':sys.modules['matrix_kenmerken'].pakketten}
+    witnesses={}
+    for name,module in closure.items():
+        actual=pathlib.Path(module.__file__).resolve(strict=True);assert actual==scripts/name,'Foreign stock helper module '+name
+        witnesses['scripts/'+name]=file_hash(actual)
+    return stock,witnesses
+
 def main():
     p=load('qualify');source_gate(p);ledger=json.loads((OUT/'package-ledger.json').read_bytes())
     tools=json.loads((OUT/'tools.json').read_bytes())
@@ -22,7 +33,7 @@ def main():
     env={**os.environ,'XDG_CONFIG_HOME':str(profile/'config'),'XDG_DATA_HOME':str(profile/'data'),'XDG_CACHE_HOME':str(profile/'cache'),'OOS_403_APP':str(app),'OOS_403_ELF_SHA':ledger['elfSha256'],'OOS_403_RECEIPTS':str(receipts)}
     end=min(time.time()+170,p['qualifyEndMs']/1000);report=dict(functionalPass=False,tracePass=False,initPass=False,normalExit=False,driverClosed=False,frontendQualified=False,profile=str(profile))
     with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
-    spec=importlib.util.spec_from_file_location('stock403',ROOT/'scripts/proef-native-editorbatch.py');stock=importlib.util.module_from_spec(spec);spec.loader.exec_module(stock)
+    stock,report['importModules']=load_stock()
     class Driver(stock.WebKit):
         def vraag(self,method,path,data=None):
             remaining=end-time.time();assert remaining>0
