@@ -1,0 +1,365 @@
+{
+  "schema": "issue403-allocation2-independent-offline-audit-v1",
+  "status": "QUALIFIED_FAILED_ALLOCATION_NO_APP_INPUT",
+  "source": "dec07104f9c833830f3173d68e00fc3a17c0ced8",
+  "tree": "d89fc06a1b77cef8948ae393be220897314f6f43",
+  "run": 48766743386,
+  "attempt": 1,
+  "job": 149920281932,
+  "artifact": {
+    "id": 16514205743,
+    "name": "issue403-private-linux-suite-deb",
+    "bytes": 75554448,
+    "sha256": "ad1d7cb19a8176dce1d35fc234811e5b54d5cfca3920923113aab854fb1ffc70",
+    "retainedLocalPath": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\integration-20261211\\issue403-allocation2\\original-proof.zip",
+    "officialRetentionExpiresAtSnapshot": "2027-03-11T10:45:52Z",
+    "source": "Retained official API snapshots; no new API GET",
+    "archiveCopiedToGit": false
+  },
+  "metadataSnapshots": {
+    "artifact.json": {
+      "bytes": 841,
+      "sha256": "fbeba997b5a824604a0c5bb8ded555ae35548e59eb379580d752b6eb6b4b5c53"
+    },
+    "run.json": {
+      "bytes": 15441,
+      "sha256": "34d5217cc13b1e3d208ecae89e330a4270710b457f953574045e28fec30dfa2d"
+    },
+    "job.json": {
+      "bytes": 6532,
+      "sha256": "777c81b0396d717e0b4d185daf1b1cd2bc8dbe70ffb993a0d7b3835d69173fc4"
+    },
+    "members.json": {
+      "bytes": 14297,
+      "sha256": "147092d72b661d1dc53881a34469279bcf70be0dd65acecd30063462193c9065"
+    },
+    "whole-zip.json": {
+      "bytes": 239,
+      "sha256": "1a7889166faafaf3dd6718626f0b63c70f74b6590b15ec0fa51cb21bdfb4de17"
+    }
+  },
+  "members": {
+    "count": 68,
+    "allCRCAndSHA256Verified": true,
+    "retainedInventorySha256": "147092d72b661d1dc53881a34469279bcf70be0dd65acecd30063462193c9065",
+    "exactUnpackedFilesMatched": true
+  },
+  "sourceBindings": {
+    "fullGitTreeLedgerMatches": true,
+    "rootRequestSha256": "fa83a7b5c03b6d9c39478cffcc2b1d9a35471a0beaeee77e7cd170594ec2c3c1",
+    "manifestSha256": "f32bf02a7c2c9ff64bf0b324dbdf066d9cdc694a01ae8a6cc9d7412e8c8da46a",
+    "traceFlag": "1",
+    "version": "2026.50.1",
+    "privateConfigIdentifier": "org.openaec.office-studio.qa403",
+    "runtimeIdentifierObserved": false
+  },
+  "actualStages": {
+    "prerequisites": "PASS_IN_ALLOCATION2",
+    "supportedDriverHelp": "PASS_IN_ALLOCATION2",
+    "cargoProvenance": "PASS_IN_ALLOCATION2",
+    "suiteDebBuild": "PASS_IN_ALLOCATION2",
+    "debControlAndPayload": "PASS_OFFLINE_AND_PRODUCER",
+    "installedELFEquality": "PRODUCER_ATTESTED_MATCH; payload independently rehashed offline",
+    "fingerprintDriverStart": "NOT_RUN",
+    "fingerprintAppStart": "NOT_RUN",
+    "fingerprintUI": "NOT_RUN",
+    "runtimeMetadataAndFrontend": "NOT_RUN",
+    "observerRuntime": "NOT_RUN",
+    "nativeInput": "NOT_RUN",
+    "fourPIDConsumer": "NOT_RUN",
+    "causeOrFix": "NO_CLAIM"
+  },
+  "driverProvenance": {
+    "schema": "TAURI_DRIVER_CARGO_PROVENANCE_V1",
+    "crate": "tauri-driver",
+    "version": "2.1.0",
+    "registry": "https://github.com/rust-lang/crates.io-index",
+    "target": "x86_64-unknown-linux-gnu",
+    "profile": "release",
+    "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "binaryPath": "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/tools/bin/tauri-driver",
+    "binarySHA256": "2162ac4bcd92e79a55d85240bbe9c3836f0e1f73b87c23874564f9be788db56b",
+    "binaryBytes": 2395872,
+    "witnesses": {
+      "crates2": {
+        "bytes": 475,
+        "sha256": "c9776282a6605218bb3cfbc8b423a2d2eb0f2ca910a5eec3b21b0858936eef07"
+      },
+      "crates1": {
+        "bytes": 101,
+        "sha256": "d8661b6800872f3a88350aab676af47b6eab3a839b786de95bb38ec00d03021d"
+      },
+      "installReceipt": {
+        "bytes": 955,
+        "sha256": "74a2a46e6ea20de7a482692ad6a662b2c014991da23f08f0e9dce73251cdcabc"
+      },
+      "installStdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "installStderr": {
+        "bytes": 5911,
+        "sha256": "a4bf47b6569aad293dff548134d80fd24e72de6510016b265a0e6368f85bdb56"
+      },
+      "helpReceipt": {
+        "bytes": 877,
+        "sha256": "13debe3735f5fd9807c9977a8a68f2f56ba3dc27aa9e2113678c6ab08b7f0565"
+      },
+      "helpStdout": {
+        "bytes": 393,
+        "sha256": "9f714485819bafdf762ae6b185a4750bebf4b41c255ae2f6b7368db2f468f576"
+      },
+      "helpStderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "qualification": "Owned Cargo install receipt and matching metadata/binary; not an independent reproducible build",
+    "supportedHelp": {
+      "exitCode": 0,
+      "stdoutSHA256": "9f714485819bafdf762ae6b185a4750bebf4b41c255ae2f6b7368db2f468f576",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "commandReceipts": {
+    "apt-install": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 55555,
+      "stderrBytes": 0,
+      "stdoutSha256": "6725138d54e62ac3a32a768e012f67ba50ac600ff4d16f3796a86407f7765b8d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "623de2d87b26f015015c3127d568a019855e4585dc9e7adea2a402b49095382f",
+      "durationSeconds": 18.231292486190796
+    },
+    "apt-update": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 2272,
+      "stderrBytes": 0,
+      "stdoutSha256": "5644ba7df75aae8ecd55a6012beb64b765f32950b82b2f09e8315974c0aa75cf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "dd7d13213bbcb334c6da88e01081e9a949f05d78d9dd11ce3f8fa15c38cbf207",
+      "durationSeconds": 7.41646409034729
+    },
+    "dictionaries": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 46,
+      "stderrBytes": 0,
+      "stdoutSha256": "7a1557f05f142295b02b3acd23ea31704e5f35ce1edec524890010cc8cb04042",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "4411ec8c9c30637d39fc88dde66cf0420ec2aa9461857408505c9cbab2e4ac5b",
+      "durationSeconds": 0.10440754890441895
+    },
+    "fonts": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 55,
+      "stderrBytes": 0,
+      "stdoutSha256": "46b86b64b79120532855cd4bd10aa9ee281b1e74c44f53f4ba4a471857ab25f2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "5b596cdc5cb60a918b610e3ca91f77ca99c6e12aa6ea234833727c287ea8c57a",
+      "durationSeconds": 0.20482563972473145
+    },
+    "fresh-fingerprint": {
+      "normal": false,
+      "exitCode": 1,
+      "leaseClosed": true,
+      "actualReturnCode": 1,
+      "stdoutBytes": 1082,
+      "stderrBytes": 0,
+      "stdoutSha256": "263405fbb03b2d66076547c00bacdc4103e9f1cc36895c05b559795990ee846d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "db87bef0fcf995cf267ed7f71bda88c70796d41e6fa35b43526ffc61690601c4",
+      "durationSeconds": 1.0199167728424072
+    },
+    "fresh-package-versions": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 253,
+      "stderrBytes": 0,
+      "stdoutSha256": "d33e339e77b3eb2896849bc7a2c8fcf4de6ba0083727c4f033db01e476c109b1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "a652014922a5ed781f291194798df754071c5a2ce2fba902e112536ec3e5b941",
+      "durationSeconds": 0.10519170761108398
+    },
+    "independent-deb-extract": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "6b3a011d905c0fc3ef562423ebf2d79ec9883b0fc1a80c6233af92f4bc4e74c9",
+      "durationSeconds": 0.2050013542175293
+    },
+    "install-own-deb": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 2032,
+      "stderrBytes": 0,
+      "stdoutSha256": "f0cf5e73ce74a5d8b8462bcc2e66f419a89885d7db1bcac2a3214c4acf6afd94",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "445f1d216e3fa69e110eb1901ffc3a78342a2e86fb4827ba52d9d91460b12d27",
+      "durationSeconds": 5.312593460083008
+    },
+    "keyring-package-verify": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "48047d8b7cbdb8702a4f53fc72e5976cf5ba3dc06e74e72552d1bbf9e0badc74",
+      "durationSeconds": 0.1045839786529541
+    },
+    "pnpm-install": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 1972,
+      "stderrBytes": 0,
+      "stdoutSha256": "db54151768c3bdf1c8ba93fc4d822fa215fd82903f124c667a0b0a99d0c48dc2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "3e546844ade56efce68deae7e3aabb5731d066ae7e3244da6e44e5746a9d36d0",
+      "durationSeconds": 2.9175853729248047
+    },
+    "suite-deb-build": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 58667,
+      "stderrBytes": 63945,
+      "stdoutSha256": "aad85181e38ad4bed649875247733345ee493fb6a67d78a3e9b7071eea1dbb68",
+      "stderrSha256": "bd41183958acc69a5133758ad05dff689561a4249da0ac6073990872411ebcab",
+      "receiptSha256": "98526ab38a4f604e819bed756886f62f47e47811520e2f592c85dd3bf7aa4898",
+      "durationSeconds": 426.6816494464874
+    },
+    "tauri-driver-help": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 393,
+      "stderrBytes": 0,
+      "stdoutSha256": "9f714485819bafdf762ae6b185a4750bebf4b41c255ae2f6b7368db2f468f576",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "13debe3735f5fd9807c9977a8a68f2f56ba3dc27aa9e2113678c6ab08b7f0565",
+      "durationSeconds": 0.1044466495513916
+    },
+    "tauri-driver": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 0,
+      "stderrBytes": 5911,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "a4bf47b6569aad293dff548134d80fd24e72de6510016b265a0e6368f85bdb56",
+      "receiptSha256": "74a2a46e6ea20de7a482692ad6a662b2c014991da23f08f0e9dce73251cdcabc",
+      "durationSeconds": 16.750563144683838
+    },
+    "ubuntu-main": {
+      "normal": true,
+      "exitCode": 0,
+      "leaseClosed": true,
+      "actualReturnCode": 0,
+      "stdoutBytes": 35,
+      "stderrBytes": 0,
+      "stdoutSha256": "e7cd5691c9f9e8576f5a0b9f9d97357beb5b1a47ebaea1406174eccdb78ec4a3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSha256": "9c3971626d6c5e1c4929ecf5547a86a1cea367753534d1f1e7f4033b12838609",
+      "durationSeconds": 0.10490751266479492
+    }
+  },
+  "package": {
+    "bytes": 74328778,
+    "sha256": "7803a56f22249af0b137055b66cc7c90a605e8c48533b5a5112151380a5f5999",
+    "control": {
+      "Package": "open-office-studio-qa403-shared-context",
+      "Version": "2026.50.1",
+      "Architecture": "amd64",
+      "Installed-Size": "82055",
+      "Maintainer": "OpenAEC Foundation",
+      "Priority": "optional",
+      "Depends": "zenity, libwebkit2gtk-4.1-0, libgtk-3-0",
+      "Description": "Local OpenAEC office environment (none)"
+    },
+    "payloadELF": {
+      "member": "usr/bin/open-office-studio",
+      "bytes": 83661144,
+      "sha256": "942cb9f45cfadc782536ef371cd85fc9f6cf62b7557fe7d58c0be90aae4066cd"
+    },
+    "ledgerSha256": "17894f83a2ee945444298568f260fc4184037e38eac196eb46df60680e162f5a",
+    "installedEqualityLimit": "Original owned producer package phase completed comparison; no current installed/running ELF was inspected by this offline review."
+  },
+  "failure": {
+    "primary": {
+      "phase": "native",
+      "type": "AssertionError",
+      "message": "First command failure",
+      "stack": "Traceback (most recent call last):\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/controller.py\", line 224, in main\n    {'prepare':prepare,'build':build,'package':package,'native':native,'cleanup':cleanup}[phase](p)\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/controller.py\", line 182, in native\n    run(p,'qualify','fresh-fingerprint',['dbus-run-session','--','xvfb-run','-a','-s','-screen 0 1600x1200x24',sys.executable,str(HERE/'fingerprint.py')],env,180)\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/controller.py\", line 65, in run\n    result=execute(argv,ROOT,{**os.environ,'OOS_SCOPE':plan['request']['nonce'],**(extra or {})},deadline,OUT/'commands'/label)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/processes.py\", line 93, in execute\n    state['exitCode']=child.wait();assert state['exitCode']==0,'First command failure'\n                                          ^^^^^^^^^^^^^^^^^^^^\nAssertionError: First command failure\n"
+    },
+    "firstTracebackStream": "stdout",
+    "firstTracebackBytes": 1082,
+    "firstTracebackSha256": "263405fbb03b2d66076547c00bacdc4103e9f1cc36895c05b559795990ee846d",
+    "stderrBytes": 0,
+    "exception": "ModuleNotFoundError: matrix_kenmerken",
+    "location": "fingerprint.py:25 dynamic stock import, before driver/app start",
+    "fingerprintReportExists": false,
+    "allocationOverall": "FAIL_UNCHANGED",
+    "nonceConsumed": true,
+    "noAutoRetry": true,
+    "fingerprintWrapperStarted": true,
+    "tauriDriverOrAppStarted": false
+  },
+  "cleanup": {
+    "commands": [],
+    "alreadyClosedReceipts": [
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/apt-install.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/apt-update.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/dictionaries.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/fonts.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/fresh-fingerprint.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/fresh-package-versions.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/independent-deb-extract.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/install-own-deb.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/keyring-package-verify.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/pnpm-install.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/suite-deb-build.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/tauri-driver-help.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/tauri-driver.json",
+      "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/commands/ubuntu-main.json"
+    ],
+    "unknownScopedProcesses": [],
+    "remaining": [],
+    "closed": true,
+    "finishedMs": 1796986484712,
+    "executionComplete": false
+  },
+  "limits": [
+    "Offline byte/provenance qualification only; no new host, GET, Linux ELF execution, SDK/UI or signals.",
+    "No loaded native config/frontend, fingerprint normal close, edit/save/trace/four PID or product403 result is inferred.",
+    "Whole ZIP/DEB remain at the exact local retention path and artifact binding; large payloads are not duplicated in Git.",
+    "Other installed tool and installed-app equality facts are original supervised producer attestations; this offline review independently reads retained driver and DEB payload bytes, not live installed programs."
+  ]
+}
