@@ -1,4 +1,6 @@
-# Stopped candidate checkpoint — not ready for main
+# Historical stopped checkpoint8aafeb2a — not ready for main
+
+This document records the earlier user-requested stop. The user subsequently explicitly resumed work. It is not the current candidate approval state; see CANDIDATE-C2.md and the integration PR evidence for later corrections and checks. The original stopped checkpoint remains unvalidated as stated below.
 
 User requested an immediate safe stop on11December2026 to restart the laptop. No automatic continuation, new tests, builds, allocations, PR or merge is authorized by this checkpoint.
 
