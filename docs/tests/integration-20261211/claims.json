@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "status": "C2_MERGED_403_ALLOCATION4_CONSUMED_NO_ACTIVE_HOST",
+  "status": "SAFE_CLOSED_C2_MERGED_403_RESEARCH_INCONCLUSIVE",
   "main": {
     "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
     "tree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
@@ -11,12 +11,12 @@
   },
   "controlBranch": "codex/integration-control-20261211",
   "controlPath": "C:/Users/alper/.codex/worktrees/integration-control-20261211/open-office-studio",
-  "intake": "C2 closed/merged; one reviewed private403 allocation3 active; no new product scope",
+  "intake": "CLOSED; no automatic continuation, allocation or new source intake",
   "claims": {
     "403": {
       "owner": "/root/browser_evidence_audit",
       "scope": "Private Linux instrumented Presentation research only",
-      "status": "FAIL_NATIVE_INDEX_BYTE_CONTRACT_BEFORE_INPUT",
+      "status": "INCONCLUSIVE_BEFORE_STORAGE_CASE_SAFE_CLOSED",
       "source": "85991f1f317bf6ac81898f4ca6a82f0af9594bdd",
       "tree": "f7a9e758ee5cc7cd41c146c984ffe716fd071123",
       "manifestSHA256": "f424538946ef06691d3525aaf31c059bd33e00c0abf0ca75cd8bcd442a1d0b75",
@@ -75,11 +75,31 @@
         }
       },
       "automaticRetry": false,
-      "next": "Only offline pinned serializer/embedded-index source qualification; no blind normalization or index allowlist",
+      "next": "No automatic continuation. Future work requires reviewed runtime index provenance wiring, a new source freeze and fresh explicit allocation.",
       "appStarted": true,
       "initPass": false,
       "normalAppExit": false,
-      "productCause": "OPEN"
+      "productCause": "OPEN",
+      "sourceResearchHead": "cfb06ed7a9b396aff093dfe5b23accbdebd6bbd1",
+      "offlineIndexDerivation": "PASS_RETAINED_PAIR_ONLY",
+      "offlineIndexReviewCommit": "a993c0d90bd5fe8e02aec1e308e17688ea2832cc",
+      "offlineIndexReviewSHA256": "a101dff7aeecb4b4ae8883f6dc0037d5fb4cde34f797c1a805a242c7081bd382",
+      "liveRuntimeContractChanged": false,
+      "runtimeContractPass": false,
+      "moduleFetch": "NOT_REACHED",
+      "storageCase": "NOT_RUN",
+      "newHostAllocationAllowed": false,
+      "executionApproved": false,
+      "futureSteps": [
+        "Implement and independently review exact post-build embedded-index provenance/runtime wiring without normalizing arbitrary HTML",
+        "Freeze a new explicit source and obtain a fresh time-bound allocation before any actual native storage case"
+      ],
+      "originalRunsConsumed": [
+        48763128265,
+        48766743386,
+        48770704493,
+        48779861160
+      ]
     },
     "433": {
       "owner": "existing Writer433 author",
@@ -120,7 +140,7 @@
           "browser": true,
           "server": true
         },
-        "independentAudit": "IN_PROGRESS"
+        "independentAudit": "HISTORICAL_BASELINE_ONLY; current combined source/browser/native audits are recorded under candidate"
       }
     }
   },
@@ -149,8 +169,8 @@
     "original366ClosureNotAltered": true
   },
   "preservedHistory": ".local/history/integration-pointer-before-20261211.json",
-  "updatedAtUTC": "2026-12-11T12:28:36.648Z",
-  "evidenceHead": "72fc0c379562203d53da4645dfc45042b81e922e",
+  "updatedAtUTC": "2026-12-11T12:54:20.053Z",
+  "evidenceHead": null,
   "pipeline": {
     "owner": "root",
     "branch": "codex/writer-paste-ci-20261211",
@@ -190,7 +210,7 @@
     },
     "typecheck": "PASS",
     "proof": "e75e1df3f903ae44e1276adde64972cfd913e473",
-    "platformAcceptance": "Independent bounded 3-platform Chromium PASS; desktop 3OS SUCCESS; Windows native in progress; Mac/Linux native limits separately qualified",
+    "platformAcceptance": "Independent bounded 3-platform Chromium PASS; desktop 3OS SUCCESS; Windows native bounded PASS; exact immediate-prefix435 native delivery and Linux/macOS native clipboard limits remain explicit",
     "desktopRun": 48761149346,
     "browserRun": 48761101173,
     "runtimeReview": "PASS_BOUNDED_THREE_PLATFORM_BROWSER_EVIDENCE",
@@ -213,5 +233,28 @@
   "mainAtC2Merge": {
     "commit": "f8d273c3325d0d1fe860d8edb3619210f0463d92",
     "tree": "daa88666552ce6194da294643d77d0e9c0b1616a"
-  }
+  },
+  "closedAtUTC": "2026-12-11T12:50:04.434Z",
+  "noFurtherFullHostsInRound": true,
+  "cleanup": {
+    "knownOwnCiJobs": "ALL_COMPLETED",
+    "knownOwnLocalAppWindows": "CLOSED_BY_SOLE_NATIVE_TESTER",
+    "knownOwnLoopbackAndCompilerProcesses": "COMPLETED_PER_AUTHORS_AND_REVIEWER",
+    "nativeWindowsKernelResetConfirmed": "2026-12-11T11:00:07Z",
+    "allCaptureHelpersIndependentlyVerified": false,
+    "yellowBorderIndependentlyVerified": false,
+    "noNewCaptureForBorderCheck": true,
+    "sharedProcessesTouched": false
+  },
+  "releaseCoordination": {
+    "owner": "Advice chat under separate explicit user instruction; other computer retains producer/publisher role",
+    "rootReleaseAction": false,
+    "condition": "Latest frozen main must contain PR441 and actual source/package inclusion must be confirmed before publication",
+    "oldReleaseRun": "48775313012/e7",
+    "cancellation": "Confirmed by advice owner; root did not cancel",
+    "otherComputerAcknowledgement": "NOT_CONFIRMED_IN_ROOT",
+    "handoffComment": "https://github.com/OpenAEC-Foundation/open-office-studio/pull/442#issuecomment-7620272785",
+    "hardStopUTC": "2026-12-11T14:20:00Z"
+  },
+  "evidenceHeadMeaning": "Final control commit is recorded in the local pointer and handoff message after commit; omitted here to avoid a self-referential hash."
 }
