@@ -1,0 +1,13 @@
+{
+  "failedRun": 48749335348,
+  "failedSource": "c1a562e91adf31d76e072253e0a2e71510f4c207",
+  "artifact": 16501359286,
+  "artifactSHA256": "c93544b931b1e20be366bd139f207a546ece029c813bfac1e7f4d3f09b62cc9f",
+  "failure": "parent passed dist rather than required outDir to actual verifyBuildReceipt; routes empty before browser/input",
+  "change": "one shared explicit buildReceiptOptions adapter at both parent calls and existing child call",
+  "actualVerifierRegression": "both routes old call reproduces TypeError, adapter accepts valid clean synthetic receipt; changed actual output still rejected",
+  "pureTests": "98 PASS",
+  "productChanged": false,
+  "consumerChanged": false,
+  "automaticRetry": false
+}

@@ -17,6 +17,9 @@ export function routePlan(route, appRoot) {
   const dist = path.join(appRoot, hosted ? ".local/writer-paste-dist-hosted" : ".local/writer-paste-dist");
   return { route, tag: hosted ? "hosted" : "root", dist, receiptPath: dist + ".build.json" };
 }
+export function buildReceiptOptions(appRoot, route) {
+  return { cwd: appRoot, outDir: route.dist, receiptPath: route.receiptPath, route: route.route };
+}
 export function purposePlan(purpose) {
   assert(["acceptance", "baseline435"].includes(purpose), "Unknown purpose");
   return purpose === "baseline435"
@@ -71,7 +74,7 @@ async function writerChild(appRoot, requestFile) {
   "Actual child start may never extend or refresh the request input clock");
   qualifySources(appRoot, qaRoot, plan.request);
   const { verifyBuildReceipt } = await import(pathToFileURL(path.join(appRoot, "scripts/writer-proefbuild.mjs")));
-  const options = { cwd: appRoot, outDir: r.dist, receiptPath: r.receiptPath, route: r.route };
+  const options = buildReceiptOptions(appRoot, r);
   await fs.mkdir(r.output, { recursive: false });
   const report = { source: plan.request.appSource, tree: plan.request.appTree, qaSource: plan.request.qaSource,
     requestSha256: plan.requestSha256, route: r.route, status: "RUNNING", cleanup: { contexts: false, browser: false, server: false },
@@ -146,7 +149,7 @@ async function main(appRoot) {
     for (const route of purpose.routes) {
       const routeStartMs = Date.now(); checkClock(plan, { now: routeStartMs, minimumMs: purpose.routeMs });
       const rp = routePlan(route, appRoot), routeEndMs = routeStartMs + purpose.routeMs;
-      const receipt = await verifyBuildReceipt({ cwd: appRoot, ...rp });
+      const receipt = await verifyBuildReceipt(buildReceiptOptions(appRoot, rp));
       assert.equal(receipt.source, plan.request.appSource); assert.equal(receipt.tree, plan.request.appTree);
       const row = { route, routeEndMs, results: [] }; report.routes.push(row);
       for (const kind of purpose.kinds) {
@@ -178,7 +181,7 @@ async function main(appRoot) {
         assert.equal(supervisor.status, "PASS"); assert.equal(supervisor.ownedRootExitObserved, true);
         assert.equal(supervisor.timedOut, false); assert.equal(supervisor.signal, null); assert(supervisor.finishedEpochMs < routeEndMs);
         if (kind === "writer433435" || kind === "writer435baseline") { const leaf = JSON.parse(await fs.readFile(path.join(output, "report.json"))); assert.equal(leaf.status, "PASS"); }
-        await verifyBuildReceipt({ cwd: appRoot, ...rp }); qualifySources(appRoot, qaRoot, plan.request);
+        await verifyBuildReceipt(buildReceiptOptions(appRoot, rp)); qualifySources(appRoot, qaRoot, plan.request);
       }
     }
     report.status = purpose.acceptance ? "PASS_BOUNDED_WRITER_ROUND" : "DIAGNOSTIC_BASELINE435_COMPLETED_NO_ASSERTION_FAILURE";
