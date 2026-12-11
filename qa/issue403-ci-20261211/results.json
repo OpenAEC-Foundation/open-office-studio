@@ -4,12 +4,12 @@
   "fetchedMain": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
   "fetchedMainTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
   "version": "2026.50.1",
-  "unitMethods": 36,
-  "newPureMethods": 25,
+  "unitMethods": 44,
+  "newPureMethods": 33,
   "unchangedConsumerMethods": 11,
   "testsSHA256": "16ef80947fbe98d2a649d2f2359b6aa44544b9bf935116a1690d4ea51459f438",
-  "manifestSHA256": "e1d4abdaa840bbdaeda830ff4bd84bc27f5e2c3f212fc9cadeaad7855a98f6f5",
-  "manifestInputs": 64,
+  "manifestSHA256": "c89d94f95c7d810b6d280f30db888fce15bb2017871fd82b071d8cd73156083a",
+  "manifestInputs": 67,
   "workflow": "Existing parser only; exact authority embedded; ordinary three-OS job/permissions/concurrency byte-retained except explicit private opt-in exclusion",
   "pythonASTFiles": 13,
   "fingerprintJavaScriptCompileOnly": 4,
@@ -68,5 +68,8 @@
     ],
     "cause": "Intentional Git -text CRLF witnesses were wrongly normalized only in generated manifest",
     "correction": "Generator now respects Git text attributes; final all-input canonical Git readback required; no observer bytes changed"
-  }
+  },
+  "cleanupLeaseCorrection": "cleanup-lease-correction.json",
+  "currentLeaseTestsSHA256": "0b63dee73e3fd34ce06f6e5a904d10578ffe9783a26303356fbb5203c04dc84a",
+  "previousTestsReuse": "Original tests.txt retains prior25pure+11consumer; current lease-tests reruns all33currentproducer pure methods. Eleven consumer/YAML/JS controls reused byte-identical."
 }

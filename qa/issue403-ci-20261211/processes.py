@@ -6,7 +6,10 @@ def identity(pid,proc=pathlib.Path('/proc')):
         p=proc/str(pid);s=(p/'stat').read_text().split(') ')[1].split()
         return dict(pid=int(pid),ppid=int(s[1]),pgid=int(s[2]),sid=int(s[3]),start=int(s[19]),uid=p.stat().st_uid,state=s[0])
     except (OSError,ValueError,IndexError):return None
-def owned(i,leader):return bool(i and i['sid']==leader['pid'] and i['start']>=leader['start'] and i['uid'] in (leader['uid'],0))
+def owned(i,leader):
+    if not i or i['sid']!=leader['pid'] or i['start']<leader['start'] or i['uid'] not in (leader['uid'],0):return False
+    # A numerical session identifier is not authority for a new birth of its leader.
+    return i['pid']!=leader['pid'] or same(i,leader)
 def same(a,b):return bool(a and b and all(a[k]==b[k] for k in ['pid','pgid','sid','start','uid']))
 def running_elf(item,expected_path,expected_hash):
     assert same(identity(item['pid']),item)
@@ -17,21 +20,54 @@ def running_elf(item,expected_path,expected_hash):
     assert (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns)
     assert digest==expected_hash and same(identity(item['pid']),item) and p.resolve()==expected_path.resolve()
     return dict(identity=item,sha256=digest,bytes=b.st_size,stat=[b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns])
-def members(leader):return [i for p in pathlib.Path('/proc').glob('[0-9]*') if owned(i:=identity(p.name),leader)]
-def close_owned(leader,end):
+class OwnershipLeaseError(RuntimeError):
+    def __init__(self,leader,observed):
+        self.leader=leader;self.observed=observed
+        super().__init__('Foreign/reused session-leader birth: '+json.dumps(dict(original=leader,observed=observed),sort_keys=True))
+
+def verify_lease(leader,proc=pathlib.Path('/proc')):
+    current=identity(leader['pid'],proc)
+    if current and not same(current,leader):raise OwnershipLeaseError(leader,current)
+    # An absent original leader permits only still-owned orphan descendants, not a later leader birth.
+    return current
+
+def members(leader,proc=pathlib.Path('/proc')):
+    verify_lease(leader,proc);rows=[]
+    for path in proc.glob('[0-9]*'):
+        item=identity(path.name,proc)
+        if item and item['pid']==leader['pid'] and not same(item,leader):raise OwnershipLeaseError(leader,item)
+        if owned(item,leader):
+            if 'allowedMembers' in leader and not any(same(item,known) for known in leader['allowedMembers']):raise OwnershipLeaseError(leader,item)
+            rows.append(item)
+    verify_lease(leader,proc)
+    return rows
+def cleanup_lease(receipt):
+    # A completed session is never reopened as signal authority by later cleanup.
+    assert receipt.get('ownershipQualified') is True and isinstance(receipt.get('leaseClosed'),bool),'Missing terminal ownership lease'
+    remaining=receipt.get('remaining')
+    assert isinstance(remaining,list) and len(remaining)<=256,'Missing exact terminal membership witness'
+    if receipt['leaseClosed']:
+        assert remaining==[] and receipt.get('ownedRootExitObserved') is True,'Unqualified closed lease'
+        return None
+    assert remaining,'Unknown terminal membership cannot grant cleanup authority'
+    leader=receipt['leader'];assert all(owned(item,leader) for item in remaining)
+    return {**leader,'allowedMembers':remaining}
+
+def close_owned(leader,end,proc=pathlib.Path('/proc')):
     rows=[]
     for sig in [signal.SIGTERM,signal.SIGKILL]:
-        candidates=members(leader);assert len(candidates)<=256,'Bounded own-session closure inventory'
+        candidates=members(leader,proc);assert len(candidates)<=256,'Bounded own-session closure inventory'
         for before in candidates:
-            if time.time()>=end:return dict(interventions=rows,remaining=members(leader),deadlineExpired=True)
-            if not same(identity(before['pid']),before):continue
+            if time.time()>=end:return dict(interventions=rows,remaining=members(leader,proc),deadlineExpired=True)
+            if not same(identity(before['pid'],proc),before):continue
+            verify_lease(leader,proc)
             # Only exact still-owned PID/birth/session/UID. Never names, killall, or shared desktop processes.
             if before['uid']==os.getuid():os.kill(before['pid'],sig)
             else:subprocess.run(['sudo','-n','kill','-'+str(int(sig)),str(before['pid'])],check=True,timeout=max(.1,min(2,end-time.time())))
             rows.append(dict(identity=before,signal=int(sig)))
         until=min(end,time.time()+3)
-        while time.time()<until and members(leader):time.sleep(.1)
-    return dict(interventions=rows,remaining=members(leader))
+        while time.time()<until and members(leader,proc):time.sleep(.1)
+    return dict(interventions=rows,remaining=members(leader,proc))
 def execute(argv,cwd,env,deadline,output):
     output=pathlib.Path(output);output.parent.mkdir(parents=True,exist_ok=True)
     assert deadline>time.time() and not output.with_suffix('.json').exists()
@@ -70,8 +106,13 @@ def execute(argv,cwd,env,deadline,output):
             except subprocess.TimeoutExpired:pass
             raise
         finally:
-            state['finished']=time.time();state['acknowledged']=acknowledged;state['ownershipQualified']=qualified;state['remaining']=members(leader) if qualified else []
+            state['finished']=time.time();state['acknowledged']=acknowledged;state['ownershipQualified']=qualified
+            try:state['remaining']=members(leader) if qualified else []
+            except BaseException as lease_error:
+                state['leaseClosureUnknown']=repr(lease_error);state['commandExitNormal']=state['normal'];state['normal']=False
+                if not state.get('primaryError'):state['primaryError']=repr(lease_error)
             state['ownedRootExitObserved']=child.poll() is not None
+            state['leaseClosed']=state['ownedRootExitObserved'] and 'remaining' in state and not state['remaining'] and 'leaseClosureUnknown' not in state
             if state['ownedRootExitObserved']:state['actualReturnCode']=child.returncode
             for name,p in [('stdout',out),('stderr',err)]:
                 try:
@@ -83,4 +124,5 @@ def execute(argv,cwd,env,deadline,output):
                 print(json.dumps(dict(commandPrimaryError=state.get('primaryError'),proofWriteError=repr(proof))),file=sys.stderr)
                 if not state.get('primaryError'):raise
             if state.get('finalizeErrors') and not state.get('primaryError'):raise RuntimeError('Own command proof finalization failed')
+            if state.get('leaseClosureUnknown') and state.get('commandExitNormal'):raise RuntimeError('Own command closure lease unknown')
     return state

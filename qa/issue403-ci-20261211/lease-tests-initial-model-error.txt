@@ -1,0 +1,72 @@
+test_actual_authority_first_clock_has_full_separate_phases (test_ci.Controls.test_actual_authority_first_clock_has_full_separate_phases) ... ok
+test_actual_frontend_contract_requires_exact_unique_native_entry (test_ci.Controls.test_actual_frontend_contract_requires_exact_unique_native_entry) ... ok
+test_actual_image_and_tool_hash_gate_with_no_tool_execution (test_ci.Controls.test_actual_image_and_tool_hash_gate_with_no_tool_execution) ... ok
+test_actual_ownership_and_birth_filters_do_not_use_names_or_mutable_state (test_ci.Controls.test_actual_ownership_and_birth_filters_do_not_use_names_or_mutable_state) ... ok
+test_actual_package_metadata_gate_rejects_wrong_private_name_version_arch (test_ci.Controls.test_actual_package_metadata_gate_rejects_wrong_private_name_version_arch) ... ok
+test_actual_payload_header_rejects_class_endianness_and_wrong_machine (test_ci.Controls.test_actual_payload_header_rejects_class_endianness_and_wrong_machine) ... ok
+test_actual_platform_source_actor_attempt_fields_refuse_mutants (test_ci.Controls.test_actual_platform_source_actor_attempt_fields_refuse_mutants) ... ok
+test_actual_readonly_app_metadata_gate_requires_private_identifier_and_both_versions (test_ci.Controls.test_actual_readonly_app_metadata_gate_requires_private_identifier_and_both_versions) ... ok
+test_actual_scope_scan_uses_only_fake_proc_files_and_never_retains_unrelated_environment (test_ci.Controls.test_actual_scope_scan_uses_only_fake_proc_files_and_never_retains_unrelated_environment) ... ok
+test_all_authority_and_scope_bits_are_real_guards (test_ci.Controls.test_all_authority_and_scope_bits_are_real_guards) ... ok
+test_disabled_request_stops (test_ci.Controls.test_disabled_request_stops) ... ok
+test_duplicate_keys_unknown_fields_and_raw_hash_do_not_authorize (test_ci.Controls.test_duplicate_keys_unknown_fields_and_raw_hash_do_not_authorize) ... ok
+test_not_enough_full_reserve_does_not_shrink_budgets (test_ci.Controls.test_not_enough_full_reserve_does_not_shrink_budgets) ... ok
+test_original_plan_reverification_refuses_reset_and_expiry (test_ci.Controls.test_original_plan_reverification_refuses_reset_and_expiry) ... ok
+test_real_bounded_regular_file_hash_and_inventory (test_ci.Controls.test_real_bounded_regular_file_hash_and_inventory) ... ok
+test_real_overlay_keeps_main_version_and_only_drops_proposed_override (test_ci.Controls.test_real_overlay_keeps_main_version_and_only_drops_proposed_override) ... ok
+test_request_pins_nonce_day_latest_start_and_clock_mutants (test_ci.Controls.test_request_pins_nonce_day_latest_start_and_clock_mutants) ... ok
+test_actual_executor_ack_precedes_no_command_execution_and_records_natural_model_exit (test_ci.ExecutorModels.test_actual_executor_ack_precedes_no_command_execution_and_records_natural_model_exit) ... ok
+test_actual_executor_does_not_call_proof_finalization_failure_normal (test_ci.ExecutorModels.test_actual_executor_does_not_call_proof_finalization_failure_normal) ... ok
+test_actual_executor_first_error_is_not_replaced_by_final_receipt_write_error (test_ci.ExecutorModels.test_actual_executor_first_error_is_not_replaced_by_final_receipt_write_error) ... ok
+test_actual_executor_keeps_first_error_and_unknown_lease_when_final_membership_fails (test_ci.ExecutorModels.test_actual_executor_keeps_first_error_and_unknown_lease_when_final_membership_fails) ... ok
+test_actual_executor_original_deadline_is_not_reset_in_model (test_ci.ExecutorModels.test_actual_executor_original_deadline_is_not_reset_in_model) ... ok
+test_actual_executor_preserves_primary_command_error_when_cleanup_also_fails (test_ci.ExecutorModels.test_actual_executor_preserves_primary_command_error_when_cleanup_also_fails) ... ok
+test_actual_executor_refuses_foreign_birth_before_ack_and_never_closes_foreign_session (test_ci.ExecutorModels.test_actual_executor_refuses_foreign_birth_before_ack_and_never_closes_foreign_session) ... ok
+test_actual_executor_refuses_replayed_receipt_before_any_spawn (test_ci.ExecutorModels.test_actual_executor_refuses_replayed_receipt_before_any_spawn) ... ok
+test_actual_native_entry_wires_consumer_import_path_with_signal_and_execution_faked (test_ci.ExecutorModels.test_actual_native_entry_wires_consumer_import_path_with_signal_and_execution_faked) ... ok
+test_actual_close_rechecks_leader_birth_after_candidate_enumeration_before_signal (test_ci.LeaseControls.test_actual_close_rechecks_leader_birth_after_candidate_enumeration_before_signal) ... ERROR
+test_actual_controller_stale_receipt_cannot_claim_closed_for_reused_session (test_ci.LeaseControls.test_actual_controller_stale_receipt_cannot_claim_closed_for_reused_session) ... ok
+test_actual_members_and_close_refuse_reused_sid_and_foreign_descendant_without_signals (test_ci.LeaseControls.test_actual_members_and_close_refuse_reused_sid_and_foreign_descendant_without_signals) ... ERROR
+test_actual_own_orphan_descendant_still_closes_with_no_live_leader (test_ci.LeaseControls.test_actual_own_orphan_descendant_still_closes_with_no_live_leader) ... ERROR
+test_actual_owned_refuses_same_numeric_leader_from_later_birth (test_ci.LeaseControls.test_actual_owned_refuses_same_numeric_leader_from_later_birth) ... ok
+
+======================================================================
+ERROR: test_actual_close_rechecks_leader_birth_after_candidate_enumeration_before_signal (test_ci.LeaseControls.test_actual_close_rechecks_leader_birth_after_candidate_enumeration_before_signal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\issue403-ci-20261211\open-office-studio\qa\issue403-ci-20261211\test_ci.py", line 132, in test_actual_close_rechecks_leader_birth_after_candidate_enumeration_before_signal
+    with self.assertRaises(processes.OwnershipLeaseError):processes.close_owned(old,time.time()+1,proc)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.codex\worktrees\issue403-ci-20261211\open-office-studio\qa\issue403-ci-20261211\processes.py", line 44, in close_owned
+    for sig in [signal.SIGTERM,signal.SIGKILL]:
+                               ^^^^^^^^^^^^^^
+AttributeError: module 'signal' has no attribute 'SIGKILL'. Did you mean: 'SIGILL'?
+
+======================================================================
+ERROR: test_actual_members_and_close_refuse_reused_sid_and_foreign_descendant_without_signals (test_ci.LeaseControls.test_actual_members_and_close_refuse_reused_sid_and_foreign_descendant_without_signals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\issue403-ci-20261211\open-office-studio\qa\issue403-ci-20261211\test_ci.py", line 118, in test_actual_members_and_close_refuse_reused_sid_and_foreign_descendant_without_signals
+    with self.assertRaises(processes.OwnershipLeaseError):processes.close_owned(old,time.time()+1,proc)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.codex\worktrees\issue403-ci-20261211\open-office-studio\qa\issue403-ci-20261211\processes.py", line 44, in close_owned
+    for sig in [signal.SIGTERM,signal.SIGKILL]:
+                               ^^^^^^^^^^^^^^
+AttributeError: module 'signal' has no attribute 'SIGKILL'. Did you mean: 'SIGILL'?
+
+======================================================================
+ERROR: test_actual_own_orphan_descendant_still_closes_with_no_live_leader (test_ci.LeaseControls.test_actual_own_orphan_descendant_still_closes_with_no_live_leader)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\issue403-ci-20261211\open-office-studio\qa\issue403-ci-20261211\test_ci.py", line 126, in test_actual_own_orphan_descendant_still_closes_with_no_live_leader
+    result=processes.close_owned(old,time.time()+1,proc);sudo.assert_not_called()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.codex\worktrees\issue403-ci-20261211\open-office-studio\qa\issue403-ci-20261211\processes.py", line 44, in close_owned
+    for sig in [signal.SIGTERM,signal.SIGKILL]:
+                               ^^^^^^^^^^^^^^
+AttributeError: module 'signal' has no attribute 'SIGKILL'. Did you mean: 'SIGILL'?
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.422s
+
+FAILED (errors=3)

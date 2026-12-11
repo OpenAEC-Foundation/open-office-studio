@@ -1,7 +1,7 @@
 """Private Linux Suite-only producer. Import is pure; execution requires root's fresh CI request."""
 import base64,hashlib,importlib.util,json,os,pathlib,re,shutil,subprocess,sys,time,traceback,tomllib
 from authority import load,verify,sha,OBSERVER
-from processes import execute,members,close_owned,identity,same
+from processes import execute,members,close_owned,identity,same,cleanup_lease
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HERE=pathlib.Path(__file__).resolve().parent
 OUT=ROOT/'.local/issue403-ci'
@@ -195,16 +195,18 @@ def native(p):
     dump(OUT/'result.json',dict(status='DIAGNOSTIC_NOT_REPRODUCED_SHARED_CONTEXT_ONLY',source=p['request']['sourceCommit'],tree=p['request']['sourceTree'],fingerprintFunctionalPass=False,issueFixed=False,stableRelease=False,native=report['verdict']))
 def cleanup(p):
     # No app/window input, no names/global kill. Only previously spawned and birth-bound own command sessions.
-    report=dict(commands=[],unknownScopedProcesses=[],remaining=[],closed=False)
+    report=dict(commands=[],alreadyClosedReceipts=[],unknownScopedProcesses=[],remaining=[],closed=False)
     end=p['cleanupEndMs']/1000
     for path in sorted((OUT/'commands').glob('*.json')):
-        value=json.loads(path.read_bytes());leader=value.get('leader')
-        if leader and members(leader):report['commands'].append(dict(receipt=str(path),closure=close_owned(leader,min(end,time.time()+8))))
+        value=json.loads(path.read_bytes());leader=cleanup_lease(value)
+        if leader is None:report['alreadyClosedReceipts'].append(str(path));continue
+        if members(leader):report['commands'].append(dict(receipt=str(path),closure=close_owned(leader,min(end,time.time()+8))))
     # Escaped-session processes are retained as explicit unknowns, never guessed safe to kill.
     report['unknownScopedProcesses']=scoped_survivors(p['request']['nonce'],deadline=end)
     for path in sorted((OUT/'commands').glob('*.json')):
         value=json.loads(path.read_bytes())
-        if value.get('leader'):report['remaining']+=members(value['leader'])
+        leader=cleanup_lease(value)
+        if leader is not None:report['remaining']+=members(leader)
     report['closed']=not report['remaining'] and not report['unknownScopedProcesses'];report['finishedMs']=int(time.time()*1000)
     report['executionComplete']=(OUT/'result.json').is_file() and not (OUT/'primary-error.json').exists()
     dump(OUT/'cleanup.json',report)

@@ -1,0 +1,50 @@
+{
+  "status": "SOURCE_CORRECTION_PENDING_INDEPENDENT_REVIEW",
+  "originalRejectedSource": "2b71a625fb96f4611f3ff00b128391424e0893e2",
+  "originalProcessesSHA256": "079428da50b6c00a1ca7f7a46a6b52017aa53f95d522db2081d55d47ec09f626",
+  "actualFrozenOldOwnedCounterexample": true,
+  "actualNewOwnedCounterexample": false,
+  "scope": "Birth-bound own-session cleanup lease only; no product403 fix/cause claim",
+  "checks": {
+    "currentPureMethods": 33,
+    "additionalMethodsSince2b71": 8,
+    "reusedConsumerMethods": 11,
+    "actualLinuxSignals": false,
+    "actualLinuxProc": false
+  },
+  "controllerFunctionsChanged": [
+    "cleanup"
+  ],
+  "controllerFunctionsUnchangedSHA256": {
+    "dump": "f48b66e14e6c64418a9a74e06a4479ee2354273e38f2088d73beedc1130434d5",
+    "file_hash": "134ee18e2a1d2180cb18a5932d1e2eddbad17986b5e4e36348217208078b661e",
+    "inventory": "29b4eaf2e88d73281540c63d84f55f4e5b959b8b67909627c8aa80d6a682e783",
+    "elf_header": "f86873ff2845ee6e5910274961bf2b72e5deafa7ab45d0433f8fca5e819a5c73",
+    "package_control": "3c3f191952f7f14f45de955a8f31551c73c8411875dfa8ee0e02a60b1d8d87c8",
+    "app_metadata": "65b2f6855d249cfe7cb6f6acac641eb5a4584501261b079b06ac18c2b7c1141d",
+    "capture": "53a2ddb0ac4c37e5731bd1ff6d7487fbac38a565dd4c0934ae0475f8d88fe792",
+    "source_gate": "08edac4c779b5ef353e4e392453c97a0d6835c5fcb94bf949ba1474b7825825a",
+    "run": "d6a77464b10236166be3876707a84d4ef258dc4f5303aa23de7b6329d069177a",
+    "scoped_survivors": "1da8f41a25684396cb22cf6ff4213cdd8d8293b81401f5d2902d25de81d8c9ab",
+    "asset_contract": "aa730f595a646215bd7cd5dd85c60520777009668b3fc533cd4f64b121febcec",
+    "frontend_contract": "f41fef6ce66e69a2de81ec1a663951560983feb409a2a35fb35b3093a1b83ad6",
+    "qualify_tools": "71bd454f7213acbf18b2bc1bde6eea6d031868fd9cfaee51e84237e9cda25489",
+    "qualify_image": "40853ae3cd81760299d6e04a94991cde1e39c32023c4173933a16be5611f34af",
+    "prepare": "a693829c361807bef68bc135c98684f101a2cbce1f7a673c9ae3cfd8054875a4",
+    "build": "f8b385f32d59d535b31610f34011114689cde86683220fcaf2775ed2a4bb60b3",
+    "package": "b773f703d9e6974e46ac1a0be247cbfadca784b7ed96c54a3139481f86f5ce3f",
+    "native": "22372840f3fc301397fc9b913df9981cd9d4be57cbab7f2984eaf42c164e89a4",
+    "main": "e0f73fec3140a99dfbbd73452615b4c33319435d8764c907a1debb9316663763"
+  },
+  "leaseTestsSHA256": "0b63dee73e3fd34ce06f6e5a904d10578ffe9783a26303356fbb5203c04dc84a",
+  "historicalLocalModelFailure": "Initial fake close tests omitted Linux SIGKILL constant on Windows. The number9 is now explicitly mocked and no signal is delivered; raw initial error preserved.",
+  "semantics": [
+    "Live reused leader identity is foreign/unknown before and after enumeration and before each signal",
+    "Closed terminal command receipts are historical facts, never reopened as signal authority",
+    "Incomplete terminal cleanup can authorize only exact last observed PID/birth/session/UID member identities; unknown later members refuse all signaling",
+    "Old/partial receipts without terminal lease fields are refused",
+    "Actual valid orphan member remains closeable in fake-proc control",
+    "First error survives secondary closure/receipt errors; unknown lease cannot be reported normal"
+  ],
+  "executionApproved": false
+}

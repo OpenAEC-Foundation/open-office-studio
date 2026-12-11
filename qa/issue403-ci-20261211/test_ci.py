@@ -101,6 +101,66 @@ class Controls(unittest.TestCase):
         self.assertEqual(json.loads((controller.ROOT/'package.json').read_bytes())['version'],'2026.50.1')
         self.assertEqual(json.loads((controller.ROOT/'src-tauri/tauri.conf.json').read_bytes())['version'],'2026.50.1')
 
+class LeaseControls(unittest.TestCase):
+    def setUp(self):
+        # Windows local source review: the Linux signal number is modeled, never delivered.
+        self.kill_number=patch.object(processes.signal,'SIGKILL',9,create=True);self.kill_number.start();self.addCleanup(self.kill_number.stop)
+    def fake_process(self,root,pid,start,sid=123,pgid=123):
+        p=root/str(pid);p.mkdir(exist_ok=True);fields=['S','1',str(pgid),str(sid)]+['0']*16;fields[19]=str(start)
+        (p/'stat').write_text(str(pid)+' (lease-model) '+' '.join(fields))
+        return processes.identity(pid,root)
+    def test_actual_owned_refuses_same_numeric_leader_from_later_birth(self):
+        old=dict(pid=123,sid=123,pgid=123,start=10,uid=1001,state='S',ppid=1)
+        self.assertTrue(processes.owned(old,old));self.assertFalse(processes.owned({**old,'start':900},old))
+    def test_actual_members_and_close_refuse_reused_sid_and_foreign_descendant_without_signals(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-lease-reuse-') as name:
+            proc=pathlib.Path(name);old=self.fake_process(proc,123,10);new=self.fake_process(proc,123,900);self.fake_process(proc,124,901)
+            with patch.object(processes.os,'kill',create=True) as kill,patch.object(processes.subprocess,'run') as sudo:
+                with self.assertRaises(processes.OwnershipLeaseError) as error:processes.members(old,proc)
+                self.assertEqual(error.exception.observed,new)
+                with self.assertRaises(processes.OwnershipLeaseError):processes.close_owned(old,time.time()+1,proc)
+                kill.assert_not_called();sudo.assert_not_called()
+    def test_actual_own_orphan_descendant_still_closes_with_no_live_leader(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-lease-orphan-') as name:
+            proc=pathlib.Path(name);old=self.fake_process(proc,123,10);child=self.fake_process(proc,124,11);(proc/'123/stat').unlink()
+            self.assertEqual(processes.members(old,proc),[child]);sent=[]
+            def signal_model(pid,sig):sent.append((pid,int(sig)));(proc/str(pid)/'stat').unlink()
+            with patch.object(processes.os,'getuid',return_value=child['uid'],create=True),patch.object(processes.os,'kill',side_effect=signal_model,create=True),patch.object(processes.subprocess,'run') as sudo:
+                result=processes.close_owned(old,time.time()+1,proc);sudo.assert_not_called()
+            self.assertEqual(sent,[(124,int(signal.SIGTERM))]);self.assertEqual(result['remaining'],[])
+    def test_actual_close_rechecks_leader_birth_after_candidate_enumeration_before_signal(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-lease-signal-fence-') as name:
+            proc=pathlib.Path(name);old=self.fake_process(proc,123,10);child=self.fake_process(proc,124,11);self.fake_process(proc,123,900)
+            with patch.object(processes,'members',return_value=[child]),patch.object(processes.os,'kill',create=True) as kill,patch.object(processes.subprocess,'run') as sudo:
+                with self.assertRaises(processes.OwnershipLeaseError):processes.close_owned(old,time.time()+1,proc)
+                kill.assert_not_called();sudo.assert_not_called()
+    def test_terminal_lease_refuses_legacy_receipt_and_unobserved_new_orphan_member(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-terminal-lease-model-') as name:
+            proc=pathlib.Path(name);old=self.fake_process(proc,123,10);child=self.fake_process(proc,124,11);(proc/'123/stat').unlink()
+            with self.assertRaises(AssertionError):processes.cleanup_lease({'leader':old,'normal':True})
+            lease=processes.cleanup_lease({'leader':old,'ownershipQualified':True,'leaseClosed':False,'remaining':[child]})
+            self.assertEqual(processes.members(lease,proc),[child]);self.fake_process(proc,125,901)
+            with patch.object(processes.os,'kill',create=True) as kill,patch.object(processes.subprocess,'run') as sudo:
+                with self.assertRaises(processes.OwnershipLeaseError):processes.close_owned(lease,time.time()+1,proc)
+                kill.assert_not_called();sudo.assert_not_called()
+    def test_terminal_closed_receipt_never_reopens_a_later_reused_session(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-closed-receipt-model-') as name:
+            root=pathlib.Path(name);commands=root/'commands';commands.mkdir();(root/'result.json').write_text('{}')
+            old=dict(pid=123,sid=123,pgid=123,start=10,uid=1001,state='S',ppid=1)
+            (commands/'closed.json').write_text(json.dumps({'leader':old,'ownershipQualified':True,'leaseClosed':True,'remaining':[],'ownedRootExitObserved':True}))
+            with patch.object(controller,'OUT',root),patch.object(controller,'members') as members,patch.object(controller,'close_owned') as close,patch.object(controller,'scoped_survivors',return_value=[]):
+                controller.cleanup({'cleanupEndMs':int(time.time()*1000)+1000,'request':{'nonce':'c'*32}});members.assert_not_called();close.assert_not_called()
+            receipt=json.loads((root/'cleanup.json').read_bytes());self.assertEqual(receipt['alreadyClosedReceipts'],[str(commands/'closed.json')]);self.assertEqual(receipt['commands'],[])
+    def test_actual_controller_stale_receipt_cannot_claim_closed_for_reused_session(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-stale-command-receipt-') as name:
+            root=pathlib.Path(name);proc=root/'fakeproc';proc.mkdir();old=self.fake_process(proc,123,10);self.fake_process(proc,123,900);self.fake_process(proc,124,901)
+            commands=root/'commands';commands.mkdir();(commands/'old.json').write_text(json.dumps({'leader':old,'normal':False,'ownershipQualified':True,'leaseClosed':False,'remaining':[old]}))
+            def actual_members(leader):return processes.members(leader,proc)
+            with patch.object(controller,'OUT',root),patch.object(controller,'members',side_effect=actual_members),patch.object(controller,'close_owned') as close,patch.object(controller,'scoped_survivors') as scan:
+                with self.assertRaises(processes.OwnershipLeaseError):controller.cleanup({'cleanupEndMs':int(time.time()*1000)+1000,'request':{'nonce':'c'*32}})
+                close.assert_not_called();scan.assert_not_called()
+            self.assertFalse((root/'cleanup.json').exists(),'No closed/PASS receipt for unknown lease')
+
 class StdinModel:
     def __init__(self,receipt):self.closed=False;self.writes=[];self.receipt=receipt
     def write(self,b):
@@ -151,6 +211,13 @@ class ExecutorModels(unittest.TestCase):
     def test_actual_executor_original_deadline_is_not_reset_in_model(self):
         with tempfile.TemporaryDirectory(prefix='issue403-executor-model-') as d:
             _,s,_=self.run_model(d,code=None,expired=True);self.assertIn('Original command deadline',s['primaryError']);self.assertFalse(s['normal'])
+    def test_actual_executor_keeps_first_error_and_unknown_lease_when_final_membership_fails(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-final-lease-model-') as name:
+            output=pathlib.Path(name)/'command';child=ChildModel(output.with_suffix('.json'),1);birth=dict(pid=123,sid=123,pgid=123,start=10,uid=1001,state='S',ppid=1);foreign={**birth,'start':900}
+            error=processes.OwnershipLeaseError(birth,foreign)
+            with patch.object(processes.subprocess,'Popen',return_value=child),patch.object(processes,'identity',return_value=birth),patch.object(processes.os,'getuid',return_value=1001,create=True),patch.object(processes,'members',side_effect=error),patch.object(processes,'close_owned',side_effect=error):
+                with self.assertRaisesRegex(AssertionError,'First command failure'):processes.execute(['never-executed'],name,{},time.time()+1,output)
+            state=json.loads(output.with_suffix('.json').read_bytes());self.assertIn('First command failure',state['primaryError']);self.assertIn('Foreign/reused',state['leaseClosureUnknown']);self.assertFalse(state['normal']);self.assertNotIn('remaining',state)
     def test_actual_executor_refuses_replayed_receipt_before_any_spawn(self):
         with tempfile.TemporaryDirectory(prefix='issue403-executor-model-') as d:
             p=pathlib.Path(d)/'command';p.with_suffix('.json').write_text('{}')
