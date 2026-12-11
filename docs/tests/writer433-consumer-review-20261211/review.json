@@ -1,0 +1,140 @@
+{
+  "status": "PASS_STATIC_AND_PURE_ONLY",
+  "head": "ed5150938c0121df11d0cc70fbc701bc05db93f8",
+  "tree": "05b7f186c098c21f83a11c3ebd42e59fa5339dfd",
+  "base": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "findings": [],
+  "files": [
+    {
+      "name": ".gitattributes",
+      "bytes": 20,
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae"
+    },
+    {
+      "name": "case.mjs",
+      "bytes": 17704,
+      "sha256": "1bd3720ae479f70b262800940a76cd63dca1b30cae85ea589bed0199e04a6224"
+    },
+    {
+      "name": "evidence/current-main.json",
+      "bytes": 10142,
+      "sha256": "cb0296ab28ed3b4be00c4bf075964a4ebe89d47ffd3d6381f50c593d8ed4961b"
+    },
+    {
+      "name": "evidence/frozen-fix.json",
+      "bytes": 4956,
+      "sha256": "6b9129f5e99375450593aebfa78ad0657d3fcb00c57bd8f56f0828879a99a99a"
+    },
+    {
+      "name": "evidence/input-and-mime.json",
+      "bytes": 8461,
+      "sha256": "4b6a5b2ae17e2e98eff6ec532c6e979b858f013eab0a6c35bf64d41f23ade4e9"
+    },
+    {
+      "name": "evidence/node-controls.tap",
+      "bytes": 5930,
+      "sha256": "fce6366b52230a4af827e7bf23d5d568a81786558c2b4c232af77e0635edfa58"
+    },
+    {
+      "name": "input.test.ts",
+      "bytes": 1074,
+      "sha256": "9e37e6b3d1458522e98a9362380b30fd67c831ed82bf2bf7939cc866f727feb7"
+    },
+    {
+      "name": "intent.test.ts",
+      "bytes": 7777,
+      "sha256": "30e69aed265dccfe2d86ecdbf1074894c83878e34737be6ad4bd4058334da220"
+    },
+    {
+      "name": "mac-input.mjs",
+      "bytes": 3013,
+      "sha256": "a613bcd2e960228f26170abcc2a8fe1e0bc2f49630ce97eef24be5462f331912"
+    },
+    {
+      "name": "mac-q3-observed.json",
+      "bytes": 2950,
+      "sha256": "ab222fd558c59c2468d6679f5300c925bf7a7036c5127c8893a7399eac770e90"
+    },
+    {
+      "name": "mac-source.json",
+      "bytes": 1611,
+      "sha256": "5800ba67da9b47c9d75fd132a2a0e94af96070e6a377633a09d6bd6b77dc878d"
+    },
+    {
+      "name": "navigation-source.json",
+      "bytes": 580,
+      "sha256": "1c261a919368bfc357143e926442155a1039b74824ea00431ece67d6dda6b0cd"
+    },
+    {
+      "name": "oracle.check.mjs",
+      "bytes": 9393,
+      "sha256": "706eb050223c02316970e19ffe92eb50c2c43d9c0758c373635daaed4d7e713c"
+    },
+    {
+      "name": "README.md",
+      "bytes": 6984,
+      "sha256": "202bdfd730ec977504d3301693a858f828753254521df72e8f31945802a135b4"
+    },
+    {
+      "name": "request.pending.json",
+      "bytes": 361,
+      "sha256": "eb056c249617b9746d8a5c903212c0b2b0d7617b0ebb930d1e5569c5656ed523"
+    },
+    {
+      "name": "review.json",
+      "bytes": 3195,
+      "sha256": "1f6de0d4df1441ce8ad91fc7bf401639846c170eb644f180ca49257e052d1004"
+    }
+  ],
+  "productUnchanged": true,
+  "tests": {
+    "existingNodeControlsObserved": {
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualShortcutMatcher": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "actualMacHelperWithSimulatedBoundaries": {
+      "passed": 12,
+      "failed": 0
+    }
+  },
+  "primaryReferences": [
+    {
+      "url": "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/editing/commands/editor_command_names.h",
+      "observation": "Public command list includes PasteAndMatchStyle. Viewed 2026-12-11; current main is not a frozen browser-runtime acceptance witness."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/microsoft/playwright/v1.62.1/packages/playwright-core/src/server/chromium/crInput.ts",
+      "observation": "Locked version sends commands with Input.dispatchKeyEvent for Mac key input; strips trailing command colon."
+    }
+  ],
+  "limits": [
+    "No real Mac/Windows/Linux browser input, native UI, OS clipboard delivery, app build or combined #435 acceptance was performed.",
+    "Modifier/source matcher coverage is source and pure evidence, not proof the actual runtime setter was reached; a new real trusted key/paste ledger and strict DOCX assertions are required.",
+    "Parent must bind actual combined application source/build/inventory, both production routes, absolute watchdog and browser/server cleanup.",
+    "500ms is the first-paste acknowledgement wait; preceding dispatch/release and subsequent acknowledgement observation are separately bounded by one-second calls and the shared remaining parent budget. No model/readiness polling is introduced.",
+    "Promise-race timeouts fail closed and releases are cleanup; transport cancellation/drain and whole browser teardown remain the parent owned-process responsibility.",
+    "The direct-style XML oracle applies only to the qualified synthetic fixture; arbitrary inheritance/fidelity is outside this consumer.",
+    "All original failures and source-only historical reports remain immutable."
+  ],
+  "cleanup": {
+    "browserStarted": false,
+    "GUIStarted": false,
+    "captureStarted": false,
+    "buildStarted": false,
+    "hostStarted": false,
+    "clipboardTouched": false,
+    "networkOnly": "Read public source pages; no package/artifact download or runtime host"
+  },
+  "stop": {
+    "windDownCET": "15:00",
+    "proofCET": "15:10",
+    "hardStopCET": "15:20",
+    "automaticResume": false
+  }
+}

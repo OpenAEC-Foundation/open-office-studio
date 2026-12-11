@@ -1,0 +1,972 @@
+{
+  "head": "ed5150938c0121df11d0cc70fbc701bc05db93f8",
+  "classification": "PURE_SIMULATED_BOUNDARIES_NOT_NATIVE_OR_BROWSER",
+  "results": [
+    {
+      "name": "one explicit command, releases, then passive acknowledgement",
+      "pass": true,
+      "errorCode": null,
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta",
+        "wait:25",
+        "observe"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        500,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458861,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458861
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458861
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458861
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458861
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458861
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458861
+            }
+          ],
+          "commandResponseAtMs": 1796977458861,
+          "pasteAck": {
+            "trusted": true,
+            "types": [
+              "text/plain"
+            ],
+            "html": "",
+            "plainText": "BOLD ITALIC tail",
+            "target": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            },
+            "focus": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            }
+          },
+          "ackAtMs": 1796977458861
+        }
+      ]
+    },
+    {
+      "name": "command rejection is terminal, no replay/ack",
+      "pass": true,
+      "errorCode": "MAC_EDIT_COMMAND_FAILED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458862,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458862
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458862
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458862
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458862
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458862
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458862
+            }
+          ],
+          "error": "Error: send failed"
+        }
+      ]
+    },
+    {
+      "name": "unknown command completion times out terminally without replay",
+      "pass": true,
+      "errorCode": "MAC_EDIT_COMMAND_FAILED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458862,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458862
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458862
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458862
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458889
+            }
+          ],
+          "error": "Error: Mac input/observation deadline"
+        }
+      ]
+    },
+    {
+      "name": "modifier-down failure still attempts releases, no command",
+      "pass": true,
+      "errorCode": "MAC_EDIT_COMMAND_FAILED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458889,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458889
+            }
+          ],
+          "error": "Error: down failed"
+        }
+      ]
+    },
+    {
+      "name": "release failure is terminal, no ordinary input or ack",
+      "pass": true,
+      "errorCode": "MAC_EDIT_COMMAND_FAILED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458889,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458889
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458889
+            }
+          ],
+          "commandResponseAtMs": 1796977458889,
+          "releaseErrors": [
+            "Error: up failed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "missing paste acknowledgement stops",
+      "pass": true,
+      "errorCode": "MAC_PLAIN_DELIVERY_NOT_QUALIFIED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta",
+        "wait:25"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        500
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458889,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458889
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458889
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458889
+            }
+          ],
+          "commandResponseAtMs": 1796977458889,
+          "error": "Error: no acknowledgement"
+        }
+      ]
+    },
+    {
+      "name": "untrusted paste acknowledgement stops",
+      "pass": true,
+      "errorCode": "MAC_PLAIN_DELIVERY_NOT_QUALIFIED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta",
+        "wait:25",
+        "observe"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        500,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458890,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458890
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458890
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458890
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458890
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458890
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458890
+            }
+          ],
+          "commandResponseAtMs": 1796977458890,
+          "pasteAck": {
+            "trusted": false,
+            "types": [
+              "text/plain"
+            ],
+            "html": "",
+            "plainText": "BOLD ITALIC tail",
+            "target": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            },
+            "focus": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            }
+          },
+          "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(entry.pasteAck.trusted)\n"
+        }
+      ]
+    },
+    {
+      "name": "rich MIME acknowledgement stops",
+      "pass": true,
+      "errorCode": "MAC_PLAIN_DELIVERY_NOT_QUALIFIED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta",
+        "wait:25",
+        "observe"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        500,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458895,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458895
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458895
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458895
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458895
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458895
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458895
+            }
+          ],
+          "commandResponseAtMs": 1796977458895,
+          "pasteAck": {
+            "trusted": true,
+            "types": [
+              "text/plain",
+              "text/html"
+            ],
+            "html": "",
+            "plainText": "BOLD ITALIC tail",
+            "target": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            },
+            "focus": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            }
+          },
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'text/html',\n    'text/plain'\n  ]\n"
+        }
+      ]
+    },
+    {
+      "name": "wrong plain text acknowledgement stops",
+      "pass": true,
+      "errorCode": "MAC_PLAIN_DELIVERY_NOT_QUALIFIED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta",
+        "wait:25",
+        "observe"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        500,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458896,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458896
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458896
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458896
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458896
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458896
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458896
+            }
+          ],
+          "commandResponseAtMs": 1796977458896,
+          "pasteAck": {
+            "trusted": true,
+            "types": [
+              "text/plain"
+            ],
+            "html": "",
+            "plainText": "changed",
+            "target": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            },
+            "focus": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            }
+          },
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'changed'\n- 'BOLD ITALIC tail'\n"
+        }
+      ]
+    },
+    {
+      "name": "wrong body focus acknowledgement stops",
+      "pass": true,
+      "errorCode": "MAC_PLAIN_DELIVERY_NOT_QUALIFIED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta",
+        "wait:25",
+        "observe"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        500,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458896,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458896
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458896
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458896
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458896
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458896
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458896
+            }
+          ],
+          "commandResponseAtMs": 1796977458896,
+          "pasteAck": {
+            "trusted": true,
+            "types": [
+              "text/plain"
+            ],
+            "html": "",
+            "plainText": "BOLD ITALIC tail",
+            "target": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "body"
+            },
+            "focus": {
+              "tag": "TEXTAREA",
+              "editor": true,
+              "story": "header"
+            }
+          },
+          "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(entry.pasteAck.focus.editor&&entry.pasteAck.focus.story==='body'&&entry.pasteAck.target.editor)\n"
+        }
+      ]
+    },
+    {
+      "name": "passive observation timeout stops before ordinary input",
+      "pass": true,
+      "errorCode": "MAC_PLAIN_DELIVERY_NOT_QUALIFIED",
+      "calls": [
+        "down:Meta",
+        "down:Shift",
+        "Input.dispatchKeyEvent:rawKeyDown",
+        "Input.dispatchKeyEvent:keyUp",
+        "up:Shift",
+        "up:Meta",
+        "wait:25",
+        "observe"
+      ],
+      "timeoutsRequested": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        500,
+        1000
+      ],
+      "record": [
+        {
+          "route": "functional-cdp-edit-command",
+          "physicalShortcutClaim": false,
+          "command": "PasteAndMatchStyle",
+          "startedAtMs": 1796977458897,
+          "requests": [
+            {
+              "method": "keyboard.down",
+              "key": "Meta",
+              "atMs": 1796977458897
+            },
+            {
+              "method": "keyboard.down",
+              "key": "Shift",
+              "atMs": 1796977458897
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "rawKeyDown",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86,
+                "commands": [
+                  "PasteAndMatchStyle"
+                ]
+              },
+              "atMs": 1796977458897
+            },
+            {
+              "method": "Input.dispatchKeyEvent",
+              "packet": {
+                "type": "keyUp",
+                "modifiers": 12,
+                "code": "KeyV",
+                "key": "V",
+                "windowsVirtualKeyCode": 86
+              },
+              "atMs": 1796977458897
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Shift",
+              "atMs": 1796977458897
+            },
+            {
+              "method": "keyboard.up",
+              "key": "Meta",
+              "atMs": 1796977458897
+            }
+          ],
+          "commandResponseAtMs": 1796977458897,
+          "error": "Error: Mac input/observation deadline"
+        }
+      ]
+    },
+    {
+      "name": "expired budget stops before input",
+      "pass": true,
+      "errorCode": null,
+      "calls": [],
+      "timeoutsRequested": [],
+      "record": []
+    }
+  ]
+}
