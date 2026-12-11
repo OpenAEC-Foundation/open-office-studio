@@ -1,0 +1,205 @@
+{
+  "applicationBaseline": "8aafeb2a897ca38fef6a4ae951abb01316c8b309",
+  "testLeaf": "b6f04bff8aa3990a486bb25196e45479b7f008a1",
+  "testTree": "21802f1284944dffd5ce7726856626333b613b48",
+  "onlyTestFileChanged": true,
+  "applicationStatus": "NOT_READY retained: known global-input SaveAs cancellation",
+  "sources": {
+    "src/tekst/bewerken/TekstBewerken.tsx": {
+      "blob": "6cafda190ea827bd419a695ba6f78b2299f883da",
+      "canonicalSha256": "566856de872760d3f5a7f8374bfcb9328b10d7300471d242ca53740145a33c72"
+    },
+    "src/tekst/bewerken/plakBewaking.ts": {
+      "blob": "42e827efc2332f29c34144bb9632597ceb34237f",
+      "canonicalSha256": "7610f657c263db52010d4a8fd0ae8de752037d6c57e0aa01aacb9d36393c2cff"
+    },
+    "src/tekst/bewerken/plakBereik.ts": {
+      "blob": "f256b0a1d1824ca1dd4ca6e49868e7bce838199d",
+      "canonicalSha256": "44a66d4a3f578b6c33a4daa7e5885f531b9321aa862639a1eec9c7ba62a61840"
+    },
+    "src/tekst/bewerken/plakintentie.test.ts": {
+      "blob": "596942d34f55d14059d92b49bfef78b57aeaca8d",
+      "canonicalSha256": "d4c2d5824cee5d2c8ef7e7eadb237f8bbc9605efb78b0452ab328689b2b36211"
+    }
+  },
+  "originalSixteenBodiesPreserved": true,
+  "originalSixteenBodiesSha256": "9b914811f2f5c2e0fb68d71c43929b49944283477392d97ef1b96906749dfb19",
+  "actualProductGuardLoaded": true,
+  "guardNotMocked": true,
+  "hostBoundaries": [
+    "DOM event targets and accepted native SDK event delivery",
+    "Window/document capture/bubble listeners",
+    "Editing-mode store and native session event witnesses",
+    "Deferred formatting sink only, capturing the actual product validity predicate"
+  ],
+  "command": "pnpm exec vitest run src/tekst/bewerken/plakintentie.test.ts --configLoader runner --reporter=json --outputFile=.local/writer433/8aaf-testleaf.json",
+  "observedExitCode": 1,
+  "total": 34,
+  "pass": 27,
+  "fail": 7,
+  "skip": 0,
+  "interpretation": {
+    "originalIntentAndMime": 16,
+    "originalIntentAndMimePass": 16,
+    "saveAsDropdownRetentionFail": 7,
+    "saveShortcutAndStopControlPass": 11
+  },
+  "rows": [
+    {
+      "test": "keeps an ordinary rich paste ordinary without a plain-paste command",
+      "result": "passed"
+    },
+    {
+      "test": "restores rich Ctrl+V immediately after consuming plain paste (314ms control)",
+      "result": "passed"
+    },
+    {
+      "test": "consumes plain intent once even if the next paste has no keyboard event",
+      "result": "passed"
+    },
+    {
+      "test": "cancels unconsumed plain intent on ordinary paste shortcut (Shift+Insert: false)",
+      "result": "passed"
+    },
+    {
+      "test": "cancels unconsumed plain intent on ordinary paste shortcut (Shift+Insert: true)",
+      "result": "passed"
+    },
+    {
+      "test": "preserves Command-modifier plain paste and the following ordinary paste",
+      "result": "passed"
+    },
+    {
+      "test": "allows two explicitly requested plain pastes",
+      "result": "passed"
+    },
+    {
+      "test": "expires an unconsumed plain-paste command",
+      "result": "passed"
+    },
+    {
+      "test": "preserves one-shot intent through rich-only MIME normalization ({\"text/html\":\"<b>Rich text</b>\"})",
+      "result": "passed"
+    },
+    {
+      "test": "preserves one-shot intent through rich-only MIME normalization ({\"application/rtf\":\"{\\\\rtf1\\\\ansi {\\\\b Rich} text}\"})",
+      "result": "passed"
+    },
+    {
+      "test": "does not plant Writer intent from another input field",
+      "result": "passed"
+    },
+    {
+      "test": "does not retain an armed intent when the paste targets another input",
+      "result": "passed"
+    },
+    {
+      "test": "clears pending intent when Writer is hidden and shown again",
+      "result": "passed"
+    },
+    {
+      "test": "does not arm plain intent in a read-only Writer",
+      "result": "passed"
+    },
+    {
+      "test": "consumes an empty paste without affecting the next ordinary paste",
+      "result": "passed"
+    },
+    {
+      "test": "discards intent if the editor is no longer ready for that paste",
+      "result": "passed"
+    },
+    {
+      "test": "keeps pending body paste through non-document keydown on filename",
+      "result": "failed"
+    },
+    {
+      "test": "keeps pending body paste through non-document beforeinput on filename",
+      "result": "failed"
+    },
+    {
+      "test": "keeps pending body paste through non-document input on filename",
+      "result": "failed"
+    },
+    {
+      "test": "keeps pending body paste through non-document pointerdown on filename",
+      "result": "failed"
+    },
+    {
+      "test": "keeps pending body paste through non-document mousedown on filename",
+      "result": "failed"
+    },
+    {
+      "test": "keeps pending body paste through non-document keydown on dropdown",
+      "result": "failed"
+    },
+    {
+      "test": "keeps pending body paste through non-document pointerdown on dropdown",
+      "result": "failed"
+    },
+    {
+      "test": "keeps pending body paste through the Save shortcut itself",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting on actual subsequent Writer keydown (X)",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting on actual subsequent Writer keydown (ArrowLeft)",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting on actual subsequent Writer beforeinput (insertText)",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting on actual subsequent Writer input (deleteContentBackward)",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting on actual subsequent Writer pointerdown ()",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting on actual subsequent Writer mousedown ()",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting when editing context switches to viewing",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting when editing context switches to suggesting",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting when Writer is hidden/unmounted",
+      "result": "passed"
+    },
+    {
+      "test": "stops pending formatting on a remote document update",
+      "result": "passed"
+    }
+  ],
+  "rawReportSha256": "e0cf529f9a81599f7e28a2e1a3e273095494bce435b4b0a98258d6b630ba3501",
+  "typecheck": {
+    "result": "PASS",
+    "scope": "main6b + exact same new SRC test bytes, noEmit; not a combined8aaf application TSC claim"
+  },
+  "platforms": {
+    "host": "Windows Node/Vitest",
+    "linux": "NOT_RUN: WSL unavailable, no CI allocated",
+    "macOS": "NOT_RUN",
+    "browserNative": "NOT_RUN"
+  },
+  "consumerPinUnchanged": "ed5150938c0121df11d0cc70fbc701bc05db93f8",
+  "cleanup": {
+    "commandSessionsExited": true,
+    "browserStarted": false,
+    "serverStarted": false,
+    "clipboardTouched": false,
+    "recordingStarted": false
+  },
+  "next": "Only rerun relevant effect cases after integration supplies a new frozen 435/433 application pin; no product edit/build/CI/main/GUI by this author"
+}
