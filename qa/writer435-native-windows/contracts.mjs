@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {DOMParser} from '@xmldom/xmldom';
 import {unzipSync,strFromU8} from 'fflate';
 export const APP='55944b6442c90074f53e9c02659993582a575710',TREE='daa88666552ce6194da294643d77d0e9c0b1616a';
@@ -24,7 +25,14 @@ export function cfhtml(fragment=HTML){
 }
 export function projection(bytes){
  const zip=unzipSync(bytes),W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';assert(zip['word/document.xml']);
+ assert(zip['word/styles.xml']);assert.equal(createHash('sha256').update(zip['word/styles.xml']).digest('hex'),'02d71a68ddb92c055e84526d6a9e45700be3872781ababf759241694bc30e384','Fixed blank-template styles must be unchanged');
  const doc=new DOMParser().parseFromString(strFromU8(zip['word/document.xml']),'application/xml'),nodes=(n,t)=>Array.from(n.getElementsByTagNameNS(W,t));const body=nodes(doc,'body')[0];assert(body);assert.equal(nodes(body,'tbl').length,0);
+ const children=n=>Array.from(n.childNodes).filter(c=>c.nodeType===1);
+ const only=(n,names)=>assert(children(n).every(c=>c.namespaceURI===W&&names.includes(c.localName)),'Unexpected visible/control XML in fixed fixture');
+ only(body,['p','sectPr']);for(const p of nodes(body,'p'))only(p,['pPr','r']);for(const r of nodes(body,'r'))only(r,['rPr','t']);
+ assert.equal(nodes(body,'rStyle').length,0);for(const n of nodes(body,'pStyle'))assert.equal(n.getAttributeNS(W,'val'),'Normal');
+ for(const props of nodes(body,'rPr'))assert.equal(props.parentNode.localName,'r','No paragraph-level style override');
+ for(const control of ['vanish','webHidden','specVanish','bCs','iCs'])assert.equal(nodes(body,control).length,0,'Unexpected style/visibility control '+control);
  return nodes(body,'p').map(p=>{let text='',chars=[];for(const r of nodes(p,'r')){const props=Array.from(r.childNodes).find(n=>n.nodeType===1&&n.namespaceURI===W&&n.localName==='rPr');const on=t=>{const n=props&&nodes(props,t)[0];return !!(n&&!['0','false','off'].includes(n.getAttributeNS(W,'val')));};for(const t of nodes(r,'t')){text+=t.textContent;for(const _ of t.textContent)chars.push({bold:on('b'),italic:on('i')});}}return{text,chars};});
 }
 export function assertCanonical(d){assert.equal(d.length,1);assert.equal(d[0].text,'CONTROL: '+TEXT);assert.equal(d[0].chars.length,25);for(let i=0;i<25;i++)assert.deepEqual(d[0].chars[i],{bold:i>=9&&i<=12,italic:i>=14&&i<=19},`character ${i}`);}

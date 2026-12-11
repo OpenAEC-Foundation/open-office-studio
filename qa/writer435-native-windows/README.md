@@ -1,5 +1,13 @@
 # Disabled no-build native Windows #435 follow-up
 
+## 11 December source-only checkpoint
+
+The 14:30 CET readiness cutoff passed before independent closure. No allocation, dispatch, installer download or native case was started from this branch. This is unfinished QA preparation, not a passed native test. The coordinator's stop and allocation are authoritative; this branch must not be resumed automatically. Its date-bound guards require a newly reviewed revision and allocation for any future execution.
+
+Review of preview 5423c9ab found three false-positive oracle examples: an extra tab, an extra break, and inherited paragraph bold. The corrected fixed-fixture projection refuses all three, accepts the reviewer's original valid OPC fixture, and keeps the original failed main6b DOCX as a separate negative. The styles part must match the exact blank-template hash; unexpected run controls/styles are refused. The raw first changed ZIP is saved before this semantic projection is applied.
+
+Dependency installation, public contracts and native execution now share the existing supervisor's absolute deadline, ending five minutes before the request end to reserve cleanup/upload. Checkout/setup steps have explicit caps and pnpm setup does not install dependencies itself. These are source/pure checks only; hosted timing, native clipboard and lifecycle behavior remain unexecuted. Independent delta review is still required.
+
 QA branch starts at main e482327e. Application source is separately fixed at C2 55944b64/tree daa886; this is the already tested NotSigned50.1 developer installer, not a50.2 release or signing acceptance. The local user PC is unavailable: importing/checking these files never starts local UI, clipboard or app. Only the explicit hosted-CI manual purpose and fresh coordinator allocation can execute it.
 
 The registered `writer-thema-windows.yml` workflow adds a separate manual `writer435-c2-native` purpose. The legacy theme consumer is unchanged. Dispatch is solely the integration chat after independent review; inputs are confirm435=RUN435, exactqa_commit, fresh64hex request_nonce anddeadline_utc. Attempt1 only; repository/actor/ref/source/clock gates are closed. No push trigger, app build, tag, release or publication is added. Latest safe allocation is35minutes including queue/setup/cleanup; absolute end may not exceed14:05UTC/15:05CET. At least15minutes must remain at first host gate. Otherwise this stays source-only, not a native PASS.

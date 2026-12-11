@@ -123,6 +123,7 @@ jobs:
       DEADLINE_UTC: ${{ inputs.deadline_utc }}
     steps:
       - name: First absolute clock before checkout or setup
+        timeout-minutes: 1
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -134,20 +135,21 @@ jobs:
           $end = [DateTimeOffset]::Parse($env:DEADLINE_UTC)
           if ($end -gt $created.AddMinutes(35) -or $end -gt [DateTimeOffset]::Parse('2026-12-11T14:05:00Z') -or $end -lt [DateTimeOffset]::UtcNow.AddMinutes(15)) { throw 'Outside bounded allocation' }
       - uses: actions/checkout@v4
+        timeout-minutes: 1
         with:
           fetch-depth: 16
           persist-credentials: false
       - uses: actions/setup-node@v4
+        timeout-minutes: 3
         with:
           node-version: 24
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 2
         with:
           version: 11.25.0
-      - run: pnpm install --frozen-lockfile
-      - name: Public contracts only
-        run: node --test qa/writer435-native-windows/contracts.test.mjs
-      - name: Exact existing C2 package; one native case, no application build
-        run: node qa/writer435-native-windows/main.mjs
+          run_install: false
+      - name: Dependency install, contracts and native case under the same absolute own clock
+        run: node qa/writer435-native-windows/entry.mjs
       - name: Restore only owned runtime resources
         if: always()
         timeout-minutes: 2

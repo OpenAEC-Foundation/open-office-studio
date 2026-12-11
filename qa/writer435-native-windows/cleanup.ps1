@@ -6,7 +6,8 @@ $base=[IO.Path]::GetFullPath($env:RUNNER_TEMP).TrimEnd('\')+'\'
 if(-not [IO.Path]::GetFullPath($root).StartsWith($base,[StringComparison]::OrdinalIgnoreCase)){throw 'Unsafe root'}
 $reportPath=Join-Path $env:GITHUB_WORKSPACE '.local/writer435-native-windows/report.json'
 $forced=@()
-if(Test-Path -LiteralPath $reportPath){
+$cleanupErrors=@()
+try { if(Test-Path -LiteralPath $reportPath){
  $report=Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json
  foreach($s in @($report.starts)){
   if(-not $s.pid){continue};$p=Get-Process -Id $s.pid -ErrorAction SilentlyContinue
@@ -15,9 +16,10 @@ if(Test-Path -LiteralPath $reportPath){
   & "$env:SystemRoot\System32\taskkill.exe" /PID $s.pid /T /F | Out-Null
   if($LASTEXITCODE -ne 0){throw 'Owned cleanup failed'};$forced+= $s.pid
  }
-}
+} } catch { $cleanupErrors+= $_.Exception.Message }
 $state=Join-Path $root 'policy.json'
-if(Test-Path -LiteralPath $state){& ./qa/writer435-native-windows/restore-policy.ps1 -StateFile $state}
+try { if(Test-Path -LiteralPath $state){& ./qa/writer435-native-windows/restore-policy.ps1 -StateFile $state} } catch { $cleanupErrors+= $_.Exception.Message }
 $out=Join-Path $env:GITHUB_WORKSPACE '.local/writer435-native-windows'
-if(Test-Path -LiteralPath $out){@{finishedAt=[DateTime]::UtcNow.ToString('o');forcedPids=$forced;policyRestoreCompleted=$true} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $out 'parent-cleanup.json') -Encoding utf8}
+if(Test-Path -LiteralPath $out){@{finishedAt=[DateTime]::UtcNow.ToString('o');forcedPids=$forced;errors=$cleanupErrors;policyRestoreCompleted=($cleanupErrors.Count -eq 0)} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $out 'parent-cleanup.json') -Encoding utf8}
 if($forced.Count){throw 'Run required parent forced cleanup; not a normal-lifecycle PASS'}
+if($cleanupErrors.Count){throw ($cleanupErrors -join '; ')}
