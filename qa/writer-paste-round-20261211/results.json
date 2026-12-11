@@ -2,14 +2,15 @@
   "status": "PASS_SOURCE_PREPARATION_ONLY",
   "baseSource": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
   "baseTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
-  "tests": 68,
-  "passed": 68,
+  "tests": 88,
+  "passed": 88,
   "failed": 0,
   "skipped": 0,
   "testsKind": "Actual pure authority/network/budget/command functions plus real temporary local Git source trees; YAML parser from existing Playwright utilsBundle; no server or browser",
-  "testLogSHA256": "4b64461e39372c67eaa843c5e93c2c8df0cbcc2dfdf805aff7140a0228eb79b7",
+  "testLogSHA256": "31f39fa382a9cee38a3976b94f9f61012c8ca0da3f96cc59c1ed2f0d70d9d6df",
   "nodeSyntax": [
     "authority.mjs",
+    "baseline.node-test.mjs",
     "checkpoint.mjs",
     "command.mjs",
     "guards.node-test.mjs",
@@ -18,6 +19,7 @@
     "own-command.mjs",
     "plan.mjs",
     "qualify.mjs",
+    "request-deadline.node-test.mjs",
     "run.mjs",
     "source.mjs",
     "source.node-test.mjs",
@@ -27,7 +29,7 @@
   "normalBrowserJob": "Whole original block exact after removing sole opt-in exclusion if; raw LF / exact Windows CRLF explicitly qualified",
   "bootstrap": "Before both checkouts; exact embedded authority source",
   "clock": "35 work + 5 cleanup + 3 upload from first step; 45 minute job; absolute <=14:10UTC; input <=14:00UTC; full remaining reserves checked without reset",
-  "consumer": "NOT_INCLUDED; root assembles separately reviewed ed515093 subtree",
+  "consumer": "NOT_INCLUDED; root assembles separately reviewed ed515093 acceptance and/or75ad1a7c baseline subtree",
   "nativeChordControl": "DISABLED_NOTRUN; Mac physical shortcut NOTQUALIFIED",
   "executionApproved": false,
   "frontendBuild": false,
@@ -37,5 +39,21 @@
   "main": false,
   "publication": false,
   "historicalLocalFailure": "Initial temp clone inherited autocrlf and strict source equality correctly rejected changed .gitignore. Fixture now explicitly disables autocrlf before clone; policy unchanged.",
-  "manifestSha256": "d8fb55e8a2fa3a09b53d2db21ca074664d75270aacfedddacd38a695916a8b61"
+  "manifestSha256": "df6baa7b8fd7a03b718f72c3c3dd3aa3d484dd1e155bdd17cc32d3f09467d787",
+  "purposes": {
+    "acceptance": "Existing3OS/bothroutes/standardcombos/433functional unchanged",
+    "baseline435": "Explicit Linux-only root route, exact75ad module and APP6b, no standardcombo or observer, acceptance:false"
+  },
+  "cb03FindingClosure": {
+    "finding": "Fast standard steps could allocate >300000ms to the consumer",
+    "fix": "Actual makeWriterRequest/consumerDeadline clips before child creation and rechecks at actual child start without extending any old deadline",
+    "actualConstructionRegressions": [
+      "fast standards",
+      "elapsed standards",
+      "global/inputstop clipped",
+      "expired and no transport reset"
+    ],
+    "nativeResult": false
+  },
+  "historicalBase": "cb03f727b8189376b62316928f8e99c77b1f2a92"
 }

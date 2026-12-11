@@ -10,6 +10,12 @@ inputs='''    inputs:
         required: false
         type: boolean
         default: false
+      writer_purpose:
+        description: Explicit acceptance or diagnostic unchanged-production baseline only
+        required: false
+        type: choice
+        default: acceptance
+        options: [acceptance, baseline435]
       writer_request_base64:
         description: Exact root-issued fresh request bytes as canonical base64
         required: false
@@ -27,12 +33,13 @@ job='''  writer-private:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest, macos-latest]
+        os: ${{ inputs.writer_purpose == 'baseline435' && fromJSON('["ubuntu-22.04"]') || fromJSON('["ubuntu-22.04","windows-latest","macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
       WRITER_REQUEST_BASE64: ${{ inputs.writer_request_base64 }}
       WRITER_REQUEST_SHA256: ${{ inputs.writer_request_sha256 }}
+      WRITER_PURPOSE: ${{ inputs.writer_purpose }}
     defaults:
       run:
         shell: bash
@@ -88,8 +95,9 @@ job+='''          WRITER_AUTHORITY
       - name: Build source-bound original APP at root route
         run: node control/qa/writer-paste-round-20261211/command.mjs build-root app
       - name: Build source-bound original APP at hosted route
+        if: inputs.writer_purpose == 'acceptance'
         run: node control/qa/writer-paste-round-20261211/command.mjs build-hosted app
-      - name: Existing tabs and Writer combination plus reviewed 433435 consumer on both routes
+      - name: Execute the explicitly selected Writer purpose without fallback
         run: node control/qa/writer-paste-round-20261211/run.mjs app
       - name: Require full upload reserve on the original first-step clock
         if: always() && env.WRITER_ALLOCATION_FILE != ''

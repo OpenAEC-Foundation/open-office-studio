@@ -5,6 +5,8 @@ import { appendFileSync, writeFileSync } from "node:fs";
 
 export const PRIVATE_REF = "refs/heads/codex/writer-paste-ci-20261211";
 export const DAY = "2026-12-11";
+export const BASELINE_APP = "6b3affdc39376ae0d99e43db52381f40e791bf4e";
+export const BASELINE_TREE = "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b";
 const minute = 60_000;
 const hex40 = x => typeof x === "string" && /^[a-f0-9]{40}$/.test(x);
 const hex64 = x => typeof x === "string" && /^[a-f0-9]{64}$/.test(x);
@@ -20,7 +22,9 @@ export function authorize({ raw, expectedHash, env, now = Date.now() }) {
   assert(hex64(expectedHash) && sha256(raw) === expectedHash, "Root-issued request bytes differ");
   const r = JSON.parse(raw);
   assert(r && !Array.isArray(r) && typeof r === "object");
-  assert.deepEqual(Object.keys(r).sort(), ["schema", "executionApproved", "native", "buildByConsumer", "main", "publication", "qaRef", "appSource", "appTree", "qaSource", "qaTree", "nonce", "manifestSha256", "consumerPath", "consumerSha256", "macInputSha256", "fixturePath", "fixtureSha256", "issuedAtUTC", "startNotAfterUTC", "stopAtUTC", "inputStopAtUTC", "workMinutes", "cleanupMinutes", "uploadMinutes", "routeMinutes", "macFunctionalCDP"].sort(), "Unknown/missing request field or input mode");
+  assert.deepEqual(Object.keys(r).sort(), ["schema", "purpose", "executionApproved", "native", "buildByConsumer", "main", "publication", "qaRef", "appSource", "appTree", "qaSource", "qaTree", "nonce", "manifestSha256", "consumerPath", "consumerSha256", "macInputSha256", "fixturePath", "fixtureSha256", "issuedAtUTC", "startNotAfterUTC", "stopAtUTC", "inputStopAtUTC", "workMinutes", "cleanupMinutes", "uploadMinutes", "routeMinutes", "macFunctionalCDP"].sort(), "Unknown/missing request field or input mode");
+  assert(["acceptance", "baseline435"].includes(r.purpose), "Unknown purpose");
+  assert.equal(env.WRITER_PURPOSE, r.purpose, "Workflow and root request purpose differ");
   assert.equal(r.schema, "writer-paste-round-20261211-v1");
   assert.equal(r.executionApproved, true, "Tracked templates grant no authority");
   assert.equal(r.native, false); assert.equal(r.buildByConsumer, false);
@@ -38,11 +42,19 @@ export function authorize({ raw, expectedHash, env, now = Date.now() }) {
   assert.equal(env.GITHUB_WORKFLOW_SHA, r.qaSource);
   assert.equal(env.GITHUB_WORKFLOW_REF, `${env.GITHUB_REPOSITORY}/.github/workflows/office-tab-focus.yml@${PRIVATE_REF}`);
   assert(typeof r.nonce === "string" && /^[a-f0-9]{32}$/.test(r.nonce));
-  assert(hex64(r.manifestSha256) && hex64(r.consumerSha256) && hex64(r.macInputSha256) && hex64(r.fixtureSha256));
-  assert.equal(r.consumerPath, "qa/writer-433-production/case.mjs");
+  assert(hex64(r.manifestSha256) && hex64(r.consumerSha256) && hex64(r.fixtureSha256));
+  if (r.purpose === "baseline435") {
+    assert.equal(env.RUNNER_OS, "Linux", "Baseline435 has a fixed Linux-only matrix");
+    assert.equal(r.appSource, BASELINE_APP); assert.equal(r.appTree, BASELINE_TREE);
+    assert.equal(r.consumerPath, "qa/writer-435-range/case.mjs");
+    assert.equal(r.consumerSha256, "65ec851a9c24a2c333ce4bc4bab4e989489a23b89d113618f1b8ba0c84a834c4", "Only the exact reviewed 75ad baseline module is allowed");
+    assert.equal(r.macInputSha256, null); assert.equal(r.macFunctionalCDP, false);
+  } else {
+    assert(hex64(r.macInputSha256)); assert.equal(r.consumerPath, "qa/writer-433-production/case.mjs");
+  }
   assert.equal(r.fixturePath, "public/templates/nieuw.docx");
   assert.equal(r.workMinutes, 35); assert.equal(r.cleanupMinutes, 5); assert.equal(r.uploadMinutes, 3);
-  assert.equal(r.routeMinutes, 8);
+  assert.equal(r.routeMinutes, r.purpose === "baseline435" ? 5 : 8);
   assert(typeof r.macFunctionalCDP === "boolean");
   if (env.RUNNER_OS === "macOS") assert.equal(r.macFunctionalCDP, true, "Mac functional lane must be explicitly opted in; native chord control is DISABLED in this parent");
   const issued = utc(r.issuedAtUTC), startNotAfter = utc(r.startNotAfterUTC), stop = utc(r.stopAtUTC), inputStop = utc(r.inputStopAtUTC);

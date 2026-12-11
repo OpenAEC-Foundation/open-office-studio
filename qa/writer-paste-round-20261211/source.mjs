@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { sha256 } from "./authority.mjs";
 export const allowed = p => p === ".github/workflows/office-tab-focus.yml" ||
-  p.startsWith("qa/writer-paste-round-20261211/") || p.startsWith("qa/writer-433-production/");
+  p.startsWith("qa/writer-paste-round-20261211/") || p.startsWith("qa/writer-433-production/") || p.startsWith("qa/writer-435-range/");
 export function qualifyTrees(application, control) {
   assert(application instanceof Map && control instanceof Map && application.size > 0 && application.size <= 30_000 && control.size <= 30_000);
   const changes = []; let unchanged = 0;
@@ -41,10 +41,12 @@ export function qualifySources(appRoot, qaRoot, r) {
   const canonicalConsumer = execFileSync("git", ["show", `${r.qaSource}:${r.consumerPath}`], { cwd: qaRoot, maxBuffer: 2 * 1024 * 1024 });
   assert.equal(sha256(canonicalConsumer), r.consumerSha256);
   assertTextCheckout(readFileSync(path.join(qaRoot, r.consumerPath)), canonicalConsumer);
-  const helperPath = "qa/writer-433-production/mac-input.mjs";
-  const canonicalHelper = execFileSync("git", ["show", `${r.qaSource}:${helperPath}`], { cwd: qaRoot, maxBuffer: 512 * 1024 });
-  assert.equal(sha256(canonicalHelper), r.macInputSha256);
-  assertTextCheckout(readFileSync(path.join(qaRoot, helperPath)), canonicalHelper);
+  if (r.purpose !== "baseline435") {
+    const helperPath = "qa/writer-433-production/mac-input.mjs";
+    const canonicalHelper = execFileSync("git", ["show", `${r.qaSource}:${helperPath}`], { cwd: qaRoot, maxBuffer: 512 * 1024 });
+    assert.equal(sha256(canonicalHelper), r.macInputSha256);
+    assertTextCheckout(readFileSync(path.join(qaRoot, helperPath)), canonicalHelper);
+  }
   assert.equal(sha256(readFileSync(path.join(appRoot, r.fixturePath))), r.fixtureSha256);
   const manifestRaw = execFileSync("git", ["show", `${r.qaSource}:qa/writer-paste-round-20261211/manifest.json`], { cwd: qaRoot });
   assert.equal(sha256(manifestRaw), r.manifestSha256);

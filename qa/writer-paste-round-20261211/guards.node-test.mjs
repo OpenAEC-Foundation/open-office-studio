@@ -6,9 +6,9 @@ import { authorize, checkClock, verifyPersistedPlan, PRIVATE_REF, sha256 } from 
 import { qualifyTrees, assertTextCheckout } from "./source.mjs";
 import { allowedRequest, assetKey, guardContext } from "./network.mjs";
 import { commandSpec } from "./command.mjs";
-import { routePlan, budgetUntil, consumerAllocation } from "./run.mjs";
+import { routePlan, budgetUntil, consumerAllocation, purposePlan } from "./run.mjs";
 const now = Date.parse("2026-12-11T08:30:00Z"), h = "a".repeat(40);
-const request = () => ({ schema: "writer-paste-round-20261211-v1", executionApproved: true, native: false, buildByConsumer: false, main: false, publication: false,
+const request = () => ({ schema: "writer-paste-round-20261211-v1", purpose: "acceptance", executionApproved: true, native: false, buildByConsumer: false, main: false, publication: false,
   qaRef: PRIVATE_REF, appSource: h, appTree: h, qaSource: h, qaTree: h, nonce: "b".repeat(32), manifestSha256: "c".repeat(64), consumerSha256: "c".repeat(64), macInputSha256: "c".repeat(64), fixtureSha256: "c".repeat(64),
   consumerPath: "qa/writer-433-production/case.mjs", fixturePath: "public/templates/nieuw.docx",
   issuedAtUTC: "2026-12-11T08:29:30Z", startNotAfterUTC: "2026-12-11T08:34:30Z", stopAtUTC: "2026-12-11T09:30:00Z", inputStopAtUTC: "2026-12-11T09:20:00Z",
@@ -16,15 +16,16 @@ const request = () => ({ schema: "writer-paste-round-20261211-v1", executionAppr
 const env = () => ({ CI: "true", GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_RUN_ATTEMPT: "1", GITHUB_ACTOR: "jungle-diff", GITHUB_TRIGGERING_ACTOR: "jungle-diff", GITHUB_REPOSITORY: "OpenAEC-Foundation/open-office-studio", GITHUB_REF: PRIVATE_REF, GITHUB_SHA: h, GITHUB_WORKFLOW_SHA: h,
   RUNNER_OS: "Linux",
   GITHUB_JOB: "writer-private",
+  WRITER_PURPOSE: "acceptance",
   GITHUB_WORKFLOW_REF: `OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@${PRIVATE_REF}`, GITHUB_RUN_ID: "123" });
 const call = (r = request(), e = env(), at = now) => { const raw = Buffer.from(JSON.stringify(r)); return authorize({ raw, expectedHash: sha256(raw), env: e, now: at }); };
 test("actual authority gives one 35+5+3 clock from before checkout, within 45-minute job", () => {
   const p = call(); assert.equal(p.firstStepAtMs, now); assert.equal(p.workEndMs, now + 35 * 60_000); assert.equal(p.cleanupEndMs, now + 40 * 60_000); assert.equal(p.uploadEndMs, now + 43 * 60_000);
 });
-for (const [key, value] of Object.entries({ executionApproved: false, native: true, buildByConsumer: true, main: true, publication: true, qaRef: "refs/heads/main", qaSource: "b".repeat(40), appSource: "main", appTree: null, nonce: "abc", manifestSha256: null, macInputSha256: null, consumerPath: "qa/other/case.mjs", fixturePath: "other.docx", workMinutes: 50, cleanupMinutes: 10, uploadMinutes: 5, routeMinutes: 30, macFunctionalCDP: undefined,
+for (const [key, value] of Object.entries({ purpose: "unknown", executionApproved: false, native: true, buildByConsumer: true, main: true, publication: true, qaRef: "refs/heads/main", qaSource: "b".repeat(40), appSource: "main", appTree: null, nonce: "abc", manifestSha256: null, macInputSha256: null, consumerPath: "qa/other/case.mjs", fixturePath: "other.docx", workMinutes: 50, cleanupMinutes: 10, uploadMinutes: 5, routeMinutes: 30, macFunctionalCDP: undefined,
   issuedAtUTC: "2026-12-10T08:29:30Z", startNotAfterUTC: "2026-12-11T08:29:59Z", stopAtUTC: "2026-12-11T08:50:00Z", inputStopAtUTC: "2026-12-11T08:45:00Z" }))
   test(`actual authority refuses request ${key} drift`, () => assert.throws(() => call({ ...request(), [key]: value })));
-for (const [key, value] of Object.entries({ CI: "false", GITHUB_ACTIONS: "false", GITHUB_EVENT_NAME: "push", GITHUB_RUN_ATTEMPT: "2", GITHUB_JOB: "browser", GITHUB_RUN_ID: "bad", GITHUB_ACTOR: "someone", GITHUB_TRIGGERING_ACTOR: "someone", GITHUB_REPOSITORY: "fork/repo", RUNNER_OS: "unknown", GITHUB_REF: "refs/heads/main", GITHUB_SHA: "b".repeat(40), GITHUB_WORKFLOW_SHA: "b".repeat(40), GITHUB_WORKFLOW_REF: "wrong" }))
+for (const [key, value] of Object.entries({ CI: "false", GITHUB_ACTIONS: "false", GITHUB_EVENT_NAME: "push", GITHUB_RUN_ATTEMPT: "2", GITHUB_JOB: "browser", GITHUB_RUN_ID: "bad", GITHUB_ACTOR: "someone", GITHUB_TRIGGERING_ACTOR: "someone", GITHUB_REPOSITORY: "fork/repo", WRITER_PURPOSE: "baseline435", RUNNER_OS: "unknown", GITHUB_REF: "refs/heads/main", GITHUB_SHA: "b".repeat(40), GITHUB_WORKFLOW_SHA: "b".repeat(40), GITHUB_WORKFLOW_REF: "wrong" }))
   test(`actual authority refuses platform ${key} drift`, () => assert.throws(() => call(request(), { ...env(), [key]: value })));
 test("deadline day caps, stale queue, insufficient reserve and raw-hash mutation stop before work", () => {
   assert.throws(() => call({ ...request(), macPlainInputMode: "unknown" }));
