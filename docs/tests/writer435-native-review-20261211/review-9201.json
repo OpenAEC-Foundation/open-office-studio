@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "9201fc46514d0fb3a34739174c12465032baf52b",
+  "reviewedAt": "2026-12-11T13:36:38.505Z",
+  "status": "QA_IMPLEMENTATION_PASS_WITH_RUNTIME_NOTRUN",
+  "priorReview": "review-5423.json",
+  "closedFindings": [
+    "R1 extra tab/break false-positive",
+    "R2 inherited paragraph bold false-positive",
+    "R3 dependency setup outside absolute supervisor clock"
+  ],
+  "checks": {
+    "candidatePureTests": {
+      "passed": 24,
+      "failed": 0
+    },
+    "originalIndependentCompleteDocx": {
+      "valid": "ACCEPTED",
+      "extraTab": "REJECTED",
+      "extraBreak": "REJECTED",
+      "inheritedBold": "REJECTED"
+    },
+    "javascriptParse": "PASS (entry/main)",
+    "powershellParse": "PASS",
+    "yamlParseAndManualClockWiring": "PASS",
+    "diffCheck": "PASS"
+  },
+  "sourceWitness": [
+    {
+      "name": "qa/writer435-native-windows/contracts.mjs",
+      "workingSha256": "3d3ce6ecec503468a41ce45b772c55946b07ea68854d9678e07bfa7f7ab53435",
+      "gitSha256": "3d3ce6ecec503468a41ce45b772c55946b07ea68854d9678e07bfa7f7ab53435"
+    },
+    {
+      "name": "qa/writer435-native-windows/main.mjs",
+      "workingSha256": "ed12d2e0558403835f0378eb6a0247c221780f84d24b942145a86e80ec4ca665",
+      "gitSha256": "ed12d2e0558403835f0378eb6a0247c221780f84d24b942145a86e80ec4ca665"
+    },
+    {
+      "name": "qa/writer435-native-windows/entry.mjs",
+      "workingSha256": "3436e2cba13576c9dee02d7ed47dc9d55f002470cb46285f53e970b84fb991ec",
+      "gitSha256": "3436e2cba13576c9dee02d7ed47dc9d55f002470cb46285f53e970b84fb991ec"
+    },
+    {
+      "name": "qa/writer435-native-windows/stages.ps1",
+      "workingSha256": "e630bc1da3b84ef3204f4f355f12900cdc903a0c141daf6dc935cff98e1cc325",
+      "gitSha256": "e630bc1da3b84ef3204f4f355f12900cdc903a0c141daf6dc935cff98e1cc325"
+    },
+    {
+      "name": "qa/writer435-native-windows/cleanup.ps1",
+      "workingSha256": "a3d8349676e39ba06deb15b3e0bce1841744f3d8bd827979316e0f39eab89596",
+      "gitSha256": "a3d8349676e39ba06deb15b3e0bce1841744f3d8bd827979316e0f39eab89596"
+    },
+    {
+      "name": "qa/writer435-native-windows/own-command.mjs",
+      "workingSha256": "ead46e273d621879060c780fbcba80c0f45c84d4d498c85e6cf147330f7e7613",
+      "gitSha256": "ead46e273d621879060c780fbcba80c0f45c84d4d498c85e6cf147330f7e7613"
+    },
+    {
+      "name": ".github/workflows/writer-thema-windows.yml",
+      "workingSha256": "7d0e97b82b536bf59cfd7bdedc943afe5a7109fbe32452d54f9bf3efab4cc8a9",
+      "gitSha256": "227135c361d2b4c90f9cffe27d63322cfa6d18b36d60fbd39a769944aa1dd6a3"
+    }
+  ],
+  "reviewNotes": [
+    "Raw first changed ZIP is written before semantic projection and style assertions",
+    "Unchanged own supervisor now covers pnpm install, pure tests and native entry; ending five minutes before fixed request end; manual setup caps preserve the separate cleanup/upload reserve",
+    "Cleanup attempts policy restore even when report or PID validation fails",
+    "No host GO: 14:30 CET readiness cutoff expired and root explicitly prohibited dispatch today"
+  ],
+  "limits": [
+    "Actual native Windows clipboard/input/focus/save/normalquit/newPID lifecycle NOTRUN in this round",
+    "OS clipboard fixture is external to the editor on disposable CI, not a physical cross-application copy claim",
+    "Outer supervisor/source review is not an observed global descendant cleanup or hosted-clock proof",
+    "Date-bound guards require a newly reviewed allocation/source revision before future execution"
+  ],
+  "cleanup": {
+    "noLocalGUI": true,
+    "noClipboard": true,
+    "noCapture": true,
+    "noAppBuild": true,
+    "noInstallerDownload": true,
+    "noCIHost": true,
+    "noReviewerHelpersRunning": true
+  }
+}

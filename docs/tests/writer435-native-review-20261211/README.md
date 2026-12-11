@@ -14,3 +14,11 @@ The four original packages and their hashes are retained. The raw first-review r
 Read the candidate's `contracts.mjs` with `audit.mjs` to repeat the four small oracle checks. It imports only that pure contract module; it never imports the native entry or operates the clipboard/UI. On the first reviewed implementation the command exits nonzero because the three negative cases are accepted.
 
 No local GUI, clipboard, capture, app, CI host, application build, or installer download was started by this reviewer. Root's 14:30 CET readiness cutoff expired before review closure; no execution permission follows from a later source-only review. Native #435 immediate-prefix acceptance remains OPEN/NOTRUN in this round. Existing browser and earlier native evidence remain separate.
+
+## Source-only correction review
+
+Successor `9201fc46514d0fb3a34739174c12465032baf52b` received **QA_IMPLEMENTATION_PASS_WITH_RUNTIME_NOTRUN**. Its 24 targeted pure checks passed independently. The same four original DOCX files now produce the required one acceptance and three rejections. The oracle binds the original styles part and rejects extra run controls and foreign styles. The first changed file is retained before semantic checks.
+
+The workflow's dependency install, contract tests and native entry now share the unchanged own-child supervisor's absolute deadline, reserving five minutes for cleanup and upload; checkout/setup have separate bounded caps. YAML wiring, JS/PowerShell parsing and the changed-file diff check passed. The cleanup delta attempts policy restoration even when reading the process report fails. The frozen byte witness and limitations are in `review-9201.json`.
+
+These are reviewed implementation and pure-test results. Actual hosted timing, native clipboard delivery, normal exits and reopening were not executed. No later source-only PASS restores the expired host allocation or automatically resumes this date-bound harness.
