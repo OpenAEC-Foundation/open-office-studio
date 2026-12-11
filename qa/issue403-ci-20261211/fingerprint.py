@@ -1,8 +1,8 @@
 """Exactly one separately owned read-only native launch, then normal close. Never a functional/init PASS."""
-import importlib.util,json,os,pathlib,shutil,socket,subprocess,sys,time,traceback
+import importlib.util,json,os,pathlib,shutil,socket,subprocess,sys,time,traceback,tomllib
 from urllib.request import Request,urlopen
 from authority import load
-from controller import ROOT,RESEARCH,OUT,file_hash,dump,source_gate
+from controller import ROOT,RESEARCH,OUT,file_hash,dump,source_gate,app_metadata
 from processes import identity,same,running_elf
 sys.path.insert(0,str(RESEARCH))
 from frontend import qualify_frontend
@@ -48,6 +48,12 @@ def main():
         wait(lambda:d.js("return !!document.querySelector('[data-testid=pptx-slide-canvas]')"))
         actual=d.js("return {platform:navigator.platform,ua:navigator.userAgent,tauri:'__TAURI_INTERNALS__' in window}")
         assert actual['tauri'] and actual['platform']=='Linux x86_64' and 'AppleWebKit/' in actual['ua']
+        milliseconds=min(5000,int((end-time.time())*1000)-500);assert milliseconds>0
+        d.vraag('POST',d.sessie+'/timeouts',{'script':milliseconds})
+        metadata=d.vraag('POST',d.sessie+'/execute/async',{'script':"const done=arguments[arguments.length-1];Promise.all(['plugin:app|identifier','plugin:app|version','plugin:app|tauri_version'].map(name=>window.__TAURI_INTERNALS__.invoke(name))).then(([identifier,version,tauriVersion])=>done({identifier,version,tauriVersion}),e=>done({error:String(e)}));",'args':[]})
+        report['applicationMetadata']=metadata
+        versions=[x['version'] for x in tomllib.loads((ROOT/'src-tauri/Cargo.lock').read_text())['package'] if x['name']=='tauri'];assert len(versions)==1
+        app_metadata(metadata,versions[0])
         matches=[]
         for path in pathlib.Path('/proc').glob('[0-9]*'):
             try:
@@ -55,7 +61,7 @@ def main():
             except OSError:pass
         assert len(matches)==1 and matches[0];item=matches[0]
         actualenv=(pathlib.Path('/proc')/str(item['pid'])/'environ').read_bytes().split(b'\0')
-        keys=['XDG_CONFIG_HOME','XDG_DATA_HOME','XDG_CACHE_HOME','OOS_SCOPE','GDK_BACKEND','LIBGL_ALWAYS_SOFTWARE','WEBKIT_DISABLE_DMABUF_RENDERER','TAURI_WEBVIEW_AUTOMATION']
+        keys=['XDG_CONFIG_HOME','XDG_DATA_HOME','XDG_CACHE_HOME','OOS_SCOPE','GDK_BACKEND','LIBGL_ALWAYS_SOFTWARE','WEBKIT_DISABLE_DMABUF_RENDERER','TAURI_WEBVIEW_AUTOMATION','DISPLAY','XAUTHORITY','DBUS_SESSION_BUS_ADDRESS']
         for key in keys:assert os.fsencode(key+'='+env[key]) in actualenv
         report['actualEnvironment']={key:env[key] for key in keys}
         assert (pathlib.Path('/proc')/str(item['pid'])/'exe').resolve()==app and file_hash(app)['sha256']==ledger['elfSha256']
@@ -86,7 +92,9 @@ def main():
                 except subprocess.TimeoutExpired:driver.kill();driver.wait(timeout=2)
                 report['driverClosed']=driver.poll() is not None;report['driverExitCode']=driver.returncode
             except BaseException as e:report['driverCleanupError']=repr(e)
-        if report['normalExit'] and report['driverClosed']:dump(out/'profile-after.json',profile_snapshot(profile,True))
+        if report['normalExit'] and report['driverClosed']:
+            try:dump(out/'profile-after.json',profile_snapshot(profile,True))
+            except BaseException as e:report['profileInventoryError']=repr(e)
         dump(out/'report.json',report)
-    assert report['normalExit'] and report['driverClosed'] and 'sessionCleanupError' not in report
+    assert report['normalExit'] and report['driverClosed'] and not any(k in report for k in ['sessionCleanupError','driverCleanupError','profileInventoryError'])
 if __name__=='__main__':main()

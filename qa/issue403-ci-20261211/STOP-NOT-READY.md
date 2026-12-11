@@ -1,11 +1,5 @@
-# STOP — NOT_READY preparation checkpoint
+# Historical stop checkpoint — source work explicitly resumed
 
-Human STOP received 11 December 2026: laptop restart. Do not dispatch, build, install, test, activate or resume this branch without a new explicit instruction from root/user.
+The human stop was revoked by the explicit resume instruction relayed by root on 11 December 2026 at 09:36 UTC, solely for this producer/controller SOURCE preparation. No build, host, CI dispatch, GUI or execution approval follows. The tracked runtime request remains disabled; independent source review and a fresh root allocation are still required.
 
-This is incomplete DEFAULT-OFF issue403 producer/controller preparation only. No host/build/native/CI run or allocation was started by this author. The tracked request remains disabled. No main/PR/publication action occurred. Writer-parent worktree was not touched.
-
-The controller, own-session cleanup and separate fingerprint code require independent review. Linux execution/procfs/signals/APT/DEB/toolchain/actual UA/frontend/normal-exit/resource closure are untested. All actual runtime gates remain missing. Escaped nonce processes are explicitly unknown and cannot yield closed/PASS.
-
-Intermediate results/manifest files are retained as historical local preparation outputs, NOT a current complete freeze: source changed after their generation, and this STOP file is new. Do not use the intermediate manifest SHA or tests result as approval of the current WIP. Earlier local checks: 12 new pure methods + 11 unchanged consumer methods and YAML source/default-job checks passed; one additional pure ELF-header test later passed. No final all-current-code rerun or manifest regeneration was done after STOP.
-
-Only safe persistence (this note, own-branch commit/push and Git readback) is permitted now. No own long-running CLI/helper/watch/server/browser/capture/native process was active at the stop; all previous author commands were finite and completed. No shared or other-PC process was touched. Root coordinates any later restart.
+The exact original NOT_READY stop note, stale manifest and intermediate results/log are preserved byte-for-byte from Git commit `30a7f34197ce0a75753581575d2b74ce85af09f6` under `history/30a7f341/`, with original Git blobs and SHA256 in `history/index.json`. Those historical statuses are not silently reclassified as current proof.

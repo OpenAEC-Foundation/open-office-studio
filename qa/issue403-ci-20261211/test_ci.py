@@ -1,5 +1,5 @@
 """Pure authority, source, output and ownership controls. No Linux process, signal, SDK or host execution."""
-import copy,datetime,hashlib,json,pathlib,tempfile,unittest
+import copy,datetime,hashlib,json,pathlib,tempfile,unittest,time,signal,sys,runpy
 from unittest.mock import patch
 import authority,controller,processes
 HERE=pathlib.Path(__file__).resolve().parent
@@ -60,6 +60,33 @@ class Controls(unittest.TestCase):
         for at,value in [(0,0),(4,1),(5,2),(18,183)]:
             bad=bytearray(b);bad[at]=value
             with self.assertRaises(AssertionError):controller.elf_header(bad)
+    def test_actual_package_metadata_gate_rejects_wrong_private_name_version_arch(self):
+        self.assertEqual(controller.package_control('open-office-studio-qa403-shared-context','2026.50.1','amd64')['Version'],'2026.50.1')
+        for args in [('open-office-studio','2026.50.1','amd64'),('open-office-studio-qa403-shared-context','2026.50.101','amd64'),('open-office-studio-qa403-shared-context','2026.50.1','arm64')]:
+            with self.assertRaises(AssertionError):controller.package_control(*args)
+    def test_actual_image_and_tool_hash_gate_with_no_tool_execution(self):
+        self.assertEqual(controller.qualify_image('ID=ubuntu\nVERSION_ID="22.04"\n')['ID'],'ubuntu')
+        for text in ['ID=ubuntu\nVERSION_ID="24.04"','ID=debian\nVERSION_ID=22.04','ID=ubuntu']:
+            with self.assertRaises(AssertionError):controller.qualify_image(text)
+        with tempfile.TemporaryDirectory(prefix='issue403-tool-model-') as name:
+            p=pathlib.Path(name)/'tool';p.write_bytes(b'not executed');tools={'model':{'path':str(p.resolve()),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}}
+            with patch.object(controller.shutil,'which',return_value=str(p)):
+                controller.qualify_tools(tools,'unused-model-path');p.write_bytes(b'changed')
+                with self.assertRaises(AssertionError):controller.qualify_tools(tools,'unused-model-path')
+    def test_actual_readonly_app_metadata_gate_requires_private_identifier_and_both_versions(self):
+        value=dict(identifier='org.openaec.office-studio.qa403',version='2026.50.1',tauriVersion='2.12.0')
+        self.assertIs(controller.app_metadata(value,'2.12.0'),value)
+        for key,bad in [('identifier','org.openaec.office-studio'),('version','2026.50.101'),('tauriVersion','2.1.0')]:
+            with self.assertRaises(AssertionError):controller.app_metadata({**value,key:bad},'2.12.0')
+    def test_actual_scope_scan_uses_only_fake_proc_files_and_never_retains_unrelated_environment(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-proc-model-') as name:
+            root=pathlib.Path(name);nonce='c'*32
+            for pid,tag in [(123,nonce),(124,'d'*32)]:
+                p=root/str(pid);p.mkdir();fields=['S','1',str(pid),str(pid)]+['0']*16;fields[19]='100'
+                (p/'stat').write_text(str(pid)+' (model) '+' '.join(fields));(p/'exe').write_text('never executed');(p/'environ').write_bytes(b'SYNTHETIC_TOKEN=do-not-retain\0OOS_SCOPE='+tag.encode()+b'\0')
+            rows=controller.scoped_survivors(nonce,root,deadline=time.time()+1)
+            self.assertEqual(len(rows),1);self.assertEqual(rows[0]['identity']['pid'],123);self.assertNotIn('do-not-retain',json.dumps(rows))
+            with self.assertRaises(AssertionError):controller.scoped_survivors(nonce,root,deadline=time.time()-1)
     def test_actual_frontend_contract_requires_exact_unique_native_entry(self):
         with tempfile.TemporaryDirectory(prefix='issue403-frontend-') as name:
             root=pathlib.Path(name);(root/'dist/assets').mkdir(parents=True);(root/'dist/assets/index-a.js').write_bytes(b'export {};')
@@ -73,4 +100,78 @@ class Controls(unittest.TestCase):
         overlay=json.loads((controller.RESEARCH/'overlay.proposed.json').read_bytes());self.assertNotIn('version',overlay)
         self.assertEqual(json.loads((controller.ROOT/'package.json').read_bytes())['version'],'2026.50.1')
         self.assertEqual(json.loads((controller.ROOT/'src-tauri/tauri.conf.json').read_bytes())['version'],'2026.50.1')
+
+class StdinModel:
+    def __init__(self,receipt):self.closed=False;self.writes=[];self.receipt=receipt
+    def write(self,b):
+        assert self.receipt.exists(),'Ownership receipt must precede exec acknowledgement'
+        self.writes.append(b)
+    def close(self):self.closed=True
+class ChildModel:
+    def __init__(self,receipt,code):self.pid=123;self.stdin=StdinModel(receipt);self.returncode=code
+    def poll(self):return self.returncode
+    def wait(self,timeout=None):
+        if self.returncode is None:self.returncode=0
+        return self.returncode
+class ExecutorModels(unittest.TestCase):
+    def test_actual_native_entry_wires_consumer_import_path_with_signal_and_execution_faked(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-entry-model-') as name:
+            request=pathlib.Path(name)/'request.json';request.write_text(json.dumps({'workDeadlineMs':int(time.time()*1000)+60000}))
+            old_path=list(sys.path);seen=[]
+            def no_consumer_execution(target,run_name):
+                seen.append((target,run_name,sys.path[0]));return {}
+            try:
+                with patch.object(sys,'argv',['native-entry.py','--request',str(request)]),patch.object(signal,'SIGALRM',999,create=True),patch.object(signal,'ITIMER_REAL',999,create=True),patch.object(signal,'signal'),patch.object(signal,'setitimer',create=True) as timer,patch.object(runpy,'run_path',side_effect=no_consumer_execution):
+                    source=HERE/'native-entry.py';exec(compile(source.read_text(),str(source),'exec'),{'__file__':str(source),'__name__':'__main__'})
+                self.assertEqual(len(seen),1);self.assertEqual(pathlib.Path(seen[0][0]),controller.RESEARCH/'native.py');self.assertEqual(seen[0][1],'__main__');self.assertEqual(pathlib.Path(seen[0][2]),controller.RESEARCH)
+                self.assertEqual(timer.call_count,2);self.assertEqual(timer.call_args.args[1],0)
+            finally:sys.path[:]=old_path
+    def run_model(self,d,code=0,birth=None,cleanup_error=False,expired=False):
+        output=pathlib.Path(d)/'command';child=ChildModel(output.with_suffix('.json'),code)
+        birth=birth or dict(pid=123,sid=123,pgid=123,start=10,uid=1001,state='S',ppid=1)
+        def fake_spawn(*args,**kwargs):kwargs['stdout'].write(b'model stdout');kwargs['stdout'].flush();return child
+        with patch.object(processes.subprocess,'Popen',side_effect=fake_spawn),patch.object(processes,'identity',return_value=birth),patch.object(processes.os,'getuid',return_value=1001,create=True),patch.object(processes,'members',return_value=[]),patch.object(processes,'close_owned',side_effect=RuntimeError('secondary cleanup failure') if cleanup_error else lambda *_:{'remaining':[]}) as close:
+            if expired:
+                with patch.object(processes.time,'time',side_effect=[100,100,200,200,200,200,200,200,200]):
+                    with self.assertRaisesRegex(AssertionError,'Original command deadline'):processes.execute(['never-executed'],d,{},150,output)
+            elif code!=0 or birth['uid']!=1001:
+                with self.assertRaises(AssertionError):processes.execute(['never-executed'],d,{},time.time()+5,output)
+            else:processes.execute(['never-executed'],d,{},time.time()+5,output)
+            state=json.loads(output.with_suffix('.json').read_bytes())
+            return child,state,close.call_count
+    def test_actual_executor_ack_precedes_no_command_execution_and_records_natural_model_exit(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-executor-model-') as d:
+            child,s,_=self.run_model(d);self.assertEqual(child.stdin.writes,[b'1']);self.assertTrue(s['normal']);self.assertTrue(s['ownedRootExitObserved']);self.assertTrue(s['ownershipQualified'])
+    def test_actual_executor_refuses_foreign_birth_before_ack_and_never_closes_foreign_session(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-executor-model-') as d:
+            child,s,c=self.run_model(d,birth=dict(pid=123,sid=123,pgid=123,start=10,uid=2000,state='S',ppid=1));self.assertEqual(child.stdin.writes,[]);self.assertTrue(child.stdin.closed);self.assertEqual(c,0);self.assertFalse(s['ownershipQualified'])
+    def test_actual_executor_preserves_primary_command_error_when_cleanup_also_fails(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-executor-model-') as d:
+            _,s,_=self.run_model(d,code=1,cleanup_error=True);self.assertIn('First command failure',s['primaryError']);self.assertIn('secondary cleanup failure',s['cleanupError']);self.assertFalse(s['normal'])
+    def test_actual_executor_original_deadline_is_not_reset_in_model(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-executor-model-') as d:
+            _,s,_=self.run_model(d,code=None,expired=True);self.assertIn('Original command deadline',s['primaryError']);self.assertFalse(s['normal'])
+    def test_actual_executor_refuses_replayed_receipt_before_any_spawn(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-executor-model-') as d:
+            p=pathlib.Path(d)/'command';p.with_suffix('.json').write_text('{}')
+            with patch.object(processes.subprocess,'Popen') as spawn,self.assertRaises(AssertionError):processes.execute(['never-executed'],d,{},time.time()+1,p)
+            spawn.assert_not_called()
+    def test_actual_executor_first_error_is_not_replaced_by_final_receipt_write_error(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-proof-write-model-') as d:
+            output=pathlib.Path(d)/'command';child=ChildModel(output.with_suffix('.json'),1);birth=dict(pid=123,sid=123,pgid=123,start=10,uid=1001,state='S',ppid=1)
+            original=pathlib.Path.write_text;calls=[]
+            def write(path,*args,**kwargs):
+                if path==output.with_suffix('.json'):
+                    calls.append(path)
+                    if len(calls)>1:raise OSError('secondary final write failure')
+                return original(path,*args,**kwargs)
+            with patch.object(processes.subprocess,'Popen',return_value=child),patch.object(processes,'identity',return_value=birth),patch.object(processes.os,'getuid',return_value=1001,create=True),patch.object(processes,'members',return_value=[]),patch.object(processes,'close_owned',return_value={'remaining':[]}),patch.object(pathlib.Path,'write_text',write),patch.object(processes.sys,'stderr') as stderr:
+                with self.assertRaisesRegex(AssertionError,'First command failure'):processes.execute(['never-executed'],d,{},time.time()+5,output)
+            self.assertTrue(stderr.write.called);self.assertEqual(len(calls),2)
+    def test_actual_executor_does_not_call_proof_finalization_failure_normal(self):
+        with tempfile.TemporaryDirectory(prefix='issue403-executor-model-') as d:
+            output=pathlib.Path(d)/'command';child=ChildModel(output.with_suffix('.json'),0);birth=dict(pid=123,sid=123,pgid=123,start=10,uid=1001,state='S',ppid=1)
+            with patch.object(processes.subprocess,'Popen',return_value=child),patch.object(processes,'identity',return_value=birth),patch.object(processes.os,'getuid',return_value=1001,create=True),patch.object(processes,'members',return_value=[]),patch.object(processes.hashlib,'file_digest',side_effect=OSError('model proof error')):
+                with self.assertRaisesRegex(RuntimeError,'proof finalization'):processes.execute(['never-executed'],d,{},time.time()+5,output)
+            state=json.loads(output.with_suffix('.json').read_bytes());self.assertFalse(state['normal']);self.assertTrue(state['commandExitNormal']);self.assertEqual(len(state['finalizeErrors']),2)
 if __name__=='__main__':unittest.main()

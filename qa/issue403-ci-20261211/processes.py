@@ -41,27 +41,46 @@ def execute(argv,cwd,env,deadline,output):
         # A fixed stdin acknowledgement keeps even a fast command from exiting before birth ownership is recorded.
         wrapper="import json,os,sys; a=json.loads(sys.argv[1]); assert sys.stdin.buffer.read(1)==b'1'; os.execvpe(a[0],a,os.environ)"
         child=subprocess.Popen([sys.executable,'-c',wrapper,json.dumps(argv)],cwd=cwd,env=env,stdin=subprocess.PIPE,stdout=o,stderr=e,start_new_session=True)
-        leader=identity(child.pid);assert leader and leader['pid']==leader['sid'];state['leader']=leader
-        output.with_suffix('.json').write_text(json.dumps(state,indent=2)+'\n')
+        leader=None;qualified=False;acknowledged=False;state['ownedChildPid']=child.pid
         try:
+            leader=identity(child.pid)
+            assert leader and leader['pid']==leader['sid'] and leader['uid']==os.getuid(),'Own blocked wrapper birth/session/UID unavailable'
+            qualified=True
+            state['leader']=leader
+            output.with_suffix('.json').write_text(json.dumps(state,indent=2)+'\n')
             child.stdin.write(b'1');child.stdin.close()
+            acknowledged=True
             while child.poll() is None:
                 assert time.time()<deadline,'Original command deadline'
                 assert out.stat().st_size+err.stat().st_size<=32*1024*1024,'Bounded command logs'
                 time.sleep(.1)
             state['exitCode']=child.wait();assert state['exitCode']==0,'First command failure'
+            assert out.stat().st_size+err.stat().st_size<=32*1024*1024,'Bounded final command logs'
             assert not members(leader),'Command root exit is not descendant closure'
             state['normal']=True
         except BaseException as ex:
             state['primaryError']=repr(ex)
-            try:state['closure']=close_owned(leader,min(time.time()+8,deadline+10))
+            try:
+                if not acknowledged:
+                    # The directly spawned Python wrapper has not received exec authority. EOF cannot run argv.
+                    if child.stdin and not child.stdin.closed:child.stdin.close()
+                if qualified:state['closure']=close_owned(leader,min(time.time()+8,deadline+10))
             except BaseException as cleanup:state['cleanupError']=repr(cleanup)
             try:child.wait(timeout=1)
             except subprocess.TimeoutExpired:pass
             raise
         finally:
-            state['finished']=time.time();state['remaining']=members(leader)
+            state['finished']=time.time();state['acknowledged']=acknowledged;state['ownershipQualified']=qualified;state['remaining']=members(leader) if qualified else []
+            state['ownedRootExitObserved']=child.poll() is not None
+            if state['ownedRootExitObserved']:state['actualReturnCode']=child.returncode
             for name,p in [('stdout',out),('stderr',err)]:
-                with p.open('rb') as f:state[name+'Sha256']=hashlib.file_digest(f,'sha256').hexdigest()
-            output.with_suffix('.json').write_text(json.dumps(state,indent=2)+'\n')
+                try:
+                    with p.open('rb') as f:state[name+'Sha256']=hashlib.file_digest(f,'sha256').hexdigest()
+                except BaseException as finalize:state.setdefault('finalizeErrors',[]).append(repr(finalize))
+            if state.get('finalizeErrors'):state['commandExitNormal']=state['normal'];state['normal']=False
+            try:output.with_suffix('.json').write_text(json.dumps(state,indent=2)+'\n')
+            except BaseException as proof:
+                print(json.dumps(dict(commandPrimaryError=state.get('primaryError'),proofWriteError=repr(proof))),file=sys.stderr)
+                if not state.get('primaryError'):raise
+            if state.get('finalizeErrors') and not state.get('primaryError'):raise RuntimeError('Own command proof finalization failed')
     return state

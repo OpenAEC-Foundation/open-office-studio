@@ -25,6 +25,14 @@ def inventory(root):
 def elf_header(data):
     assert len(data)>=64 and data[:6]==b'\x7fELF\x02\x01' and int.from_bytes(data[18:20],'little')==62,'Not an ELF64 little-endian x86-64 payload'
     return dict(classBits=64,endianness='little',machine=62)
+def package_control(name,version,architecture):
+    assert name=='open-office-studio-qa403-shared-context','Unexpected QA package name'
+    assert version=='2026.50.1' and architecture=='amd64','Wrong version or target architecture'
+    return dict(Package=name,Version=version,Architecture=architecture)
+def app_metadata(value,tauri_version):
+    assert value.get('identifier')=='org.openaec.office-studio.qa403','Wrong actual Tauri application identifier'
+    assert value.get('version')=='2026.50.1' and value.get('tauriVersion')==tauri_version,'Wrong actual application/framework version'
+    return value
 def capture(argv,limit=8*1024*1024):
     try:b=subprocess.check_output(argv,cwd=ROOT,timeout=10,stderr=subprocess.PIPE);assert len(b)<=limit;return b
     except BaseException as e:
@@ -54,7 +62,29 @@ def run(plan,phase,label,argv,extra=None,max_seconds=None):
     if max_seconds:deadline=min(deadline,time.time()+max_seconds)
     # Keep the fresh ownership nonce even in root-owned apt descendants; a sudo PTY/session escape is not silently closed.
     if argv[:2]==['sudo','-n']:argv=[*argv[:2],'--preserve-env=OOS_SCOPE',*argv[2:]]
-    return execute(argv,ROOT,{**os.environ,'OOS_SCOPE':plan['request']['nonce'],**(extra or {})},deadline,OUT/'commands'/label)
+    result=execute(argv,ROOT,{**os.environ,'OOS_SCOPE':plan['request']['nonce'],**(extra or {})},deadline,OUT/'commands'/label)
+    survivors=scoped_survivors(plan['request']['nonce'],deadline=deadline);result['postCommandScopeSurvivors']=survivors
+    result['postCommandScopeAtMs']=int(time.time()*1000)
+    if survivors:result['commandRootNormal']=result['normal'];result['normal']=False
+    dump((OUT/'commands'/label).with_suffix('.json'),result)
+    assert not survivors,'Own nonce scope survived command exit; stop before any next stage/input'
+    return result
+
+def scoped_survivors(nonce,proc=pathlib.Path('/proc'),deadline=None):
+    assert re.fullmatch('[a-f0-9]{32}',nonce)
+    marker=os.fsencode('OOS_SCOPE='+nonce);rows=[]
+    for path in proc.glob('[0-9]*'):
+        if deadline is not None:assert time.time()<deadline,'Original scope-inventory deadline'
+        try:
+            before=identity(path.name,proc)
+            if not before:continue
+            with path.joinpath('environ').open('rb') as f:actual=f.read(2*1024*1024+1)
+            assert len(actual)<=2*1024*1024,'Unbounded process environment cannot qualify closure'
+            if marker in actual.split(b'\0'):
+                after=identity(path.name,proc)
+                if same(before,after):rows.append(dict(identity=before,exe=str(path.joinpath('exe').resolve())))
+        except OSError:pass
+    assert len(rows)<=256,'Bounded own scope inventory';return rows
 def asset_contract():
     fonts=json.loads((ROOT/'assets/lettertypen.json').read_bytes());dictionaries=json.loads((ROOT/'assets/woordenboeken.json').read_bytes());rows=[]
     for family in fonts['families']:
@@ -72,11 +102,28 @@ def frontend_contract():
     assert len(literals)==1 and re.fullmatch(r'/assets/[A-Za-z0-9_.-]+\.js',literals[0])
     module=ROOT/'dist'/literals[0].lstrip('/');data=module.read_bytes();assert 0<len(data)<=8*1024*1024
     return dict(moduleLiteral=literals[0],indexSha256=sha(index),indexBase64=base64.b64encode(index).decode(),moduleSha256=sha(data))
+def qualify_tools(tools,path=None):
+    for name,value in tools.items():
+        actual=pathlib.Path(shutil.which(name,path=path) or '').resolve(strict=True)
+        assert str(actual)==value['path'] and file_hash(actual)['sha256']==value['sha256'],'Changed native prerequisite '+name
+    return tools
+def qualify_image(text):
+    values={}
+    for line in text.splitlines():
+        if '=' in line:
+            key,value=line.split('=',1);values[key]=value.strip('"')
+    assert values.get('ID')=='ubuntu' and values.get('VERSION_ID')=='22.04','Allocated image must be Ubuntu22.04'
+    return values
 def prepare(p):
     assert sys.platform=='linux' and os.uname().machine=='x86_64'
     OUT.mkdir(parents=True,exist_ok=False)
     dump(OUT/'source.json',source_gate(p));shutil.copyfile(os.environ['ISSUE403_RAW_REQUEST'],OUT/'root-request.json');shutil.copyfile(os.environ['ISSUE403_PLAN'],OUT/'first-clock.json')
-    dump(OUT/'host-image.json',dict(osRelease=pathlib.Path('/etc/os-release').read_text(),uname=list(os.uname()),image={k:os.getenv(k) for k in ['ImageOS','ImageVersion','RUNNER_OS','RUNNER_ARCH','RUNNER_ENVIRONMENT']}))
+    os_release=pathlib.Path('/etc/os-release').read_text();qualify_image(os_release)
+    dump(OUT/'host-image.json',dict(osRelease=os_release,uname=list(os.uname()),image={k:os.getenv(k) for k in ['ImageOS','ImageVersion','RUNNER_OS','RUNNER_ARCH','RUNNER_ENVIRONMENT']}))
+    toolchain={name:capture(argv).decode().strip() for name,argv in [('node',['node','--version']),('pnpm',['pnpm','--version']),('rustc',['rustc','--version']),('cargo',['cargo','--version']),('python',[sys.executable,'--version']),('activeRust',['rustup','show','active-toolchain']),('rustTargets',['rustup','target','list','--installed'])]}
+    assert toolchain['node'].startswith('v22.') and toolchain['pnpm']=='11.25.0' and toolchain['python'].startswith('Python 3.12.')
+    assert 'wasm32-unknown-unknown' in toolchain['rustTargets'].splitlines()
+    dump(OUT/'toolchain.json',toolchain)
     key=pathlib.Path('/usr/share/keyrings/ubuntu-archive-keyring.gpg');assert 0<key.stat().st_size<=2*1024*1024
     with key.open('rb') as f:
         before=os.fstat(f.fileno());keybytes=f.read(2*1024*1024+1);after=os.fstat(f.fileno())
@@ -85,18 +132,21 @@ def prepare(p):
     # Fresh standard apt authentication; no old symlink/type allowance or previous run's result.
     run(p,'setup','ubuntu-main',['sudo','-n',sys.executable,'scripts/gebruik-ubuntu-hoofdarchief.py','/etc/apt'])
     run(p,'setup','apt-update',['sudo','-n','apt-get','-o','Acquire::Retries=0','update'])
-    packages=['libwebkit2gtk-4.1-dev','libgtk-3-dev','libayatana-appindicator3-dev','librsvg2-dev','patchelf','webkit2gtk-driver','xvfb','dbus-x11','tesseract-ocr','tesseract-ocr-eng','zenity']
+    packages=['libwebkit2gtk-4.1-dev','libgtk-3-dev','libayatana-appindicator3-dev','librsvg2-dev','patchelf','webkit2gtk-driver','xvfb','xauth','dbus-x11','tesseract-ocr','tesseract-ocr-eng','zenity']
     run(p,'setup','apt-install',['sudo','-n','env','DEBIAN_FRONTEND=noninteractive','apt-get','install','-y','--no-install-recommends',*packages])
     run(p,'setup','pnpm-install',['pnpm','install','--frozen-lockfile'])
     run(p,'setup','fonts',['node','scripts/haal-lettertypen.mjs']);run(p,'setup','dictionaries',['node','scripts/haal-woordenboeken.mjs'])
     run(p,'setup','tauri-driver',['cargo','install','tauri-driver','--version','2.1.0','--locked','--root',str(OUT/'tools')])
-    envpath=str(OUT/'tools/bin')+os.pathsep+os.environ['PATH'];dump(OUT/'toolchain.json',{name:capture(argv).decode() for name,argv in [('node',['node','--version']),('pnpm',['pnpm','--version']),('rustc',['rustc','--version']),('cargo',['cargo','--version']),('python',[sys.executable,'--version'])]})
-    tools={name:dict(path=str(pathlib.Path(shutil.which(name,path=envpath)).resolve()),**file_hash(pathlib.Path(shutil.which(name,path=envpath)).resolve())) for name in ['tauri-driver','WebKitWebDriver','Xvfb','dbus-run-session','zenity']}
+    envpath=str(OUT/'tools/bin')+os.pathsep+os.environ['PATH']
+    tools={name:dict(path=str(pathlib.Path(shutil.which(name,path=envpath)).resolve()),**file_hash(pathlib.Path(shutil.which(name,path=envpath)).resolve())) for name in ['tauri-driver','WebKitWebDriver','Xvfb','xvfb-run','xauth','dbus-run-session','zenity','tesseract']}
+    assert pathlib.Path(tools['tauri-driver']['path'])==(OUT/'tools/bin/tauri-driver').resolve()
+    for name in ['WebKitWebDriver','Xvfb','xvfb-run','xauth','dbus-run-session','zenity','tesseract']:assert pathlib.Path(tools[name]['path'])==(pathlib.Path('/usr/bin')/name).resolve()
     dump(OUT/'tools.json',tools)
-    run(p,'setup','fresh-package-versions',['dpkg-query','-W','ubuntu-keyring','libwebkit2gtk-4.1-0','webkit2gtk-driver','xvfb','dbus-x11','zenity'])
+    run(p,'setup','fresh-package-versions',['dpkg-query','-W','ubuntu-keyring','libwebkit2gtk-4.1-0','webkit2gtk-driver','xvfb','xauth','dbus-x11','zenity','tesseract-ocr'])
     run(p,'setup','keyring-package-verify',['dpkg','--verify','ubuntu-keyring'])
     assert not (OUT/'commands/keyring-package-verify.stdout').read_bytes().strip(),'Unexpected package verification facts'
-    dump(OUT/'prepared.json',dict(complete=True,assets=asset_contract(),tauriDriverVersionOutput=capture([tools['tauri-driver']['path'],'--version']).decode().strip()))
+    version=capture([tools['tauri-driver']['path'],'--version']).decode().strip();assert version=='tauri-driver 2.1.0'
+    dump(OUT/'prepared.json',dict(complete=True,assets=asset_contract(),tauriDriverVersionOutput=version))
 def build(p):
     assert json.loads((OUT/'prepared.json').read_bytes())['complete'];source_gate(p)
     run(p,'build','suite-deb-build',['pnpm','exec','tauri','build','--bundles','deb','--config',str(RESEARCH/'overlay.proposed.json'),'--','--locked'],{'VITE_STUDIO_VARIANT':'office','VITE_PPTX_SAVE_TRACE':'1','OOS_LETTERTYPEN_OFFLINE':'1','OOS_WOORDENBOEKEN_OFFLINE':'1'},1500)
@@ -109,12 +159,12 @@ def build(p):
 def package(p):
     source_gate(p);b=json.loads((OUT/'built-package.json').read_bytes());deb=pathlib.Path(b['debPath']);assert file_hash(deb)['sha256']==b['sha256']
     field=lambda name:capture(['dpkg-deb','--field',str(deb),name]).decode().strip()
-    package_name=field('Package');assert package_name=='open-office-studio-qa403-shared-context';assert field('Version')=='2026.50.1' and field('Architecture')=='amd64'
+    package_name=field('Package');control=package_control(package_name,field('Version'),field('Architecture'))
     temp=pathlib.Path(os.environ['RUNNER_TEMP'])/('issue403-extracted-'+p['request']['nonce']);assert not temp.exists()
     run(p,'qualify','independent-deb-extract',['dpkg-deb','--extract',str(deb),str(temp)])
     elf=temp/'usr/bin/open-office-studio';payload=file_hash(elf)
     with elf.open('rb') as f:header=elf_header(f.read(64))
-    dump(OUT/'package/control.json',{name:field(name) for name in ['Package','Version','Architecture','Depends']});dump(OUT/'package/payload-files.json',inventory(temp))
+    dump(OUT/'package/control.json',{**control,'Depends':field('Depends')});dump(OUT/'package/payload-files.json',inventory(temp))
     run(p,'qualify','install-own-deb',['sudo','-n','env','DEBIAN_FRONTEND=noninteractive','apt-get','install','-y','--no-install-recommends',str(deb)])
     installed=pathlib.Path('/usr/bin/open-office-studio');assert file_hash(installed)['sha256']==payload['sha256']
     actual=capture(['dpkg-query','-W','-f=${Package}\t${Version}\n',package_name]).decode();assert actual.strip()==package_name+'\t2026.50.1'
@@ -122,10 +172,13 @@ def package(p):
     dump(OUT/'package-ledger.json',ledger)
 def native(p):
     ledger=json.loads((OUT/'package-ledger.json').read_bytes());tools=json.loads((OUT/'tools.json').read_bytes())
+    with_path=str(OUT/'tools/bin')+os.pathsep+os.environ['PATH']
+    qualify_tools(tools,with_path)
     env={'OOS_SCOPE':p['request']['nonce'],'PATH':str(OUT/'tools/bin')+os.pathsep+os.environ['PATH'],'GDK_BACKEND':'x11','LIBGL_ALWAYS_SOFTWARE':'1','WEBKIT_DISABLE_DMABUF_RENDERER':'1','TAURI_WEBVIEW_AUTOMATION':'true'}
     # Fresh actual UA/native index/module qualification is not borrowed from B1 or interpreted as functional proof.
     run(p,'qualify','fresh-fingerprint',['dbus-run-session','--','xvfb-run','-a','-s','-screen 0 1600x1200x24',sys.executable,str(HERE/'fingerprint.py')],env,180)
     fp=json.loads((OUT/'fingerprint/report.json').read_bytes());assert fp['normalExit'] and fp['driverClosed'] and fp['frontendQualified'];assert fp['elfSha256']==ledger['elfSha256']
+    qualify_tools(tools,with_path)
     now=int(time.time()*1000);assert now+16*60000+10000<=p['cleanupEndMs'] and now+15*60000<=p['nativeEndMs'],'Full native15m + cleanup60s + own hard-closure reserve unavailable'
     sys.path.insert(0,str(RESEARCH));from policy import INPUTS,DIR
     own=capture(['git','ls-tree','-r','--name-only','HEAD','--',DIR]).decode().splitlines();files={name:sha(capture(['git','show','HEAD:'+name])) for name in sorted(set(INPUTS+own))}
@@ -147,13 +200,8 @@ def cleanup(p):
     for path in sorted((OUT/'commands').glob('*.json')):
         value=json.loads(path.read_bytes());leader=value.get('leader')
         if leader and members(leader):report['commands'].append(dict(receipt=str(path),closure=close_owned(leader,min(end,time.time()+8))))
-    nonce=os.fsencode('OOS_SCOPE='+p['request']['nonce'])
-    for path in pathlib.Path('/proc').glob('[0-9]*'):
-        try:
-            if nonce in path.joinpath('environ').read_bytes().split(b'\0'):
-                # Escaped-session processes are retained as an explicit unknown, never guessed safe to kill.
-                report['unknownScopedProcesses'].append(dict(identity=identity(path.name),exe=str(path.joinpath('exe').resolve())))
-        except OSError:pass
+    # Escaped-session processes are retained as explicit unknowns, never guessed safe to kill.
+    report['unknownScopedProcesses']=scoped_survivors(p['request']['nonce'],deadline=end)
     for path in sorted((OUT/'commands').glob('*.json')):
         value=json.loads(path.read_bytes())
         if value.get('leader'):report['remaining']+=members(value['leader'])
@@ -170,9 +218,14 @@ def main():
         if phase!='cleanup':source_gate(p)
         {'prepare':prepare,'build':build,'package':package,'native':native,'cleanup':cleanup}[phase](p)
     except BaseException as e:
-        OUT.mkdir(parents=True,exist_ok=True)
-        error=OUT/'primary-error.json'
-        if not error.exists():dump(error,dict(phase=phase,type=type(e).__name__,message=str(e),stack=traceback.format_exc()))
+        record=dict(phase=phase,type=type(e).__name__,message=str(e),stack=traceback.format_exc())
+        print(json.dumps(record),file=sys.stderr)
+        try:
+            OUT.mkdir(parents=True,exist_ok=True)
+            error=OUT/'primary-error.json'
+            if not error.exists():dump(error,record)
+            elif not (OUT/('secondary-'+phase+'-error.json')).exists():dump(OUT/('secondary-'+phase+'-error.json'),record)
+        except BaseException as proof_error:print('Proof write error: '+repr(proof_error),file=sys.stderr)
         return 1
     return 0
 if __name__=='__main__':sys.exit(main())

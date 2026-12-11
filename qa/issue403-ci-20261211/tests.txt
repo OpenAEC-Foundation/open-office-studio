@@ -1,7 +1,13 @@
+
 test_actual_authority_first_clock_has_full_separate_phases (test_ci.Controls.test_actual_authority_first_clock_has_full_separate_phases) ... ok
 test_actual_frontend_contract_requires_exact_unique_native_entry (test_ci.Controls.test_actual_frontend_contract_requires_exact_unique_native_entry) ... ok
+test_actual_image_and_tool_hash_gate_with_no_tool_execution (test_ci.Controls.test_actual_image_and_tool_hash_gate_with_no_tool_execution) ... ok
 test_actual_ownership_and_birth_filters_do_not_use_names_or_mutable_state (test_ci.Controls.test_actual_ownership_and_birth_filters_do_not_use_names_or_mutable_state) ... ok
+test_actual_package_metadata_gate_rejects_wrong_private_name_version_arch (test_ci.Controls.test_actual_package_metadata_gate_rejects_wrong_private_name_version_arch) ... ok
+test_actual_payload_header_rejects_class_endianness_and_wrong_machine (test_ci.Controls.test_actual_payload_header_rejects_class_endianness_and_wrong_machine) ... ok
 test_actual_platform_source_actor_attempt_fields_refuse_mutants (test_ci.Controls.test_actual_platform_source_actor_attempt_fields_refuse_mutants) ... ok
+test_actual_readonly_app_metadata_gate_requires_private_identifier_and_both_versions (test_ci.Controls.test_actual_readonly_app_metadata_gate_requires_private_identifier_and_both_versions) ... ok
+test_actual_scope_scan_uses_only_fake_proc_files_and_never_retains_unrelated_environment (test_ci.Controls.test_actual_scope_scan_uses_only_fake_proc_files_and_never_retains_unrelated_environment) ... ok
 test_all_authority_and_scope_bits_are_real_guards (test_ci.Controls.test_all_authority_and_scope_bits_are_real_guards) ... ok
 test_disabled_request_stops (test_ci.Controls.test_disabled_request_stops) ... ok
 test_duplicate_keys_unknown_fields_and_raw_hash_do_not_authorize (test_ci.Controls.test_duplicate_keys_unknown_fields_and_raw_hash_do_not_authorize) ... ok
@@ -10,9 +16,17 @@ test_original_plan_reverification_refuses_reset_and_expiry (test_ci.Controls.tes
 test_real_bounded_regular_file_hash_and_inventory (test_ci.Controls.test_real_bounded_regular_file_hash_and_inventory) ... ok
 test_real_overlay_keeps_main_version_and_only_drops_proposed_override (test_ci.Controls.test_real_overlay_keeps_main_version_and_only_drops_proposed_override) ... ok
 test_request_pins_nonce_day_latest_start_and_clock_mutants (test_ci.Controls.test_request_pins_nonce_day_latest_start_and_clock_mutants) ... ok
+test_actual_executor_ack_precedes_no_command_execution_and_records_natural_model_exit (test_ci.ExecutorModels.test_actual_executor_ack_precedes_no_command_execution_and_records_natural_model_exit) ... ok
+test_actual_executor_does_not_call_proof_finalization_failure_normal (test_ci.ExecutorModels.test_actual_executor_does_not_call_proof_finalization_failure_normal) ... ok
+test_actual_executor_first_error_is_not_replaced_by_final_receipt_write_error (test_ci.ExecutorModels.test_actual_executor_first_error_is_not_replaced_by_final_receipt_write_error) ... ok
+test_actual_executor_original_deadline_is_not_reset_in_model (test_ci.ExecutorModels.test_actual_executor_original_deadline_is_not_reset_in_model) ... ok
+test_actual_executor_preserves_primary_command_error_when_cleanup_also_fails (test_ci.ExecutorModels.test_actual_executor_preserves_primary_command_error_when_cleanup_also_fails) ... ok
+test_actual_executor_refuses_foreign_birth_before_ack_and_never_closes_foreign_session (test_ci.ExecutorModels.test_actual_executor_refuses_foreign_birth_before_ack_and_never_closes_foreign_session) ... ok
+test_actual_executor_refuses_replayed_receipt_before_any_spawn (test_ci.ExecutorModels.test_actual_executor_refuses_replayed_receipt_before_any_spawn) ... ok
+test_actual_native_entry_wires_consumer_import_path_with_signal_and_execution_faked (test_ci.ExecutorModels.test_actual_native_entry_wires_consumer_import_path_with_signal_and_execution_faked) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.033s
+Ran 25 tests in 0.183s
 
 OK
 
@@ -29,6 +43,14 @@ test_synthetic_error_span_qualifies_only_full_lossless_owned_stack (test_consume
 test_terminal_callback_never_reads_disk (test_consumer.Contracts.test_terminal_callback_never_reads_disk) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.130s
+Ran 11 tests in 0.142s
 
 OK
+
+{"status":"PASS_SOURCE_YAML_ONLY","normalProducerByteEqual":true,"normalThreeOS":true,"privateLinuxOnly":true,"defaultOff":true,"firstClockBeforeCheckout":true,"fullHistory":true,"allPrivateEvidenceUploaded":true}
+
+
+
+
+
+{"pythonASTFiles": 13, "fingerprintJSCompileOnly": 4, "unitMethods": 36, "newPureMethods": 25, "unchangedConsumerMethods": 11}
