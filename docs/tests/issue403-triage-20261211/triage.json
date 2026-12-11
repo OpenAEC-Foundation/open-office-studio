@@ -1,0 +1,33 @@
+{
+  "status": "READ_ONLY_INTAKE_COMPLETE_CAUSE_OPEN",
+  "source": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "tree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+  "version": "2026.50.1",
+  "issue403": "OPEN",
+  "productFix": false,
+  "actualTests": {
+    "canonicalSourceInputs": 15,
+    "SDKModelArms": 2,
+    "saveCheckpoints": 6,
+    "freshHandleReopens": 2,
+    "independentWholeSlideAndOtherZIPPartChecks": 2,
+    "explicitModelMutation": true,
+    "priorB1ZIPWholeSHAAnd86CRCs": "PASS",
+    "nativeKeyboardOrFreshProcess": false,
+    "frontEndBuild": false,
+    "OSClipboard": false,
+    "downloadOrCIOrHost": false
+  },
+  "findings": [
+    "PPTX0.5.1 lock resolution and Presentation compatibility/snapshot/word-boundary inputs remain identical toC3; the explicit existing core/WASM bytes match retained B1 resource hashes.",
+    "Current DocumentOpslag is identical toDec4 and differs fromC3 only by erased DocsBestand type metadata. C3 already had preparation before revision capture.",
+    "Merged PR427 recovery and PR429 incomplete-output/stale-editor guards explicitly leave original403's intermittent trigger unknown.",
+    "The two offline publicSDK model controls produce known3767-before/6995-deleted bytes without a trap. They do not execute the real React keyboard/render/focus/native route.",
+    "Original shared profile/driver versus B1 per-arm profile/driver is an untested combined-context difference. Original profile state is not retained and no accumulation/profile/driver cause is inferred."
+  ],
+  "decisiveMissingObservation": "Current-source actual failing SDK serializer full stack and handle/document/renderer lifecycle with joined storage/native-write trace, paired with passing control and original pending edit/last-saved bytes.",
+  "nextStep": "next-trace.disabled.json: one shared-owned-profile/driver ordinary-to-history native pair on a separately reviewed current-source instrumented package; root assessment/allocation required.",
+  "notClaimed": ["original failure reproduced today", "403 fixed", "24-save comment independently repeated", "current native/platform acceptance", "profile or Send/IPC/serializer cause", "old package accepted as current6b"],
+  "executionStopped": true,
+  "noMainTagPublicationOrIssueChange": true
+}

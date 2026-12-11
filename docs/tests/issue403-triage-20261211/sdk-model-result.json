@@ -1,0 +1,74 @@
+{
+  "status": "PASS_BOUNDED_SDK_MODEL_CONTROL_NOT_NATIVE_REPRODUCTION",
+  "sdkVersion": "0.5.1",
+  "wasmVersionReported": "0.0.0",
+  "sdkDirectory": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\work\\oos-ctrl-backspace-20261130\\node_modules\\@betteroffice\\pptx",
+  "sdkHashes": {
+    "dist/chunk-DDNX2Z7E.js": "bc579100b9fc5daa7e05ad348c29ef83026f80bc1caef0400088f400a4902b37",
+    "dist/generated/pptx_wasm_bg.wasm": "3a4be9329de1bca77437137ce6417c7910e35c1c7c0e78571bb81f9fe16e5563"
+  },
+  "sourceSha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723",
+  "results": [
+    {
+      "arm": "ordinary",
+      "checkpoints": [
+        {
+          "label": "before",
+          "bytes": 28244,
+          "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+          "title": "Een mooi woord"
+        },
+        {
+          "label": "deleted",
+          "bytes": 28246,
+          "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+          "title": "Een mooi "
+        }
+      ],
+      "native": false,
+      "GUI": false,
+      "modelMutationExplicit": true,
+      "freshHandleReopen": true,
+      "freshProcessReopen": false
+    },
+    {
+      "arm": "history",
+      "checkpoints": [
+        {
+          "label": "before",
+          "bytes": 28244,
+          "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+          "title": "Een mooi woord"
+        },
+        {
+          "label": "deleted",
+          "bytes": 28246,
+          "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+          "title": "Een mooi "
+        },
+        {
+          "label": "undo",
+          "bytes": 28244,
+          "sha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+          "title": "Een mooi woord"
+        },
+        {
+          "label": "redo",
+          "bytes": 28246,
+          "sha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+          "title": "Een mooi "
+        }
+      ],
+      "native": false,
+      "GUI": false,
+      "modelMutationExplicit": true,
+      "freshHandleReopen": true,
+      "freshProcessReopen": false
+    }
+  ],
+  "limits": [
+    "Public SDK model mutation on a fixture is an offline control, not real keyboard input, renderer/font/browser/IPC/native or fresh-process acceptance.",
+    "No full-package tarball/installed-app identity asserted; explicit existing core and WASM bytes are pinned.",
+    "No intermittent trap reproduced or cause/fix established. No retries/host/download/build."
+  ]
+}

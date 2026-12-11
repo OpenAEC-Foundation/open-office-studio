@@ -1,0 +1,169 @@
+{
+  "schema": "issue403-native-author-content-audit-v1",
+  "run": 47346864815,
+  "attempt": 1,
+  "job": 145088766086,
+  "jobStatus": "SUCCESS root-reported; embedded producer API files are not current-job metadata",
+  "artifact": 15847223520,
+  "zipBytes": 15685121,
+  "zipSha256": "459a7ac3487f4a2e1d21584b7865ed65e8e6e461972f14ee8ef52d0116b2d8e1",
+  "members": 86,
+  "CRCAndAllHashes": "PASS",
+  "harness": {
+    "source": "ea2bca92f0e700a4a6306c99e941a7004dc38729",
+    "manifestSha256": "e8101d418db76ebecf1782eefca7d9f1cb8bcf36cfa7d9866a13bcd7215d7900"
+  },
+  "research": {
+    "source": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+    "tree": "154ec0309b53f7c032788bf7d34ab6bf6b0440c5"
+  },
+  "package": {
+    "name": "open-office-studio-qa403-save-research",
+    "sha256": "d1b95823ccecf02e54cef46a2ed14cccd50a906a45c58d2a36c286008a8638c3",
+    "ELFSha256": "5678d06ccbab32ae5b7baaba753cf26630f381d36e69d57a69d68c549a678bae",
+    "source": {
+      "source": "b1b1d85c6f428fdbdf25763aea6f4bfe56ac174e",
+      "tree": "154ec0309b53f7c032788bf7d34ab6bf6b0440c5"
+    }
+  },
+  "verdict": "NOT_REPRODUCED",
+  "arms": [
+    {
+      "arm": "ordinary",
+      "originalSha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723",
+      "beforeSha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+      "deletedFreshRedoSha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "uncompressedOriginalBeforeIdentical": true,
+      "onlyChangedMember": "ppt/slides/slide1.xml",
+      "XMLOnlyExactTitleTextChanged": true,
+      "saveInvocations": 2,
+      "traceRows": 42,
+      "zeroLoss": true,
+      "invocationDerivedLifetimeJoins": [
+        {
+          "nativeApi": "o2",
+          "nativeHandle": "o1",
+          "facadeApi": "o6",
+          "facadeHandle": "o5",
+          "document": "o7",
+          "renderer": "o8",
+          "sdkSave": 10,
+          "mapping": "invocation-derived, not object-identity equality",
+          "serialize": 6,
+          "nativeWrite": 17,
+          "storageOwner": "o3"
+        },
+        {
+          "nativeApi": "o2",
+          "nativeHandle": "o1",
+          "facadeApi": "o6",
+          "facadeHandle": "o5",
+          "document": "o7",
+          "renderer": "o8",
+          "sdkSave": 31,
+          "mapping": "invocation-derived, not object-identity equality",
+          "serialize": 27,
+          "nativeWrite": 38,
+          "storageOwner": "o3"
+        }
+      ],
+      "freshPID": {
+        "pid": 4659,
+        "start": "97421",
+        "exe": "/usr/bin/open-office-studio"
+      }
+    },
+    {
+      "arm": "history",
+      "originalSha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723",
+      "beforeSha256": "3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4",
+      "deletedFreshRedoSha256": "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "uncompressedOriginalBeforeIdentical": true,
+      "onlyChangedMember": "ppt/slides/slide1.xml",
+      "XMLOnlyExactTitleTextChanged": true,
+      "saveInvocations": 4,
+      "traceRows": 84,
+      "zeroLoss": true,
+      "invocationDerivedLifetimeJoins": [
+        {
+          "nativeApi": "o2",
+          "nativeHandle": "o1",
+          "facadeApi": "o6",
+          "facadeHandle": "o5",
+          "document": "o7",
+          "renderer": "o8",
+          "sdkSave": 10,
+          "mapping": "invocation-derived, not object-identity equality",
+          "serialize": 6,
+          "nativeWrite": 17,
+          "storageOwner": "o3"
+        },
+        {
+          "nativeApi": "o2",
+          "nativeHandle": "o1",
+          "facadeApi": "o6",
+          "facadeHandle": "o5",
+          "document": "o7",
+          "renderer": "o8",
+          "sdkSave": 31,
+          "mapping": "invocation-derived, not object-identity equality",
+          "serialize": 27,
+          "nativeWrite": 38,
+          "storageOwner": "o3"
+        },
+        {
+          "nativeApi": "o2",
+          "nativeHandle": "o1",
+          "facadeApi": "o6",
+          "facadeHandle": "o5",
+          "document": "o7",
+          "renderer": "o8",
+          "sdkSave": 52,
+          "mapping": "invocation-derived, not object-identity equality",
+          "serialize": 48,
+          "nativeWrite": 59,
+          "storageOwner": "o3"
+        },
+        {
+          "nativeApi": "o2",
+          "nativeHandle": "o1",
+          "facadeApi": "o6",
+          "facadeHandle": "o5",
+          "document": "o7",
+          "renderer": "o8",
+          "sdkSave": 73,
+          "mapping": "invocation-derived, not object-identity equality",
+          "serialize": 69,
+          "nativeWrite": 80,
+          "storageOwner": "o3"
+        }
+      ],
+      "freshPID": {
+        "pid": 4812,
+        "start": "98179",
+        "exe": "/usr/bin/open-office-studio"
+      }
+    }
+  ],
+  "nativeReportSha256": "7f0f3f243694502c6c107aca56fbe1660012f96f42fa6aaa54700c9176267617",
+  "actualIndexGETSha256": "217021abf9dcebbd90e84031fa95c67fe2dcb668bf1f35cf8305d8cf83dc8230",
+  "actualModuleGETSha256": "fabcf6fa3a3ff604a1176caba97a9c82809c8b26f9d8dd44f370da6a88f92651",
+  "fourNormalChildExit0NewPIDs": true,
+  "scopeClosed": true,
+  "ownPackageRemoveExit0": true,
+  "allStagesWithinOriginalClock": true,
+  "cleanupCompletedAtMs": 1796392032719,
+  "originalFailuresPreserved": true,
+  "actualProductFix": false,
+  "underlying403Cause": "OPEN",
+  "independentReviewerStatus": "separate root-assigned reviewer; this is author offline content audit",
+  "limits": [
+    "Only this instrumented private B1/Linux package and two fixed arms; no broader current-main/ordinary-release/other-platform acceptance.",
+    "No trap reproduced; runtime fullstack error branch not exercised; no causal explanation or productfix.",
+    "Trace exported before quit; no post-disposal completeness claim. Reopened trace proves ready only.",
+    "Instrumentation/resource reads may change timing; success does not explain earlier sporadic failure.",
+    "PNG review recorded separately; visible text is not general font/layout acceptance.",
+    "Package removal/scope receipts are retained; no independent residual whole-filesystem inventory."
+  ],
+  "offlineAuditCreatedNoAppSDKBrowserHostDownloadOrCapture": true
+}
