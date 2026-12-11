@@ -1,0 +1,36 @@
+{
+  "schema": "writer435-existing-read-diagnostic-v1",
+  "basis": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "basisTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+  "appSource": "bfedbe04ceb19c9017c3bf2221ff29515fc08a06",
+  "appTree": "584cc2ef05650980e0376b625b6ce572ec9395b5",
+  "parentBasis": "7382e9b4d2abc9eb95d542ce4944b9af034e889d",
+  "changedProductFiles": [
+    {
+      "path": "src/tekst/bewerken/TekstBewerken.tsx",
+      "baseSHA256": "f0191003cf7994e9d3a57ba4cf96f439a6af8504031b2a3a361d6559f0249664",
+      "instrumentedSHA256": "f1cae9db580c7673c5eaee9bd1b3bea026aa20f46a5b03c1271fd4241237e57c",
+      "addedExistingReadCalls": 3,
+      "inverseExact": true
+    }
+  ],
+  "builderChanged": false,
+  "configChanged": false,
+  "consumerChanged": false,
+  "diagnostic": true,
+  "acceptance": false,
+  "firstOriginalBaseline": 48750249320,
+  "earlierParentEvidence": "Imported results/closure/root-assembly files are historical7382 evidence, not this new source runtime proof",
+  "executionApproved": false,
+  "main": false,
+  "publication": false,
+  "pureTests": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "actualProductionVerifier": true
+  },
+  "typecheck": "PASS",
+  "initialFixtureMismatch": "Initial unadapted transform test applied observer twice:6 vs3. Adapted test explicitly reads frozen6b; separate current source inverse proves exactly3 calls. Not native execution.",
+  "producerBuild": "NOT_RUN"
+}

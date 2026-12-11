@@ -1,0 +1,66 @@
+{
+  "source": "88aa98cb8f118a5786a148093aa59114daa11e49",
+  "baseApp": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "baseTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+  "inputs": [
+    {
+      "path": "qa/writer-435-range/PROVENANCE.md",
+      "bytes": 1713,
+      "sha256": "1bdc679d17043f0801c67eed04c5b3c853bb2f5ac40c78ed2b37bbdec1b5ce8d",
+      "gitBlob": "7ed6e76927208d85e1fc2516907200833735ba9f"
+    },
+    {
+      "path": "qa/writer-435-range/case.mjs",
+      "bytes": 13803,
+      "sha256": "143d2b03fcfa6231a530c377f141d5533041008d5ca7474155a48c6b4eb03259",
+      "gitBlob": "ae2b35b4ec2f3d9ae1d1dee5695c8acf0bad1c7e"
+    },
+    {
+      "path": "qa/writer-435-range/completion.mjs",
+      "bytes": 1119,
+      "sha256": "3225392242fc6417138ba3fdc81964d830c0f3d7e12c6c7b9fdc54b3fc428964",
+      "gitBlob": "25240d048f3008ad444bc61bee9d0aa7c9143d5d"
+    },
+    {
+      "path": "qa/writer-435-range/completion.node-test.mjs",
+      "bytes": 2185,
+      "sha256": "0cd702b7e403cf5c4d48349cef675ce41685241201e4501cd3a06178b752509f",
+      "gitBlob": "9bc55e030741c28c5062401e634ee557417d5978"
+    },
+    {
+      "path": "qa/writer-435-range/contract.node-test.mjs",
+      "bytes": 2341,
+      "sha256": "8610818575fbb67dd8e2db5c43f9a537a6f153d7254620c3aa5786be205e5261",
+      "gitBlob": "d7a36425f8d4d496aa0d032eacdcaedd1448de3b"
+    },
+    {
+      "path": "qa/writer-435-range/diagnostic.config.ts",
+      "bytes": 661,
+      "sha256": "1cf9acab76372ad2d3dfbea5a483a114ecf2c3478544241c0a87f79340562709",
+      "gitBlob": "5770af6cd14083ca0f9b1804c31df7dbd44729ba"
+    },
+    {
+      "path": "qa/writer-435-range/observe.mjs",
+      "bytes": 701,
+      "sha256": "51df6c3ada840ccee4c5d601dfdd7d1d4dfa0cf73b2d643398a551dbcd37fa1b",
+      "gitBlob": "c29189f5099bd44116f9c1a1e70c99019c680078"
+    }
+  ],
+  "copiedByParentAuthor": false,
+  "entry": "runWriter435({browser,url,fixture,output,budget,allocation})",
+  "result": "status === passed; cleanup.contextsClosed only",
+  "purpose": "baseline435",
+  "platform": "Linux only",
+  "routes": [
+    "/"
+  ],
+  "acceptance": false,
+  "observerBuild": true,
+  "diagnosticAllocation": true,
+  "retry": false,
+  "executionApproved": false,
+  "sourceQaFileCount": 7,
+  "assembledByRoot": true,
+  "completionObservation": "Original first DOCX/projection retained; passive added-node witness and one later checkpoint never turn first assertion green",
+  "sourceInputNotes": "Runtime case/observe/completion retain88aa bytes; transformer regression test now loads frozen noninstrumented6b source to avoid double application. Current manifest pins every actual byte."
+}

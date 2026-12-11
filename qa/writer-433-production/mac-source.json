@@ -1,0 +1,27 @@
+{
+  "file": "node_modules/.pnpm/playwright-core@1.62.1/node_modules/playwright-core/lib/coreBundle.js",
+  "sha256": "9393fa79e1c67c74edc26b610d65a4f7ed73d345a762465cc88340a33a2454ac",
+  "playwrightVersion": "1.62.1",
+  "qualification": "Read-only exact installed command table: ordinary MetaKeyV supported, plain-key entries absent; no claim that native-chord runtime delivery works",
+  "references": [
+    "https://raw.githubusercontent.com/microsoft/playwright/v1.62.1/packages/playwright-core/src/server/macEditingCommands.ts",
+    "https://raw.githubusercontent.com/microsoft/playwright/v1.62.1/packages/playwright-core/src/server/chromium/crInput.ts",
+    "https://chrome.googleblog.com/2010/09/tip-just-text-please.html"
+  ],
+  "browserRuntime": "NOT_RUN; root allocates actual private runner, explicit input mode and production source/receipt",
+  "cdp": {
+    "method": "Input.dispatchKeyEvent",
+    "field": "commands",
+    "command": "PasteAndMatchStyle",
+    "protocolTypesFile": "node_modules/.pnpm/playwright-core@1.62.1/node_modules/playwright-core/types/protocol.d.ts",
+    "protocolTypesSha256": "b836eed98b79fabb54f1df73252a0ce178b8df4a89794251ade2fa0c5e52b678",
+    "commandNamesSource": "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/editing/commands/editor_command_names.h",
+    "qualifier": "Public protocol field references editor_command_names.h, which declares PasteAndMatchStyle. Real runtime acceptance is NOT_RUN until root allocation.",
+    "modifierBits": {
+      "Alt": 1,
+      "Control": 2,
+      "Meta": 4,
+      "Shift": 8
+    }
+  }
+}

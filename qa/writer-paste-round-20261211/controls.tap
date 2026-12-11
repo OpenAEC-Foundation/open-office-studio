@@ -1,0 +1,538 @@
+TAP version 13
+# Subtest: actual baseline authority accepts only explicit Linux unchanged-6b production request
+ok 1 - actual baseline authority accepts only explicit Linux unchanged-6b production request
+  ---
+  duration_ms: 9.0992
+  type: 'test'
+  ...
+# Subtest: baseline actual authority rejects appSource drift
+ok 2 - baseline actual authority rejects appSource drift
+  ---
+  duration_ms: 3.8351
+  type: 'test'
+  ...
+# Subtest: baseline actual authority rejects appTree drift
+ok 3 - baseline actual authority rejects appTree drift
+  ---
+  duration_ms: 3.8521
+  type: 'test'
+  ...
+# Subtest: baseline actual authority rejects consumerPath drift
+ok 4 - baseline actual authority rejects consumerPath drift
+  ---
+  duration_ms: 4.1386
+  type: 'test'
+  ...
+# Subtest: baseline actual authority rejects consumerSha256 drift
+ok 5 - baseline actual authority rejects consumerSha256 drift
+  ---
+  duration_ms: 2.8001
+  type: 'test'
+  ...
+# Subtest: baseline actual authority rejects macInputSha256 drift
+ok 6 - baseline actual authority rejects macInputSha256 drift
+  ---
+  duration_ms: 5.3994
+  type: 'test'
+  ...
+# Subtest: baseline actual authority rejects macFunctionalCDP drift
+ok 7 - baseline actual authority rejects macFunctionalCDP drift
+  ---
+  duration_ms: 5.6792
+  type: 'test'
+  ...
+# Subtest: baseline actual authority rejects routeMinutes drift
+ok 8 - baseline actual authority rejects routeMinutes drift
+  ---
+  duration_ms: 3.322
+  type: 'test'
+  ...
+# Subtest: baseline actual authority rejects purpose drift
+ok 9 - baseline actual authority rejects purpose drift
+  ---
+  duration_ms: 2.7962
+  type: 'test'
+  ...
+# Subtest: baseline actual authority refuses Windows before checkout
+ok 10 - baseline actual authority refuses Windows before checkout
+  ---
+  duration_ms: 2.3926
+  type: 'test'
+  ...
+# Subtest: baseline actual authority refuses macOS before checkout
+ok 11 - baseline actual authority refuses macOS before checkout
+  ---
+  duration_ms: 2.2553
+  type: 'test'
+  ...
+# Subtest: baseline/acceptance workflow purpose mismatch is terminal
+ok 12 - baseline/acceptance workflow purpose mismatch is terminal
+  ---
+  duration_ms: 2.6532
+  type: 'test'
+  ...
+# Subtest: actual purpose planner keeps acceptance suites/routes identical and baseline comes first and only
+ok 13 - actual purpose planner keeps acceptance suites/routes identical and baseline comes first and only
+  ---
+  duration_ms: 0.5042
+  type: 'test'
+  ...
+# Subtest: actual result gate accepts baseline contexts-only, retains stricter acceptance CDP cleanup and fails style failures
+ok 14 - actual result gate accepts baseline contexts-only, retains stricter acceptance CDP cleanup and fails style failures
+  ---
+  duration_ms: 0.6294
+  type: 'test'
+  ...
+# Subtest: actual authority gives one 35+5+3 clock from before checkout, within 45-minute job
+ok 15 - actual authority gives one 35+5+3 clock from before checkout, within 45-minute job
+  ---
+  duration_ms: 8.1826
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request purpose drift
+ok 16 - actual authority refuses request purpose drift
+  ---
+  duration_ms: 1.9788
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request executionApproved drift
+ok 17 - actual authority refuses request executionApproved drift
+  ---
+  duration_ms: 0.7708
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request native drift
+ok 18 - actual authority refuses request native drift
+  ---
+  duration_ms: 0.4427
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request buildByConsumer drift
+ok 19 - actual authority refuses request buildByConsumer drift
+  ---
+  duration_ms: 1.4653
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request main drift
+ok 20 - actual authority refuses request main drift
+  ---
+  duration_ms: 0.3512
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request publication drift
+ok 21 - actual authority refuses request publication drift
+  ---
+  duration_ms: 0.3676
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request qaRef drift
+ok 22 - actual authority refuses request qaRef drift
+  ---
+  duration_ms: 0.5143
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request qaSource drift
+ok 23 - actual authority refuses request qaSource drift
+  ---
+  duration_ms: 0.5334
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request appSource drift
+ok 24 - actual authority refuses request appSource drift
+  ---
+  duration_ms: 8.1413
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request appTree drift
+ok 25 - actual authority refuses request appTree drift
+  ---
+  duration_ms: 0.5539
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request nonce drift
+ok 26 - actual authority refuses request nonce drift
+  ---
+  duration_ms: 2.2708
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request manifestSha256 drift
+ok 27 - actual authority refuses request manifestSha256 drift
+  ---
+  duration_ms: 0.5092
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request macInputSha256 drift
+ok 28 - actual authority refuses request macInputSha256 drift
+  ---
+  duration_ms: 0.2521
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request consumerPath drift
+ok 29 - actual authority refuses request consumerPath drift
+  ---
+  duration_ms: 0.2364
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request fixturePath drift
+ok 30 - actual authority refuses request fixturePath drift
+  ---
+  duration_ms: 0.2235
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request workMinutes drift
+ok 31 - actual authority refuses request workMinutes drift
+  ---
+  duration_ms: 0.2064
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request cleanupMinutes drift
+ok 32 - actual authority refuses request cleanupMinutes drift
+  ---
+  duration_ms: 0.1871
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request uploadMinutes drift
+ok 33 - actual authority refuses request uploadMinutes drift
+  ---
+  duration_ms: 0.1973
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request routeMinutes drift
+ok 34 - actual authority refuses request routeMinutes drift
+  ---
+  duration_ms: 0.1741
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request macFunctionalCDP drift
+ok 35 - actual authority refuses request macFunctionalCDP drift
+  ---
+  duration_ms: 1.2083
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request issuedAtUTC drift
+ok 36 - actual authority refuses request issuedAtUTC drift
+  ---
+  duration_ms: 0.2334
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request startNotAfterUTC drift
+ok 37 - actual authority refuses request startNotAfterUTC drift
+  ---
+  duration_ms: 0.2167
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request stopAtUTC drift
+ok 38 - actual authority refuses request stopAtUTC drift
+  ---
+  duration_ms: 0.2167
+  type: 'test'
+  ...
+# Subtest: actual authority refuses request inputStopAtUTC drift
+ok 39 - actual authority refuses request inputStopAtUTC drift
+  ---
+  duration_ms: 0.2114
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform CI drift
+ok 40 - actual authority refuses platform CI drift
+  ---
+  duration_ms: 0.2571
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_ACTIONS drift
+ok 41 - actual authority refuses platform GITHUB_ACTIONS drift
+  ---
+  duration_ms: 0.1765
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_EVENT_NAME drift
+ok 42 - actual authority refuses platform GITHUB_EVENT_NAME drift
+  ---
+  duration_ms: 0.2134
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_RUN_ATTEMPT drift
+ok 43 - actual authority refuses platform GITHUB_RUN_ATTEMPT drift
+  ---
+  duration_ms: 0.2005
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_JOB drift
+ok 44 - actual authority refuses platform GITHUB_JOB drift
+  ---
+  duration_ms: 0.19
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_RUN_ID drift
+ok 45 - actual authority refuses platform GITHUB_RUN_ID drift
+  ---
+  duration_ms: 0.4697
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_ACTOR drift
+ok 46 - actual authority refuses platform GITHUB_ACTOR drift
+  ---
+  duration_ms: 0.2915
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_TRIGGERING_ACTOR drift
+ok 47 - actual authority refuses platform GITHUB_TRIGGERING_ACTOR drift
+  ---
+  duration_ms: 1.2216
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_REPOSITORY drift
+ok 48 - actual authority refuses platform GITHUB_REPOSITORY drift
+  ---
+  duration_ms: 0.2397
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform WRITER_PURPOSE drift
+ok 49 - actual authority refuses platform WRITER_PURPOSE drift
+  ---
+  duration_ms: 0.226
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform RUNNER_OS drift
+ok 50 - actual authority refuses platform RUNNER_OS drift
+  ---
+  duration_ms: 0.2324
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_REF drift
+ok 51 - actual authority refuses platform GITHUB_REF drift
+  ---
+  duration_ms: 0.2368
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_SHA drift
+ok 52 - actual authority refuses platform GITHUB_SHA drift
+  ---
+  duration_ms: 0.2256
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_WORKFLOW_SHA drift
+ok 53 - actual authority refuses platform GITHUB_WORKFLOW_SHA drift
+  ---
+  duration_ms: 0.1929
+  type: 'test'
+  ...
+# Subtest: actual authority refuses platform GITHUB_WORKFLOW_REF drift
+ok 54 - actual authority refuses platform GITHUB_WORKFLOW_REF drift
+  ---
+  duration_ms: 0.2126
+  type: 'test'
+  ...
+# Subtest: deadline day caps, stale queue, insufficient reserve and raw-hash mutation stop before work
+ok 55 - deadline day caps, stale queue, insufficient reserve and raw-hash mutation stop before work
+  ---
+  duration_ms: 2.4107
+  type: 'test'
+  ...
+# Subtest: persisted clock cannot reset; work expiry does not consume cleanup/upload reserve
+ok 56 - persisted clock cannot reset; work expiry does not consume cleanup/upload reserve
+  ---
+  duration_ms: 1.4055
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard permits only parent/consumer QA changes
+ok 57 - actual dual-source guard permits only parent/consumer QA changes
+  ---
+  duration_ms: 0.5183
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard refuses changed/deleted/mode-drift src/OfficeStudio.tsx
+ok 58 - actual dual-source guard refuses changed/deleted/mode-drift src/OfficeStudio.tsx
+  ---
+  duration_ms: 0.4512
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard refuses changed/deleted/mode-drift vendor/edit.wasm
+ok 59 - actual dual-source guard refuses changed/deleted/mode-drift vendor/edit.wasm
+  ---
+  duration_ms: 0.1927
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard refuses changed/deleted/mode-drift package.json
+ok 60 - actual dual-source guard refuses changed/deleted/mode-drift package.json
+  ---
+  duration_ms: 0.2009
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard refuses changed/deleted/mode-drift pnpm-lock.yaml
+ok 61 - actual dual-source guard refuses changed/deleted/mode-drift pnpm-lock.yaml
+  ---
+  duration_ms: 0.2831
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard refuses changed/deleted/mode-drift scripts/writer-proefbuild.mjs
+ok 62 - actual dual-source guard refuses changed/deleted/mode-drift scripts/writer-proefbuild.mjs
+  ---
+  duration_ms: 0.1443
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard rejects unrelated qa/fix-round-20261210/run.mjs
+ok 63 - actual dual-source guard rejects unrelated qa/fix-round-20261210/run.mjs
+  ---
+  duration_ms: 0.1928
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard rejects unrelated qa/dialog-keyboard-20261210/entry.mjs
+ok 64 - actual dual-source guard rejects unrelated qa/dialog-keyboard-20261210/entry.mjs
+  ---
+  duration_ms: 0.159
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard rejects unrelated qa/presentation/new.mjs
+ok 65 - actual dual-source guard rejects unrelated qa/presentation/new.mjs
+  ---
+  duration_ms: 0.1698
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard rejects unrelated src/new.ts
+ok 66 - actual dual-source guard rejects unrelated src/new.ts
+  ---
+  duration_ms: 0.0972
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard rejects unrelated public/input.docx
+ok 67 - actual dual-source guard rejects unrelated public/input.docx
+  ---
+  duration_ms: 0.1123
+  type: 'test'
+  ...
+# Subtest: actual dual-source guard rejects unrelated .github/workflows/release.yml
+ok 68 - actual dual-source guard rejects unrelated .github/workflows/release.yml
+  ---
+  duration_ms: 0.1049
+  type: 'test'
+  ...
+# Subtest: Git LF and exact Windows checkout CRLF are explicit alternatives, mixed/content mutation rejected
+ok 69 - Git LF and exact Windows checkout CRLF are explicit alternatives, mixed/content mutation rejected
+  ---
+  duration_ms: 0.5055
+  type: 'test'
+  ...
+# Subtest: fixed parent commands use no arbitrary argv and offline QA store, source-bound two routes
+ok 70 - fixed parent commands use no arbitrary argv and offline QA store, source-bound two routes
+  ---
+  duration_ms: 1.0066
+  type: 'test'
+  ...
+# Subtest: Mac functional lane is explicitly opt-in and never borrows native control acceptance
+ok 71 - Mac functional lane is explicitly opt-in and never borrows native control acceptance
+  ---
+  duration_ms: 0.6636
+  type: 'test'
+  ...
+# Subtest: actual budget timeout shortens but never resets the original route clock
+ok 72 - actual budget timeout shortens but never resets the original route clock
+  ---
+  duration_ms: 0.3264
+  type: 'test'
+  ...
+# Subtest: actual receipt asset and origin functions refuse unlisted/cross-origin/traversal targets
+ok 73 - actual receipt asset and origin functions refuse unlisted/cross-origin/traversal targets
+  ---
+  duration_ms: 2.7847
+  type: 'test'
+  ...
+# Subtest: actual hard context guards survive later consumer route registrations, no server/browser started
+ok 74 - actual hard context guards survive later consumer route registrations, no server/browser started
+  ---
+  duration_ms: 0.9873
+  type: 'test'
+  ...
+# Subtest: normal workflow path and entire original browser job remain exact, bootstrap is exact current authority
+ok 75 - normal workflow path and entire original browser job remain exact, bootstrap is exact current authority
+  ---
+  duration_ms: 65.4018
+  type: 'test'
+  ...
+# Subtest: actual request construction: fast standards cannot allocate more than five consumer minutes
+ok 76 - actual request construction: fast standards cannot allocate more than five consumer minutes
+  ---
+  duration_ms: 2.4661
+  type: 'test'
+  ...
+# Subtest: actual request construction: elapsed standards retain original earlier route/cleanup cap
+ok 77 - actual request construction: elapsed standards retain original earlier route/cleanup cap
+  ---
+  duration_ms: 0.3051
+  type: 'test'
+  ...
+# Subtest: actual request construction: global work and input-stop clocks can only shorten
+ok 78 - actual request construction: global work and input-stop clocks can only shorten
+  ---
+  duration_ms: 0.2764
+  type: 'test'
+  ...
+# Subtest: actual request construction: expired clock refuses; child recheck cannot reset transport time
+ok 79 - actual request construction: expired clock refuses; child recheck cannot reset transport time
+  ---
+  duration_ms: 1.2837
+  type: 'test'
+  ...
+# Subtest: actual complete immutable two-checkout Git/source/fixture/consumer/manifest control passes
+ok 80 - actual complete immutable two-checkout Git/source/fixture/consumer/manifest control passes
+  ---
+  duration_ms: 648.1422
+  type: 'test'
+  ...
+# Subtest: actual source function refuses appTree mutation
+ok 81 - actual source function refuses appTree mutation
+  ---
+  duration_ms: 100.1188
+  type: 'test'
+  ...
+# Subtest: actual source function refuses qaTree mutation
+ok 82 - actual source function refuses qaTree mutation
+  ---
+  duration_ms: 264.7557
+  type: 'test'
+  ...
+# Subtest: actual source function refuses consumerSha256 mutation
+ok 83 - actual source function refuses consumerSha256 mutation
+  ---
+  duration_ms: 451.6234
+  type: 'test'
+  ...
+# Subtest: actual source function refuses macInputSha256 mutation
+ok 84 - actual source function refuses macInputSha256 mutation
+  ---
+  duration_ms: 519.1604
+  type: 'test'
+  ...
+# Subtest: actual source function refuses fixtureSha256 mutation
+ok 85 - actual source function refuses fixtureSha256 mutation
+  ---
+  duration_ms: 493.6553
+  type: 'test'
+  ...
+# Subtest: actual source function refuses manifestSha256 mutation
+ok 86 - actual source function refuses manifestSha256 mutation
+  ---
+  duration_ms: 559.4642
+  type: 'test'
+  ...
+# Subtest: actual source function refuses dirty app before dependency/install/input work
+ok 87 - actual source function refuses dirty app before dependency/install/input work
+  ---
+  duration_ms: 149.9494
+  type: 'test'
+  ...
+# Subtest: existing YAML parser verifies default three-OS job and bounded private job semantics
+ok 88 - existing YAML parser verifies default three-OS job and bounded private job semantics
+  ---
+  duration_ms: 331.4481
+  type: 'test'
+  ...
+1..88
+# tests 88
+# suites 0
+# pass 88
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4805.8265

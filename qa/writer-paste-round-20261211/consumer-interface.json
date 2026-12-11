@@ -1,0 +1,28 @@
+{
+  "source": "ed5150938c0121df11d0cc70fbc701bc05db93f8",
+  "inputs": [
+    {
+      "path": "qa/writer-433-production/case.mjs",
+      "bytes": 17704,
+      "sha256": "1bd3720ae479f70b262800940a76cd63dca1b30cae85ea589bed0199e04a6224",
+      "gitBlob": "a1ea626c64bfac88dea316389d67ace828fc31f0"
+    },
+    {
+      "path": "qa/writer-433-production/mac-input.mjs",
+      "bytes": 3013,
+      "sha256": "a613bcd2e960228f26170abcc2a8fe1e0bc2f49630ce97eef24be5462f331912",
+      "gitBlob": "507e44d70e95c0a5ba1bb0399dcffc400bfb2eae"
+    }
+  ],
+  "copiedByParentAuthor": false,
+  "entry": "runWriter433({browser,url,fixture,output,budget,allocation})",
+  "result": "status === passed; cleanup.contextsClosed && cleanup.cdpSessionsDetached",
+  "MacFunctional": {
+    "macPlainInputMode": "cdp-edit-command",
+    "caseId": "mac-functional-cdp-intent",
+    "macEditorCommand": "PasteAndMatchStyle"
+  },
+  "MacPhysicalShortcutAcceptance": "NOTQUALIFIED",
+  "nativeChordControl": "DISABLED_NOTRUN",
+  "independentConsumerReview": "ROOT_OWNED_PENDING; no execution approval inferred"
+}
