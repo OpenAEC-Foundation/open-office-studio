@@ -1,0 +1,102 @@
+{
+  "issue": 433,
+  "date": "2026-12-11",
+  "baseMain": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "baseTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+  "version": "2026.50.1",
+  "frozenProduct": "068b8595ad291364f285eaeb7f7c975a728374c0",
+  "baseSourceSha256": "f0191003cf7994e9d3a57ba4cf96f439a6af8504031b2a3a361d6559f0249664",
+  "frozenSourceSha256": "9a31d904b3dc3109ed9ad01b5ad1dd795162ab1f9ab97f9c12eacf8bdad7d2f7",
+  "sourceUnchanged": true,
+  "compatibility": {
+    "baseSourceByteEqualsFrozenParent": true,
+    "readOnlyGitApplyCheck": true,
+    "patchSha256": "3aa788c38fd0db97bb729540f55c1336dea8ee2e74515bf9afaaf55ad8ed54a8",
+    "overlay": "Only own .local/frozen-fixed-TekstBewerken.tsx bytes from immutable product, no shared source edit; synthetic source combination qualification, not an actual new application pin"
+  },
+  "runs": {
+    "current-main": {
+      "total": 16,
+      "pass": 3,
+      "fail": 13,
+      "skip": 0,
+      "sha256": "cb0296ab28ed3b4be00c4bf075964a4ebe89d47ffd3d6381f50c593d8ed4961b"
+    },
+    "frozen-fix": {
+      "total": 16,
+      "pass": 16,
+      "fail": 0,
+      "skip": 0,
+      "sha256": "6b9129f5e99375450593aebfa78ad0657d3fcb00c57bd8f56f0828879a99a99a"
+    },
+    "input-and-mime": {
+      "total": 27,
+      "pass": 27,
+      "fail": 0,
+      "skip": 0,
+      "sha256": "4b6a5b2ae17e2e98eff6ec532c6e979b858f013eab0a6c35bf64d41f23ade4e9"
+    }
+  },
+  "consumer": {
+    "executionApproved": false,
+    "functionalResult": "NOT_RUN",
+    "nodeControls": 29,
+    "syntax": "PASS",
+    "routes": [
+      "/",
+      "/office/"
+    ],
+    "prefixSaveRequired": false,
+    "expectedDownloads": 5,
+    "macModes": [
+      "native-chord",
+      "cdp-edit-command"
+    ],
+    "physicalMacShortcutClaim": false,
+    "ordinaryPasteUnchanged": true,
+    "caseInterface": "runWriter433({browser,url,fixture,output,budget,allocation})",
+    "nodeControlsRawSha256": "fce6366b52230a4af827e7bf23d5d568a81786558c2b4c232af77e0635edfa58",
+    "macFunctionalInput": {
+      "execution": "NOT_RUN",
+      "explicitOptIn": true,
+      "command": "PasteAndMatchStyle",
+      "publicCDPMethod": "Input.dispatchKeyEvent",
+      "modifiers": 12,
+      "actualSourceMatcherTests": 3,
+      "physicalShortcutPass": false
+    }
+  },
+  "platforms": {
+    "host": "win32",
+    "linux": "NOT_RUN: WSL is not installed",
+    "macOS": "NOT_RUN",
+    "browser": "NOT_RUN: root allocates exact combined application/source/production receipt",
+    "native": "NOT_RUN: adviser sole operator"
+  },
+  "dependencies": {
+    "offline": true,
+    "frozenLockfile": true,
+    "reused": 298,
+    "downloaded": 0
+  },
+  "ownership": {
+    "product435": "adviser only",
+    "product433": "immutable068; root integrates",
+    "qaFiles": "this branch only",
+    "parentRunner": "root/browser_evidence_audit, no edits by this author",
+    "mainAndCI": "integration only"
+  },
+  "cleanup": {
+    "browserStarted": false,
+    "clipboardTouched": false,
+    "serverStarted": false,
+    "captureStarted": false,
+    "commandSessionsExited": true
+  },
+  "stop": {
+    "windDownCET": "15:00",
+    "evidenceCleanupCET": "15:10",
+    "hardStopCET": "15:20",
+    "automaticResume": false
+  }
+}

@@ -212,7 +212,7 @@ jobs:
               assert.equal(env.RUNNER_OS, "Linux", "Baseline435 has a fixed Linux-only matrix");
               assert.equal(r.appSource, BASELINE_APP); assert.equal(r.appTree, BASELINE_TREE);
               assert.equal(r.consumerPath, "qa/writer-435-range/case.mjs");
-              assert.equal(r.consumerSha256, "65ec851a9c24a2c333ce4bc4bab4e989489a23b89d113618f1b8ba0c84a834c4", "Only the exact reviewed 75ad baseline module is allowed");
+              assert.equal(r.consumerSha256, "143d2b03fcfa6231a530c377f141d5533041008d5ca7474155a48c6b4eb03259", "Only the exact reviewed 88aa baseline module is allowed");
               assert.equal(r.macInputSha256, null); assert.equal(r.macFunctionalCDP, false);
             } else {
               assert(hex64(r.macInputSha256)); assert.equal(r.consumerPath, "qa/writer-433-production/case.mjs");
@@ -366,7 +366,7 @@ jobs:
               assert.equal(env.RUNNER_OS, "Linux", "Baseline435 has a fixed Linux-only matrix");
               assert.equal(r.appSource, BASELINE_APP); assert.equal(r.appTree, BASELINE_TREE);
               assert.equal(r.consumerPath, "qa/writer-435-range/case.mjs");
-              assert.equal(r.consumerSha256, "65ec851a9c24a2c333ce4bc4bab4e989489a23b89d113618f1b8ba0c84a834c4", "Only the exact reviewed 75ad baseline module is allowed");
+              assert.equal(r.consumerSha256, "143d2b03fcfa6231a530c377f141d5533041008d5ca7474155a48c6b4eb03259", "Only the exact reviewed 88aa baseline module is allowed");
               assert.equal(r.macInputSha256, null); assert.equal(r.macFunctionalCDP, false);
             } else {
               assert(hex64(r.macInputSha256)); assert.equal(r.consumerPath, "qa/writer-433-production/case.mjs");

@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { sha256 } from "./authority.mjs";
 const root = path.resolve(fileURLToPath(new URL("../..", import.meta.url))), dir = path.join(root, "qa/writer-paste-round-20261211");
-const paths = [".github/workflows/office-tab-focus.yml", ...fs.readdirSync(dir).filter(p => !["manifest.json", "results.json", "controls.tap"].includes(p)).map(p => `qa/writer-paste-round-20261211/${p}`)].sort();
+const paths = [...new Set([".github/workflows/office-tab-focus.yml", ...fs.readdirSync(dir).filter(p => !["manifest.json", "results.json", "controls.tap"].includes(p)).map(p => `qa/writer-paste-round-20261211/${p}`), ...["consumer-interface.json", "baseline435-interface.json"].flatMap(name => JSON.parse(fs.readFileSync(path.join(dir,name),"utf8")).inputs.map(entry=>entry.path))])].sort();
 const inputs = paths.map(p => {
   assert(fs.lstatSync(path.join(root, p)).isFile());
   const raw = fs.readFileSync(path.join(root, p)), bytes = Buffer.from(raw.toString("utf8").replace(/\r\n/g, "\n"));
