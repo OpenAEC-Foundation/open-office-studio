@@ -1,0 +1,79 @@
+{
+  "head": "c1a562e91adf31d76e072253e0a2e71510f4c207",
+  "tree": "9c099270ca1e087d289cd2de5130b5a4ec09d1c6",
+  "status": "PASS_STATIC_AND_PURE_ONLY",
+  "findings": [],
+  "closedFinding": {
+    "original": "cb03-budget-finding.json",
+    "severity": "P2",
+    "actualConsumerMaximumMs": 300000,
+    "childStartCannotRefresh": true,
+    "originalReceiptUnchanged": true
+  },
+  "canonicalManifestSha256": "23ea5c573782a5d9f000bc9af312c96c3919bc912399ed6a0ab4b931e72fa1ca",
+  "canonicalManifestEntries": 34,
+  "authorFilesExact": 24,
+  "productUnchanged": true,
+  "tests": {
+    "reusedCB03": {
+      "passed": 68,
+      "note": "67 initial controls plus one YAML dependency-path retest; historical finding preserved."
+    },
+    "targetedFinalDelta": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "groups": "4 request-deadline,14 purpose/authority/result,1 parsed YAML,3 completion-observer,5 baseline source/fixture/oracle"
+    }
+  },
+  "baselineScope": {
+    "platform": "Linux only",
+    "routes": [
+      "/"
+    ],
+    "app": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+    "tree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+    "observerBuild": false,
+    "normalProductionBuild": true,
+    "acceptance": false,
+    "firstStyleFailureNeverPromoted": true,
+    "immediateRawDOCXAndPNGBeforeAssertion": true,
+    "passiveCompletion": "added-node/live DOM witness, not editor/model acknowledgement; one later checkpoint only",
+    "clipboard": "One ordinary paste control, not the three-paste #433 acceptance lane; retained event ledger requires runtime qualification."
+  },
+  "acceptanceScope": {
+    "normalJobUnchanged": true,
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "routes": [
+      "/",
+      "/office/"
+    ],
+    "existingTabsAndWriterCombination": true,
+    "consumer": "exact ed515093",
+    "mac": "Explicit functional CDP only; physical/native shortcut NOTQUALIFIED"
+  },
+  "cleanup": {
+    "perConsumerDeadlineMs": 300000,
+    "originalRouteCleanupMs": 20000,
+    "parentBrowserTimer": true,
+    "childOwnSupervisorHardStop": true,
+    "ownCommandBytesReused": true,
+    "testsOnly": true,
+    "browserStarted": false,
+    "hostStarted": false,
+    "SDKInitialized": false,
+    "clipboardTouched": false,
+    "main": false,
+    "publication": false
+  },
+  "limits": [
+    "No real CI host/build/browser/native acceptance executed by reviewer.",
+    "Root still issues one fresh exact allocation with actor/ref/nonce/queue/day/absolute clocks before dispatch.",
+    "A diagnostic baseline completion or expected style reproduction is not application or #433/#435 acceptance.",
+    "No product-cause claim from the passive completion marker or first/late output comparison."
+  ]
+}
