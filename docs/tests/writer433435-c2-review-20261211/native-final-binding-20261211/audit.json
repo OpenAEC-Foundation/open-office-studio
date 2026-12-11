@@ -1,0 +1,204 @@
+{
+  "status": "PASS_BOUNDED_WINDOWS_NATIVE_433_DATA_AND_IDENTITY_WITH_LIMITS",
+  "appSource": "55944b6442c90074f53e9c02659993582a575710",
+  "appTree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+  "producerRun": 48761149346,
+  "attempt": 1,
+  "windowsJob": 149901111493,
+  "producerSourceCheckout": "Exact supplied APP source; canonical desktop workflow selects PR head or event SHA and builds NSIS",
+  "workflowSha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c",
+  "actualArchiveRehashes": [
+    {
+      "artifact": 16512045512,
+      "bytes": 74181136,
+      "sha256": "70be23073bbc425fcaca10ff4ff058c10a74560d38a43441570fcc85420c4a1a",
+      "members": [
+        {
+          "name": "nsis/Open Office Studio_2026.50.1_x64-setup.exe",
+          "bytes": 74174849,
+          "sha256": "07829d75ea57100a50462211d2220f6fe62ea072e078b4786ae187996865f717"
+        }
+      ],
+      "allCRC": true
+    },
+    {
+      "artifact": 16511950609,
+      "bytes": 540,
+      "sha256": "959fadc7187ecb46c517807a9ad393d05ec94da9e94a061a495cbef03fc15042",
+      "members": [
+        {
+          "name": "pakketcontrole-Windows.json",
+          "bytes": 644,
+          "sha256": "8638bc80ad023d1eac463dfc5615ad82d5e67cded5de52d3cdc76eab8210c331"
+        }
+      ],
+      "allCRC": true
+    }
+  ],
+  "actualInstalledPE": {
+    "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-11-55944b64\\open-office-studio.exe",
+    "bytes": 85124608,
+    "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+    "machine": "AMD64/0x8664",
+    "optionalHeader": "PE32+/0x20b",
+    "fileVersion": "2026.50.1",
+    "authenticode": "NotSigned"
+  },
+  "installationBindingLimit": "Official immutable producer source and whole installer bytes are bound; installed PE matches independent actual hash, version/path and operator identity. The producer report does not retain an inner-PE hash and this review did not install/extract or cryptographically equate the installed PE to an NSIS inner member.",
+  "lifetimes": [
+    {
+      "start": {
+        "pid": 25396,
+        "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-11-55944b64\\open-office-studio.exe",
+        "birth": "2026-12-11T10:34:55.2239628Z",
+        "observedAt": "2026-12-11T10:35:41.4913525Z"
+      },
+      "exit": {
+        "pid": 25396,
+        "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-11-55944b64\\open-office-studio.exe",
+        "birth": "2026-12-11T10:34:55.2239628Z",
+        "observedAt": "2026-12-11T10:35:41.4913525Z",
+        "exitCode": 0,
+        "exitedAt": "2026-12-11T10:39:54.6620884Z"
+      }
+    },
+    {
+      "start": {
+        "pid": 15164,
+        "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-11-55944b64\\open-office-studio.exe",
+        "birth": "2026-12-11T10:40:01.0095497Z",
+        "observedAt": "2026-12-11T10:40:37.5589809Z"
+      },
+      "exit": {
+        "pid": 15164,
+        "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-11-55944b64\\open-office-studio.exe",
+        "birth": "2026-12-11T10:40:01.0095497Z",
+        "observedAt": "2026-12-11T10:40:37.5589809Z",
+        "exitCode": 0,
+        "exitedAt": "2026-12-11T10:57:36.7899086Z"
+      }
+    },
+    {
+      "start": {
+        "pid": 16164,
+        "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-11-55944b64\\open-office-studio.exe",
+        "birth": "2026-12-11T10:57:48.6737871Z",
+        "observedAt": "2026-12-11T10:58:29.3411222Z"
+      },
+      "exit": {
+        "pid": 16164,
+        "path": "C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-11-55944b64\\open-office-studio.exe",
+        "birth": "2026-12-11T10:57:48.6737871Z",
+        "observedAt": "2026-12-11T10:58:29.3411222Z",
+        "exitCode": 0,
+        "exitedAt": "2026-12-11T10:59:50.3984313Z"
+      }
+    }
+  ],
+  "reopenedDocx": {
+    "sha256": "7d96a5f03f23b0e4fd71a9ee28c16a2fd8e55d89580b0d54a0335ad8b42dd945",
+    "bytes": 36715,
+    "members": 17,
+    "xmlParts": 16,
+    "relationships": 13,
+    "usedStyles": [
+      "Normal"
+    ],
+    "defaults": {},
+    "paragraphs": [
+      {
+        "text": "BOLD ITALIC tailBOLD ITALIC tail",
+        "bold": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "italic": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ]
+      }
+    ]
+  },
+  "reopenVisibleReceipt": {
+    "observedAt": "2026-12-11T10:59:22.921Z",
+    "window": {
+      "app": "process:C:\\Users\\alper\\AppData\\Local\\OpenAEC Office Dev\\2026-12-11-55944b64\\open-office-studio.exe",
+      "id": 2951104,
+      "title": "433-real-fast-pair.docx — Open Office Studio (Text)"
+    },
+    "pid": 16164,
+    "textWitness": [
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t500 button Replace Description: Replace · Advanced find and replace: match case, whole words, wildcards, special characters and formatting · Ctrl+H",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t521 text B",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t522 text O",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t523 text L",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t524 text D",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t525 text I",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t526 text T",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t527 text A",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t528 text L",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t529 text I",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t530 text C",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t531 text t",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t532 text a",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t533 text i",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t534 text l",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t535 text B",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t536 text O",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t537 text L",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t538 text D",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t539 text I",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t540 text T",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t541 text A",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t542 text L",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t543 text I",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t544 text C",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t545 text t",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t546 text a",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t547 text i",
+      "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t548 text l",
+      "\t\t\t\t\t\t\t\t\t\t\t\t145 text Local",
+      "\t\t\t\t\t\t\t\t\t\t\t\t146 text Open Writer Studio",
+      "\t\t\t\t\t\t\t\t\t\t\t\t633 button 5 words, 32 characters Description: Word count",
+      "\t\t\t\t\t\t\t\t\t\t\t\t389 text Ctrl+S"
+    ]
+  },
+  "reopenImageViewed": true,
+  "cleanupSnapshot": {
+    "observedAt": "2026-12-11T10:59:59.151Z",
+    "ownOfficeWindowsAbsent": true,
+    "ownHtmlBrowserWindowAbsent": true,
+    "privateUserWindowNotClosed": true,
+    "normalExitPids": [
+      25396,
+      15164,
+      16164
+    ],
+    "restartedRuntimeAfterBridgeFailure": true,
+    "finalKernelResetPending": true
+  },
+  "laterKernelReset": {
+    "status": "ROOT_RELAYED_OWNER_TOOL_CONFIRMATION",
+    "atUTC": "2026-12-11T11:00:07Z",
+    "source": "Root task/message: owner supported runtime reset confirmed later than retained cleanup snapshot",
+    "independentlyObservedByReviewer": false
+  },
+  "priorSnapshots": {
+    "archiveVerificationNativeStartedFalse": "PRE-native package verification, not final execution status",
+    "cleanupFinalKernelResetPendingTrue": "10:59:59 retained snapshot, not overwritten with a fabricated reset flag"
+  },
+  "limits": [
+    "Immediate435 native remains DELIVERY_NOT_QUALIFIED; delayed rich control is not substituted.",
+    "Unsigned development test package, not signed release acceptance.",
+    "Normal exit0/path/birth records and final own-window absence are retained; there is no exhaustive helper-process or yellow-border disappearance proof.",
+    "Native141ms is the prior API envelope, not physical key latency or a genuine event/MIME transcript.",
+    "No physical Mac shortcut, fullnative suite or universal font/size claim."
+  ],
+  "reviewerExecution": "Offline local byte/source/process-receipt/XML/image reads only; no GUI/capture/app/browser/SDK/input/CI/host/GET."
+}
