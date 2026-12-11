@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { DocxEditorRef } from "@betteroffice/docx-react";
-import { meldTekstEditorFout, PlakBewaking, tekstEditorFoutVersie } from "./plakBewaking";
+import { inOpslaanAls, meldTekstEditorFout, PlakBewaking, tekstEditorFoutVersie } from "./plakBewaking";
 
 const paste = () => new Event("paste", { cancelable: true });
 const key = (key: string, ctrlKey = false, metaKey = false) => ({ key, ctrlKey, metaKey, shiftKey: false, altKey: false });
@@ -9,6 +9,46 @@ function delivered() {
   event.preventDefault(); guard.geleverd(event);
   return { guard, event, current };
 }
+
+function element(parentElement: unknown, role: string | null = null, classes: string[] = []) {
+  return { parentElement, getAttribute: (naam: string) => naam === "role" ? role : null,
+    classList: { contains: (naam: string) => classes.includes(naam) } };
+}
+
+describe("Save As owns filename/options input without changing the document cursor", () => {
+  const dialog = element(null, "dialog", ["office-dialoog", "opslaanals"]);
+  const filename = element(element(dialog)), saveIcon = element(element(dialog));
+  it("keeps typing, filename paste, navigation and Save button interaction passive", () => {
+    const { guard, current } = delivered();
+    for (const event of [key("name"), key("a", true), key("v", true), key("Backspace"), key("Enter"), key("Tab")])
+      guard.toets({ ...event, target: filename });
+    guard.invoer({ inputType: "insertText", target: filename });
+    guard.invoer({ inputType: "deleteContentBackward", target: filename });
+    guard.veranderDoorGebeurtenis({ target: saveIcon });
+    guard.samenstellen(true, filename); guard.samenstellen(false, filename);
+    expect(inOpslaanAls(filename)).toBe(true); expect(current()).toBe(true);
+  });
+  it("requires the real dialog role and both application classes", () => {
+    for (const target of [null, {}, element(null), element(null, "menu", ["office-dialoog", "opslaanals"]),
+      element(null, "dialog", ["opslaanals"]), element(null, "dialog", ["office-dialoog"])])
+      expect(inOpslaanAls(target)).toBe(false);
+  });
+  it("uses the nearest dialog, so a nested/other dialog still invalidates", () => {
+    const other = element(dialog, "dialog", ["office-dialoog", "zoeken"]), input = element(other);
+    expect(inOpslaanAls(input)).toBe(false);
+    const { guard, current } = delivered();
+    guard.toets({ ...key("X"), target: input }); expect(current()).toBe(false);
+    const pointer = delivered(); pointer.guard.veranderDoorGebeurtenis({ target: input });
+    expect(pointer.current()).toBe(false);
+  });
+  it("does not revive a document composition cancelled before opening Save As", () => {
+    const { guard, current } = delivered();
+    guard.samenstellen(true); guard.samenstellen(false, filename);
+    expect(current()).toBe(false);
+    const e = paste(), next = guard.begin(e); e.preventDefault(); guard.geleverd(e);
+    expect(next()).toBe(true);
+  });
+});
 
 describe("paste event delivery and later activity", () => {
   it("does not infer delivery from capture/defaultPrevented", () => {

@@ -1,5 +1,27 @@
 import type { DocxEditorRef } from "@betteroffice/docx-react";
 
+interface DoelElement {
+  parentElement: unknown;
+  getAttribute: (naam: string) => string | null;
+  classList: { contains: (naam: string) => boolean };
+}
+
+function isDoelElement(doel: unknown): doel is DoelElement {
+  if (!doel || typeof doel !== "object") return false;
+  const element = doel as Partial<DoelElement>;
+  return typeof element.getAttribute === "function" && typeof element.classList?.contains === "function";
+}
+
+/** Save As edits export options, not the Writer selection. Other/nested dialogs stay guarded. */
+export function inOpslaanAls(doel: unknown): boolean {
+  while (isDoelElement(doel)) {
+    if (doel.getAttribute("role") === "dialog")
+      return doel.classList.contains("office-dialoog") && doel.classList.contains("opslaanals");
+    doel = doel.parentElement;
+  }
+  return false;
+}
+
 const fouten = new WeakMap<object, number>();
 
 function foutEigenaar(ref: DocxEditorRef): object {
@@ -41,7 +63,12 @@ export class PlakBewaking {
 
   verander(): void { this.beurt++; }
 
-  toets(event: Pick<KeyboardEvent, "key" | "ctrlKey" | "metaKey" | "shiftKey" | "altKey">): void {
+  veranderDoorGebeurtenis(event: { target: unknown }): void {
+    if (!inOpslaanAls(event.target)) this.verander();
+  }
+
+  toets(event: Pick<KeyboardEvent, "key" | "ctrlKey" | "metaKey" | "shiftKey" | "altKey"> & { target?: unknown }): void {
+    if (inOpslaanAls(event.target)) return;
     if (["Control", "Shift", "Alt", "Meta"].includes(event.key)) return;
     // Saving/copying does not move the document insertion point.
     if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey &&
@@ -49,11 +76,14 @@ export class PlakBewaking {
     this.verander();
   }
 
-  invoer(event: Pick<InputEvent, "inputType">): void {
+  invoer(event: Pick<InputEvent, "inputType"> & { target?: unknown }): void {
+    if (inOpslaanAls(event.target)) return;
     if (event.inputType !== "insertFromPaste") this.verander();
   }
 
-  samenstellen(actief: boolean): void {
+  samenstellen(actief: boolean, doel?: unknown): void {
+    if (inOpslaanAls(doel) && (actief || !this.compositie)) return;
+    if (this.compositie === actief) return;
     this.compositie = actief;
     this.verander();
   }
