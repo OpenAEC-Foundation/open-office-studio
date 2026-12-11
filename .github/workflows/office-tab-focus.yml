@@ -30,10 +30,25 @@ on:
       - "scripts/proef-epub356-hosted.mjs"
       - ".github/workflows/office-tab-focus.yml"
   workflow_dispatch:
+    inputs:
+      writer_private_qa:
+        description: Private reviewed Writer-only round (root allocation required)
+        required: false
+        type: boolean
+        default: false
+      writer_request_base64:
+        description: Exact root-issued fresh request bytes as canonical base64
+        required: false
+        type: string
+      writer_request_sha256:
+        description: SHA256 of the exact root-issued request bytes
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   browser:
+    if: github.event_name != 'workflow_dispatch' || !inputs.writer_private_qa
     strategy:
       fail-fast: false
       matrix:
@@ -119,4 +134,277 @@ jobs:
             .local/dist-focus.build.json
             .local/dist-focus-hosted.build.json
             .local/writer-combination-*/
+          include-hidden-files: true
+  writer-private:
+    if: github.event_name == 'workflow_dispatch' && inputs.writer_private_qa == true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      WRITER_REQUEST_BASE64: ${{ inputs.writer_request_base64 }}
+      WRITER_REQUEST_SHA256: ${{ inputs.writer_request_sha256 }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Root authority and first absolute clock BEFORE any checkout
+        timeout-minutes: 1
+        env:
+          WRITER_BOOTSTRAP: '1'
+        run: |
+          node --input-type=module <<'WRITER_AUTHORITY'
+          /** Pure authorization/clock gate, embedded verbatim before the first checkout. */
+          import assert from "node:assert/strict";
+          import { createHash } from "node:crypto";
+          import { appendFileSync, writeFileSync } from "node:fs";
+
+          export const PRIVATE_REF = "refs/heads/codex/writer-paste-ci-20261211";
+          export const DAY = "2026-12-11";
+          const minute = 60_000;
+          const hex40 = x => typeof x === "string" && /^[a-f0-9]{40}$/.test(x);
+          const hex64 = x => typeof x === "string" && /^[a-f0-9]{64}$/.test(x);
+          export const sha256 = x => createHash("sha256").update(x).digest("hex");
+          function utc(value) {
+            assert(typeof value === "string" && /^2026-12-11T\d\d:\d\d:\d\dZ$/.test(value), "Explicit allocation day and UTC seconds required");
+            const ms = Date.parse(value);
+            assert(Number.isFinite(ms) && new Date(ms).toISOString() === value.replace("Z", ".000Z"));
+            return ms;
+          }
+          export function authorize({ raw, expectedHash, env, now = Date.now() }) {
+            assert(Buffer.isBuffer(raw) && raw.length > 0 && raw.length <= 16_384);
+            assert(hex64(expectedHash) && sha256(raw) === expectedHash, "Root-issued request bytes differ");
+            const r = JSON.parse(raw);
+            assert(r && !Array.isArray(r) && typeof r === "object");
+            assert.deepEqual(Object.keys(r).sort(), ["schema", "executionApproved", "native", "buildByConsumer", "main", "publication", "qaRef", "appSource", "appTree", "qaSource", "qaTree", "nonce", "manifestSha256", "consumerPath", "consumerSha256", "macInputSha256", "fixturePath", "fixtureSha256", "issuedAtUTC", "startNotAfterUTC", "stopAtUTC", "inputStopAtUTC", "workMinutes", "cleanupMinutes", "uploadMinutes", "routeMinutes", "macFunctionalCDP"].sort(), "Unknown/missing request field or input mode");
+            assert.equal(r.schema, "writer-paste-round-20261211-v1");
+            assert.equal(r.executionApproved, true, "Tracked templates grant no authority");
+            assert.equal(r.native, false); assert.equal(r.buildByConsumer, false);
+            assert.equal(r.main, false); assert.equal(r.publication, false);
+            assert.equal(env.CI, "true"); assert.equal(env.GITHUB_ACTIONS, "true");
+            assert.equal(env.GITHUB_EVENT_NAME, "workflow_dispatch");
+            assert.equal(env.GITHUB_RUN_ATTEMPT, "1");
+            assert.equal(env.GITHUB_JOB, "writer-private"); assert(/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ID ?? ""));
+            assert.equal(env.GITHUB_ACTOR, "jungle-diff"); assert.equal(env.GITHUB_TRIGGERING_ACTOR, "jungle-diff");
+            assert.equal(env.GITHUB_REPOSITORY, "OpenAEC-Foundation/open-office-studio");
+            assert(["Linux", "Windows", "macOS"].includes(env.RUNNER_OS), "Unknown platform");
+            assert.equal(env.GITHUB_REF, PRIVATE_REF); assert.equal(r.qaRef, PRIVATE_REF);
+            assert(hex40(r.appSource) && hex40(r.appTree) && hex40(r.qaSource) && hex40(r.qaTree));
+            assert.equal(env.GITHUB_SHA, r.qaSource);
+            assert.equal(env.GITHUB_WORKFLOW_SHA, r.qaSource);
+            assert.equal(env.GITHUB_WORKFLOW_REF, `${env.GITHUB_REPOSITORY}/.github/workflows/office-tab-focus.yml@${PRIVATE_REF}`);
+            assert(typeof r.nonce === "string" && /^[a-f0-9]{32}$/.test(r.nonce));
+            assert(hex64(r.manifestSha256) && hex64(r.consumerSha256) && hex64(r.macInputSha256) && hex64(r.fixtureSha256));
+            assert.equal(r.consumerPath, "qa/writer-433-production/case.mjs");
+            assert.equal(r.fixturePath, "public/templates/nieuw.docx");
+            assert.equal(r.workMinutes, 35); assert.equal(r.cleanupMinutes, 5); assert.equal(r.uploadMinutes, 3);
+            assert.equal(r.routeMinutes, 8);
+            assert(typeof r.macFunctionalCDP === "boolean");
+            if (env.RUNNER_OS === "macOS") assert.equal(r.macFunctionalCDP, true, "Mac functional lane must be explicitly opted in; native chord control is DISABLED in this parent");
+            const issued = utc(r.issuedAtUTC), startNotAfter = utc(r.startNotAfterUTC), stop = utc(r.stopAtUTC), inputStop = utc(r.inputStopAtUTC);
+            assert(Number.isFinite(now) && new Date(now).toISOString().startsWith(DAY));
+            assert(issued <= now && now <= startNotAfter && startNotAfter <= issued + 5 * minute, "Stale/future allocation or queue reserve unavailable");
+            assert(stop <= Date.parse(`${DAY}T14:10:00Z`) && inputStop <= Date.parse(`${DAY}T14:00:00Z`));
+            assert(inputStop <= stop && now + 35 * minute <= inputStop, "Full original work budget must fit before input winddown");
+            assert(now + 43 * minute <= stop, "Full work, cleanup and upload reserve do not fit; stop before checkout");
+            return { schema: "writer-paste-clock-v1", requestSha256: expectedHash, request: r,
+              firstStepAtMs: now, workEndMs: now + 35 * minute, cleanupEndMs: now + 40 * minute,
+              uploadEndMs: now + 43 * minute, absoluteEndMs: stop,
+              run: env.GITHUB_RUN_ID, attempt: 1, qaSource: r.qaSource };
+          }
+          export function checkClock(plan, { now = Date.now(), phase = "work", minimumMs = 0 } = {}) {
+            assert(Number.isFinite(now) && now >= plan.firstStepAtMs && new Date(now).toISOString().startsWith(DAY));
+            assert(["work", "cleanup", "upload"].includes(phase));
+            assert(Number.isFinite(minimumMs) && minimumMs >= 0);
+            assert.equal(plan.workEndMs - plan.firstStepAtMs, 35 * minute);
+            assert.equal(plan.cleanupEndMs - plan.workEndMs, 5 * minute);
+            assert.equal(plan.uploadEndMs - plan.cleanupEndMs, 3 * minute);
+            assert(plan.uploadEndMs <= plan.absoluteEndMs && plan.absoluteEndMs <= Date.parse(`${DAY}T14:10:00Z`));
+            const end = phase === "work" ? plan.workEndMs : phase === "cleanup" ? plan.cleanupEndMs : plan.uploadEndMs;
+            assert(now + minimumMs < end, `Original ${phase} clock expired or full reserve missing`);
+            return end;
+          }
+          export function verifyPersistedPlan(plan, { raw, expectedHash, env, now = Date.now(), phase = "work", minimumMs = 0 }) {
+            const verified = authorize({ raw, expectedHash, env, now: plan.firstStepAtMs });
+            assert.deepEqual(plan, verified, "Persisted first-step clock/authority was modified");
+            checkClock(plan, { now, phase, minimumMs }); return plan;
+          }
+
+          // BEGIN BOOTSTRAP CALL
+          if (process.env.WRITER_BOOTSTRAP === "1") {
+            const raw = Buffer.from(process.env.WRITER_REQUEST_BASE64 ?? "", "base64");
+            assert.equal(raw.toString("base64"), process.env.WRITER_REQUEST_BASE64, "Non-canonical request transport");
+            const plan = authorize({ raw, expectedHash: process.env.WRITER_REQUEST_SHA256, env: process.env });
+            assert(process.env.RUNNER_TEMP && process.env.GITHUB_ENV);
+            const file = `${process.env.RUNNER_TEMP}/writer-paste-allocation.json`;
+            const rawFile = `${process.env.RUNNER_TEMP}/writer-paste-root-request.json`;
+            writeFileSync(file, JSON.stringify(plan, null, 2) + "\n", { flag: "wx" });
+            writeFileSync(rawFile, raw, { flag: "wx" });
+            appendFileSync(process.env.GITHUB_ENV, `WRITER_ALLOCATION_FILE=${file}\nWRITER_ROOT_REQUEST_FILE=${rawFile}\nWRITER_APP_SOURCE=${plan.request.appSource}\n`);
+            console.log(JSON.stringify({ requestSha256: plan.requestSha256, firstStepAtMs: plan.firstStepAtMs,
+              workEndMs: plan.workEndMs, cleanupEndMs: plan.cleanupEndMs, uploadEndMs: plan.uploadEndMs }));
+          }
+          WRITER_AUTHORITY
+      - uses: actions/checkout@v4
+        timeout-minutes: 2
+        with:
+          ref: ${{ env.WRITER_APP_SOURCE }}
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        timeout-minutes: 2
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+      - name: Qualify immutable APP and QA, full input trees and remaining reserve
+        working-directory: control
+        run: node qa/writer-paste-round-20261211/qualify.mjs ../app
+      - uses: actions/setup-node@v4
+        timeout-minutes: 2
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        timeout-minutes: 2
+        with:
+          python-version: '3.12'
+      - uses: pnpm/action-setup@v4
+        timeout-minutes: 2
+        with:
+          version: 11.25.0
+      - name: Recheck original reserve before toolchain setup
+        run: node control/qa/writer-paste-round-20261211/checkpoint.mjs work 1200000
+      - uses: dtolnay/rust-toolchain@stable
+        timeout-minutes: 3
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install original APP dependencies inside original work clock
+        run: node control/qa/writer-paste-round-20261211/command.mjs app-install app
+      - name: Materialize QA dependencies from that same offline pnpm store
+        run: node control/qa/writer-paste-round-20261211/command.mjs qa-install app
+      - name: Install Chromium inside original work clock
+        run: node control/qa/writer-paste-round-20261211/command.mjs browser-install app
+      - name: Build source-bound original APP at root route
+        run: node control/qa/writer-paste-round-20261211/command.mjs build-root app
+      - name: Build source-bound original APP at hosted route
+        run: node control/qa/writer-paste-round-20261211/command.mjs build-hosted app
+      - name: Existing tabs and Writer combination plus reviewed 433435 consumer on both routes
+        run: node control/qa/writer-paste-round-20261211/run.mjs app
+      - name: Require full upload reserve on the original first-step clock
+        if: always() && env.WRITER_ALLOCATION_FILE != ''
+        id: writer_upload_gate
+        run: |
+          node --input-type=module <<'WRITER_UPLOAD_AUTHORITY'
+          /** Pure authorization/clock gate, embedded verbatim before the first checkout. */
+          import assert from "node:assert/strict";
+          import { createHash } from "node:crypto";
+          import { appendFileSync, writeFileSync } from "node:fs";
+
+          export const PRIVATE_REF = "refs/heads/codex/writer-paste-ci-20261211";
+          export const DAY = "2026-12-11";
+          const minute = 60_000;
+          const hex40 = x => typeof x === "string" && /^[a-f0-9]{40}$/.test(x);
+          const hex64 = x => typeof x === "string" && /^[a-f0-9]{64}$/.test(x);
+          export const sha256 = x => createHash("sha256").update(x).digest("hex");
+          function utc(value) {
+            assert(typeof value === "string" && /^2026-12-11T\d\d:\d\d:\d\dZ$/.test(value), "Explicit allocation day and UTC seconds required");
+            const ms = Date.parse(value);
+            assert(Number.isFinite(ms) && new Date(ms).toISOString() === value.replace("Z", ".000Z"));
+            return ms;
+          }
+          export function authorize({ raw, expectedHash, env, now = Date.now() }) {
+            assert(Buffer.isBuffer(raw) && raw.length > 0 && raw.length <= 16_384);
+            assert(hex64(expectedHash) && sha256(raw) === expectedHash, "Root-issued request bytes differ");
+            const r = JSON.parse(raw);
+            assert(r && !Array.isArray(r) && typeof r === "object");
+            assert.deepEqual(Object.keys(r).sort(), ["schema", "executionApproved", "native", "buildByConsumer", "main", "publication", "qaRef", "appSource", "appTree", "qaSource", "qaTree", "nonce", "manifestSha256", "consumerPath", "consumerSha256", "macInputSha256", "fixturePath", "fixtureSha256", "issuedAtUTC", "startNotAfterUTC", "stopAtUTC", "inputStopAtUTC", "workMinutes", "cleanupMinutes", "uploadMinutes", "routeMinutes", "macFunctionalCDP"].sort(), "Unknown/missing request field or input mode");
+            assert.equal(r.schema, "writer-paste-round-20261211-v1");
+            assert.equal(r.executionApproved, true, "Tracked templates grant no authority");
+            assert.equal(r.native, false); assert.equal(r.buildByConsumer, false);
+            assert.equal(r.main, false); assert.equal(r.publication, false);
+            assert.equal(env.CI, "true"); assert.equal(env.GITHUB_ACTIONS, "true");
+            assert.equal(env.GITHUB_EVENT_NAME, "workflow_dispatch");
+            assert.equal(env.GITHUB_RUN_ATTEMPT, "1");
+            assert.equal(env.GITHUB_JOB, "writer-private"); assert(/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ID ?? ""));
+            assert.equal(env.GITHUB_ACTOR, "jungle-diff"); assert.equal(env.GITHUB_TRIGGERING_ACTOR, "jungle-diff");
+            assert.equal(env.GITHUB_REPOSITORY, "OpenAEC-Foundation/open-office-studio");
+            assert(["Linux", "Windows", "macOS"].includes(env.RUNNER_OS), "Unknown platform");
+            assert.equal(env.GITHUB_REF, PRIVATE_REF); assert.equal(r.qaRef, PRIVATE_REF);
+            assert(hex40(r.appSource) && hex40(r.appTree) && hex40(r.qaSource) && hex40(r.qaTree));
+            assert.equal(env.GITHUB_SHA, r.qaSource);
+            assert.equal(env.GITHUB_WORKFLOW_SHA, r.qaSource);
+            assert.equal(env.GITHUB_WORKFLOW_REF, `${env.GITHUB_REPOSITORY}/.github/workflows/office-tab-focus.yml@${PRIVATE_REF}`);
+            assert(typeof r.nonce === "string" && /^[a-f0-9]{32}$/.test(r.nonce));
+            assert(hex64(r.manifestSha256) && hex64(r.consumerSha256) && hex64(r.macInputSha256) && hex64(r.fixtureSha256));
+            assert.equal(r.consumerPath, "qa/writer-433-production/case.mjs");
+            assert.equal(r.fixturePath, "public/templates/nieuw.docx");
+            assert.equal(r.workMinutes, 35); assert.equal(r.cleanupMinutes, 5); assert.equal(r.uploadMinutes, 3);
+            assert.equal(r.routeMinutes, 8);
+            assert(typeof r.macFunctionalCDP === "boolean");
+            if (env.RUNNER_OS === "macOS") assert.equal(r.macFunctionalCDP, true, "Mac functional lane must be explicitly opted in; native chord control is DISABLED in this parent");
+            const issued = utc(r.issuedAtUTC), startNotAfter = utc(r.startNotAfterUTC), stop = utc(r.stopAtUTC), inputStop = utc(r.inputStopAtUTC);
+            assert(Number.isFinite(now) && new Date(now).toISOString().startsWith(DAY));
+            assert(issued <= now && now <= startNotAfter && startNotAfter <= issued + 5 * minute, "Stale/future allocation or queue reserve unavailable");
+            assert(stop <= Date.parse(`${DAY}T14:10:00Z`) && inputStop <= Date.parse(`${DAY}T14:00:00Z`));
+            assert(inputStop <= stop && now + 35 * minute <= inputStop, "Full original work budget must fit before input winddown");
+            assert(now + 43 * minute <= stop, "Full work, cleanup and upload reserve do not fit; stop before checkout");
+            return { schema: "writer-paste-clock-v1", requestSha256: expectedHash, request: r,
+              firstStepAtMs: now, workEndMs: now + 35 * minute, cleanupEndMs: now + 40 * minute,
+              uploadEndMs: now + 43 * minute, absoluteEndMs: stop,
+              run: env.GITHUB_RUN_ID, attempt: 1, qaSource: r.qaSource };
+          }
+          export function checkClock(plan, { now = Date.now(), phase = "work", minimumMs = 0 } = {}) {
+            assert(Number.isFinite(now) && now >= plan.firstStepAtMs && new Date(now).toISOString().startsWith(DAY));
+            assert(["work", "cleanup", "upload"].includes(phase));
+            assert(Number.isFinite(minimumMs) && minimumMs >= 0);
+            assert.equal(plan.workEndMs - plan.firstStepAtMs, 35 * minute);
+            assert.equal(plan.cleanupEndMs - plan.workEndMs, 5 * minute);
+            assert.equal(plan.uploadEndMs - plan.cleanupEndMs, 3 * minute);
+            assert(plan.uploadEndMs <= plan.absoluteEndMs && plan.absoluteEndMs <= Date.parse(`${DAY}T14:10:00Z`));
+            const end = phase === "work" ? plan.workEndMs : phase === "cleanup" ? plan.cleanupEndMs : plan.uploadEndMs;
+            assert(now + minimumMs < end, `Original ${phase} clock expired or full reserve missing`);
+            return end;
+          }
+          export function verifyPersistedPlan(plan, { raw, expectedHash, env, now = Date.now(), phase = "work", minimumMs = 0 }) {
+            const verified = authorize({ raw, expectedHash, env, now: plan.firstStepAtMs });
+            assert.deepEqual(plan, verified, "Persisted first-step clock/authority was modified");
+            checkClock(plan, { now, phase, minimumMs }); return plan;
+          }
+
+          // BEGIN BOOTSTRAP CALL
+          if (process.env.WRITER_BOOTSTRAP === "1") {
+            const raw = Buffer.from(process.env.WRITER_REQUEST_BASE64 ?? "", "base64");
+            assert.equal(raw.toString("base64"), process.env.WRITER_REQUEST_BASE64, "Non-canonical request transport");
+            const plan = authorize({ raw, expectedHash: process.env.WRITER_REQUEST_SHA256, env: process.env });
+            assert(process.env.RUNNER_TEMP && process.env.GITHUB_ENV);
+            const file = `${process.env.RUNNER_TEMP}/writer-paste-allocation.json`;
+            const rawFile = `${process.env.RUNNER_TEMP}/writer-paste-root-request.json`;
+            writeFileSync(file, JSON.stringify(plan, null, 2) + "\n", { flag: "wx" });
+            writeFileSync(rawFile, raw, { flag: "wx" });
+            appendFileSync(process.env.GITHUB_ENV, `WRITER_ALLOCATION_FILE=${file}\nWRITER_ROOT_REQUEST_FILE=${rawFile}\nWRITER_APP_SOURCE=${plan.request.appSource}\n`);
+            console.log(JSON.stringify({ requestSha256: plan.requestSha256, firstStepAtMs: plan.firstStepAtMs,
+              workEndMs: plan.workEndMs, cleanupEndMs: plan.cleanupEndMs, uploadEndMs: plan.uploadEndMs }));
+          }
+
+          const { readFileSync } = await import('node:fs');
+          const retainedPlan = JSON.parse(readFileSync(process.env.WRITER_ALLOCATION_FILE));
+          verifyPersistedPlan(retainedPlan, { raw: Buffer.from(process.env.WRITER_REQUEST_BASE64, 'base64'),
+            expectedHash: process.env.WRITER_REQUEST_SHA256, env: process.env, phase: 'upload', minimumMs: 180000 });
+          WRITER_UPLOAD_AUTHORITY
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.writer_upload_gate.outcome == 'success'
+        timeout-minutes: 3
+        with:
+          name: writer-private-20261211-${{ runner.os }}
+          path: |
+            app/.local/writer-paste-round/
+            app/.local/writer-paste-tabs-*/
+            app/.local/writer-combination-*/
+            app/.local/writer-paste-dist.build.json
+            app/.local/writer-paste-dist-hosted.build.json
+            control/.local/writer-paste-parent/
+            ${{ env.WRITER_ALLOCATION_FILE }}
+            ${{ env.WRITER_ROOT_REQUEST_FILE }}
           include-hidden-files: true

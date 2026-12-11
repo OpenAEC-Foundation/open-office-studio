@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadPlan } from "./plan.mjs";
+import { checkClock } from "./authority.mjs";
+import { qualifySources } from "./source.mjs";
+assert.equal(process.argv.length, 3);
+const qaRoot = path.resolve(fileURLToPath(new URL("../..", import.meta.url))), appRoot = path.resolve(process.argv[2]);
+const plan = loadPlan(); checkClock(plan, { minimumMs: 20 * 60_000 });
+const result = qualifySources(appRoot, qaRoot, plan.request);
+await fs.mkdir(path.join(qaRoot, ".local/writer-paste-parent"), { recursive: true });
+await fs.writeFile(path.join(qaRoot, ".local/writer-paste-parent/initial-source-binding.json"), JSON.stringify(result, null, 2) + "\n", { flag: "wx" });
+console.log(JSON.stringify({ appSource: result.appSource, qaSource: result.qaSource, unchangedInputs: result.unchanged, qaChanges: result.qaChanges }));

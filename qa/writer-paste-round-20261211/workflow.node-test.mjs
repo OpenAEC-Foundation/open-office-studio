@@ -1,0 +1,27 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
+test("existing YAML parser verifies default three-OS job and bounded private job semantics", { skip: !process.env.WRITER_YAML_BUNDLE }, () => {
+  const { yaml } = createRequire(import.meta.url)(process.env.WRITER_YAML_BUNDLE);
+  const current = yaml.parse(readFileSync(new URL("../../.github/workflows/office-tab-focus.yml", import.meta.url), "utf8"));
+  const original = yaml.parse(execFileSync("git", ["show", "6b3affdc39376ae0d99e43db52381f40e791bf4e:.github/workflows/office-tab-focus.yml"], { encoding: "utf8" }));
+  const normal = { ...current.jobs.browser }; delete normal.if;
+  assert.deepEqual(normal, original.jobs.browser);
+  assert.equal(current.on.workflow_dispatch.inputs.writer_private_qa.default, false);
+  const job = current.jobs["writer-private"];
+  assert.equal(job["timeout-minutes"], 45); assert.deepEqual(job.strategy.matrix.os, ["ubuntu-22.04", "windows-latest", "macos-latest"]);
+  assert.match(job.if, /workflow_dispatch/); assert.match(job.if, /writer_private_qa == true/);
+  assert.match(job.steps[0].run, /authorize\(/); assert.equal(job.steps[0].uses, undefined);
+  assert.equal(job.steps[1].with.ref, "${{ env.WRITER_APP_SOURCE }}"); assert.equal(job.steps[2].with.ref, "${{ github.sha }}");
+  assert.equal(job.steps[1].with["persist-credentials"], false); assert.equal(job.steps[2].with["persist-credentials"], false);
+  assert(job.steps.some(x => x.run?.includes("command.mjs qa-install")));
+  assert.equal(job.steps.filter(x => x.run?.includes("command.mjs build-")).length, 2);
+  assert(job.steps.some(x => x.name?.includes("Existing tabs and Writer combination")));
+  const upload = job.steps.at(-1), gate = job.steps.at(-2);
+  assert.equal(upload.uses, "actions/upload-artifact@v4"); assert.equal(upload["timeout-minutes"], 3);
+  assert.match(gate.run, /verifyPersistedPlan/); assert.match(gate.run, /minimumMs: 180000/);
+  assert.match(upload.if, /writer_upload_gate.outcome == 'success'/);
+  for (const p of ["writer-paste-round", "writer-paste-tabs-*", "writer-combination-*", "writer-paste-dist.build.json", "writer-paste-dist-hosted.build.json", "writer-paste-parent", "WRITER_ROOT_REQUEST_FILE"]) assert(upload.with.path.includes(p));
+});
