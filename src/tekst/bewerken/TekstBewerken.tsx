@@ -83,6 +83,8 @@ import { kanTabelPlakken, plakTabel } from "../tabel/opdrachten";
 import { beeldNaam, klembordBestanden, plakbareBeelden } from "../../klembordBeelden";
 import { leesBeeld } from "../afbeelding/AfbeeldingGroepen";
 import { voegBeeldenInBijCursor } from "../afbeelding/neerzetten";
+import { onthoudPlakBron, leesPlakStukken, type PlakBron } from "./plakBereik";
+import { PlakBewaking } from "./plakBewaking";
 import { DatumTijdDialoog } from "./DatumTijdDialoog";
 import { ontbrekendeStijl } from "../stijlen/model";
 import { metHeleAlinea } from "../stijlen/toepassen";
@@ -498,13 +500,24 @@ export function TekstBewerken({
   // --- Plakken en plakopties ----------------------------------------------
   useEffect(() => {
     if (!zichtbaar) return;
+    const bewaking = new PlakBewaking();
+    const timers = new Set<ReturnType<typeof setTimeout>>();
+    const volgers = new Set<() => void>();
+    let vorigeModus = store.getState("editingMode").value;
+    const stopModus = store.subscribe(() => {
+      const modus = store.getState("editingMode").value;
+      if (modus !== vorigeModus) bewaking.verander();
+      vorigeModus = modus;
+    });
     const toets = (e: KeyboardEvent) => {
+      bewaking.toets(e);
       // Ctrl+Shift+V: de browser plakt zelf als platte tekst; geen plakopties toepassen.
       if (past("Ctrl+Shift+V", e)) plakAlsTekst.current = Date.now();
     };
     const plakken = (e: ClipboardEvent) => {
+      bewaking.verander();
       const doel = e.target;
-      if (!(doel instanceof HTMLElement) || !doel.classList.contains("paged-editor__yrs-input")) return;
+      if (!(doel instanceof HTMLTextAreaElement) || !doel.classList.contains("paged-editor__yrs-input")) return;
       if (!recent.current.zichtbaar || !recent.current.bewerkbaar) return;
       const ref = api();
       const begin = huidigBereik(ref);
@@ -547,54 +560,88 @@ export function TekstBewerken({
         return;
       }
       if (!tekst) return;
-      const ctx = leesContext(ref, { leeg: true, range: { ...begin.range, end: begin.range.start } });
-      const basis: GekopieerdeOpmaak | null = ctx
-        ? { delta: opmaakUitBron(ctx), positie: positieUitBron(ctx), stijl: null }
-        : null;
-      const start: YrsLoc = { story: begin.range.story, ...begin.range.start };
-      // Na de engine: het geplakte stuk bepalen.
-      setTimeout(() => {
-        void naPlakken(ref, start, html, basis, alsTekst).catch(() => {});
+      if (doel.readOnly || doel.disabled || !doel.isConnected || document.activeElement !== doel ||
+        !ref.getEditorRef()?.isFocused()) return;
+      const bron = onthoudPlakBron(ref, begin.range.story, tekst);
+      if (!bron) return;
+      const modus = store.getState("editingMode").value;
+      if (modus === "viewing") return;
+      const actueel = bewaking.begin(e);
+      const geldig = () => actueel() && recent.current.zichtbaar && recent.current.bewerkbaar && api()?.getEditorRef() === bron.editor &&
+        doel.isConnected && !doel.readOnly && !doel.disabled && store.getState("editingMode").value === modus;
+      const stop = bron.sessie.onUpdate((_, oorsprong) => { if (oorsprong !== "local") bewaking.verander(); });
+      volgers.add(stop);
+      // Keep native insertion/HTML/history ordering. Read only after its existing flush.
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        void naPlakken(ref, bron, html, alsTekst, geldig).catch(() => {}).finally(() => {
+          stop(); volgers.delete(stop);
+        });
       }, 0);
+      timers.add(timer);
     };
+    const geleverd = (e: ClipboardEvent) => bewaking.geleverd(e);
+    const invoer = (e: Event) => { if (e instanceof InputEvent) bewaking.invoer(e); else bewaking.verander(); };
+    const verplaats = () => bewaking.verander();
+    const beginCompositie = () => bewaking.samenstellen(true);
+    const eindCompositie = () => bewaking.samenstellen(false);
+    const scriptFout = (e: Event) => { if (e instanceof ErrorEvent || e.type === "unhandledrejection") bewaking.verander(); };
     window.addEventListener("keydown", toets, true);
     document.addEventListener("paste", plakken, true);
+    window.addEventListener("paste", geleverd);
+    document.addEventListener("beforeinput", invoer, true);
+    document.addEventListener("input", invoer, true);
+    window.addEventListener("pointerdown", verplaats, true);
+    window.addEventListener("mousedown", verplaats, true);
+    document.addEventListener("compositionstart", beginCompositie, true);
+    document.addEventListener("compositionend", eindCompositie, true);
+    window.addEventListener("error", scriptFout, true);
+    window.addEventListener("unhandledrejection", scriptFout, true);
     return () => {
+      bewaking.sluit();
+      stopModus();
+      for (const timer of timers) clearTimeout(timer);
+      for (const stop of volgers) stop();
       window.removeEventListener("keydown", toets, true);
       document.removeEventListener("paste", plakken, true);
+      window.removeEventListener("paste", geleverd);
+      document.removeEventListener("beforeinput", invoer, true);
+      document.removeEventListener("input", invoer, true);
+      window.removeEventListener("pointerdown", verplaats, true);
+      window.removeEventListener("mousedown", verplaats, true);
+      document.removeEventListener("compositionstart", beginCompositie, true);
+      document.removeEventListener("compositionend", eindCompositie, true);
+      window.removeEventListener("error", scriptFout, true);
+      window.removeEventListener("unhandledrejection", scriptFout, true);
     };
-  }, [zichtbaar]);
+  }, [zichtbaar, bewerkbaar]);
 
   async function naPlakken(
     ref: DocxEditorRef,
-    start: YrsLoc,
+    bron: PlakBron,
     html: string,
-    basis: GekopieerdeOpmaak | null,
     alsTekst: boolean,
+    geldig: () => boolean,
   ) {
-    await ref.flushPendingInput();
-    const eind = ref.getEditorRef()?.getYrsSession()?.selection()?.head;
-    if (!eind || eind.story !== start.story) return;
-    const gelezen = await ref.readParagraphs({ story: start.story, view: "accepted" });
-    if (!gelezen.ok) return;
-    const i = gelezen.paragraphs.findIndex((p) => p.paraId === start.paraId);
-    const j = gelezen.paragraphs.findIndex((p) => p.paraId === eind.paraId);
-    if (i < 0 || j < i) return;
-    const delen = gelezen.paragraphs.slice(i, j + 1).map((p, k, alle) => {
-      const begin = k === 0 ? start.offset : 0;
-      const tot = k === alle.length - 1 ? eind.offset : p.text.length;
-      return { paraId: p.paraId, begin, eind: tot, tekst: p.text.slice(begin, tot) };
-    });
+    const meting = await leesPlakStukken(ref, bron, geldig);
+    if (!meting || !meting.nogGeldig()) return;
+    const delen = meting.stukken;
     if (!delen.some((d) => d.eind > d.begin)) return;
-    const bron = html ? leesHtml(html) : null;
+    const start: YrsLoc = { story: meting.story, paraId: delen[0].paraId, offset: delen[0].begin };
+    const ctx = leesContext(ref, { leeg: true, range: { story: start.story, start, end: start } });
+    const basis: GekopieerdeOpmaak | null = ctx
+      ? { delta: opmaakUitBron(ctx), positie: positieUitBron(ctx), stijl: null }
+      : null;
+    const opmaak = html ? leesHtml(html) : null;
     const sessie: Plaksessie = {
       story: start.story,
       stukken: delen,
-      html: bron && heeftHtmlOpmaak(bron) ? bron : null,
+      html: opmaak && heeftHtmlOpmaak(opmaak) ? opmaak : null,
       basis,
       keuze: "tekst",
       plek: cursorPlek() ?? { x: innerWidth / 2, y: innerHeight / 2 },
     };
+    if (!meting.nogGeldig()) return;
     // Zoals Word: standaard de bronopmaak behouden, in dezelfde stap als het plakken.
     if (sessie.html && !alsTekst && pasPlakkeuzeToe(ref, sessie, "behouden", true))
       sessie.keuze = "behouden";
