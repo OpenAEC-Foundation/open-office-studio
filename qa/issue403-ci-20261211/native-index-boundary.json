@@ -1,0 +1,367 @@
+{
+  "status": "OFFLINE_PAIR_QUALIFIED_RUNTIME_CONTRACT_NOT_IMPLEMENTED",
+  "source": "85991f1f317bf6ac81898f4ca6a82f0af9594bdd",
+  "actualRun": 48779861160,
+  "artifact": 16521011061,
+  "rootVerifiedZip": {
+    "bytes": 75568328,
+    "sha256": "6d95513df58d3649a38dcf1943c012b7cfc68b3417c2e3ced62a01af54e0807b",
+    "redownloadedByAuthor": false
+  },
+  "pair": {
+    "built-index.html": {
+      "bytes": 436,
+      "sha256": "9e8072e090c86ff148815df73d789cc796ee28e9b0503d66d1a1bbe30d18a427"
+    },
+    "served-index.html": {
+      "bytes": 439,
+      "sha256": "4423372b7453564e0bea0ff8405710a12e2f7ae6d70dfb357704f03d2d96d13a"
+    },
+    "readonly-frontend.json": {
+      "bytes": 981,
+      "sha256": "c69c93dc32e5fd2578f7f7c56ee28af31a202451d548b5587d8ee4520264cf87"
+    },
+    "package-ledger.json": {
+      "bytes": 1496,
+      "sha256": "b16d996f245ce35e65b90473996c65b69b51ace5d9bd2ea7211999ddaf8ee7de"
+    }
+  },
+  "builtIndexMatchesProducer": true,
+  "servedIndexDifferent": true,
+  "exactWholeByteGuardUnchanged": true,
+  "tauriSourceCacheQualified": [
+    {
+      "crate": "tauri-codegen-2.7.3",
+      "lockedChecksum": "a6585c5b536c00f039d12ce70a9755172d5423bbcfd3969863baa70314c3e02f",
+      "localCrateArchiveSHA256": "a6585c5b536c00f039d12ce70a9755172d5423bbcfd3969863baa70314c3e02f",
+      "selectedFiles": [
+        {
+          "path": "src/context.rs",
+          "bytes": 15062,
+          "sha256": "60b9e6515ce90a19931f74224f4d1edc119f2eba08e1b5b6a5ba30a8699cf357"
+        },
+        {
+          "path": "src/embedded_assets.rs",
+          "bytes": 14841,
+          "sha256": "c365b168726a4b91fafd7de419f062be0647e4147258ed48352d7292fa4754b6"
+        },
+        {
+          "path": "src/lib.rs",
+          "bytes": 5125,
+          "sha256": "5a8b13376641c002a394f64e1676dc41f2633012cdbcbfb4352e9fb3c85782af"
+        }
+      ]
+    },
+    {
+      "crate": "tauri-utils-2.10.2",
+      "lockedChecksum": "362ab21cd4cc713f2a02b1a9b5688198b1541cfb6907c4281e9190e0f0ef4aa3",
+      "localCrateArchiveSHA256": "362ab21cd4cc713f2a02b1a9b5688198b1541cfb6907c4281e9190e0f0ef4aa3",
+      "selectedFiles": [
+        {
+          "path": "src/html2.rs",
+          "bytes": 10532,
+          "sha256": "00a6f7885390873f26c3eb678645aca7a2f22ce94d425cdf5e1eca2a0701f91d"
+        }
+      ]
+    },
+    {
+      "crate": "dom_query-0.28.0",
+      "lockedChecksum": "fac5fca71e65e94cc718a6e2af65d6e0f9c6027751c2aa562fbb5087fda639bc",
+      "localCrateArchiveSHA256": "fac5fca71e65e94cc718a6e2af65d6e0f9c6027751c2aa562fbb5087fda639bc",
+      "selectedFiles": [
+        {
+          "path": "src/document.rs",
+          "bytes": 17554,
+          "sha256": "825093383717021e0003e3bf9a86ad07cfa6ae003b87a0755ed2afd9a969b096"
+        },
+        {
+          "path": "src/node/node_ref.rs",
+          "bytes": 30551,
+          "sha256": "74462c1319fd372fb98867e396adcdb89e85b04dd0efb1122582390a55aa1a84"
+        },
+        {
+          "path": "src/node/serializing.rs",
+          "bytes": 3848,
+          "sha256": "943dd620f28a904213e21a3bda8d9bcbf188f8286bf137e1571c045e134e6a40"
+        }
+      ]
+    },
+    {
+      "crate": "html5ever-0.39.0",
+      "lockedChecksum": "46a1761807faccc9a19e86944bbf40610014066306f96edcdedc2fb714bcb7b8",
+      "localCrateArchiveSHA256": "46a1761807faccc9a19e86944bbf40610014066306f96edcdedc2fb714bcb7b8",
+      "selectedFiles": [
+        {
+          "path": "src/serialize/mod.rs",
+          "bytes": 8205,
+          "sha256": "b1c12517e34d4b109bdcecdb34895b6838f94b863c7f533e83f77c63aad2f1e2"
+        }
+      ]
+    }
+  ],
+  "sourceChain": [
+    "tauri-codegen context.rs:map_core_assets, when CSP configured, parse_doc + nonce inspection + serialize_doc",
+    "tauri-utils html2.rs:parse_doc Document::from; serialize_doc document.html",
+    "dom_query Document::html -> NodeRef::serialize_html, html5ever serialize with scripting_enabled=false/create_missing_parent=false",
+    "html5ever serializer writes uppercaseDOCTYPE, explicit attribute quotes, no slash for void tags; full HTML parser tree construction also participates",
+    "tauri-codegen EmbeddedAssets::compress_file maps first, hashes transformedinput, writes OUT_DIR/tauri-codegen-assets/hash.html (possiblyBrotli) and ToTokens include_bytes embeds output"
+  ],
+  "observations": [
+    "served439bytes have uppercaseDOCTYPE, voidtag serialization, explicit crossorigin empty values and newline moved into body",
+    "These observations are not a general normalization rule or proof of the complete exact transformation"
+  ],
+  "exactTransformedContractQualified": false,
+  "producerEmbeddedSerializedIndexRetained": false,
+  "moduleLiteralMatchesBuilt": "/assets/index-C9cJ532S.js",
+  "actualNativeModuleBytesFetched": false,
+  "storageCase": "NOTRUN",
+  "fingerprintNormalExit": false,
+  "remaining": [
+    "Qualify exact post-codegen embedded asset bytes with lockedsource/output binding OR execute exact pinned serializer under separately authorized source-only tooling",
+    "Preserve built input and embedded output as different explicit contract fields; no blind served439byteallowlist",
+    "Then bind native-fetched index to qualified embedded bytes and retain hard loaded-literal/native-origin/module-byteSHA guards",
+    "Paired actual + malformed/changed index/module mutants and independent source review before a fresh allocation"
+  ],
+  "planning": "No new full host after12:30UTC/13:30CET. Offline research ends before13:00UTC; source/evidence only.",
+  "executionApproved": false,
+  "frontendPolicyChanged": false,
+  "host": false,
+  "build": false,
+  "CI": false,
+  "pureOriginalPairQualified": true,
+  "exactTransformedContractScope": "Retained pair derivation is proven; live producer/native contract remains unimplemented/unqualified",
+  "offlineRust": {
+    "buildSeconds": 16.1,
+    "dependenciesExactAppLock": 51,
+    "actuallyCompiledRegistryPackages": 44,
+    "verifiedAvailableArchives": 50,
+    "uncachedNotCompiled": [
+      "redox_syscall-0.5.18"
+    ],
+    "buildTool": "cargo1.99.1/rustc1.99.1 Windows",
+    "appToolchainDifference": "Actual Linux producer rustc1.100.1; same pinned serializer source, exact observed output equality only",
+    "inputMutants": 10,
+    "wireMutants": 3,
+    "moduleBytesStillNotFetched": true,
+    "compiledResearchExecutable": {
+      "path": "C:\\Users\\alper\\.codex\\worktrees\\issue403-ci-20261211\\open-office-studio\\.local\\native-index-rust-qual\\target\\debug\\native-index-qualifier.exe",
+      "bytes": 1869824,
+      "sha256": "28ec6f05ccb60a2c0b90b4fa7f19c7c31d63b99d1b8c2568403864904dc442d3"
+    }
+  },
+  "disabledProposal": "native-index-boundary/disabled-proposal.json",
+  "evidenceFiles": {
+    "native-index-boundary/.gitattributes": {
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "native-index-boundary/built-index.html": {
+      "bytes": 436,
+      "sha256": "9e8072e090c86ff148815df73d789cc796ee28e9b0503d66d1a1bbe30d18a427"
+    },
+    "native-index-boundary/disabled-proposal.json": {
+      "bytes": 2065,
+      "sha256": "e9c3238ec935d3cb2994ce083c77ca6e1e44174b008d80d693faf7b866183f08"
+    },
+    "native-index-boundary/package-ledger.json": {
+      "bytes": 1496,
+      "sha256": "b16d996f245ce35e65b90473996c65b69b51ace5d9bd2ea7211999ddaf8ee7de"
+    },
+    "native-index-boundary/README.md": {
+      "bytes": 2860,
+      "sha256": "e04803fdc9d4963052d05e7a69f195b0b6d68f7093d4126d426f4ecf8dabb9a7"
+    },
+    "native-index-boundary/readonly-frontend.json": {
+      "bytes": 981,
+      "sha256": "c69c93dc32e5fd2578f7f7c56ee28af31a202451d548b5587d8ee4520264cf87"
+    },
+    "native-index-boundary/rust-qualifier/build.stderr": {
+      "bytes": 1601,
+      "sha256": "fbbe0c1dcefcee6a032ca56786b4129369caa76ffe905dd1dedd9ad967440d4b"
+    },
+    "native-index-boundary/rust-qualifier/build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/Cargo.lock": {
+      "bytes": 12012,
+      "sha256": "28f5b82d778d683248823600b87e50b8e1fe6705e5834cce0c116df65ebf1fe2"
+    },
+    "native-index-boundary/rust-qualifier/Cargo.toml": {
+      "bytes": 184,
+      "sha256": "2c0e03f019478f5d9cd5a624a545a1cc3ae56e6e4637817af6e096a8eea802b0"
+    },
+    "native-index-boundary/rust-qualifier/lock-subset.json": {
+      "bytes": 7825,
+      "sha256": "b92dfb0f88556ef6d21b58d1aab6555979e9028ecbc572626fdfc041fad5e69f"
+    },
+    "native-index-boundary/rust-qualifier/mutants/body-text.html": {
+      "bytes": 446,
+      "sha256": "f24ebe6f87af7d711bd108bc2e2e9d21b2294c3b13b591cfffc4756060fca256"
+    },
+    "native-index-boundary/rust-qualifier/mutants/body-text.input": {
+      "bytes": 443,
+      "sha256": "8e2bdb77270cf5a950d854cc5adb4ae400815d3d783dc8fd4d4a61ef0e158529"
+    },
+    "native-index-boundary/rust-qualifier/mutants/body-text.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/body-text.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/css-literal.html": {
+      "bytes": 432,
+      "sha256": "dac6b9c55966770a9421031c999b2f144fab1cbe58f67e6775931bdb304250f9"
+    },
+    "native-index-boundary/rust-qualifier/mutants/css-literal.input": {
+      "bytes": 429,
+      "sha256": "96f620bb741995e2f21de6d3ec64e8895e16901f7e2b2e6a4fe3d2a34ac759f8"
+    },
+    "native-index-boundary/rust-qualifier/mutants/css-literal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/css-literal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/equivalent-doctype-source.html": {
+      "bytes": 439,
+      "sha256": "4423372b7453564e0bea0ff8405710a12e2f7ae6d70dfb357704f03d2d96d13a"
+    },
+    "native-index-boundary/rust-qualifier/mutants/equivalent-doctype-source.input": {
+      "bytes": 436,
+      "sha256": "2f3dc2336456d2751e5b6929f044e19d61a99a659f7ecf6d050fd185b06c0b1b"
+    },
+    "native-index-boundary/rust-qualifier/mutants/equivalent-doctype-source.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/equivalent-doctype-source.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/invalid-utf8.input": {
+      "bytes": 437,
+      "sha256": "ebad7e2ae00d421ac841d349266388d5176aaef245fdf25dc43b3c91e998de38"
+    },
+    "native-index-boundary/rust-qualifier/mutants/invalid-utf8.stderr": {
+      "bytes": 2265,
+      "sha256": "0dd9457d7ccc7ccdb53da064a7151e4fccf8ae28634cc27b25d60f97491dce31"
+    },
+    "native-index-boundary/rust-qualifier/mutants/invalid-utf8.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/lang.html": {
+      "bytes": 439,
+      "sha256": "690781828208956c6a91cb9710135cb9680f0a47f5b52719485d5e0f3f400f25"
+    },
+    "native-index-boundary/rust-qualifier/mutants/lang.input": {
+      "bytes": 436,
+      "sha256": "ae552c84c584cb95d218890c65f9ff0ceb8feadc0865a8d8bf17b454a358f04c"
+    },
+    "native-index-boundary/rust-qualifier/mutants/lang.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/lang.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/module-literal.html": {
+      "bytes": 432,
+      "sha256": "611691d5d1b870319fcbfd75403868f438577732ea0df0857149ad98a4ba7d03"
+    },
+    "native-index-boundary/rust-qualifier/mutants/module-literal.input": {
+      "bytes": 429,
+      "sha256": "0a7ab6fe9fbee8074d96cd7332ba57e328e84c241f87cedbf44a54fc7ea1c8d9"
+    },
+    "native-index-boundary/rust-qualifier/mutants/module-literal.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/module-literal.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/oversized.input": {
+      "bytes": 65972,
+      "sha256": "602864bf1de1bf4c0d7f3172788c9b3a13e5105de6e412eb59812b2f9a170e0b"
+    },
+    "native-index-boundary/rust-qualifier/mutants/oversized.stderr": {
+      "bytes": 191,
+      "sha256": "d469f7cbbcbbb0ae74fb9bb74c50b3e038cf866a2634600241e9c34be6a593b9"
+    },
+    "native-index-boundary/rust-qualifier/mutants/oversized.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-http-script.input": {
+      "bytes": 488,
+      "sha256": "c367b78925935b2ed0feb216aab90ace2da64eadd12afbaa78114052fc203b14"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-http-script.stderr": {
+      "bytes": 198,
+      "sha256": "d7cfba622d85672ac7023eb9c98c554674731e059a0fd6fcb1ba2663dfbc1773"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-http-script.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-inline-script.input": {
+      "bytes": 454,
+      "sha256": "49fac47600ea7693e75c1496d5b0d9a8385807ec8a503b29fc10a2a231557546"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-inline-script.stderr": {
+      "bytes": 196,
+      "sha256": "e3d15f5b7254aea45095b9a6447a4cd9047fbf351133792c534810fe5dbb75f7"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-inline-script.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-style.input": {
+      "bytes": 457,
+      "sha256": "6d00592ff53ba50c6673f1fb701047c5c19e2b1a919c95339620c2c17d4e7ac2"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-style.stderr": {
+      "bytes": 184,
+      "sha256": "aff337791365d8bcf82a2505e72d0a8c742c9da42f4c65ae71f056be20c3e01f"
+    },
+    "native-index-boundary/rust-qualifier/mutants/unsupported-style.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/paired-mutants.json": {
+      "bytes": 4870,
+      "sha256": "4f02aec743261137d5c87dbf740d23ff85022b03155c74664a85cdef6084e4f0"
+    },
+    "native-index-boundary/rust-qualifier/run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/run.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-index-boundary/rust-qualifier/serialized-index.html": {
+      "bytes": 439,
+      "sha256": "4423372b7453564e0bea0ff8405710a12e2f7ae6d70dfb357704f03d2d96d13a"
+    },
+    "native-index-boundary/rust-qualifier/source-integrity.json": {
+      "bytes": 11911,
+      "sha256": "c954dc578f62281f2432ea04839d8fc9ecfe7302dccd859f67804c2d62234bd2"
+    },
+    "native-index-boundary/rust-qualifier/src/main.rs": {
+      "bytes": 564,
+      "sha256": "d6568ca3b5d12d13d2cfe84e3b274a7e797cb00ebde437539b3c6f9e1a809ef4"
+    },
+    "native-index-boundary/served-index.html": {
+      "bytes": 439,
+      "sha256": "4423372b7453564e0bea0ff8405710a12e2f7ae6d70dfb357704f03d2d96d13a"
+    }
+  }
+}
