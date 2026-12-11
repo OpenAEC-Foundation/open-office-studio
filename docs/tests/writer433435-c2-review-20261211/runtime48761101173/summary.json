@@ -1,0 +1,67 @@
+{
+  "result": "PASS_BOUNDED_THREE_PLATFORM_BROWSER_EVIDENCE",
+  "app": "55944b6442c90074f53e9c02659993582a575710",
+  "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+  "qa": "34710c76d42f59bb94fabb175cf99c4bc139a173",
+  "requestSha256": "e06f54fea8eaaa38d12def778b4964175e3b212e508eb4540995e97efb545cb7",
+  "sourceReview": "8953c3163cf2a611724497daf389d9de4e900491",
+  "independentAuditScript": "../runtime-audit.py",
+  "audits": [
+    {
+      "platform": "linux",
+      "status": "PASS_BOUNDED_BROWSER_EVIDENCE",
+      "job": 149900957166,
+      "artifact": 16510707845,
+      "archive": {
+        "bytes": 4490352,
+        "sha256": "dafc8291b2b55146e4ca686f4622faebc1a3c71efc101cddd2a6b763347bea52",
+        "members": 252,
+        "allCRCAndMemberHashes": true
+      },
+      "gaps": [
+        9.399999999965075,
+        15.299999999988358
+      ],
+      "criticalDocx": 20,
+      "otherDocx": 2
+    },
+    {
+      "platform": "macos",
+      "status": "PASS_BOUNDED_BROWSER_EVIDENCE",
+      "job": 149900956382,
+      "artifact": 16511556058,
+      "archive": {
+        "bytes": 5023023,
+        "sha256": "657100ad0b44e1a0fc10210ab50f7e29ee3895311cce7f8d632cb66372cdcfbf",
+        "members": 252,
+        "allCRCAndMemberHashes": true
+      },
+      "gaps": [
+        129.40000000002328,
+        80.90000000002328
+      ],
+      "criticalDocx": 20,
+      "otherDocx": 2
+    },
+    {
+      "platform": "windows",
+      "status": "PASS_BOUNDED_BROWSER_EVIDENCE",
+      "job": 149900957101,
+      "artifact": 16511641884,
+      "archive": {
+        "bytes": 4830975,
+        "sha256": "fe2b94a96d54d76e44283244d4c06d290d6b3085b034347fd4dba4e4bb8ecf00",
+        "members": 252,
+        "allCRCAndMemberHashes": true
+      },
+      "gaps": [
+        103.39999999990687,
+        73.69999999995343
+      ],
+      "criticalDocx": 20,
+      "otherDocx": 2
+    }
+  ],
+  "rawEvidence": "Existing root cache reused; this reviewer performed zero GETs and zero application/test executions.",
+  "cleanup": "No browser, application, SDK, CI, recorder, watcher or server started by this review. All audit shell commands exited."
+}
