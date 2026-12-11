@@ -1,0 +1,175 @@
+{
+  "status": "PASS_BOUNDED_RETAINED_NATIVE_FASTPAIR_DATA",
+  "claimedAppSource": "55944b6442c90074f53e9c02659993582a575710",
+  "claimedAppTree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+  "executableIdentity": "PENDING_OWNER_FINAL_RECEIPT",
+  "freshProcessReopen": "PENDING_OWNER_FINAL_RECEIPT",
+  "normalExitAndCleanup": "PENDING_OWNER_FINAL_RECEIPT",
+  "documents": [
+    {
+      "name": "433-real-fast-pair.docx",
+      "sha256": "be258320d12101d9a54558f9fe64bbdcb34018877fd7db90a9214893290eeeba",
+      "bytes": 36715,
+      "members": 17,
+      "xmlParts": 16,
+      "relationships": 13,
+      "usedStyles": [
+        "Normal"
+      ],
+      "defaults": {},
+      "paragraphs": [
+        {
+          "text": "BOLD ITALIC tailBOLD ITALIC tail",
+          "bold": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "italic": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "433-fast-undo.docx",
+      "sha256": "8290c8a79f7432cca70291cd078524dc35e59e17f04308eb0b58767c291dd99c",
+      "bytes": 36587,
+      "members": 17,
+      "xmlParts": 16,
+      "relationships": 13,
+      "usedStyles": [
+        "Normal"
+      ],
+      "defaults": {},
+      "paragraphs": [
+        {
+          "text": "",
+          "bold": [],
+          "italic": []
+        }
+      ]
+    },
+    {
+      "name": "433-fast-redo.docx",
+      "sha256": "af20cc76ac7288dcc6abf844c94cadd4f400b179a8e77ded515f146effe9e85f",
+      "bytes": 36715,
+      "members": 17,
+      "xmlParts": 16,
+      "relationships": 13,
+      "usedStyles": [
+        "Normal"
+      ],
+      "defaults": {},
+      "paragraphs": [
+        {
+          "text": "BOLD ITALIC tailBOLD ITALIC tail",
+          "bold": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "italic": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "name": "433-slow-control.docx",
+      "sha256": "79d6dc17789ada093e4be610b580d246755933fb2fdcfbee8e1b7d441a0ff6af",
+      "bytes": 36714,
+      "members": 17,
+      "xmlParts": 16,
+      "relationships": 13,
+      "usedStyles": [
+        "Normal"
+      ],
+      "defaults": {},
+      "paragraphs": [
+        {
+          "text": "BOLD ITALIC tailBOLD ITALIC tail",
+          "bold": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "italic": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      ]
+    }
+  ],
+  "timings": [
+    {
+      "name": "433-real-fast-pair.json",
+      "raw": {
+        "case": "433-native-fastpair",
+        "firstStartedAt": 1796986522205,
+        "firstReturnedAt": 1796986522287,
+        "secondStartedAt": 1796986522287,
+        "secondReturnedAt": 1796986522346
+      },
+      "apiInterCallGapMs": 0,
+      "apiFirstCallMs": 82,
+      "apiSecondCallMs": 59,
+      "apiWholeEnvelopeMs": 141,
+      "classification": "fast adjacent API calls"
+    },
+    {
+      "name": "433-fast-pair.json",
+      "raw": {
+        "case": "433-native-plain-then-rich",
+        "firstStartedAt": 1796986397079,
+        "firstReturnedAt": 1796986397147,
+        "secondStartedAt": 1796986402296,
+        "secondReturnedAt": 1796986402363
+      },
+      "apiInterCallGapMs": 5149,
+      "apiFirstCallMs": 68,
+      "apiSecondCallMs": 67,
+      "apiWholeEnvelopeMs": 5284,
+      "classification": "slow control, not fast acceptance"
+    }
+  ],
+  "imageReview": [
+    {
+      "name": "433-real-fast-pair.jpg",
+      "observation": "Visible32-character pair: first contribution plain, second BOLD bold and ITALIC italic; mouse highlight covers part of first word."
+    },
+    {
+      "name": "433-fast-undo.jpg",
+      "observation": "Document body visibly empty after Undo."
+    },
+    {
+      "name": "433-fast-redo.jpg",
+      "observation": "Visible pair restored with second contribution rich. Status bar still shows0 words/characters; no timing/count-render conclusion inferred."
+    }
+  ],
+  "limits": [
+    "The141ms value is the owner-recorded two-call API envelope, not physical key latency, not a314ms measurement, and not an independent DOM/native receiver timestamp.",
+    "No genuine key-event/MIME transcript is added by this data-only audit; actual source/process and delivery binding remain with the operator receipts.",
+    "Undo empty is the observed saved result, not a universal history-granularity requirement. Redo restores exact semantic text/style, although ZIP hashes differ.",
+    "Delayed435 control and the previous native partial receipt remain separate; this does not establish immediate435 native acceptance or physical Mac acceptance."
+  ],
+  "execution": "Read-only cached DOCX/XML/timing/image audit. No GUI, clipboard, browser, SDK, CI, host, input or GET."
+}
