@@ -1,0 +1,117 @@
+{
+  "classification": "STATIC_SOURCE_EXACT_PURE_FUNCTION_REPLAY_NOT_PRODUCT_OR_SDK_EXECUTION",
+  "app": "bfedbe04ceb19c9017c3bf2221ff29515fc08a06",
+  "file": "src/tekst/bewerken/plakopties.ts",
+  "fileGitBlob": "421641a22e3093d003cb16dd2aba1469e51ef5f0",
+  "fileSHA256": "cf34cf262d0a94f5fa382cd2c80f03fdb56a520d5eb2d687143873f66663b985",
+  "functionSHA256": "8f9b6a6e35c4a529b6608a0192598ca5bd6ba015180c884d36f8ccc046d8b9fa",
+  "functionStartLine": 350,
+  "functionEndLine": 369,
+  "source": "export function koppelOpmaak(geplakt: string, bron: HtmlTekst): (HtmlOpmaak | undefined)[] {\n  if (geplakt === bron.tekst) return bron.opmaak;\n  const uit: (HtmlOpmaak | undefined)[] = new Array(geplakt.length).fill(undefined);\n  let j = 0;\n  let vorige: HtmlOpmaak | undefined;\n  for (let i = 0; i < geplakt.length; i++) {\n    const teken = geplakt[i];\n    if (/\\s/.test(teken)) {\n      uit[i] = vorige;\n      continue;\n    }\n    let k = j;\n    while (k < bron.tekst.length && bron.tekst[k] !== teken) k++;\n    // Een teken dat niet in de HTML staat, krijgt geen opmaak.\n    if (k >= bron.tekst.length) continue;\n    j = k + 1;\n    uit[i] = vorige = bron.opmaak[k];\n  }\n  return uit;\n}",
+  "fixture": {
+    "clipboardText": "BOLD ITALIC tail",
+    "HTML": "<p><b>BOLD</b> <i>ITALIC</i> tail</p>",
+    "formatVectorDerivation": "Exact known synthetic b/i HTML semantics; not claimed as a captured runtime parser return",
+    "opmaak": [
+      {
+        "bold": true,
+        "italic": false
+      },
+      {
+        "bold": true,
+        "italic": false
+      },
+      {
+        "bold": true,
+        "italic": false
+      },
+      {
+        "bold": true,
+        "italic": false
+      },
+      {
+        "bold": false,
+        "italic": false
+      },
+      {
+        "bold": false,
+        "italic": true
+      },
+      {
+        "bold": false,
+        "italic": true
+      },
+      {
+        "bold": false,
+        "italic": true
+      },
+      {
+        "bold": false,
+        "italic": true
+      },
+      {
+        "bold": false,
+        "italic": true
+      },
+      {
+        "bold": false,
+        "italic": true
+      },
+      {
+        "bold": false,
+        "italic": false
+      },
+      {
+        "bold": false,
+        "italic": false
+      },
+      {
+        "bold": false,
+        "italic": false
+      },
+      {
+        "bold": false,
+        "italic": false
+      },
+      {
+        "bold": false,
+        "italic": false
+      }
+    ]
+  },
+  "capturedRange": {
+    "start": 0,
+    "end": 25,
+    "text": "CONTROL: BOLD ITALIC tail",
+    "projection": {
+      "bold": [],
+      "italic": [
+        0,
+        8,
+        13,
+        20
+      ]
+    }
+  },
+  "correctFixtureRange": {
+    "start": 9,
+    "end": 25,
+    "text": "BOLD ITALIC tail",
+    "projection": {
+      "bold": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "italic": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    }
+  }
+}

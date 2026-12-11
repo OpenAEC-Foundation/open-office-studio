@@ -1,0 +1,2648 @@
+{
+  "status": "failed",
+  "allocation": {
+    "receiptSha256": "ce2e72ad0852955e3f5416f33778f26f3f7439091c02d05193df35aed5e384a0",
+    "reference": "48752894556/1/root",
+    "deadlineMs": 1796981174164,
+    "executionApproved": true,
+    "source": "bfedbe04ceb19c9017c3bf2221ff29515fc08a06",
+    "tree": "584cc2ef05650980e0376b625b6ce572ec9395b5",
+    "purpose": "baseline435",
+    "caseId": "baseline435-existing-reads-instrumented",
+    "diagnostic": true,
+    "acceptance": false
+  },
+  "fixtureSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+  "clipboard": "Real Chromium Clipboard API on an isolated CI host; synthetic HTML/plain fixture, no clipboard shim or other native application",
+  "files": [
+    {
+      "name": "immediate.docx",
+      "sha256": "ecbe1bd9735e3edf3199a8764baf6c2e6d7d2ddc60100eff7cf57367b756a9d8"
+    },
+    {
+      "name": "after-completion.docx",
+      "sha256": "ecbe1bd9735e3edf3199a8764baf6c2e6d7d2ddc60100eff7cf57367b756a9d8"
+    }
+  ],
+  "stages": [
+    {
+      "name": "open:Writer435.docx",
+      "wallMs": 1796980855664
+    },
+    {
+      "name": "opened:Writer435.docx",
+      "wallMs": 1796980858240
+    },
+    {
+      "name": "immediate:prefixTyping",
+      "wallMs": 1796980858256
+    },
+    {
+      "name": "immediate:pasteReturned",
+      "wallMs": 1796980858296
+    },
+    {
+      "name": "save:immediate:start",
+      "wallMs": 1796980858297
+    },
+    {
+      "name": "save:immediate:dialog",
+      "wallMs": 1796980858400
+    },
+    {
+      "name": "save:immediate:retained",
+      "wallMs": 1796980859202
+    },
+    {
+      "name": "completion:observed",
+      "wallMs": 1796980859367
+    },
+    {
+      "name": "save:after-completion:start",
+      "wallMs": 1796980859367
+    },
+    {
+      "name": "save:after-completion:download",
+      "wallMs": 1796980859448
+    },
+    {
+      "name": "save:after-completion:retained",
+      "wallMs": 1796980859452
+    },
+    {
+      "name": "failure",
+      "wallMs": 1796980859472
+    }
+  ],
+  "focusWitnesses": [
+    {
+      "label": "open",
+      "wallMs": 1796980858222,
+      "tag": "TEXTAREA",
+      "editor": true,
+      "story": "body",
+      "readOnly": false
+    },
+    {
+      "label": "input",
+      "wallMs": 1796980858298,
+      "tag": "TEXTAREA",
+      "editor": true,
+      "story": "body",
+      "readOnly": false
+    },
+    {
+      "label": "input",
+      "wallMs": 1796980859368,
+      "tag": "TEXTAREA",
+      "editor": true,
+      "story": "body",
+      "readOnly": false
+    }
+  ],
+  "eventSnapshots": [
+    {
+      "label": "immediate-saved",
+      "wallMs": 1796980859230,
+      "events": [
+        {
+          "kind": "input",
+          "at": 509.79999999981374,
+          "wallMs": 1796980856223,
+          "trusted": false,
+          "target": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "focus": {
+            "tag": "BODY",
+            "editor": false,
+            "story": null
+          }
+        },
+        {
+          "kind": "keydown",
+          "at": 2513.2999999998137,
+          "wallMs": 1796980858227,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Control",
+          "code": "ControlLeft",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "keydown",
+          "at": 2518.2999999998137,
+          "wallMs": 1796980858232,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Home",
+          "code": "Home",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "keydown",
+          "at": 2543.7999999998137,
+          "wallMs": 1796980858257,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "C",
+          "code": "KeyC",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2544,
+          "wallMs": 1796980858258,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "C"
+        },
+        {
+          "kind": "input",
+          "at": 2544.5999999998603,
+          "wallMs": 1796980858258,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "C"
+        },
+        {
+          "kind": "keydown",
+          "at": 2550.1999999999534,
+          "wallMs": 1796980858264,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "O",
+          "code": "KeyO",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2550.399999999907,
+          "wallMs": 1796980858264,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "O"
+        },
+        {
+          "kind": "input",
+          "at": 2550.6999999999534,
+          "wallMs": 1796980858264,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "O"
+        },
+        {
+          "kind": "keydown",
+          "at": 2552.7999999998137,
+          "wallMs": 1796980858266,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "N",
+          "code": "KeyN",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2553,
+          "wallMs": 1796980858267,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "N"
+        },
+        {
+          "kind": "input",
+          "at": 2553.399999999907,
+          "wallMs": 1796980858267,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "N"
+        },
+        {
+          "kind": "keydown",
+          "at": 2555,
+          "wallMs": 1796980858269,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "T",
+          "code": "KeyT",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2555.1999999999534,
+          "wallMs": 1796980858269,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "T"
+        },
+        {
+          "kind": "input",
+          "at": 2555.5,
+          "wallMs": 1796980858269,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "T"
+        },
+        {
+          "kind": "keydown",
+          "at": 2559.899999999907,
+          "wallMs": 1796980858273,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "R",
+          "code": "KeyR",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2560.1999999999534,
+          "wallMs": 1796980858274,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "R"
+        },
+        {
+          "kind": "input",
+          "at": 2560.5,
+          "wallMs": 1796980858274,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "R"
+        },
+        {
+          "kind": "keydown",
+          "at": 2563.6999999999534,
+          "wallMs": 1796980858277,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "O",
+          "code": "KeyO",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2563.899999999907,
+          "wallMs": 1796980858277,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "O"
+        },
+        {
+          "kind": "input",
+          "at": 2564.1999999999534,
+          "wallMs": 1796980858278,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "O"
+        },
+        {
+          "kind": "keydown",
+          "at": 2567.399999999907,
+          "wallMs": 1796980858281,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "L",
+          "code": "KeyL",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2567.5999999998603,
+          "wallMs": 1796980858281,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "L"
+        },
+        {
+          "kind": "input",
+          "at": 2568,
+          "wallMs": 1796980858282,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "L"
+        },
+        {
+          "kind": "keydown",
+          "at": 2569.7999999998137,
+          "wallMs": 1796980858283,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": ":",
+          "code": "Semicolon",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2570,
+          "wallMs": 1796980858284,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": ":"
+        },
+        {
+          "kind": "input",
+          "at": 2570.399999999907,
+          "wallMs": 1796980858284,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": ":"
+        },
+        {
+          "kind": "keydown",
+          "at": 2573.5,
+          "wallMs": 1796980858287,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": " ",
+          "code": "Space",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2573.6999999999534,
+          "wallMs": 1796980858287,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": " "
+        },
+        {
+          "kind": "input",
+          "at": 2574,
+          "wallMs": 1796980858288,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": " "
+        },
+        {
+          "kind": "keydown",
+          "at": 2575.899999999907,
+          "wallMs": 1796980858289,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Control",
+          "code": "ControlLeft",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "keydown",
+          "at": 2576.899999999907,
+          "wallMs": 1796980858290,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "v",
+          "code": "KeyV",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "paste",
+          "at": 2577.6999999999534,
+          "wallMs": 1796980858291,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "types": [
+            "text/plain",
+            "text/html"
+          ],
+          "plainText": "BOLD ITALIC tail",
+          "html": "<html><head></head><body><p><b>BOLD</b> <i>ITALIC</i> tail</p></body></html>"
+        },
+        {
+          "kind": "keydown",
+          "at": 2594.399999999907,
+          "wallMs": 1796980858308,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Control",
+          "code": "ControlLeft",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2696.7999999998137,
+          "wallMs": 1796980858410,
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "focus": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "inputType": "insertText",
+          "data": "immediate"
+        },
+        {
+          "kind": "input",
+          "at": 2697.399999999907,
+          "wallMs": 1796980858411,
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "focus": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "inputType": "insertText",
+          "data": "immediate"
+        }
+      ]
+    },
+    {
+      "label": "failure",
+      "wallMs": 1796980859484,
+      "events": [
+        {
+          "kind": "input",
+          "at": 509.79999999981374,
+          "wallMs": 1796980856223,
+          "trusted": false,
+          "target": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "focus": {
+            "tag": "BODY",
+            "editor": false,
+            "story": null
+          }
+        },
+        {
+          "kind": "keydown",
+          "at": 2513.2999999998137,
+          "wallMs": 1796980858227,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Control",
+          "code": "ControlLeft",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "keydown",
+          "at": 2518.2999999998137,
+          "wallMs": 1796980858232,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Home",
+          "code": "Home",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "keydown",
+          "at": 2543.7999999998137,
+          "wallMs": 1796980858257,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "C",
+          "code": "KeyC",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2544,
+          "wallMs": 1796980858258,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "C"
+        },
+        {
+          "kind": "input",
+          "at": 2544.5999999998603,
+          "wallMs": 1796980858258,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "C"
+        },
+        {
+          "kind": "keydown",
+          "at": 2550.1999999999534,
+          "wallMs": 1796980858264,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "O",
+          "code": "KeyO",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2550.399999999907,
+          "wallMs": 1796980858264,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "O"
+        },
+        {
+          "kind": "input",
+          "at": 2550.6999999999534,
+          "wallMs": 1796980858264,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "O"
+        },
+        {
+          "kind": "keydown",
+          "at": 2552.7999999998137,
+          "wallMs": 1796980858266,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "N",
+          "code": "KeyN",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2553,
+          "wallMs": 1796980858267,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "N"
+        },
+        {
+          "kind": "input",
+          "at": 2553.399999999907,
+          "wallMs": 1796980858267,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "N"
+        },
+        {
+          "kind": "keydown",
+          "at": 2555,
+          "wallMs": 1796980858269,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "T",
+          "code": "KeyT",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2555.1999999999534,
+          "wallMs": 1796980858269,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "T"
+        },
+        {
+          "kind": "input",
+          "at": 2555.5,
+          "wallMs": 1796980858269,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "T"
+        },
+        {
+          "kind": "keydown",
+          "at": 2559.899999999907,
+          "wallMs": 1796980858273,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "R",
+          "code": "KeyR",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2560.1999999999534,
+          "wallMs": 1796980858274,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "R"
+        },
+        {
+          "kind": "input",
+          "at": 2560.5,
+          "wallMs": 1796980858274,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "R"
+        },
+        {
+          "kind": "keydown",
+          "at": 2563.6999999999534,
+          "wallMs": 1796980858277,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "O",
+          "code": "KeyO",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2563.899999999907,
+          "wallMs": 1796980858277,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "O"
+        },
+        {
+          "kind": "input",
+          "at": 2564.1999999999534,
+          "wallMs": 1796980858278,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "O"
+        },
+        {
+          "kind": "keydown",
+          "at": 2567.399999999907,
+          "wallMs": 1796980858281,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "L",
+          "code": "KeyL",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2567.5999999998603,
+          "wallMs": 1796980858281,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "L"
+        },
+        {
+          "kind": "input",
+          "at": 2568,
+          "wallMs": 1796980858282,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": "L"
+        },
+        {
+          "kind": "keydown",
+          "at": 2569.7999999998137,
+          "wallMs": 1796980858283,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": ":",
+          "code": "Semicolon",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2570,
+          "wallMs": 1796980858284,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": ":"
+        },
+        {
+          "kind": "input",
+          "at": 2570.399999999907,
+          "wallMs": 1796980858284,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": ":"
+        },
+        {
+          "kind": "keydown",
+          "at": 2573.5,
+          "wallMs": 1796980858287,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": " ",
+          "code": "Space",
+          "plain": false,
+          "ctrl": false,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2573.6999999999534,
+          "wallMs": 1796980858287,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": " "
+        },
+        {
+          "kind": "input",
+          "at": 2574,
+          "wallMs": 1796980858288,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "inputType": "insertText",
+          "data": " "
+        },
+        {
+          "kind": "keydown",
+          "at": 2575.899999999907,
+          "wallMs": 1796980858289,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Control",
+          "code": "ControlLeft",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "keydown",
+          "at": 2576.899999999907,
+          "wallMs": 1796980858290,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "v",
+          "code": "KeyV",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "paste",
+          "at": 2577.6999999999534,
+          "wallMs": 1796980858291,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "types": [
+            "text/plain",
+            "text/html"
+          ],
+          "plainText": "BOLD ITALIC tail",
+          "html": "<html><head></head><body><p><b>BOLD</b> <i>ITALIC</i> tail</p></body></html>"
+        },
+        {
+          "kind": "keydown",
+          "at": 2594.399999999907,
+          "wallMs": 1796980858308,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Control",
+          "code": "ControlLeft",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        },
+        {
+          "kind": "beforeinput",
+          "at": 2696.7999999998137,
+          "wallMs": 1796980858410,
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "focus": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "inputType": "insertText",
+          "data": "immediate"
+        },
+        {
+          "kind": "input",
+          "at": 2697.399999999907,
+          "wallMs": 1796980858411,
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "focus": {
+            "tag": "INPUT",
+            "editor": false,
+            "story": null
+          },
+          "inputType": "insertText",
+          "data": "immediate"
+        },
+        {
+          "kind": "keydown",
+          "at": 3659,
+          "wallMs": 1796980859373,
+          "trusted": true,
+          "target": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "focus": {
+            "tag": "TEXTAREA",
+            "editor": true,
+            "story": "body"
+          },
+          "key": "Control",
+          "code": "ControlLeft",
+          "plain": false,
+          "ctrl": true,
+          "meta": false,
+          "alt": false
+        }
+      ]
+    }
+  ],
+  "networkAttempts": [],
+  "pageErrors": [],
+  "cleanup": {
+    "errors": [],
+    "contextsClosed": true,
+    "desktopRecordingStarted": false
+  },
+  "startedAtMs": 1796980855664,
+  "nativeAcceptance": false,
+  "documentBoundary": {
+    "platform": "linux",
+    "start": "Control+Home",
+    "end": "Control+End"
+  },
+  "clipboardReadback": {
+    "plain": "BOLD ITALIC tail",
+    "html": "<p><b>BOLD</b> <i>ITALIC</i> tail</p>"
+  },
+  "saveRoutes": [
+    {
+      "label": "immediate",
+      "route": "dialog"
+    },
+    {
+      "label": "after-completion",
+      "route": "download"
+    }
+  ],
+  "inputEvents": [
+    {
+      "kind": "input",
+      "at": 509.79999999981374,
+      "wallMs": 1796980856223,
+      "trusted": false,
+      "target": {
+        "tag": "INPUT",
+        "editor": false,
+        "story": null
+      },
+      "focus": {
+        "tag": "BODY",
+        "editor": false,
+        "story": null
+      }
+    },
+    {
+      "kind": "keydown",
+      "at": 2513.2999999998137,
+      "wallMs": 1796980858227,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "Control",
+      "code": "ControlLeft",
+      "plain": false,
+      "ctrl": true,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "keydown",
+      "at": 2518.2999999998137,
+      "wallMs": 1796980858232,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "Home",
+      "code": "Home",
+      "plain": false,
+      "ctrl": true,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "keydown",
+      "at": 2543.7999999998137,
+      "wallMs": 1796980858257,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "C",
+      "code": "KeyC",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2544,
+      "wallMs": 1796980858258,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "C"
+    },
+    {
+      "kind": "input",
+      "at": 2544.5999999998603,
+      "wallMs": 1796980858258,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "C"
+    },
+    {
+      "kind": "keydown",
+      "at": 2550.1999999999534,
+      "wallMs": 1796980858264,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "O",
+      "code": "KeyO",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2550.399999999907,
+      "wallMs": 1796980858264,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "O"
+    },
+    {
+      "kind": "input",
+      "at": 2550.6999999999534,
+      "wallMs": 1796980858264,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "O"
+    },
+    {
+      "kind": "keydown",
+      "at": 2552.7999999998137,
+      "wallMs": 1796980858266,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "N",
+      "code": "KeyN",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2553,
+      "wallMs": 1796980858267,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "N"
+    },
+    {
+      "kind": "input",
+      "at": 2553.399999999907,
+      "wallMs": 1796980858267,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "N"
+    },
+    {
+      "kind": "keydown",
+      "at": 2555,
+      "wallMs": 1796980858269,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "T",
+      "code": "KeyT",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2555.1999999999534,
+      "wallMs": 1796980858269,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "T"
+    },
+    {
+      "kind": "input",
+      "at": 2555.5,
+      "wallMs": 1796980858269,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "T"
+    },
+    {
+      "kind": "keydown",
+      "at": 2559.899999999907,
+      "wallMs": 1796980858273,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "R",
+      "code": "KeyR",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2560.1999999999534,
+      "wallMs": 1796980858274,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "R"
+    },
+    {
+      "kind": "input",
+      "at": 2560.5,
+      "wallMs": 1796980858274,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "R"
+    },
+    {
+      "kind": "keydown",
+      "at": 2563.6999999999534,
+      "wallMs": 1796980858277,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "O",
+      "code": "KeyO",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2563.899999999907,
+      "wallMs": 1796980858277,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "O"
+    },
+    {
+      "kind": "input",
+      "at": 2564.1999999999534,
+      "wallMs": 1796980858278,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "O"
+    },
+    {
+      "kind": "keydown",
+      "at": 2567.399999999907,
+      "wallMs": 1796980858281,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "L",
+      "code": "KeyL",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2567.5999999998603,
+      "wallMs": 1796980858281,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "L"
+    },
+    {
+      "kind": "input",
+      "at": 2568,
+      "wallMs": 1796980858282,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": "L"
+    },
+    {
+      "kind": "keydown",
+      "at": 2569.7999999998137,
+      "wallMs": 1796980858283,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": ":",
+      "code": "Semicolon",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2570,
+      "wallMs": 1796980858284,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": ":"
+    },
+    {
+      "kind": "input",
+      "at": 2570.399999999907,
+      "wallMs": 1796980858284,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": ":"
+    },
+    {
+      "kind": "keydown",
+      "at": 2573.5,
+      "wallMs": 1796980858287,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": " ",
+      "code": "Space",
+      "plain": false,
+      "ctrl": false,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2573.6999999999534,
+      "wallMs": 1796980858287,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": " "
+    },
+    {
+      "kind": "input",
+      "at": 2574,
+      "wallMs": 1796980858288,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "inputType": "insertText",
+      "data": " "
+    },
+    {
+      "kind": "keydown",
+      "at": 2575.899999999907,
+      "wallMs": 1796980858289,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "Control",
+      "code": "ControlLeft",
+      "plain": false,
+      "ctrl": true,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "keydown",
+      "at": 2576.899999999907,
+      "wallMs": 1796980858290,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "v",
+      "code": "KeyV",
+      "plain": false,
+      "ctrl": true,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "paste",
+      "at": 2577.6999999999534,
+      "wallMs": 1796980858291,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "types": [
+        "text/plain",
+        "text/html"
+      ],
+      "plainText": "BOLD ITALIC tail",
+      "html": "<html><head></head><body><p><b>BOLD</b> <i>ITALIC</i> tail</p></body></html>"
+    },
+    {
+      "kind": "keydown",
+      "at": 2594.399999999907,
+      "wallMs": 1796980858308,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "Control",
+      "code": "ControlLeft",
+      "plain": false,
+      "ctrl": true,
+      "meta": false,
+      "alt": false
+    },
+    {
+      "kind": "beforeinput",
+      "at": 2696.7999999998137,
+      "wallMs": 1796980858410,
+      "trusted": true,
+      "target": {
+        "tag": "INPUT",
+        "editor": false,
+        "story": null
+      },
+      "focus": {
+        "tag": "INPUT",
+        "editor": false,
+        "story": null
+      },
+      "inputType": "insertText",
+      "data": "immediate"
+    },
+    {
+      "kind": "input",
+      "at": 2697.399999999907,
+      "wallMs": 1796980858411,
+      "trusted": true,
+      "target": {
+        "tag": "INPUT",
+        "editor": false,
+        "story": null
+      },
+      "focus": {
+        "tag": "INPUT",
+        "editor": false,
+        "story": null
+      },
+      "inputType": "insertText",
+      "data": "immediate"
+    },
+    {
+      "kind": "keydown",
+      "at": 3659,
+      "wallMs": 1796980859373,
+      "trusted": true,
+      "target": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "focus": {
+        "tag": "TEXTAREA",
+        "editor": true,
+        "story": "body"
+      },
+      "key": "Control",
+      "code": "ControlLeft",
+      "plain": false,
+      "ctrl": true,
+      "meta": false,
+      "alt": false
+    }
+  ],
+  "projection": [
+    {
+      "text": "CONTROL: BOLD ITALIC tail",
+      "chars": [
+        {
+          "bold": false,
+          "italic": true
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": true
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": true
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": true
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        }
+      ]
+    }
+  ],
+  "rangeStages": [
+    {
+      "point": "before",
+      "at": 2578.5,
+      "value": {
+        "begin": {
+          "range": {
+            "story": "body",
+            "start": {
+              "paraId": "body:p0",
+              "offset": 0
+            },
+            "end": {
+              "paraId": "body:p0",
+              "offset": 0
+            }
+          },
+          "leeg": true
+        }
+      }
+    },
+    {
+      "point": "afterFlush",
+      "at": 2780.5,
+      "value": {
+        "eind": {
+          "offset": 25,
+          "paraId": "body:p0",
+          "story": "body"
+        }
+      }
+    },
+    {
+      "point": "afterRead",
+      "at": 2780.7999999998137,
+      "value": {
+        "gelezen": {
+          "ok": true,
+          "paragraphs": [
+            {
+              "atoms": [],
+              "list": null,
+              "outlineLevel": null,
+              "paraId": "body:p0",
+              "story": "body",
+              "text": "CONTROL: BOLD ITALIC tail"
+            }
+          ],
+          "version": "487532d24ec17252-4",
+          "view": "accepted"
+        }
+      }
+    }
+  ],
+  "initialAssertion": {
+    "passed": false,
+    "error": "AssertionError [ERR_ASSERTION]: Prefix/plain contribution must stay plain\n+ actual - expected\n\n  {\n    bold: false,\n+   italic: true\n-   italic: false\n  }\n"
+  },
+  "completion": {
+    "observedAt": 2796.899999999907,
+    "wallMs": 1796980858510,
+    "selector": ".tekst-plakopties-knop",
+    "via": "addedNodes-record",
+    "timeMeaning": "observer delivery, not exact mount time"
+  },
+  "afterCompletionProjection": [
+    {
+      "text": "CONTROL: BOLD ITALIC tail",
+      "chars": [
+        {
+          "bold": false,
+          "italic": true
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": true
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": true
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": true
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        },
+        {
+          "bold": false,
+          "italic": false
+        }
+      ]
+    }
+  ],
+  "rangeStagesAfterCompletion": [
+    {
+      "point": "before",
+      "at": 2578.5,
+      "value": {
+        "begin": {
+          "range": {
+            "story": "body",
+            "start": {
+              "paraId": "body:p0",
+              "offset": 0
+            },
+            "end": {
+              "paraId": "body:p0",
+              "offset": 0
+            }
+          },
+          "leeg": true
+        }
+      }
+    },
+    {
+      "point": "afterFlush",
+      "at": 2780.5,
+      "value": {
+        "eind": {
+          "offset": 25,
+          "paraId": "body:p0",
+          "story": "body"
+        }
+      }
+    },
+    {
+      "point": "afterRead",
+      "at": 2780.7999999998137,
+      "value": {
+        "gelezen": {
+          "ok": true,
+          "paragraphs": [
+            {
+              "atoms": [],
+              "list": null,
+              "outlineLevel": null,
+              "paraId": "body:p0",
+              "story": "body",
+              "text": "CONTROL: BOLD ITALIC tail"
+            }
+          ],
+          "version": "487532d24ec17252-4",
+          "view": "accepted"
+        }
+      }
+    }
+  ],
+  "afterCompletionAssertion": {
+    "passed": false,
+    "error": "AssertionError [ERR_ASSERTION]: Prefix/plain contribution must stay plain\n+ actual - expected\n\n  {\n    bold: false,\n+   italic: true\n-   italic: false\n  }\n"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Prefix/plain contribution must stay plain\n+ actual - expected\n\n  {\n    bold: false,\n+   italic: true\n-   italic: false\n  }\n\n    at plain (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/writer-435-range/case.mjs:31:55)\n    at assertControl (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/writer-435-range/case.mjs:34:87)\n    at runWriter435 (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/writer-435-range/case.mjs:113:9)\n    at async writerChild (file:///home/runner/work/open-office-studio/open-office-studio/control/qa/writer-paste-round-20261211/run.mjs:110:21)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/control/qa/writer-paste-round-20261211/run.mjs:194:85",
+  "finishedAtMs": 1796980859598
+}
