@@ -29,9 +29,9 @@
     },
     {
       "path": "qa/writer-435-range/contract.node-test.mjs",
-      "bytes": 2220,
-      "sha256": "fe94a6b9263b59685dd027a00fbc65f3fc0ca9634c98a671d9f8816e2dd25d3d",
-      "gitBlob": "70fad12c396279e7dec462e57f9c3601fd4126c4"
+      "bytes": 2401,
+      "sha256": "a89e9dcbe665461440154841486569bdf15b37ca503f3d1a9c9ecbe8423d2816",
+      "gitBlob": "8bd8d8a625818355db2610e4f8a88d96d4125880"
     },
     {
       "path": "qa/writer-435-range/diagnostic.config.ts",
@@ -61,5 +61,19 @@
   "executionApproved": false,
   "sourceQaFileCount": 7,
   "assembledByRoot": true,
-  "completionObservation": "Original first DOCX/projection retained; passive added-node witness and one later checkpoint never turn first assertion green"
+  "completionObservation": "Original first DOCX/projection retained; passive added-node witness and one later checkpoint never turn first assertion green",
+  "sourceInputNotes": "Runtime case/observe/completion retain88aa bytes. Legacy diagnostic transformer tests explicitly load frozen6b pre-fix source; the current fixed app no longer has the obsolete flush markers. No transform or diagnostic config runs during acceptance.",
+  "acceptanceUse": {
+    "platforms": [
+      "Linux",
+      "Windows",
+      "macOS"
+    ],
+    "routes": [
+      "/",
+      "/office/"
+    ],
+    "after": "writer433",
+    "sharedOriginalFiveMinuteInputClock": true
+  }
 }

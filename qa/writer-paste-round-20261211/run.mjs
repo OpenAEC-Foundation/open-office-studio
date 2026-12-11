@@ -55,6 +55,20 @@ export function validateConsumerResult(result, purpose) {
   assert.equal(result.cleanup?.contextsClosed, true);
   if (purpose === "acceptance") assert.equal(result.cleanup?.cdpSessionsDetached, true);
 }
+/** Both issue cases share the same original input clock; first failure ends the round. */
+export async function runReviewedAcceptanceCases({ run433, run435, args433, args435 }) {
+  assert.equal(args433.browser, args435.browser);
+  assert.equal(args433.budget, args435.budget);
+  for (const key of ["source", "tree", "deadlineMs"]) assert.equal(args433.allocation[key], args435.allocation[key]);
+  args433.budget.check();
+  const intent = await run433(args433);
+  validateConsumerResult(intent, "acceptance");
+  args433.budget.check();
+  const range = await run435(args435);
+  // The ordinary range case creates no CDP input session, unlike the Mac intent lane.
+  validateConsumerResult(range, "baseline435");
+  return { intent, range };
+}
 async function bounded(promise, deadline) {
   let t; try { return await Promise.race([promise, new Promise((_, no) => { t = setTimeout(() => no(Error("Original cleanup deadline")), Math.max(1, deadline - Date.now())); })]); } finally { clearTimeout(t); }
 }
@@ -113,8 +127,16 @@ async function writerChild(appRoot, requestFile) {
     } else {
       const { runWriter433 } = await import(pathToFileURL(path.join(qaRoot, plan.request.consumerPath)));
       assert.equal(typeof runWriter433, "function");
-      report.case = await runWriter433({ browser, url: service.url, fixture, output: path.join(r.output, "case"), budget,
-        allocation: consumerAllocation(plan.request, process.platform, extra) });
+      const { runWriter435 } = await import(pathToFileURL(path.join(qaRoot, "qa/writer-435-range/case.mjs")));
+      assert.equal(typeof runWriter435, "function");
+      const results = await runReviewedAcceptanceCases({ run433: runWriter433, run435: runWriter435,
+        args433: { browser, url: service.url, fixture, output: path.join(r.output, "case"), budget,
+          allocation: consumerAllocation(plan.request, process.platform, extra) },
+        args435: { browser, url: service.url, fixture, output: path.join(r.output, "range-case"), budget,
+          allocation: { ...extra, executionApproved: true, source: plan.request.appSource, tree: plan.request.appTree,
+            purpose: "acceptance", caseId: "writer435-current-range-acceptance", diagnostic: false, acceptance: true } } });
+      report.case = results.intent;
+      report.rangeCase = results.range;
     }
     assert(Date.now() < r.routeEndMs, "Original route cleanup clock");
     validateConsumerResult(report.case, plan.request.purpose);

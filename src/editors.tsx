@@ -67,6 +67,7 @@ import { useDocumentWeergave } from "./tekst/info/documentWeergave";
 import "./tekst/info/documentWeergave.css";
 import { leesBewaardeInstellingen } from "./instellingen";
 import { noteerNieuweOpmerkingInitialen } from "./tekst/opmerkingen/initialen";
+import { meldTekstEditorFout } from "./tekst/bewerken/plakBewaking";
 import { herstelLijstvervolg } from "./tekst/lijst/vervolg";
 import { laadTekenobjecten, metTekenAnkers } from "./rekenblad/tekenAnkers";
 import { laadGrafiekbladen } from "./grafieken/ui/Grafiekblad";
@@ -601,7 +602,7 @@ export default function OfficeEditor(props: EditorProps) {
               // opslaan. De versiemelding hoort bij de bevestigde bewerking.
               onChange={behoudSynchroneProjectie}
               onDocumentChange={props.gewijzigd}
-              onError={props.fout}
+              onError={(error) => meldTekstEditorFout(docx.current, error, props.fout)}
               rulerUnit="cm"
               onFirstPagePainted={() => {
                 setDocumentGereed(true);
