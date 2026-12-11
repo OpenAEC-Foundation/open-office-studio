@@ -1,0 +1,34 @@
+{
+  "status": "SOURCE_CORRECTION_PENDING_INDEPENDENT_REVIEW_NOT_RUNTIME_READY",
+  "findingParent": "0717a495ca98bcd939176a10e25b810bceb7f896",
+  "finding": "Unlisted provider source edits passed the previous selected-file validator; old CHANGES_REQUIRED preserved in Git.",
+  "correction": "All lock registry packages plus all five pinned chain packages, union54: full archive SHA and every regular archive entry compared with cached source; missing/changed/extra/symlinked source refuses. Same live proof retained by source_snapshot before app build/helper and re-read by consumer.",
+  "schema": "ALL_LOCK_PLUS_CHAIN_ARCHIVES_V1",
+  "requiredPackages": 54,
+  "cacheRequirement": "All54 archives and extracted source trees must already exist before source_snapshot/app build. Missing even uncompiled target packages (e.g. Redox) blocks; no download or target fallback implemented.",
+  "actualTests": {
+    "research": 33,
+    "producer": 33,
+    "newProviderMethods": 5,
+    "fixture": "Real five pinned archives copied read-only into isolated temp Cargo home; full54 mini-lock control is negative with incomplete cache. No actual54 live provider PASS claimed.",
+    "checks": "provider-closure-checks.json"
+  },
+  "protectedBindings": {
+    "qa/issue403-research-20261211/native.py": "164ebe4e2a2ecbba5511996c8dae3b9ab1041d838c2079230a54800b84f27db3",
+    "qa/issue403-research-20261211/frontend.py": "62af9600a34dee103f2463e698497a5d4627ec6016a4413cadd0e4ec12271825",
+    "qa/issue403-research-20261211/frontend.js": "e9fcafcd431e79c47fde502eb45b81cf8df0c58b6bc40f01fd18b76532c7b7ba",
+    "qa/issue403-ci-20261211/processes.py": "358b896bf97284b39c81ae2cf75dca8953080a905dad0ab964efa491c56f8b2a",
+    "qa/issue403-ci-20261211/fingerprint.py": "65af04ea65905796d924ba9b30cb8feb510fcf2b0e807fc3b0be38e8b2db364c",
+    "qa/issue403-ci-20261211/authority.py": "ef2cf67ca6a8908d189496481648e419942c26fbee522e29d2068696f61446b0",
+    ".github/workflows/desktop.yml": "04537dfe98a32a29921414830669300fe58d48f3b7864da65ec2395837719030",
+    "qa/issue403-ci-20261211/index-qualifier/src/main.rs": "347626e32d09dfca93f2a15a06042090f78b3bc638ba249dfb523d0f8cc5bdad"
+  },
+  "limits": [
+    "No new Rust compile, app/native/CI/GET or shared Cargo cache changes.",
+    "Previous 1743-file offline proof remains historical and is not borrowed as current provider qualification.",
+    "Tauri CLI same-build compiler JSON transport/actual features and new package/native/module/lifecycle remain unqualified."
+  ],
+  "ready": false,
+  "allowDispatch": false,
+  "allowNative": false
+}

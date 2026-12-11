@@ -1,0 +1,46 @@
+{
+  "status": "PASS_PURE_ONLY",
+  "tests": [
+    {
+      "command": [
+        "C:\\Users\\alper\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "qa/issue403-research-20261211",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit": 0,
+      "output": "provider-closure-research-tests.txt",
+      "bytes": 5867,
+      "sha256": "0a09299299ce73fc3e73c8c5282f057a84297e51ad7021e6b57235d65db44918",
+      "seconds": 9.109000000000378
+    },
+    {
+      "command": [
+        "C:\\Users\\alper\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "qa/issue403-ci-20261211",
+        "-p",
+        "test_ci.py",
+        "-v"
+      ],
+      "exit": 0,
+      "output": "provider-closure-producer-tests.txt",
+      "bytes": 5646,
+      "sha256": "cb1aac2a578be309c07f4a4ec52c951121cb1d7c9e8afabceab75e83b4a4ff9d",
+      "seconds": 0.5630000000001019
+    }
+  ],
+  "AST": 3,
+  "compile": false,
+  "network": false,
+  "host": false,
+  "sharedCargoCacheModified": false
+}

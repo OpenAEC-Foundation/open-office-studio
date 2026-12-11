@@ -1,5 +1,5 @@
 """Fail-closed decoded-wire serializer contract. No asset extraction, normalization or authority."""
-import base64,hashlib,json,os,pathlib,re,subprocess,tomllib
+import base64,hashlib,json,os,pathlib,re,subprocess,tomllib,tarfile,io
 from driver_provenance import command_receipt
 MODE='PINNED_SERIALIZER_CSP_NOOP_V1'
 CI='qa/issue403-ci-20261211'
@@ -39,13 +39,44 @@ def supported_config(base,linux,overlay,cargo,mini,lock,mini_lock,main):
     assert not re.search(r'register_(?:asynchronous_)?uri_scheme_protocol|on_web_resource_request|\.assets\(',main),'Custom native asset handler unsupported'
 
 def validate_providers(root,lock):
-    pins=json.loads(read(pathlib.Path(root)/CI/'serializer-sources.json'));assert pins['schema']=='PINNED_SERIALIZER_SOURCES_V1' and pins['registryDir']=='index.crates.io-1949cf8c6b5b557f'
+    root=pathlib.Path(root);pins=json.loads(read(root/CI/'serializer-sources.json'));assert pins['schema']=='PINNED_SERIALIZER_SOURCES_V1' and pins['registryDir']=='index.crates.io-1949cf8c6b5b557f'
     assert {p['name'] for p in pins['packages']}=={'tauri','tauri-codegen','tauri-utils','dom_query','html5ever'} and len(pins['packages'])==5
     home=pathlib.Path(os.environ.get('CARGO_HOME',str(pathlib.Path.home()/'.cargo')));known={(p['name'],p['version']):p.get('checksum') for p in lock['package']}
-    for item in pins['packages']:
-        assert known[(item['name'],item['version'])]==item['checksum'];package=item['name']+'-'+item['version']
-        assert sha(read(home/'registry/cache'/pins['registryDir']/(package+'.crate'),32*1024*1024))==item['checksum'],'Wrong serializer registry archive'
-        for path,digest in item['files'].items():assert sha(read(home/'registry/src'/pins['registryDir']/package/path))==digest,'Changed pinned serializer source'
+    mini=tomllib.loads(read(root/MINI/'Cargo.lock').decode());required={}
+    for item in [*mini['package'],*pins['packages']]:
+        if item.get('source') or item.get('name') in {p['name'] for p in pins['packages']}:
+            key=item['name'],item['version'];assert known.get(key)==item.get('checksum') and item.get('checksum');required[key]=item['checksum']
+    assert required,'Empty provider graph'
+    rows=[];total=0;count=0
+    for (name,version),checksum in sorted(required.items()):
+        package=name+'-'+version;archive=read(home/'registry/cache'/pins['registryDir']/(package+'.crate'),32*1024*1024);assert sha(archive)==checksum,'Wrong provider archive'
+        source=home/'registry/src'/pins['registryDir']/package;assert source.is_dir() and not source.is_symlink();expected={}
+        with tarfile.open(fileobj=io.BytesIO(archive),mode='r:gz') as tar:
+            seen=set()
+            for member in tar:
+                path=pathlib.PurePosixPath(member.name);assert not path.is_absolute() and '..' not in path.parts and '\\' not in member.name and path.parts[0]==package
+                relative=pathlib.PurePosixPath(*path.parts[1:]);name_in=relative.as_posix();assert name_in not in seen;seen.add(name_in)
+                if member.isdir():continue
+                assert member.isfile() and member.size<=8*1024*1024,'Unsupported provider archive entry'
+                count+=1;total+=member.size;assert count<=30000 and total<=128*1024*1024,'Bounded provider graph'
+                data=tar.extractfile(member).read();target=source.joinpath(*relative.parts)
+                for parent in [target.parent,*target.parent.parents]:
+                    if parent==source.parent:break
+                    assert not parent.is_symlink(),'Provider parent symlink'
+                assert read(target,8*1024*1024)==data,'Changed provider file '+package+'/'+name_in;expected[name_in]=sha(data)
+        actual=set();walked=0
+        for path in source.rglob('*'):
+            walked+=1;assert walked<=10000,'Bounded provider tree'
+            assert not path.is_symlink(),'Provider extra symlink'
+            if path.is_file():actual.add(path.relative_to(source).as_posix())
+        extras=actual-set(expected);assert extras<={'.cargo-ok','.cargo-checksum.json'},'Unlisted provider files'
+        if '.cargo-ok' in extras:assert json.loads(read(source/'.cargo-ok',128))=={'v':1},'Unknown Cargo extraction marker'
+        if '.cargo-checksum.json' in extras:
+            value=json.loads(read(source/'.cargo-checksum.json',4*1024*1024));assert value['package']==checksum and value['files']==expected,'Wrong Cargo file checksums'
+        assert set(expected)<=actual,'Missing provider source'
+        rows.append(dict(package=package,archiveSHA256=checksum,files=len(expected),treeSHA256=sha(json.dumps(expected,sort_keys=True).encode())))
+    # No missing-target fallback: even uncompiled target providers must exist or this source-only lane is NOT_READY.
+    return dict(schema='ALL_LOCK_PLUS_CHAIN_ARCHIVES_V1',packages=rows,totalPackages=len(rows),files=count,bytes=total,treeSHA256=sha(json.dumps(rows,sort_keys=True).encode()))
 
 def source_snapshot(root):
     root=pathlib.Path(root)
@@ -58,9 +89,9 @@ def source_snapshot(root):
         raw=read(root/p);canonical=git('show','HEAD:'+p);assert raw==canonical,'Noncanonical serializer source '+p;data[p]=raw
     assert not (root/'src-tauri/tauri.conf.json5').exists() and not (root/'src-tauri/Tauri.toml').exists() and not (root/'src-tauri/tauri.linux.conf.json5').exists()
     base=json.loads(data[paths[0]]);linux=json.loads(data[paths[1]]);overlay=json.loads(data[paths[5]])
-    validate_providers(root,tomllib.loads(data[paths[3]].decode()))
+    providers=validate_providers(root,tomllib.loads(data[paths[3]].decode()))
     supported_config(base,linux,overlay,tomllib.loads(data[paths[2]].decode()),tomllib.loads(data[paths[6]].decode()),tomllib.loads(data[paths[3]].decode()),tomllib.loads(data[paths[7]].decode()),data[paths[4]].decode())
-    return dict(sourceCommit=git('rev-parse','HEAD').decode().strip(),sourceTree=git('rev-parse','HEAD^{tree}').decode().strip(),files={p:sha(raw) for p,raw in data.items()},target='x86_64-unknown-linux-gnu',pattern='brownfield',dev=False,compression='NOT_EXTRACTED_DECODED_WIRE_ONLY')
+    return dict(providers=providers,sourceCommit=git('rev-parse','HEAD').decode().strip(),sourceTree=git('rev-parse','HEAD^{tree}').decode().strip(),files={p:sha(raw) for p,raw in data.items()},target='x86_64-unknown-linux-gnu',pattern='brownfield',dev=False,compression='NOT_EXTRACTED_DECODED_WIRE_ONLY')
 
 def compiler_features(raw,root):
     selected={};versions={'tauri':'2.12.4','tauri-codegen':'2.7.3'};target=(pathlib.Path(root)/'src-tauri/target/release').resolve()
@@ -108,7 +139,8 @@ def structure(value):
     assert set(value)=={'mode','compression','source','nonce','features','toolSHA256','commands','built','embedded'}
     assert value['mode']==MODE and value['compression']=='NOT_EXTRACTED_DECODED_WIRE_ONLY'
     assert re.fullmatch('[a-f0-9]{32}',value['nonce']) and re.fullmatch('[a-f0-9]{64}',value['toolSHA256'])
-    source=value['source'];assert set(source)=={'sourceCommit','sourceTree','files','target','pattern','dev','compression'}
+    source=value['source'];assert set(source)=={'sourceCommit','sourceTree','files','target','pattern','dev','compression','providers'}
+    assert source['providers']['schema']=='ALL_LOCK_PLUS_CHAIN_ARCHIVES_V1' and source['providers']['totalPackages']>0 and re.fullmatch('[a-f0-9]{64}',source['providers']['treeSHA256'])
     assert source['target']=='x86_64-unknown-linux-gnu' and source['pattern']=='brownfield' and source['dev'] is False and source['compression']==value['compression']
     assert set(source['files'])==set(SOURCE_PATHS) and all(re.fullmatch('[a-f0-9]{64}',h) for h in source['files'].values())
     for key in ['sourceCommit','sourceTree']:assert re.fullmatch('[a-f0-9]{40}',source[key])

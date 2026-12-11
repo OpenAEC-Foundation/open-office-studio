@@ -7,7 +7,7 @@ paths += ['qa/issue403-ci-20261211/index-qualifier/Cargo.toml','qa/issue403-ci-2
 paths += ['src-tauri/tauri.linux.conf.json','src-tauri/src/main.rs', 'qa/issue403-ci-20261211/native-index-boundary/rust-qualifier/Cargo.toml','qa/issue403-ci-20261211/native-index-boundary/rust-qualifier/Cargo.lock','qa/issue403-ci-20261211/native-index-boundary/rust-qualifier/src/main.rs']
 paths += ['scripts/matrix_kenmerken.py','scripts/writer_glyphs.py','scripts/vergelijk_pakketten.py']
 paths += ['pnpm-workspace.yaml','tsconfig.json','scripts/kopieer-licenties.mjs','scripts/bouw-spelling-wasm.mjs','src/spelling/rust/Cargo.toml','src/spelling/rust/Cargo.lock']
-paths += ['qa/issue403-ci-20261211/history/index.json','qa/issue403-research-20261211/driver_provenance.py','qa/issue403-research-20261211/test_driver_provenance.py','qa/issue403-research-20261211/index_contract.py','qa/issue403-research-20261211/test_index_contract.py']
+paths += ['qa/issue403-ci-20261211/history/index.json','qa/issue403-research-20261211/driver_provenance.py','qa/issue403-research-20261211/test_driver_provenance.py','qa/issue403-research-20261211/index_contract.py','qa/issue403-research-20261211/test_index_contract.py','qa/issue403-research-20261211/test_provider_closure.py']
 paths += [p.relative_to(ROOT).as_posix() for p in HERE.iterdir() if p.is_file() and p.name not in ['manifest.json','results.json','tests.txt','workflow-result.json']]
 rows=[]
 for path in sorted(set(paths)):

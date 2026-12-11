@@ -45,7 +45,7 @@ def source_gate(plan):
     assert git('rev-parse','HEAD^{tree}').decode().strip()==r['sourceTree']
     assert not git('status','--porcelain').strip()
     paths=git('diff','--name-only',OBSERVER,'HEAD').decode().splitlines()
-    assert all(p=='.github/workflows/desktop.yml' or p in ['qa/issue403-research-20261211/overlay.proposed.json','qa/issue403-research-20261211/driver_provenance.py','qa/issue403-research-20261211/native.py','qa/issue403-research-20261211/policy.py','qa/issue403-research-20261211/test_driver_provenance.py','qa/issue403-research-20261211/frontend.py','qa/issue403-research-20261211/index_contract.py','qa/issue403-research-20261211/test_index_contract.py','qa/issue403-research-20261211/test_consumer.py'] or p.startswith('qa/issue403-ci-20261211/') for p in paths),'Frozen observer/product input changed'
+    assert all(p=='.github/workflows/desktop.yml' or p in ['qa/issue403-research-20261211/overlay.proposed.json','qa/issue403-research-20261211/driver_provenance.py','qa/issue403-research-20261211/native.py','qa/issue403-research-20261211/policy.py','qa/issue403-research-20261211/test_driver_provenance.py','qa/issue403-research-20261211/frontend.py','qa/issue403-research-20261211/index_contract.py','qa/issue403-research-20261211/test_index_contract.py','qa/issue403-research-20261211/test_consumer.py','qa/issue403-research-20261211/test_provider_closure.py'] or p.startswith('qa/issue403-ci-20261211/') for p in paths),'Frozen observer/product input changed'
     manifest=git('show','HEAD:qa/issue403-ci-20261211/manifest.json');assert sha(manifest)==r['manifestSha256']
     for row in json.loads(manifest)['inputs']:
         canonical=git('show','HEAD:'+row['path']);assert sha(canonical)==row['sha256'] and len(canonical)==row['bytes']

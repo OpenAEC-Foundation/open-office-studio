@@ -8,7 +8,7 @@ def fixture_contract(index=None,module=b'// fixture only'):
     index=index or b'<html><head><script type="module" src="/assets/frozen.js"></script></head><body></body></html>'
     base=dict(moduleLiteral='/assets/frozen.js',indexSha256=H(index),indexBase64=base64.b64encode(index).decode(),moduleSha256=H(module))
     package=dict(sourceCommit='a'*40,sourceTree='b'*40,version='2026.50.1',identity='org.openaec.office-studio.qa403',traceFlag='1',debSha256='c'*64,elfSha256='d'*64)
-    source=dict(sourceCommit=package['sourceCommit'],sourceTree=package['sourceTree'],files={p:'e'*64 for p in c.SOURCE_PATHS},target='x86_64-unknown-linux-gnu',pattern='brownfield',dev=False,compression='NOT_EXTRACTED_DECODED_WIRE_ONLY')
+    source=dict(providers=dict(schema='ALL_LOCK_PLUS_CHAIN_ARCHIVES_V1',totalPackages=54,treeSHA256='e'*64),sourceCommit=package['sourceCommit'],sourceTree=package['sourceTree'],files={p:'e'*64 for p in c.SOURCE_PATHS},target='x86_64-unknown-linux-gnu',pattern='brownfield',dev=False,compression='NOT_EXTRACTED_DECODED_WIRE_ONLY')
     features=dict(packages={'tauri':{'features':['compression','custom-protocol'],'artifacts':{'src-tauri/target/release/deps/tauri.rlib':'f'*64}},'tauri-codegen':{'features':['compression'],'artifacts':{'src-tauri/target/release/deps/tauri_codegen.rlib':'f'*64}}},compression=True,compilerOutputSHA256='f'*64)
     derived=dict(mode=c.MODE,compression='NOT_EXTRACTED_DECODED_WIRE_ONLY',source=source,nonce='0'*32,features=features,toolSHA256='f'*64,commands={n:{k:'f'*64 for k in ['receipt','stdout','stderr']} for n in ['index-helper-build','index-helper-derive']},built=base,embedded=dict(base64=base64.b64encode(index).decode(),sha256=H(index),bytes=len(index)))
     return c.bind(base,derived,package),package,module
