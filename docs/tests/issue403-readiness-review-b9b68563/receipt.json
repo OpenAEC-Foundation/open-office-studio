@@ -1,0 +1,87 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "sourceCommit": "b9b685636822684c45d16ca6db21e7daa2e7be65",
+  "sourceTree": "1a8b70f5f84c2252f4c2ebb0da3769d33fdb1c4d",
+  "parent": "40e623a3714ac0881591a788285d2b8b0d5841ee",
+  "reviewScope": "Only bounded pre-session status readiness / PRE-build no-app driver precheck",
+  "manifestSha256": "958665191fc2722a2356586f953ee5e8fc65f6ad2bce08ef4be90a7022aab8ce",
+  "canonicalGitInputsVerified": 83,
+  "windowsWorkingCheckout": "Canonical hashes independently verified; text working copies equal canonical bytes or CRLF-to-LF projection. Not a Linux source-gate runtime PASS.",
+  "independentOfflineTests": 16,
+  "authorActualLoopbackTestExecutedByReviewer": false,
+  "materialFinding": {
+    "file": "qa/issue403-ci-20261211/driver_readiness.py",
+    "function": "read_status",
+    "problem": "Default urlopen follows HTTP redirects; wait_ready validates only initial loopback URL and original endpoint ownership. A redirect target ready=true response can pass despite no ownership binding to that target. Default opener can additionally inherit environment proxy settings.",
+    "actualFunctionCounterexample": "Actual read_status/wait_ready plus real stdlib HTTPRedirectHandler; final transport fake only; READY accepted from model port29999 while ownership checks bind port12345. No HTTP performed.",
+    "requiredClosure": "Per-call proxy-disabled opener, no redirect follow-up, non-200 including3xx terminal, exact effective URL validation; meaningful actual-function negatives. No global urllib mutation."
+  },
+  "otherSourceChecks": {
+    "preSessionOnly": true,
+    "strictReadyBooleanAndMalformedErrorStops": true,
+    "originalDeadlinesNoReset": true,
+    "beforeAfterDriverBirthAndEndpointChecks": true,
+    "backendParentUidScopeExeAndSocketFdBinding": true,
+    "prebuild35SecondOuterReserve": true,
+    "backendClosure": "driver-preflight closes held driver; original processes.execute independently rejects any remaining own-session descendants before a successful command receipt/prepared=true. No backend-only closure claim from driver.poll.",
+    "fingerprintInputCriteriaUnchanged": true,
+    "noCauseInference": "Previous one failed GET/refused proves neither eventual readiness nor a transient race cause."
+  },
+  "byteIdenticalReuse": [
+    {
+      "path": "qa/issue403-ci-20261211/processes.py",
+      "sha256": "358b896bf97284b39c81ae2cf75dca8953080a905dad0ab964efa491c56f8b2a",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-ci-20261211/authority.py",
+      "sha256": "43ab8829e50faff3e152e5bb2872fe44fe68f7ae3d6cf7f1a8464e5d236783eb",
+      "parentByteIdentical": true
+    },
+    {
+      "path": ".github/workflows/desktop.yml",
+      "sha256": "cc928a443e04e1e968a7c628ee3672414d018e385a265f080fa344001912b5b0",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-research-20261211/native.py",
+      "sha256": "164ebe4e2a2ecbba5511996c8dae3b9ab1041d838c2079230a54800b84f27db3",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-research-20261211/policy.py",
+      "sha256": "39cf791305560a3d186e6d9a3dc2fd036389eb1856b3dfc78c6cfc222d41ba94",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-research-20261211/driver_provenance.py",
+      "sha256": "86a449ae82c37dd9dc88aa0062e7eadee677ed2eb54d81fbd510ce86adb85c71",
+      "parentByteIdentical": true
+    },
+    {
+      "path": "qa/issue403-ci-20261211/native-entry.py",
+      "sha256": "a6be8c2b0c122faf6d7dd6a2c7a3e9d116910ab6fea38bc6a6b5be7fbfcfc80a",
+      "parentByteIdentical": true
+    }
+  ],
+  "runtimeLimits": [
+    "No host/allocation/HTTP/driver/app/ELF/signals by reviewer. Git object reads executed.",
+    "No actual PRE-build readiness or Linux proc/socket/driver/backend closure success inferred.",
+    "Historical allocation1/2/3 failures and consumed nonces stay unchanged.",
+    "Root alone decides a fresh allocation after corrected-source closure."
+  ],
+  "proof": {
+    "counterexample.json": {
+      "bytes": 769,
+      "sha256": "945fbf14cb8a29c6c8ef1ebe56074238d75ba4446ef1e3b91e8f9cdc2ec8d0e4"
+    },
+    "independent-tests.txt": {
+      "bytes": 3435,
+      "sha256": "9d2ebfceb082efe05162247cad0083caafd3ec0302fbe0129303b7dc01830a11"
+    },
+    "offline_review.py": {
+      "bytes": 4263,
+      "sha256": "1baa5c7e91d6e45694162ee9a84979bbac3a267fe4a5e209f169cf9984bbdf74"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "source": "b9b685636822684c45d16ca6db21e7daa2e7be65",
+  "manifestInputs": 83,
+  "offlineTests": 16,
+  "authorLoopbackTestExecuted": false,
+  "actualHTTPCalls": 0,
+  "actualAppDriverLaunches": 0,
+  "actualGitReadCommands": true,
+  "actualSignals": 0,
+  "actualELFExecution": false,
+  "counterexample": {
+    "acceptedOutcome": "READY",
+    "originalEndpoint": "http://127.0.0.1:12345/status",
+    "stdlibRedirectTargetRequests": [
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:29999/unowned-status",
+        "timeout": 0.5
+      }
+    ],
+    "beforeAfterChecksBoundOnlyOriginalPort": true,
+    "rawResponseBase64": "eyJ2YWx1ZSI6eyJyZWFkeSI6dHJ1ZSwibWVzc2FnZSI6InVub3duZWQgcmVzcG9uc2UgbW9kZWwifX0=",
+    "arbitraryResponseWasAccepted": true
+  }
+}
