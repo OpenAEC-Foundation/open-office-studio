@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-11",
+  "reason": "User requested immediate safe stop for laptop reboot",
+  "automaticResume": false,
+  "applicationBase": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "productCommit": "92df2495e650496d1dfb4c0dc0cde3786ebb8483",
+  "branch": "codex/issue435-20261211",
+  "productOnlyIntake": "Cherry-pick the six-file product commit; earlier commits contain baseline QA only",
+  "tests": {
+    "targetedVitest": {
+      "passed": 61,
+      "failed": 0,
+      "skipped": 0,
+      "platform": "Windows"
+    },
+    "typescript": "PASS on product commit",
+    "sourcePeer": "SOURCE_TEST_PASS_WITH_LIMITS; no browser acceptance"
+  },
+  "baseline": {
+    "ordinaryRun": "48750249320",
+    "diagnosticRun": "48752894556",
+    "ordinaryBothDocxSha256": "ac57e77576127e567f0cdbd3fb8453a88501a9ce5430fe934df495fb56c92e06",
+    "actualTrace": {
+      "capturedStart": 0,
+      "postFlushEnd": 25,
+      "readText": "CONTROL: BOLD ITALIC tail"
+    },
+    "result": "Existing format error persists after completion"
+  },
+  "mainReady": false,
+  "blockers": [
+    "Unfixed: global keydown/beforeinput guards may cancel pending rich formatting when the genuine Save As filename is filled. Preserve the immediate production consumer, no prefix Save/wait workaround.",
+    "Later typing and consecutive rich pastes currently may cancel an earlier formatter rather than preserve all source formatting.",
+    "Real candidate browser b/i/history/save/reopen and platform checks not yet run.",
+    "Event delivery/defaultPrevented is not a commit receipt; known SDK silent-return/error limits remain explicit."
+  ],
+  "cleanup": {
+    "localNativeGuiStarted": false,
+    "desktopCaptureStarted": false,
+    "ownBrowserOrServerStarted": false,
+    "ownCommandSessionsRunning": 0,
+    "ownSubagent": "completed",
+    "privateNodeSessionsDestroyed": true,
+    "sharedProcessesTerminated": false,
+    "integrationStopRequested": true,
+    "integrationStopConfirmation": "pending"
+  },
+  "files": [
+    {
+      "path": "docs/tests/writer-435-range-20261211/api-contracts/issue435-sdk-contract-probe.mjs",
+      "sha256": "ebeb23945b52818ec238a8911ed7334af7019a3fd5a1cbd0292b4b886a4899f1",
+      "bytes": 3377
+    },
+    {
+      "path": "docs/tests/writer-435-range-20261211/api-contracts/issue435-sdk-contract-report.json",
+      "sha256": "a7ce5c4df625cf755b9cde063cfdb208ae0f5bf455cedf9e154e35f81da75a67",
+      "bytes": 16531
+    },
+    {
+      "path": "docs/tests/writer-435-range-20261211/api-contracts/issue435-sdk-offsets-probe.mjs",
+      "sha256": "a5934258d61abc5d49a0ffc38830e4b263bf828c9701c5789971a785bd56427d",
+      "bytes": 2933
+    },
+    {
+      "path": "docs/tests/writer-435-range-20261211/api-contracts/issue435-sdk-offsets-report.json",
+      "sha256": "f4a54bac5ed95996dd81f8d291174f9c2056bc1ceef8bfd1b136184b556e56f1",
+      "bytes": 16924
+    },
+    {
+      "path": "docs/tests/writer-435-range-20261211/api-contracts/issue435-sdk-offsets-span-check.json",
+      "sha256": "240782c200fd005188184fa00a3807ce88e309108bcbfe15c195488e36b2e704",
+      "bytes": 8808
+    }
+  ]
+}

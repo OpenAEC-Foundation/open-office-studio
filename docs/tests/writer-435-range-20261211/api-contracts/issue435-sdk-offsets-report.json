@@ -1,0 +1,673 @@
+{
+  "scope": "Bounded YrsLoc/readParagraphs offset contract only",
+  "created": "2026-12-11T08:41:27.451Z",
+  "node": "v24.22.3",
+  "source": "88aa98cb8f118a5786a148093aa59114daa11e49",
+  "wasmSha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+  "fixtureSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+  "snapshots": [
+    {
+      "label": "emoji one paragraph",
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 5
+        },
+        "head": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 5
+        }
+      },
+      "raw": [
+        {
+          "paraId": "body:p0",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "en-US"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "A😀BC",
+          "utf16Length": 5
+        }
+      ],
+      "accepted": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀BC"
+          }
+        ],
+        "version": "744a04d53f1b38fe-6",
+        "view": "accepted"
+      },
+      "original": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀BC"
+          }
+        ],
+        "version": "744a04d53f1b38fe-6",
+        "view": "original"
+      }
+    },
+    {
+      "label": "soft break plus emoji",
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 6
+        },
+        "head": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 6
+        }
+      },
+      "raw": [
+        {
+          "paraId": "body:p0",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "en-US"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "A😀BC",
+          "utf16Length": 5
+        }
+      ],
+      "accepted": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          }
+        ],
+        "version": "744a04d53f1b38fe-7",
+        "view": "accepted"
+      },
+      "original": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          }
+        ],
+        "version": "744a04d53f1b38fe-7",
+        "view": "original"
+      }
+    },
+    {
+      "label": "two paragraphs with emoji",
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "3164549840:1",
+          "offset": 5
+        },
+        "head": {
+          "story": "body",
+          "paraId": "3164549840:1",
+          "offset": 5
+        }
+      },
+      "raw": [
+        {
+          "paraId": "body:p0",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "en-US"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "A😀BC",
+          "utf16Length": 5
+        },
+        {
+          "paraId": "3164549840:1",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22
+            },
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "D🧪EF",
+          "utf16Length": 5
+        }
+      ],
+      "accepted": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          },
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "3164549840:1",
+            "story": "body",
+            "text": "D🧪EF"
+          }
+        ],
+        "version": "744a04d53f1b38fe-9",
+        "view": "accepted"
+      },
+      "original": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          },
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "3164549840:1",
+            "story": "body",
+            "text": "D🧪EF"
+          }
+        ],
+        "version": "744a04d53f1b38fe-9",
+        "view": "original"
+      }
+    },
+    {
+      "label": "after tracked deletion before explicit selection",
+      "selection": {
+        "anchor": {
+          "offset": 5,
+          "paraId": "3164549840:1",
+          "story": "body"
+        },
+        "head": {
+          "offset": 5,
+          "paraId": "3164549840:1",
+          "story": "body"
+        }
+      },
+      "raw": [
+        {
+          "paraId": "body:p0",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "en-US"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "A😀BC",
+          "utf16Length": 5
+        },
+        {
+          "paraId": "3164549840:1",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22
+            },
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "D🧪EF",
+          "utf16Length": 5
+        }
+      ],
+      "accepted": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          },
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "3164549840:1",
+            "story": "body",
+            "text": "DEF"
+          }
+        ],
+        "version": "744a04d53f1b38fe-10",
+        "view": "accepted"
+      },
+      "original": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          },
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "3164549840:1",
+            "story": "body",
+            "text": "D🧪EF"
+          }
+        ],
+        "version": "744a04d53f1b38fe-10",
+        "view": "original"
+      }
+    },
+    {
+      "label": "explicit raw end5 after tracked deletion",
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "3164549840:1",
+          "offset": 5
+        },
+        "head": {
+          "story": "body",
+          "paraId": "3164549840:1",
+          "offset": 5
+        }
+      },
+      "raw": [
+        {
+          "paraId": "body:p0",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "en-US"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "A😀BC",
+          "utf16Length": 5
+        },
+        {
+          "paraId": "3164549840:1",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22
+            },
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "D🧪EF",
+          "utf16Length": 5
+        }
+      ],
+      "accepted": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          },
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "3164549840:1",
+            "story": "body",
+            "text": "DEF"
+          }
+        ],
+        "version": "744a04d53f1b38fe-10",
+        "view": "accepted"
+      },
+      "original": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          },
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "3164549840:1",
+            "story": "body",
+            "text": "D🧪EF"
+          }
+        ],
+        "version": "744a04d53f1b38fe-10",
+        "view": "original"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op": "insertText",
+      "at": {
+        "story": "body",
+        "paraId": "body:p0",
+        "offset": 0
+      },
+      "text": "A😀BC",
+      "receipt": {
+        "range": {
+          "end": {
+            "offset": 5,
+            "paraId": "body:p0"
+          },
+          "start": {
+            "offset": 0,
+            "paraId": "body:p0"
+          },
+          "story": "body"
+        },
+        "revisionId": null
+      }
+    },
+    {
+      "op": "insertLineBreak",
+      "at": {
+        "story": "body",
+        "paraId": "body:p0",
+        "offset": 3
+      },
+      "receipt": {
+        "range": {
+          "end": {
+            "offset": 4,
+            "paraId": "body:p0"
+          },
+          "start": {
+            "offset": 3,
+            "paraId": "body:p0"
+          },
+          "story": "body"
+        },
+        "revisionId": null
+      }
+    },
+    {
+      "op": "splitParagraph",
+      "at": {
+        "story": "body",
+        "paraId": "body:p0",
+        "offset": 6
+      },
+      "receipt": {
+        "firstParaId": "body:p0",
+        "revisionId": null,
+        "secondParaId": "3164549840:1"
+      }
+    },
+    {
+      "op": "insertText",
+      "at": {
+        "story": "body",
+        "paraId": "3164549840:1",
+        "offset": 0
+      },
+      "text": "D🧪EF",
+      "receipt": {
+        "range": {
+          "end": {
+            "offset": 5,
+            "paraId": "3164549840:1"
+          },
+          "start": {
+            "offset": 0,
+            "paraId": "3164549840:1"
+          },
+          "story": "body"
+        },
+        "revisionId": null
+      }
+    },
+    {
+      "op": "tracked delete emoji",
+      "range": {
+        "story": "body",
+        "start": {
+          "paraId": "3164549840:1",
+          "offset": 1
+        },
+        "end": {
+          "paraId": "3164549840:1",
+          "offset": 3
+        }
+      },
+      "author": {
+        "name": "Synthetic contract probe",
+        "date": "2026-12-11T08:45:00.000Z"
+      },
+      "receipt": {
+        "range": {
+          "end": {
+            "offset": 3,
+            "paraId": "3164549840:1"
+          },
+          "start": {
+            "offset": 1,
+            "paraId": "3164549840:1"
+          },
+          "story": "body"
+        },
+        "revisionId": "3164549840:2"
+      }
+    }
+  ],
+  "errors": [],
+  "completed": true,
+  "sessionDestroyed": true
+}

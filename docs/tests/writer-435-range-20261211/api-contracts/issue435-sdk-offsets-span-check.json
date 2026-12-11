@@ -1,0 +1,353 @@
+{
+  "scope": "Append to retained offset contract: same two-paragraph emoji/softbreak/tracked-delete fixture",
+  "parentReportSha256": "f4a54bac5ed95996dd81f8d291174f9c2056bc1ceef8bfd1b136184b556e56f1",
+  "snapshots": [
+    {
+      "label": "same softbreak snapshot",
+      "spans": [
+        {
+          "length": 6,
+          "paraId": "body:p0"
+        }
+      ],
+      "accepted": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          }
+        ],
+        "version": "a21cf87325383253-7",
+        "view": "accepted"
+      },
+      "raw": [
+        {
+          "paraId": "body:p0",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "en-US"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "A😀BC"
+        }
+      ],
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 6
+        },
+        "head": {
+          "story": "body",
+          "paraId": "body:p0",
+          "offset": 6
+        }
+      },
+      "lengthChecks": [
+        {
+          "paraId": "body:p0",
+          "acceptedLength": 6,
+          "spanLength": 6,
+          "equal": true
+        }
+      ],
+      "rawIds": [
+        "body:p0"
+      ],
+      "acceptedIds": [
+        "body:p0"
+      ]
+    },
+    {
+      "label": "same two-paragraph before deletion snapshot",
+      "spans": [
+        {
+          "length": 6,
+          "paraId": "body:p0"
+        },
+        {
+          "length": 5,
+          "paraId": "3236818500:1"
+        }
+      ],
+      "accepted": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          },
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "3236818500:1",
+            "story": "body",
+            "text": "D🧪EF"
+          }
+        ],
+        "version": "a21cf87325383253-9",
+        "view": "accepted"
+      },
+      "raw": [
+        {
+          "paraId": "body:p0",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "en-US"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "A😀BC"
+        },
+        {
+          "paraId": "3236818500:1",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22
+            },
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "D🧪EF"
+        }
+      ],
+      "selection": {
+        "anchor": {
+          "story": "body",
+          "paraId": "3236818500:1",
+          "offset": 5
+        },
+        "head": {
+          "story": "body",
+          "paraId": "3236818500:1",
+          "offset": 5
+        }
+      },
+      "lengthChecks": [
+        {
+          "paraId": "body:p0",
+          "acceptedLength": 6,
+          "spanLength": 6,
+          "equal": true
+        },
+        {
+          "paraId": "3236818500:1",
+          "acceptedLength": 5,
+          "spanLength": 5,
+          "equal": true
+        }
+      ],
+      "rawIds": [
+        "body:p0",
+        "3236818500:1"
+      ],
+      "acceptedIds": [
+        "body:p0",
+        "3236818500:1"
+      ]
+    },
+    {
+      "label": "same tracked-deletion snapshot",
+      "spans": [
+        {
+          "length": 6,
+          "paraId": "body:p0"
+        },
+        {
+          "length": 5,
+          "paraId": "3236818500:1"
+        }
+      ],
+      "accepted": {
+        "ok": true,
+        "paragraphs": [
+          {
+            "atoms": [
+              {
+                "kind": "lineBreak",
+                "offset": 3
+              }
+            ],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "body:p0",
+            "story": "body",
+            "text": "A😀￼BC"
+          },
+          {
+            "atoms": [],
+            "list": null,
+            "outlineLevel": null,
+            "paraId": "3236818500:1",
+            "story": "body",
+            "text": "DEF"
+          }
+        ],
+        "version": "a21cf87325383253-10",
+        "view": "accepted"
+      },
+      "raw": [
+        {
+          "paraId": "body:p0",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22,
+              "language": {
+                "bidi": "ar-SA",
+                "eastAsia": "en-US",
+                "latin": "en-US"
+              }
+            },
+            "hangingIndent": false,
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "A😀BC"
+        },
+        {
+          "paraId": "3236818500:1",
+          "properties": {
+            "defaultTextFormatting": {
+              "fontFamily": {
+                "ascii": "Cambria",
+                "asciiTheme": "minorHAnsi",
+                "cs": "",
+                "csTheme": "minorBidi",
+                "eastAsia": "ＭＳ 明朝",
+                "eastAsiaTheme": "minorEastAsia",
+                "hAnsi": "Cambria",
+                "hAnsiTheme": "minorHAnsi"
+              },
+              "fontSize": 22,
+              "fontSizeCs": 22
+            },
+            "lineSpacing": 276,
+            "lineSpacingRule": "auto",
+            "spaceAfter": 200
+          },
+          "text": "D🧪EF"
+        }
+      ],
+      "selection": {
+        "anchor": {
+          "offset": 5,
+          "paraId": "3236818500:1",
+          "story": "body"
+        },
+        "head": {
+          "offset": 5,
+          "paraId": "3236818500:1",
+          "story": "body"
+        }
+      },
+      "lengthChecks": [
+        {
+          "paraId": "body:p0",
+          "acceptedLength": 6,
+          "spanLength": 6,
+          "equal": true
+        },
+        {
+          "paraId": "3236818500:1",
+          "acceptedLength": 3,
+          "spanLength": 5,
+          "equal": false
+        }
+      ],
+      "rawIds": [
+        "body:p0",
+        "3236818500:1"
+      ],
+      "acceptedIds": [
+        "body:p0",
+        "3236818500:1"
+      ]
+    }
+  ],
+  "errors": [],
+  "completed": true,
+  "sessionDestroyed": true
+}
