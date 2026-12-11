@@ -26,8 +26,9 @@ function writer({holdFormatting=false}={}){
   let nextTimer=0,finish!:()=>void;const held=new Promise<void>(resolve=>{finish=resolve;});
   class Input extends EventTarget {
     readOnly=false;disabled=false;isConnected=true;parentElement:Input|null=null;
+    classes=new Set<string>();
     constructor(public editor=true,public tagName='INPUT',public role:string|null=null){super();}
-    classList={contains:(name:string)=>this.editor&&name==='paged-editor__yrs-input'};
+    classList={contains:(name:string)=>this.classes.has(name)||(this.editor&&name==='paged-editor__yrs-input')};
     getAttribute(name:string){if(name==='data-yrs-story')return this.editor?'body':null;if(name==='role')return this.role;return null;}
     contains(other:Input|null){for(let n=other;n;n=n.parentElement)if(n===this)return true;return false;}
     closest(selector:string):Input|null{
@@ -39,7 +40,12 @@ function writer({holdFormatting=false}={}){
     dispatchEvent(event:Event){expect(event).toBeInstanceOf(Paste);const e=event as Paste;e.target=this;dispatched.push(e);deliver(e);return !e.defaultPrevented;}
   }
   class Textarea extends Input{constructor(editor=true){super(editor,'TEXTAREA');}}
-  const body=new Textarea(),filename=new Input(false),dialog=new Input(false,'DIV','dialog'),dropdown=new Input(false,'BUTTON');filename.parentElement=dialog;
+  const body=new Textarea(),filename=new Input(false),dialog=new Input(false,'SECTION','dialog'),dropdown=new Input(false,'SELECT');
+  dialog.classes.add('office-dialoog');dialog.classes.add('opslaanals');filename.parentElement=dialog;dropdown.parentElement=dialog;
+  const foreign=new Input(false),unqualifiedDropdown=new Input(false,'BUTTON'),find=new Input(false),nested=new Input(false);
+  const findDialog=new Input(false,'SECTION','dialog'),nestedDialog=new Input(false,'SECTION','dialog');
+  findDialog.classes.add('office-dialoog');find.parentElement=findDialog;
+  nestedDialog.classes.add('office-dialoog');nestedDialog.parentElement=dialog;nested.parentElement=nestedDialog;
   const document={activeElement:body as Input,addEventListener:(k:string,f:(e:any)=>unknown)=>add(doc,k,f),removeEventListener:(k:string,f:(e:any)=>unknown)=>remove(doc,k,f)};
   class HostEvent extends Event{target:Input|null=null;stopped=false;stopImmediatePropagation(){this.stopped=true;super.stopImmediatePropagation();}}
   class HostInputEvent extends HostEvent{constructor(type:string,public inputType:string){super(type,{cancelable:true,bubbles:true});}}
@@ -71,20 +77,20 @@ function writer({holdFormatting=false}={}){
   function deliver(e:Paste){
     emit(doc,'paste',e);
     // Explicit native SDK boundary: handles accepted body text before window bubble.
-    if(!e.stopped&&e.target?.editor&&ready){nativeText+=e.clipboardData.getData('text/plain');offset=nativeText.length;version++;e.preventDefault();emit(win,'paste',e);}
+    if(!e.stopped){if(e.target?.editor&&ready){nativeText+=e.clipboardData.getData('text/plain');offset=nativeText.length;version++;e.preventDefault();}emit(win,'paste',e);}
   }
   async function flush(){for(const [id,cb]of [...pending]){pending.delete(id);await cb();}}
   function keyEvent(key:string,target:Input,ctrlKey=false,metaKey=false,shiftKey=false){document.activeElement=target;emit(win,'keydown',{target,key,code:key==='v'?'KeyV':key,ctrlKey,metaKey,shiftKey,altKey:false});}
   const rich={'text/plain':'Rich text','text/html':'<b>Rich text</b>'};
   return {
-    key(plain=false,editor=true,meta=false,insert=false){keyEvent(insert?'Insert':'v',editor?body:filename,!meta&&!insert,meta,plain||insert);},
-    async paste(data:Record<string,string>=rich,editor=true){const t=new Transfer();for(const [k,v]of Object.entries(data))t.setData(k,v);const e=new Paste('paste',{clipboardData:t});e.target=editor?body:filename;document.activeElement=e.target;deliver(e);await flush();},
+    key(plain=false,editor=true,meta=false,insert=false){keyEvent(insert?'Insert':'v',editor?body:foreign,!meta&&!insert,meta,plain||insert);},
+    async paste(data:Record<string,string>=rich,editor:boolean|'filename'=true){const t=new Transfer();for(const [k,v]of Object.entries(data))t.setData(k,v);const e=new Paste('paste',{clipboardData:t});e.target=editor==='filename'?filename:editor?body:foreign;document.activeElement=e.target;deliver(e);await flush();},
     time:(value:number)=>{now=value;},ready:(value:boolean)=>{ready=value;},editable:(value:boolean)=>{recent.current.bewerkbaar=value;},
     visible(value:boolean){cleanup?.();recent.current.zichtbaar=sandbox.zichtbaar=value;cleanup=effect();},
     modes:()=>naPlakken.mock.calls.map(args=>args[modeIndex]),dispatches:()=>dispatched.length,
     pendingValid(){expect(hasGuard,'Selected candidate must have the actual product guard').toBe(true);expect(validIndex).toBeGreaterThanOrEqual(0);const check=naPlakken.mock.calls.at(-1)?.[validIndex];expect(typeof check).toBe('function');return(check as()=>boolean)();},
-    activity(type:string,target:'body'|'filename'|'dropdown',value='insertText'){
-      const owner={body,filename,dropdown}[target];document.activeElement=owner;
+    activity(type:string,target:'body'|'filename'|'dropdown'|'foreign'|'unqualifiedDropdown'|'find'|'nested',value='insertText'){
+      const owner={body,filename,dropdown,foreign,unqualifiedDropdown,find,nested}[target];document.activeElement=owner;
       if(type==='keydown')keyEvent(value,owner,value==='s');
       else if(type==='beforeinput'||type==='input'){const e=new HostInputEvent(type,value);e.target=owner;emit(doc,type,e);}
       else{const e=new HostEvent(type);e.target=owner;emit(win,type,e);}
@@ -170,4 +176,24 @@ it('stops pending formatting when Writer is hidden/unmounted',async()=>{
 });
 it('stops pending formatting on a remote document update',async()=>{
   const w=writer({holdFormatting:true});try{await w.paste();expect(w.pendingValid()).toBe(true);w.remote();expect(w.pendingValid()).toBe(false);}finally{w.finish();}
+});
+it.each([
+  ['keydown','foreign','X'],['beforeinput','foreign','insertText'],['input','foreign','insertText'],
+  ['pointerdown','foreign',''],['mousedown','foreign',''],
+  ['keydown','unqualifiedDropdown','ArrowDown'],['pointerdown','unqualifiedDropdown',''],
+  ['keydown','find','X'],['beforeinput','nested','insertText'],
+] as const)('still stops pending formatting on unqualified/other-dialog %s (%s)',async(type,target,value)=>{
+  const w=writer({holdFormatting:true});try{await w.paste();expect(w.pendingValid()).toBe(true);w.activity(type,target,value);expect(w.pendingValid()).toBe(false);}finally{w.finish();}
+});
+it.each(['keydown','paste'] as const)('Save As field %s clears unconsumed plain intent without cancelling a separate pending body formatter',async action=>{
+  const armed=writer(),pending=writer({holdFormatting:true});
+  try{
+    await pending.paste();expect(pending.pendingValid()).toBe(true);
+    if(action==='keydown')pending.activity('keydown','filename','X');else await pending.paste(undefined,'filename');
+    expect(pending.pendingValid()).toBe(true);
+    armed.key(true); // Arm in Writer, deliberately do not deliver this plain paste.
+    if(action==='keydown')armed.activity('keydown','filename','X');else await armed.paste(undefined,'filename');
+    await armed.paste(); // Ordinary context-menu paste: no keyboard shortcut to reset intent.
+    expect(armed.modes()).toEqual([false]);
+  }finally{armed.finish();pending.finish();}
 });
