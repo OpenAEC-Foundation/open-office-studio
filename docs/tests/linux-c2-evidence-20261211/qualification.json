@@ -1,0 +1,975 @@
+{
+  "schema": 1,
+  "qualifiedAtUTC": "2026-12-11T10:49:20.073557+00:00",
+  "source": {
+    "commit": "55944b6442c90074f53e9c02659993582a575710",
+    "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+    "version": "2026.50.1"
+  },
+  "producer": {
+    "run": 48761149346,
+    "attempt": 1,
+    "linuxJob": 149901111623,
+    "startedAt": "2026-12-11T10:10:48Z",
+    "completedAt": "2026-12-11T10:36:21Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-11T10:10:49Z",
+        "completed_at": "2026-12-11T10:10:51Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-11T10:10:51Z",
+        "completed_at": "2026-12-11T10:11:00Z"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-11T10:11:00Z",
+        "completed_at": "2026-12-11T10:11:01Z"
+      },
+      {
+        "name": "Run pnpm/action-setup@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-11T10:11:01Z",
+        "completed_at": "2026-12-11T10:11:02Z"
+      },
+      {
+        "name": "Run dtolnay/rust-toolchain@stable",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-11T10:11:02Z",
+        "completed_at": "2026-12-11T10:11:05Z"
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-11T10:11:05Z",
+        "completed_at": "2026-12-11T10:11:05Z"
+      },
+      {
+        "name": "Linux-bouwafhankelijkheden",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-11T10:11:05Z",
+        "completed_at": "2026-12-11T10:11:29Z"
+      },
+      {
+        "name": "Conversieruntime installeren",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8,
+        "started_at": "2026-12-11T10:11:29Z",
+        "completed_at": "2026-12-11T10:11:29Z"
+      },
+      {
+        "name": "Run pnpm install --frozen-lockfile",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-11T10:11:29Z",
+        "completed_at": "2026-12-11T10:11:34Z"
+      },
+      {
+        "name": "Lettertypencache",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-11T10:11:34Z",
+        "completed_at": "2026-12-11T10:11:41Z"
+      },
+      {
+        "name": "Run node scripts/haal-lettertypen.mjs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-11T10:11:41Z",
+        "completed_at": "2026-12-11T10:11:41Z"
+      },
+      {
+        "name": "Woordenboekencache",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-11T10:11:41Z",
+        "completed_at": "2026-12-11T10:11:42Z"
+      },
+      {
+        "name": "Run node scripts/haal-woordenboeken.mjs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-11T10:11:42Z",
+        "completed_at": "2026-12-11T10:11:42Z"
+      },
+      {
+        "name": "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-11T10:11:42Z",
+        "completed_at": "2026-12-11T10:11:44Z"
+      },
+      {
+        "name": "Run node scripts/bouw-spelling-wasm.mjs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-11T10:11:44Z",
+        "completed_at": "2026-12-11T10:11:50Z"
+      },
+      {
+        "name": "Run pnpm versie:check",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-11T10:11:50Z",
+        "completed_at": "2026-12-11T10:11:50Z"
+      },
+      {
+        "name": "Fetch encryption test fixtures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-11T10:11:50Z",
+        "completed_at": "2026-12-11T10:11:51Z"
+      },
+      {
+        "name": "Fetch pinned database test fixtures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-11T10:11:51Z",
+        "completed_at": "2026-12-11T10:11:51Z"
+      },
+      {
+        "name": "Build the native OpenDocument test adapter",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-11T10:11:51Z",
+        "completed_at": "2026-12-11T10:12:30Z"
+      },
+      {
+        "name": "Run editor tests including native OpenDocument round trips",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-11T10:12:30Z",
+        "completed_at": "2026-12-11T10:17:31Z"
+      },
+      {
+        "name": "Verify the two external import regressions on this platform",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 21,
+        "started_at": "2026-12-11T10:17:31Z",
+        "completed_at": "2026-12-11T10:17:31Z"
+      },
+      {
+        "name": "Independently recalculate published spreadsheet fixtures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-11T10:17:31Z",
+        "completed_at": "2026-12-11T10:17:33Z"
+      },
+      {
+        "name": "Validate the edited ODF files against the OASIS schemas",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-11T10:17:33Z",
+        "completed_at": "2026-12-11T10:17:35Z"
+      },
+      {
+        "name": "Check Database Studio parser and native core",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 24,
+        "started_at": "2026-12-11T10:17:35Z",
+        "completed_at": "2026-12-11T10:20:01Z"
+      },
+      {
+        "name": "Run python -m unittest discover -s tests -v",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25,
+        "started_at": "2026-12-11T10:20:01Z",
+        "completed_at": "2026-12-11T10:20:02Z"
+      },
+      {
+        "name": "Run node scripts/test-kantoor-engines.mjs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26,
+        "started_at": "2026-12-11T10:20:02Z",
+        "completed_at": "2026-12-11T10:20:03Z"
+      },
+      {
+        "name": "Run pnpm test:opdrachten",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27,
+        "started_at": "2026-12-11T10:20:03Z",
+        "completed_at": "2026-12-11T10:20:10Z"
+      },
+      {
+        "name": "Experimenteel IFCX-bewaarvoorstel controleren",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 28,
+        "started_at": "2026-12-11T10:20:10Z",
+        "completed_at": "2026-12-11T10:20:10Z"
+      },
+      {
+        "name": "Windows-loader voorbereiden",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 29,
+        "started_at": "2026-12-11T10:20:10Z",
+        "completed_at": "2026-12-11T10:20:10Z"
+      },
+      {
+        "name": "Linux-pakket bouwen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 30,
+        "started_at": "2026-12-11T10:20:10Z",
+        "completed_at": "2026-12-11T10:30:34Z"
+      },
+      {
+        "name": "Windows-pakket bouwen",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 31,
+        "started_at": "2026-12-11T10:30:34Z",
+        "completed_at": "2026-12-11T10:30:34Z"
+      },
+      {
+        "name": "macOS-pakket bouwen",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 32,
+        "started_at": "2026-12-11T10:30:34Z",
+        "completed_at": "2026-12-11T10:30:34Z"
+      },
+      {
+        "name": "Chromium voor offline Writer-opslag",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 33,
+        "started_at": "2026-12-11T10:30:34Z",
+        "completed_at": "2026-12-11T10:30:52Z"
+      },
+      {
+        "name": "Writer werkelijk offline bewerken, opslaan en heropenen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 34,
+        "started_at": "2026-12-11T10:30:52Z",
+        "completed_at": "2026-12-11T10:32:16Z"
+      },
+      {
+        "name": "Native document-link path regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 35,
+        "started_at": "2026-12-11T10:32:16Z",
+        "completed_at": "2026-12-11T10:33:39Z"
+      },
+      {
+        "name": "Verify the packaged database parser on this platform",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 36,
+        "started_at": "2026-12-11T10:33:39Z",
+        "completed_at": "2026-12-11T10:33:39Z"
+      },
+      {
+        "name": "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 37,
+        "started_at": "2026-12-11T10:33:39Z",
+        "completed_at": "2026-12-11T10:33:48Z"
+      },
+      {
+        "name": "ODF, oudere formaten en PDF werkelijk converteren",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 38,
+        "started_at": "2026-12-11T10:33:48Z",
+        "completed_at": "2026-12-11T10:33:48Z"
+      },
+      {
+        "name": "Geconverteerde inhoud onafhankelijk controleren",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 39,
+        "started_at": "2026-12-11T10:33:48Z",
+        "completed_at": "2026-12-11T10:33:48Z"
+      },
+      {
+        "name": "Werkelijke macOS-bundelidentiteit en handtekening vastleggen",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 40,
+        "started_at": "2026-12-11T10:33:48Z",
+        "completed_at": "2026-12-11T10:33:48Z"
+      },
+      {
+        "name": "Bestandskoppelingen in de gebouwde macOS-app controleren",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 41,
+        "started_at": "2026-12-11T10:33:48Z",
+        "completed_at": "2026-12-11T10:33:48Z"
+      },
+      {
+        "name": "Bestanden native via macOS openen bij starten en in de draaiende app",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 42,
+        "started_at": "2026-12-11T10:33:48Z",
+        "completed_at": "2026-12-11T10:33:48Z"
+      },
+      {
+        "name": "Linux-installers werkelijk uitpakken en controleren",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43,
+        "started_at": "2026-12-11T10:33:48Z",
+        "completed_at": "2026-12-11T10:33:49Z"
+      },
+      {
+        "name": "Windows-installer werkelijk uitpakken en controleren",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 44,
+        "started_at": "2026-12-11T10:33:49Z",
+        "completed_at": "2026-12-11T10:33:49Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 45,
+        "started_at": "2026-12-11T10:33:49Z",
+        "completed_at": "2026-12-11T10:33:59Z"
+      },
+      {
+        "name": "Pakketrapport bewaren",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 46,
+        "started_at": "2026-12-11T10:33:59Z",
+        "completed_at": "2026-12-11T10:34:00Z"
+      },
+      {
+        "name": "Native Linux Writer edit, save and full application reopen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 47,
+        "started_at": "2026-12-11T10:34:00Z",
+        "completed_at": "2026-12-11T10:34:52Z"
+      },
+      {
+        "name": "Check native Presentation title saves and Writer first paint",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 48,
+        "started_at": "2026-12-11T10:34:52Z",
+        "completed_at": "2026-12-11T10:36:03Z"
+      },
+      {
+        "name": "Verify the installed Office MCP server",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 49,
+        "started_at": "2026-12-11T10:36:03Z",
+        "completed_at": "2026-12-11T10:36:13Z"
+      },
+      {
+        "name": "Preserve actual native Linux roundtrip proof",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 50,
+        "started_at": "2026-12-11T10:36:13Z",
+        "completed_at": "2026-12-11T10:36:15Z"
+      },
+      {
+        "name": "Post Woordenboekencache",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 95,
+        "started_at": "2026-12-11T10:36:15Z",
+        "completed_at": "2026-12-11T10:36:15Z"
+      },
+      {
+        "name": "Post Lettertypencache",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 96,
+        "started_at": "2026-12-11T10:36:15Z",
+        "completed_at": "2026-12-11T10:36:16Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 97,
+        "started_at": "2026-12-11T10:36:16Z",
+        "completed_at": "2026-12-11T10:36:16Z"
+      },
+      {
+        "name": "Post Run pnpm/action-setup@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 98,
+        "started_at": "2026-12-11T10:36:16Z",
+        "completed_at": "2026-12-11T10:36:16Z"
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 99,
+        "started_at": "2026-12-11T10:36:16Z",
+        "completed_at": "2026-12-11T10:36:16Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 100,
+        "started_at": "2026-12-11T10:36:16Z",
+        "completed_at": "2026-12-11T10:36:16Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 101,
+        "started_at": "2026-12-11T10:36:16Z",
+        "completed_at": "2026-12-11T10:36:16Z"
+      }
+    ]
+  },
+  "scope": "Read-only qualification of already-local C2 Linux proof; no execution or download",
+  "artifacts": {
+    "linuxNative": {
+      "id": 16511749813,
+      "bytes": 1242115,
+      "sha256": "9a6fc6c614a605706a2ed32e7a9403dc660e8cb0ecd60695e394fb04d98dbe8a",
+      "members": [
+        {
+          "path": "native-linux-basis/Native Linux roundtrip.docx",
+          "bytes": 36900,
+          "sha256": "24d8b30198a28bea280115d64e9dfb867031b3b3b8330592b757083272bcd6b6",
+          "crc32": "8a683d35"
+        },
+        {
+          "path": "native-linux-basis/driver.log",
+          "bytes": 753,
+          "sha256": "26be918869642e3c6ec1efd73c6624e593bed2df6a3c6111d1ad18a40b1b4c25",
+          "crc32": "4edf3147"
+        },
+        {
+          "path": "native-linux-basis/profile/config/org.openaec.office-studio/voorkeuren.json",
+          "bytes": 45,
+          "sha256": "57df284060abe7f0f55d02a789ef7de3b8436b2110be3acb18737dc1910a3e82",
+          "crc32": "2f6e5b4a"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/CacheStorage/salt",
+          "bytes": 8,
+          "sha256": "b0624d4f93792291e441b487b9db93957242f642bafe708fa6fa23ec0d513002",
+          "crc32": "e5e7056b"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/WebKitCache/Version 17/salt",
+          "bytes": 8,
+          "sha256": "46c74ccf2dd1b8d3119fd43bf141f07f507e57f5cb0079852d796693ef0c735f",
+          "crc32": "6c44ad48"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/databases/indexeddb/v1/tauri_localhost_0/7DD6FC4EB7FAF189B32CD620FCA91F2E0961E48EFA73789A7325853E86001A60/IndexedDB.sqlite3",
+          "bytes": 73728,
+          "sha256": "5d609d43b64e553ea20ed561b274b72f9a8e253433396437c2973e282041ee53",
+          "crc32": "12d7ce04"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/databases/indexeddb/v1/tauri_localhost_0/7DD6FC4EB7FAF189B32CD620FCA91F2E0961E48EFA73789A7325853E86001A60/IndexedDB.sqlite3-shm",
+          "bytes": 32768,
+          "sha256": "c17bdcbe59722b9dbff8b9c862e44d33a68a9c68575dd21f722fdad258bc66e4",
+          "crc32": "83287227"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/databases/indexeddb/v1/tauri_localhost_0/7DD6FC4EB7FAF189B32CD620FCA91F2E0961E48EFA73789A7325853E86001A60/IndexedDB.sqlite3-wal",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "crc32": "00000000"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/databases/indexeddb/v1/tauri_localhost_0/BB7D9287E27E69DE7914C41CCCC39BEAAB3B17D79DC51AFD0EF03FD7D76AD8E5/IndexedDB.sqlite3",
+          "bytes": 73728,
+          "sha256": "850e8aa5c4052f59d5829e72c6c6d2979c9cde130747c0d9115b9c02705d3aa1",
+          "crc32": "9b23947e"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/databases/indexeddb/v1/tauri_localhost_0/BB7D9287E27E69DE7914C41CCCC39BEAAB3B17D79DC51AFD0EF03FD7D76AD8E5/IndexedDB.sqlite3-shm",
+          "bytes": 32768,
+          "sha256": "dacbc08479daab9af58ebc27b845d771b8e0516581e6eb8de3a2b1fb53c9a0bf",
+          "crc32": "626fb0c5"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/databases/indexeddb/v1/tauri_localhost_0/BB7D9287E27E69DE7914C41CCCC39BEAAB3B17D79DC51AFD0EF03FD7D76AD8E5/IndexedDB.sqlite3-wal",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "crc32": "00000000"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/hsts-storage.sqlite",
+          "bytes": 12288,
+          "sha256": "8c90c654b05335786a7f2b8b711d6d34d7ea2cf18dc0a99a58c3f229c7d38aba",
+          "crc32": "9817bda9"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/localstorage/tauri_localhost_0.localstorage",
+          "bytes": 12288,
+          "sha256": "8e72e0721fd624b5ddb31a253e3bfc82a9643a1aa2859f1f00864fec48127090",
+          "crc32": "1c7f8303"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/mediakeys/v1/salt",
+          "bytes": 8,
+          "sha256": "c88d3d71ee68f722a52854fa7e74daf9123aa478024601449ef285933cf193d0",
+          "crc32": "58d27592"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/recent.json",
+          "bytes": 181,
+          "sha256": "055d1097a4e15a2122c6d828789743884da4db4ad1220461b5877013cf25b39a",
+          "crc32": "539f0156"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/storage/WNy4kBLrwCFa8zKcJGXahkMyWXtootD-kTSTqpcMb38/WNy4kBLrwCFa8zKcJGXahkMyWXtootD-kTSTqpcMb38/origin",
+          "bytes": 50,
+          "sha256": "6cfb2ed92f8d214273755c6245f76e9123ff919440ce8fc474293522ecd7772d",
+          "crc32": "31750380"
+        },
+        {
+          "path": "native-linux-basis/profile/data/org.openaec.office-studio/storage/salt",
+          "bytes": 8,
+          "sha256": "9a90cf8f110747df3013d60c6ea5a30290b58dff1291c1d74bfa58cfa9c03529",
+          "crc32": "87016562"
+        },
+        {
+          "path": "native-linux-basis/reopened-find.png",
+          "bytes": 126204,
+          "sha256": "3658f8feb1d3c3606325837c6d63db7b849cf5f4759b8070b26d6fcc8022ca08",
+          "crc32": "d8751100"
+        },
+        {
+          "path": "native-linux-basis/report.json",
+          "bytes": 3731,
+          "sha256": "df0e76fb1d19095f61fa9114f5e9d5c5a54270f1a1d256e2a2085c0cd965e2fc",
+          "crc32": "bdfc6ce2"
+        },
+        {
+          "path": "native-linux-basis/saved.png",
+          "bytes": 85234,
+          "sha256": "be5bf3c46fba1093721e63e5584aa99bc44539bca771ae2abf460dfde470689c",
+          "crc32": "8b52a3b2"
+        },
+        {
+          "path": "native-editorbatch/dia-0-heropen.png",
+          "bytes": 87973,
+          "sha256": "0bab995742e626caff6a216bc123b37c03d89246110f7472482a3b75d43cd1fe",
+          "crc32": "857430dc"
+        },
+        {
+          "path": "native-editorbatch/dia-1-heropen.png",
+          "bytes": 87172,
+          "sha256": "81f0b8f6e37de9fbde77737d6580c4973d464368a8867df6d7779a805f914180",
+          "crc32": "144bc20f"
+        },
+        {
+          "path": "native-editorbatch/dia-2-heropen.png",
+          "bytes": 87767,
+          "sha256": "8f7acea5c2e7dab6943496eee7df8000af0f29574d7ea5a47357b4011754d8fe",
+          "crc32": "8792cf14"
+        },
+        {
+          "path": "native-editorbatch/dia-herstel-heropen.png",
+          "bytes": 92109,
+          "sha256": "fe42d55045adfffd31f577d64bebcbd81ea5364c35d0c472a1463e13593e4759",
+          "crc32": "f7307783"
+        },
+        {
+          "path": "native-editorbatch/dia-herstel-sneltoets-heropen.png",
+          "bytes": 92572,
+          "sha256": "8cd17b9d33205fc208735463c6f474167ed11ab563d297f7f9573889c78a77c5",
+          "crc32": "41a6131b"
+        },
+        {
+          "path": "native-editorbatch/resultaat.json",
+          "bytes": 1004,
+          "sha256": "c82e9931a1557e7ca09155d3c7cdb5621d049bd776b3de68065fb7c7243fe8f8",
+          "crc32": "d339075c"
+        },
+        {
+          "path": "native-editorbatch/writer-docx-heropen-eerste.png",
+          "bytes": 79630,
+          "sha256": "8a93575285935870c367869f1474f0dd6d759ea2a44cdcf50697ab3022eb7d27",
+          "crc32": "fe094054"
+        },
+        {
+          "path": "native-editorbatch/writer-docx-heropen.png",
+          "bytes": 79630,
+          "sha256": "8a93575285935870c367869f1474f0dd6d759ea2a44cdcf50697ab3022eb7d27",
+          "crc32": "fe094054"
+        },
+        {
+          "path": "native-editorbatch/writer-docx-open-eerste.png",
+          "bytes": 79630,
+          "sha256": "8a93575285935870c367869f1474f0dd6d759ea2a44cdcf50697ab3022eb7d27",
+          "crc32": "fe094054"
+        },
+        {
+          "path": "native-editorbatch/writer-docx-open.png",
+          "bytes": 79630,
+          "sha256": "8a93575285935870c367869f1474f0dd6d759ea2a44cdcf50697ab3022eb7d27",
+          "crc32": "fe094054"
+        },
+        {
+          "path": "native-editorbatch/writer-odt-heropen-eerste.png",
+          "bytes": 77136,
+          "sha256": "8441d50ba810693859f65fa1b404110999dedb6539bb4988039340671bc11bfb",
+          "crc32": "e64389af"
+        },
+        {
+          "path": "native-editorbatch/writer-odt-heropen.png",
+          "bytes": 81612,
+          "sha256": "7a6956e1e73457262595f24f1e894148663e1a8207c79deb9ebe3d575281a4c1",
+          "crc32": "5f108cee"
+        },
+        {
+          "path": "native-editorbatch/writer-odt-open-eerste.png",
+          "bytes": 67004,
+          "sha256": "cc622f5df3c8541877fc65991cc7a4825a7985afaf9787053ea39e4bcba54293",
+          "crc32": "d326a4aa"
+        },
+        {
+          "path": "native-editorbatch/writer-odt-open.png",
+          "bytes": 67004,
+          "sha256": "cc622f5df3c8541877fc65991cc7a4825a7985afaf9787053ea39e4bcba54293",
+          "crc32": "d326a4aa"
+        }
+      ],
+      "expiry": "2027-03-11T10:10:45Z",
+      "created": "2026-12-11T10:36:15Z"
+    },
+    "linuxReport": {
+      "id": 16512640642,
+      "bytes": 694,
+      "sha256": "3997e294b54707652de83e4ad1f70228bf9f67feb16bfaf8bcf5da2556c81112",
+      "members": [
+        {
+          "path": "pakketcontrole-Linux.json",
+          "bytes": 1112,
+          "sha256": "bf7587173e1d6199e06dfddca082173ba5ac3be7e8526256c989512e11e24278",
+          "crc32": "7c02fbc9"
+        }
+      ],
+      "expiry": "2027-03-11T10:10:45Z",
+      "created": "2026-12-11T10:34:00Z"
+    }
+  },
+  "sourceInventory": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 6663,
+      "sha256": "75e596ff75ee20aa0e461b28ba041ce37f7ed8f47d0d931f0899a4c4a83840f9"
+    },
+    {
+      "path": ".github/workflows/desktop.yml",
+      "bytes": 12395,
+      "sha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c"
+    },
+    {
+      "path": "scripts/proef-native-linux-basis.mjs",
+      "bytes": 14471,
+      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868"
+    },
+    {
+      "path": "scripts/proef-native-editorbatch.py",
+      "bytes": 28234,
+      "sha256": "beed456446a145529bb1080c9ed3f3e6b4f52a549fb01bf9716fd59910a22071"
+    },
+    {
+      "path": "scripts/proef-office-mcp.py",
+      "bytes": 3211,
+      "sha256": "b771520cefcff5ce6b72864320cb39c1a56631a6b10b7b8a6a10de74349daada"
+    },
+    {
+      "path": "public/templates/nieuw.docx",
+      "bytes": 36568,
+      "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74"
+    },
+    {
+      "path": "tests/fixtures/presentatie-403.pptx",
+      "bytes": 28244,
+      "sha256": "d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
+    }
+  ],
+  "recordedWriter": {
+    "sourceCommit": "55944b6442c90074f53e9c02659993582a575710",
+    "harnessCommit": "55944b6442c90074f53e9c02659993582a575710",
+    "harnessSha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+    "sourceTree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+    "platform": "Linux x64 / Xvfb / installed Tauri WebKitGTK",
+    "scope": "One synthetic Writer keyboard/save/full-process-reopen round trip",
+    "status": "passed",
+    "checks": [
+      "Real installed DEB opens a native Writer document",
+      "Actual keyboard edit and Ctrl+S persist exactly one marker",
+      "Application process fully exits after saving",
+      "Fresh native process reopens unchanged saved DOCX and Find returns the marker"
+    ],
+    "limits": [
+      "Writer only; no general Spreadsheet/Presentation or complete native issue acceptance",
+      "Virtual X11 display and software graphics, not physical hardware",
+      "DEB only; AppImage native operation is not certified"
+    ],
+    "package": {
+      "path": "/home/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/deb/Open Office Studio_2026.50.1_amd64.deb",
+      "sha256": "3172d38ddc627c8d3944089df6d2156a279a17fe8b33bf75ce071ea11841fd33"
+    },
+    "packagedExecutableSha256": "acabfb8cc9fba41e0bcbaa00dbd6a12e90b8a57cec2940c838a64d1219cc97c4",
+    "rawBuildExecutableSha256": "8530f3e092df829f29e84a2a7678560f1f4456ad13f0a52193917ae02736c410",
+    "executableSha256": "acabfb8cc9fba41e0bcbaa00dbd6a12e90b8a57cec2940c838a64d1219cc97c4",
+    "runtime": {
+      "node": "v22.23.5",
+      "graphics": {
+        "GDK_BACKEND": "x11",
+        "LIBGL_ALWAYS_SOFTWARE": "1",
+        "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
+        "WEBKIT_DISABLE_COMPOSITING_MODE": null
+      },
+      "driver": "tauri-driver v2.1.0:",
+      "driverPath": "/home/runner/.cargo/bin/tauri-driver",
+      "driverSha256": "2162ac4bcd92e79a55d85240bbe9c3836f0e1f73b87c23874564f9be788db56b",
+      "webkitPackages": "libwebkit2gtk-4.1-0:amd64\t2.50.4-0ubuntu0.22.04.1\nwebkit2gtk-driver\t2.50.4-0ubuntu0.22.04.1"
+    },
+    "originalTemplateSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+    "inputSha256": "8431f97b68f6b481475ab66487d76d9338e25642d5e1bbfcd7a3e8bb387d5937",
+    "beforeSave": {
+      "saveDisabled": false,
+      "keyboard": [
+        {
+          "code": "ControlLeft",
+          "prevented": false,
+          "ctrl": true,
+          "shift": false,
+          "target": "TEXTAREA",
+          "type": "keydown",
+          "key": "Control",
+          "meta": false
+        },
+        {
+          "code": "Home",
+          "prevented": false,
+          "ctrl": true,
+          "shift": false,
+          "target": "TEXTAREA",
+          "type": "keydown",
+          "key": "Home",
+          "meta": false
+        },
+        {
+          "code": "Home",
+          "prevented": false,
+          "ctrl": true,
+          "shift": false,
+          "target": "TEXTAREA",
+          "type": "keyup",
+          "key": "Home",
+          "meta": false
+        },
+        {
+          "code": "ControlLeft",
+          "prevented": false,
+          "ctrl": false,
+          "shift": false,
+          "target": "TEXTAREA",
+          "type": "keyup",
+          "key": "Control",
+          "meta": false
+        },
+        {
+          "code": "KeyS",
+          "prevented": false,
+          "ctrl": false,
+          "shift": false,
+          "target": "TEXTAREA",
+          "type": "keydown",
+          "key": "S",
+          "meta": false
+        },
+        {
+          "code": "KeyS",
+          "prevented": false,
+          "ctrl": false,
+          "shift": false,
+          "target": "TEXTAREA",
+          "type": "keyup",
+          "key": "S",
+          "meta": false
+        }
+      ],
+      "focused": "TEXTAREA"
+    },
+    "savedSha256": "24d8b30198a28bea280115d64e9dfb867031b3b3b8330592b757083272bcd6b6",
+    "ownedApplicationClosed": true
+  },
+  "recordedBatch": {
+    "frontend": "/assets/index-BSCqCsM9.js",
+    "programmaSha256": "acabfb8cc9fba41e0bcbaa00dbd6a12e90b8a57cec2940c838a64d1219cc97c4",
+    "pptx": [
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae"
+    ],
+    "geslaagd": true,
+    "pptxOpslagNaFout": "a32009325abe6807852d010ce7a39cb9cbc84e10b032ef90100e4d90d5ffeabf",
+    "pptxOpslagNaFoutSneltoets": "a32009325abe6807852d010ce7a39cb9cbc84e10b032ef90100e4d90d5ffeabf",
+    "sorteerderEnThema": {
+      "sectie": "Technical review",
+      "thema": "Ocean",
+      "heropend": true
+    },
+    "docx": {
+      "open-eerste": true,
+      "open-seconden": 1.08,
+      "heropen-eerste": true,
+      "heropen-seconden": 0.87
+    },
+    "odt": {
+      "open-eerste": true,
+      "open-seconden": 0.74,
+      "heropen-eerste": false,
+      "heropen-seconden": 1.52
+    },
+    "xlsx": {
+      "laatsteCel": "H20",
+      "rasterHeropend": true
+    }
+  },
+  "recordedPackage": {
+    "platform": "linux",
+    "programma": "open-office-studio",
+    "versie": "2026.50.1",
+    "pakketten": [
+      {
+        "naam": "Open Office Studio_2026.50.1_amd64.deb",
+        "bytes": 74329276,
+        "sha256": "3172d38ddc627c8d3944089df6d2156a279a17fe8b33bf75ce071ea11841fd33",
+        "controles": [
+          "DEB-versie en architectuur",
+          "runtime-afhankelijkheden opgegeven",
+          "ELF x64 en bibliotheken gevonden",
+          "snelkoppeling en pictogram aanwezig",
+          "bestandskoppelingen (MimeType, Exec %F, MIME-pakket)",
+          "zonder geneste LibreOffice-installatie"
+        ]
+      },
+      {
+        "naam": "Open Office Studio_2026.50.1_amd64.AppImage",
+        "bytes": 152320504,
+        "sha256": "8d35a7b319a8057d88086b25d3a0f41e2d660e8f59ff0de92671bc90ec2ce6ba",
+        "controles": [
+          "AppImage type 2",
+          "SquashFS volledig uitgepakt",
+          "AppRun uitvoerbaar",
+          "ELF x64 en bibliotheken gevonden",
+          "snelkoppeling en pictogram aanwezig",
+          "zonder geneste LibreOffice-installatie"
+        ]
+      }
+    ],
+    "installatie_en_native_bediening": "niet_gecontroleerd"
+  },
+  "independentRetainedDocx": {
+    "bytes": 36900,
+    "sha256": "24d8b30198a28bea280115d64e9dfb867031b3b3b8330592b757083272bcd6b6",
+    "documentXmlSha256": "dcda4c6960b3bfb165b13d9c342c6e8ac408c5b8ae4ed5b242a549c0c2d11923",
+    "xmlParts": 16,
+    "zipMembers": 17,
+    "bodyParagraphs": [
+      "NATIVE_LINUX_SAVED_MARKER Synthetic native Linux document."
+    ],
+    "bodyTables": 0,
+    "sections": 1,
+    "crcAllMembers": true,
+    "allXmlWellFormed": true
+  },
+  "retention": {
+    "officeOutputs": [
+      "native-linux-basis/Native Linux roundtrip.docx"
+    ],
+    "batchActualPptxXlsxOdtRetained": false,
+    "mcpTranscriptRetained": false,
+    "partialRootUnpackUntouched": true
+  },
+  "result": {
+    "status": "PASS_BOUNDED_RETAINED_LINUX_C2_EVIDENCE",
+    "independent": [
+      "Exact source/tree/harness/template Git byte bindings",
+      "Whole two original ZIP sizes/SHA/CRC, all 34+1 member hashes against original local inventories, safe unique paths and no symlinks",
+      "Original local APIs bind attempt1, selected Linux success and artifact uploads inside the selected job",
+      "Retained Writer DOCX complete CRC/XML and exact paragraph content; saved SHA equals this run report",
+      "Static reopened-Find and initial/final ODT PNG observation"
+    ],
+    "recordedOnly": [
+      "DEB extracted payload and installed executable identity chain",
+      "Native Writer keyboard/CtrlS and different reopen PID source-enforced, process-absence boolean retained",
+      "Native Presentation title saves, Undo/Redo, synthetic retry controls, section/theme",
+      "Native Spreadsheet marker/save/grid reopen and Writer visibility timing",
+      "MCP selected CI step success plus exact source contract; no raw stdout/transcript supplied"
+    ],
+    "notProven": [
+      "Cryptographic Linux package signatures or any Windows/macOS signing/notarization",
+      "Physical-pointer Writer focus, manual desktop operation, actual normal UI quit + owned wait0/no-signal lifecycle receipts",
+      "Independent batch PPTX/XLSX/ODT output XML (not retained)",
+      "AppImage native execution, standalone apps, all-platform or full issue/release acceptance",
+      "C2 large-paste/performance/Unicode workload acceptance or cause/resolution of historical C1 failures"
+    ]
+  },
+  "staticObservations": {
+    "reopenedFind": "Marker visible and Find shows one result; font substitution notice visible",
+    "odtInitialReopen": "Three expected lines visible despite initial detector false; Loading styles and modified import copy visible",
+    "odtFinalReopen": "Same three lines visible; initial false retained, eventual result 1.52 seconds, no first-frame/layout fidelity claim"
+  },
+  "cleanup": {
+    "auditStartedAppsHostsBrowsersCapture": false,
+    "rootPartialUnpackedUnchanged": true,
+    "newRuntimeResources": []
+  }
+}
