@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "status": "C2_MERGED_403_ALLOCATION4_PREBUILD_READINESS_GATE",
+  "status": "C2_MERGED_403_ALLOCATION4_CONSUMED_NO_ACTIVE_HOST",
   "main": {
     "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
     "tree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
@@ -16,7 +16,7 @@
     "403": {
       "owner": "/root/browser_evidence_audit",
       "scope": "Private Linux instrumented Presentation research only",
-      "status": "ALLOCATION4_ACTUAL_HOST_STARTED_PREBUILD_READY_GATE_PENDING",
+      "status": "FAIL_NATIVE_INDEX_BYTE_CONTRACT_BEFORE_INPUT",
       "source": "85991f1f317bf6ac81898f4ca6a82f0af9594bdd",
       "tree": "f7a9e758ee5cc7cd41c146c984ffe716fd071123",
       "manifestSHA256": "f424538946ef06691d3525aaf31c059bd33e00c0abf0ca75cd8bcd442a1d0b75",
@@ -31,13 +31,25 @@
       "currentReleaseAcceptance": false,
       "inputStopAtUTC": "2026-12-11T13:20:25Z",
       "stopAtUTC": "2026-12-11T13:25:25Z",
-      "preBuildDriverReadiness": "NOT_YET_OBSERVED",
-      "appBuild": "PENDING_CURRENT_HOST",
-      "installedPayload": "PENDING_CURRENT_HOST",
-      "fingerprint": "PENDING_CURRENT_HOST",
-      "functionalPair": "NOT_YET_OBSERVED",
-      "cleanup": "PENDING_CURRENT_JOB",
-      "artifact": null,
+      "preBuildDriverReadiness": "PASS",
+      "appBuild": "PASS",
+      "installedPayload": "PASS_CURRENT_HOST_RECORDED",
+      "fingerprint": "APP_IDENTITY_PASS_FRONTEND_INDEX_CONTRACT_FAIL",
+      "functionalPair": "NOT_RUN",
+      "cleanup": {
+        "closed": true,
+        "unknown": [],
+        "remaining": []
+      },
+      "artifact": {
+        "id": 16521011061,
+        "bytes": 75568328,
+        "sha256": "6d95513df58d3649a38dcf1943c012b7cfc68b3417c2e3ced62a01af54e0807b",
+        "members": 82,
+        "nonoverlapRangeRequests": 3,
+        "completedWholeDownloads": 1,
+        "localCanonical": "C:\\Users\\alper\\Desktop\\Documents\\ChatGPT\\code slaafjes\\.local\\integration-20261211\\issue403-allocation4\\original-proof.zip"
+      },
       "priorConsumedRuns": [
         48763128265,
         48766743386,
@@ -63,7 +75,11 @@
         }
       },
       "automaticRetry": false,
-      "next": "Observe actual prebuild readiness and closure before build; follow one run to original proof and cleanup"
+      "next": "Only offline pinned serializer/embedded-index source qualification; no blind normalization or index allowlist",
+      "appStarted": true,
+      "initPass": false,
+      "normalAppExit": false,
+      "productCause": "OPEN"
     },
     "433": {
       "owner": "existing Writer433 author",
@@ -133,7 +149,7 @@
     "original366ClosureNotAltered": true
   },
   "preservedHistory": ".local/history/integration-pointer-before-20261211.json",
-  "updatedAtUTC": "2026-12-11T12:11:49.396Z",
+  "updatedAtUTC": "2026-12-11T12:28:36.648Z",
   "evidenceHead": "72fc0c379562203d53da4645dfc45042b81e922e",
   "pipeline": {
     "owner": "root",

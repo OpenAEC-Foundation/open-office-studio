@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/fingerprint.py", line 121, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/fingerprint.py", line 93, in main
+    qualify_frontend(d,out,'readonly',item,end,ledger['frontend']);report['frontendQualified']=True
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-office-studio/open-office-studio/qa/issue403-research-20261211/frontend.py", line 53, in qualify_frontend
+    validate(value, index, module, contract)
+  File "/home/runner/work/open-office-studio/open-office-studio/qa/issue403-research-20261211/frontend.py", line 21, in validate
+    assert value["ok"] and value["tauri"] and value["platform"].startswith("Linux") and "AppleWebKit/" in value["ua"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
