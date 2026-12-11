@@ -71,6 +71,11 @@ export async function runWriter435({browser,url,fixture,output,budget,allocation
     // Passive DOM/key/clipboard observation only; survives an early control failure.
     await page.addInitScript(()=>{
       window.__writer435Log=[];window.__writer435Stages=[];
+      window.__writer435Completion=null;
+      document.addEventListener('DOMContentLoaded',()=>{
+        const note=()=>{if(!window.__writer435Completion&&document.querySelector('.tekst-plakopties-knop'))window.__writer435Completion={at:performance.now(),wallMs:Date.now(),selector:'.tekst-plakopties-knop'};};
+        const observer=new MutationObserver(note);observer.observe(document.documentElement,{childList:true,subtree:true});note();
+      },{once:true});
       window.__writer435Stage=(point,value)=>{if(window.__writer435Stages.length<100)window.__writer435Stages.push({point,at:performance.now(),value:JSON.parse(JSON.stringify(value))});};
       const owner=e=>({tag:e?.tagName,editor:e?.classList?.contains('paged-editor__yrs-input')??false,story:e?.getAttribute?.('data-yrs-story')??null});
       const record=e=>{if(window.__writer435Log.length>=200)return;const data={kind:e.type,at:performance.now(),wallMs:Date.now(),trusted:e.isTrusted,target:owner(e.target),focus:owner(document.activeElement)};if(e.type==='keydown')Object.assign(data,{key:e.key,code:e.code,plain:e.shiftKey,ctrl:e.ctrlKey,meta:e.metaKey,alt:e.altKey});if(e.type==='input'||e.type==='beforeinput')Object.assign(data,{inputType:e.inputType,data:e.data});if(e.type==='paste')Object.assign(data,{types:[...(e.clipboardData?.types??[])],plainText:e.clipboardData?.getData('text/plain')?.slice(0,4096),html:e.clipboardData?.getData('text/html')?.slice(0,4096)});window.__writer435Log.push(data);};
@@ -106,7 +111,20 @@ export async function runWriter435({browser,url,fixture,output,budget,allocation
     report.projection=readDocument(control);
     if(allocation.diagnostic===true)report.rangeStages=await page.evaluate(()=>window.__writer435Stages??[]);
     await page.screenshot({path:path.join(output,'immediate.png'),timeout:budget.timeout(5000)});
-    assertControl(report.projection);mark('immediate:verified');
+    // Preserve the initial assertion independently, even if a later checkpoint differs.
+    let firstFailure;
+    try{assertControl(report.projection);report.initialAssertion={passed:true};}
+    catch(error){firstFailure=error;report.initialAssertion={passed:false,error:String(error)};}
+    await page.waitForFunction(()=>window.__writer435Completion,null,{timeout:budget.timeout(20000)});
+    report.completion=await page.evaluate(()=>window.__writer435Completion);
+    mark('completion:observed');
+    const completed=await save('after-completion');report.afterCompletionProjection=readDocument(completed);
+    if(allocation.diagnostic===true)report.rangeStagesAfterCompletion=await page.evaluate(()=>window.__writer435Stages??[]);
+    try{assertControl(report.afterCompletionProjection);report.afterCompletionAssertion={passed:true};}
+    catch(error){report.afterCompletionAssertion={passed:false,error:String(error)};if(!firstFailure)throw error;}
+    // Never turn a failed first output green because the late output improved.
+    if(firstFailure)throw firstFailure;
+    mark('immediate:verified');
     await focus('undo');await page.keyboard.press(`${accelerator}+z`);
     const undo=readDocument(await save('undo'));assert.notDeepEqual(undo,report.projection,'Undo changes saved document');
     await focus('redo');await page.keyboard.press(`${accelerator}+y`);
