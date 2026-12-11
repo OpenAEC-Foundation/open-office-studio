@@ -117,6 +117,18 @@
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
+    "index-contract-evidence/prod-argv.json": {
+      "bytes": 1198,
+      "sha256": "ee155c3e318d62eccab13273c580b3f21e2dcb1cc51b9a5af5152e6e140d0725"
+    },
+    "index-contract-evidence/prod-argv.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "index-contract-evidence/prod-argv.stdout": {
+      "bytes": 1770,
+      "sha256": "9168f6fa927d267f626a2e3f0c4a62721531dcfc1c916248b5314d26737d8e1d"
+    },
     "index-contract-evidence/retained-pair.stderr": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -145,5 +157,24 @@
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
+  },
+  "actualProducerArgvPureRoundtrip": {
+    "status": "PASS_EXACT_PRODUCER_ARGV_EXPRESSION_PURE_HELPER_ONLY",
+    "candidateCode": "d58dcd5a",
+    "producerArgvExpression": "[str(tool),str(ROOT/'dist/index.html'),str(work/'embedded-index.html'),front['moduleLiteral']]",
+    "actualArgv": [
+      "C:\\Users\\alper\\.codex\\worktrees\\qa403-index-contract-20261211\\open-office-studio\\.local\\index-contract-pure\\target\\debug\\native-index-qualifier.exe",
+      "C:\\Users\\alper\\.codex\\worktrees\\qa403-index-contract-20261211\\open-office-studio\\.local\\index-contract-pure\\prod-argv\\fixture-root\\dist\\index.html",
+      "C:\\Users\\alper\\.codex\\worktrees\\qa403-index-contract-20261211\\open-office-studio\\.local\\index-contract-pure\\prod-argv\\index-contract\\embedded-index.html",
+      "/assets/index-C9cJ532S.js"
+    ],
+    "receiverRustArgc": 4,
+    "outputBytes": 439,
+    "outputSHA256": "4423372b7453564e0bea0ff8405710a12e2f7ae6d70dfb357704f03d2d96d13a",
+    "stdoutSHA256": "9168f6fa927d267f626a2e3f0c4a62721531dcfc1c916248b5314d26737d8e1d",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixtureRootNotAppBuild": true,
+    "windowsToolExecutableSuffixOnly": true,
+    "actualAppOrNative": false
   }
 }
