@@ -9,7 +9,9 @@ paths += [p.relative_to(ROOT).as_posix() for p in HERE.iterdir() if p.is_file() 
 rows=[]
 for path in sorted(set(paths)):
     raw=(ROOT/path).read_bytes()
-    if not path.endswith('.pptx'):raw=raw.replace(b'\r\n',b'\n')
+    # Respect intentional Git -text witnesses (including retained CRLF JSON); do not silently normalize them.
+    attr=subprocess.check_output(['git','check-attr','text','--',path],cwd=ROOT).decode().strip().rsplit(': ',1)[-1]
+    if attr!='unset':raw=raw.replace(b'\r\n',b'\n')
     rows.append(dict(path=path,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
 data=(json.dumps(dict(schema='ISSUE403_PRIVATE_INPUTS_V1',observerBase='60eb71bdd9fb5b21feefe0c6658a01ac06021fe4',inputs=rows),indent=2)+'\n').encode()
 (HERE/'manifest.json').write_bytes(data);print(json.dumps(dict(inputs=len(rows),sha256=hashlib.sha256(data).hexdigest())))
