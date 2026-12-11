@@ -1,0 +1,51 @@
+{
+  "status": "RETAINED_INSTALL_PROVENANCE_QUALIFIED_OFFLINE_ONLY",
+  "run": 48763128265,
+  "attempt": 1,
+  "job": 149907910619,
+  "artifact": 16511756962,
+  "originalZipSHA256": "644f121f93cec43b4f9aa4f8364ba01c74cb765248208b76fc4656800a21c2f8",
+  "originalFailure": "PREPARE unsupported tauri-driver --version; no app build, app install, fingerprint or native input",
+  "retainedInstall": {
+    "schema": "TAURI_DRIVER_CARGO_PROVENANCE_V1",
+    "crate": "tauri-driver",
+    "version": "2.1.0",
+    "registry": "https://github.com/rust-lang/crates.io-index",
+    "target": "x86_64-unknown-linux-gnu",
+    "profile": "release",
+    "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "binaryPath": "/home/runner/work/open-office-studio/open-office-studio/.local/issue403-ci/tools/bin/tauri-driver",
+    "binarySHA256": "2162ac4bcd92e79a55d85240bbe9c3836f0e1f73b87c23874564f9be788db56b",
+    "binaryBytes": 2395872,
+    "witnesses": {
+      "crates2": {
+        "bytes": 475,
+        "sha256": "c9776282a6605218bb3cfbc8b423a2d2eb0f2ca910a5eec3b21b0858936eef07"
+      },
+      "crates1": {
+        "bytes": 101,
+        "sha256": "d8661b6800872f3a88350aab676af47b6eab3a839b786de95bb38ec00d03021d"
+      },
+      "installReceipt": {
+        "bytes": 954,
+        "sha256": "25bdb807ee8e91a1776bd8a1f570fd2a98b1af70ecbda7f13826257ac4a86281"
+      },
+      "installStdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "installStderr": {
+        "bytes": 5911,
+        "sha256": "3e8efd2b4431ba1f5931420de6ede0f80edf7ed3e73c25559dba557f7b672fe0"
+      }
+    },
+    "qualification": "Owned Cargo install receipt and matching metadata/binary; not an independent reproducible build"
+  },
+  "supportedHelpActualRun": false,
+  "supportedHelpSource": "Original error advertises -h/--help; new supported invocation remains runtime gate",
+  "nativePreflightDeltaOnly": true,
+  "nativeAfterWebKitAndAllCaseOracleTraceLifecycleBytesEqual": true,
+  "localSourceCorrection": "Actual retained Cargo output uses SGR color between Installed and package. Only standard SGR is ignored when matching exact token; original log hashes are preserved.",
+  "host": false,
+  "executionApproved": false
+}

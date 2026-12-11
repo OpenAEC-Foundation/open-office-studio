@@ -4,6 +4,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 from frontend import qualify_frontend
 from policy import validate_request, read_after_terminal, profile_snapshot
+from driver_provenance import qualify_driver
 
 SOURCE="d3177101ccf40e13a9a6ecbd8a3bf1a1b9e059b9fd4481d444e748933f435723"
 BEFORE="3767aafa060420897ee6d2395e7e469ed382699dd4a84ac653f14144c4f971f4"
@@ -121,7 +122,10 @@ def main(a):
     owned=[];deadline=a.work_deadline_ms/1000
     for tool in ['tauri-driver','WebKitWebDriver']:
         actual=pathlib.Path(shutil.which(tool) or '').resolve(strict=True);assert actual.is_file() and sha(actual.read_bytes())==authority['host']['toolHashes'][tool]
-    actual_driver=subprocess.check_output(['tauri-driver','--version'],text=True,timeout=min(5,max(0.1,deadline-time.time()))).strip();assert actual_driver==authority['host']['tauriDriverVersionOutput']
+    help_result=subprocess.run([shutil.which('tauri-driver'),'--help'],capture_output=True,timeout=min(5,max(0.1,deadline-time.time())))
+    actual_driver=qualify_driver(a.app_root/'.local/issue403-ci',pathlib.Path(shutil.which('tauri-driver')).resolve(strict=True),authority['host']['toolHashes']['tauri-driver'],authority['host']['tauriDriverProvenance']['compiler'],(help_result.returncode,help_result.stdout,help_result.stderr))
+    assert actual_driver==authority['host']['tauriDriverProvenance'],'Changed Cargo driver provenance before native input'
+    dump(out/'driver-provenance.json',actual_driver)
     actual_webkit=subprocess.check_output(['dpkg-query','-W','libwebkit2gtk-4.1-0','webkit2gtk-driver'],text=True,timeout=min(5,max(0.1,deadline-time.time()))).strip();assert actual_webkit==authority['host']['webkitVersion']
     signal.signal(signal.SIGTERM,lambda *_:(_ for _ in ()).throw(RuntimeError('work authority ended')))
     def wait(fn,label,seconds=45):

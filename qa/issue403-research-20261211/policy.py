@@ -77,5 +77,8 @@ def validate_request(path, app_root, app, deb, elf_sha, entry, deadline_ms):
     assert package["debSha256"] == sha(pathlib.Path(deb).read_bytes())
     assert package["frontend"]["moduleLiteral"] == entry
     assert r["host"]["platform"] == "Linux x86_64" and r["host"]["tauriDriver"] == "2.1.0"
+    driver=r['host']['tauriDriverProvenance']
+    assert driver['schema']=='TAURI_DRIVER_CARGO_PROVENANCE_V1' and driver['version']=='2.1.0'
+    assert driver['binarySHA256']==r['host']['toolHashes']['tauri-driver'] and driver['compiler'].startswith('rustc ')
     assert r["host"]["ua"] and r["host"]["webkitVersion"] and r["host"]["prerequisitesQualified"] is True
     return r

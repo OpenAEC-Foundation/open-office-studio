@@ -45,7 +45,7 @@ def source_gate(plan):
     assert git('rev-parse','HEAD^{tree}').decode().strip()==r['sourceTree']
     assert not git('status','--porcelain').strip()
     paths=git('diff','--name-only',OBSERVER,'HEAD').decode().splitlines()
-    assert all(p=='.github/workflows/desktop.yml' or p=='qa/issue403-research-20261211/overlay.proposed.json' or p.startswith('qa/issue403-ci-20261211/') for p in paths),'Frozen observer/product input changed'
+    assert all(p=='.github/workflows/desktop.yml' or p in ['qa/issue403-research-20261211/overlay.proposed.json','qa/issue403-research-20261211/driver_provenance.py','qa/issue403-research-20261211/native.py','qa/issue403-research-20261211/policy.py','qa/issue403-research-20261211/test_driver_provenance.py'] or p.startswith('qa/issue403-ci-20261211/') for p in paths),'Frozen observer/product input changed'
     manifest=git('show','HEAD:qa/issue403-ci-20261211/manifest.json');assert sha(manifest)==r['manifestSha256']
     for row in json.loads(manifest)['inputs']:
         canonical=git('show','HEAD:'+row['path']);assert sha(canonical)==row['sha256'] and len(canonical)==row['bytes']
@@ -145,8 +145,11 @@ def prepare(p):
     run(p,'setup','fresh-package-versions',['dpkg-query','-W','ubuntu-keyring','libwebkit2gtk-4.1-0','webkit2gtk-driver','xvfb','xauth','dbus-x11','zenity','tesseract-ocr'])
     run(p,'setup','keyring-package-verify',['dpkg','--verify','ubuntu-keyring'])
     assert not (OUT/'commands/keyring-package-verify.stdout').read_bytes().strip(),'Unexpected package verification facts'
-    version=capture([tools['tauri-driver']['path'],'--version']).decode().strip();assert version=='tauri-driver 2.1.0'
-    dump(OUT/'prepared.json',dict(complete=True,assets=asset_contract(),tauriDriverVersionOutput=version))
+    run(p,'setup','tauri-driver-help',[tools['tauri-driver']['path'],'--help'])
+    sys.path.insert(0,str(RESEARCH));from driver_provenance import qualify_driver
+    driver=qualify_driver(OUT,pathlib.Path(tools['tauri-driver']['path']),tools['tauri-driver']['sha256'],toolchain['rustc'])
+    dump(OUT/'driver-provenance.json',driver)
+    dump(OUT/'prepared.json',dict(complete=True,assets=asset_contract(),tauriDriverProvenance=driver))
 def build(p):
     assert json.loads((OUT/'prepared.json').read_bytes())['complete'];source_gate(p)
     run(p,'build','suite-deb-build',['pnpm','exec','tauri','build','--bundles','deb','--config',str(RESEARCH/'overlay.proposed.json'),'--','--locked'],{'VITE_STUDIO_VARIANT':'office','VITE_PPTX_SAVE_TRACE':'1','OOS_LETTERTYPEN_OFFLINE':'1','OOS_WOORDENBOEKEN_OFFLINE':'1'},1500)
@@ -183,7 +186,7 @@ def native(p):
     sys.path.insert(0,str(RESEARCH));from policy import INPUTS,DIR
     own=capture(['git','ls-tree','-r','--name-only','HEAD','--',DIR]).decode().splitlines();files={name:sha(capture(['git','show','HEAD:'+name])) for name in sorted(set(INPUTS+own))}
     tools_hashes={name:tools[name]['sha256'] for name in ['tauri-driver','WebKitWebDriver']}
-    host=dict(platform=fp['platform'],ua=fp['ua'],tauriDriver='2.1.0',tauriDriverVersionOutput=json.loads((OUT/'prepared.json').read_bytes())['tauriDriverVersionOutput'],webkitVersion=capture(['dpkg-query','-W','libwebkit2gtk-4.1-0','webkit2gtk-driver']).decode().strip(),prerequisitesQualified=True,toolHashes=tools_hashes)
+    host=dict(platform=fp['platform'],ua=fp['ua'],tauriDriver='2.1.0',tauriDriverProvenance=json.loads((OUT/'prepared.json').read_bytes())['tauriDriverProvenance'],webkitVersion=capture(['dpkg-query','-W','libwebkit2gtk-4.1-0','webkit2gtk-driver']).decode().strip(),prerequisitesQualified=True,toolHashes=tools_hashes)
     req=dict(executionApproved=True,reviewApproved=True,allocationApproved=True,allowNative=True,allowBuild=False,allowRetry=False,allowMain=False,allowPublish=False,allowFeedbackSend=False,scope='ISSUE403_SHARED_CONTEXT_PAIR_V1',nonce=p['request']['nonce'],sourceCommit=p['request']['sourceCommit'],sourceTree=p['request']['sourceTree'],package=ledger,host=host,startedAtMs=now,workDeadlineMs=now+15*60000,cleanupDeadlineMs=now+16*60000,hardStopMs=p['uploadEndMs'],files=files)
     request=OUT/'native-request.json';dump(request,req)
     run(p,'cleanup','shared-context-pair',['dbus-run-session','--','xvfb-run','-a','-s','-screen 0 1600x1200x24',sys.executable,str(HERE/'native-entry.py'),'--request',str(request),'--app-root',str(ROOT),'--app',ledger['installed'],'--deb',str(OUT/'package/original.deb'),'--elf-sha',ledger['elfSha256'],'--entry',ledger['frontend']['moduleLiteral'],'--output',str(OUT/'native'),'--work-deadline-ms',str(req['workDeadlineMs'])],env,max(.1,req['cleanupDeadlineMs']/1000-time.time()))
