@@ -1,0 +1,204 @@
+{
+  "status": "AUDIT_PASS_CONFIRMED_BOUNDED_STYLE_FAILURE",
+  "run": 48750249320,
+  "job": 149863922613,
+  "attempt": 1,
+  "appSource": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "appTree": "bc1d5a38051d6f0b07fc5ae8aa7f2a8a23cc416b",
+  "qaSource": "7382e9b4d2abc9eb95d542ce4944b9af034e889d",
+  "qaTree": "f3e71eea29697e42980126aa77dda34597b53811",
+  "wholeArchive": {
+    "bytes": 705007,
+    "sha256": "5eacd0aeac1f175332307635e5ccaa786254b900d0cd0775c12d63e25c23673f",
+    "members": 28,
+    "allMemberCRCSHA": true,
+    "newGETs": 0
+  },
+  "requestSha256": "feaae6fe5100c7509bb449e91aaf196ec0c068b7693ad87c7136c24d3fef9200",
+  "sourceQualification": {
+    "fullAppGitEntries": 6910,
+    "exactCanonicalGitTree": true,
+    "initialAndPreCaseBindingIdentical": true,
+    "manifestSha256": "341663b8b5f1225d798c78ccbf14b2c8f9d763899f6c8b15c717eb682b030d50",
+    "postFailureFullSourceAndReceiptRecheckReached": false
+  },
+  "build": {
+    "inventoryFiles": 717,
+    "sourceAndBuilderAndLockQualified": true,
+    "actualServedRecords": 87,
+    "allServedHashesMatchInventory": true,
+    "limit": "Only receipt and served-byte witnesses retained; full output assets not rehashed locally and served != independently observed Wasm instantiation."
+  },
+  "delivery": {
+    "pasteCount": 1,
+    "trusted": true,
+    "ordinaryControlV": true,
+    "correctClipboardReadback": true,
+    "MIME": [
+      "text/plain",
+      "text/html"
+    ],
+    "actualBodyFocus": true,
+    "prefixInputChars": 9,
+    "inputEventCount": 37,
+    "pasteAtMs": 1796979853593
+  },
+  "documents": {
+    "immediate.docx": {
+      "bytes": 36670,
+      "sha256": "ac57e77576127e567f0cdbd3fb8453a88501a9ce5430fe934df495fb56c92e06",
+      "text": "CONTROL: BOLD ITALIC tail",
+      "characters": 25,
+      "paragraphs": 1,
+      "tables": 0,
+      "XMLparts": 16,
+      "directBold": [],
+      "directItalic": [
+        0,
+        8,
+        13,
+        20
+      ],
+      "resolvedBold": [],
+      "resolvedItalic": [
+        0,
+        8,
+        13,
+        20
+      ],
+      "appliedStylesWithoutInheritedEmphasis": [
+        "DefaultParagraphFont",
+        "Normal"
+      ],
+      "docDefaultsWithoutEmphasis": true,
+      "allInternalRelationshipTargets": true
+    },
+    "after-completion.docx": {
+      "bytes": 36670,
+      "sha256": "ac57e77576127e567f0cdbd3fb8453a88501a9ce5430fe934df495fb56c92e06",
+      "text": "CONTROL: BOLD ITALIC tail",
+      "characters": 25,
+      "paragraphs": 1,
+      "tables": 0,
+      "XMLparts": 16,
+      "directBold": [],
+      "directItalic": [
+        0,
+        8,
+        13,
+        20
+      ],
+      "resolvedBold": [],
+      "resolvedItalic": [
+        0,
+        8,
+        13,
+        20
+      ],
+      "appliedStylesWithoutInheritedEmphasis": [
+        "DefaultParagraphFont",
+        "Normal"
+      ],
+      "docDefaultsWithoutEmphasis": true,
+      "allInternalRelationshipTargets": true
+    }
+  },
+  "expected": {
+    "bold": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "italic": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "plainPrefix": true
+  },
+  "completion": {
+    "record": {
+      "observedAt": 2425.7000000000116,
+      "wallMs": 1796979853724,
+      "selector": ".tekst-plakopties-knop",
+      "via": "addedNodes-record",
+      "timeMeaning": "observer delivery, not exact mount time"
+    },
+    "firstRetainedAtMs": 1796979854257,
+    "laterSaveStartedAtMs": 1796979854380,
+    "laterRetainedAtMs": 1796979854474,
+    "bothAssertionsFailed": true,
+    "interpretation": "Wrong persisted formatting remains byte-identical in a second save explicitly after the retained DOM completion witness. It is not confined to the first pre-witness save. Marker is not SDK receiver/model/selection acknowledgement; internal begin/end cause and wider asynchronous mechanisms remain unproved."
+  },
+  "cleanup": {
+    "leaf": {
+      "errors": [],
+      "contextsClosed": true,
+      "desktopRecordingStarted": false
+    },
+    "parent": {
+      "contexts": true,
+      "browser": true,
+      "server": true
+    },
+    "supervisor": {
+      "kind": "writer435baseline",
+      "route": "/",
+      "source": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+      "qaSource": "7382e9b4d2abc9eb95d542ce4944b9af034e889d",
+      "requestSha256": "feaae6fe5100c7509bb449e91aaf196ec0c068b7693ad87c7136c24d3fef9200",
+      "status": "FAIL",
+      "supervisorPid": 4136,
+      "deadlineEpochMs": 1796980169861,
+      "startedEpochMs": 1796979850142,
+      "ownedChildPid": 4236,
+      "timedOut": false,
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "ownedRootExitObserved": true,
+      "finishedEpochMs": 1796979854635,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "allWithinOriginalClocks": true
+  },
+  "notRun": [
+    "Undo",
+    "Redo",
+    "reopen",
+    "hosted route",
+    "Windows",
+    "macOS",
+    "native app",
+    "433 fast-pair acceptance"
+  ],
+  "limits": [
+    "Diagnostic baseline only; no application acceptance or fix/cause claim.",
+    "No range/model/internal begin/end receiver trace; product code unchanged.",
+    "Post-case full receipt/source check is skipped by failure path; all served hashes were checked by parent before serving.",
+    "Initial unrelated file-input event is untrusted normal upload machinery; the sole actual body paste is trusted.",
+    "Original c1 infrastructure failure remains distinct and failed."
+  ],
+  "visualReview": {
+    "images": [
+      "immediate.png",
+      "failure.png"
+    ],
+    "viewed": true,
+    "observation": "Both original images visibly show the complete CONTROL: BOLD ITALIC tail line and caret, without the intended emphasized BOLD/ITALIC. Exact misplaced italic character positions are established by XML rather than inferred from pixels."
+  },
+  "reviewerExecution": {
+    "browser": false,
+    "GUI": false,
+    "clipboard": false,
+    "host": false,
+    "newTest": false,
+    "productCode": false,
+    "download": false
+  }
+}
