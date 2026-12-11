@@ -1,0 +1,7 @@
+# Immediate user-requested stop for laptop restart
+
+No automatic continuation. All three root-owned Writer jobs completed; no new run, build, test, merge, app or capture was started after the stop. Other computer retains release ownership. The candidate is only a pushed NOT_READY checkpoint; its new combination was never tested, built or accepted. The newly reported Save-as/global-input-guard cancellation must be fixed and reviewed before any future acceptance.
+
+Current-main ordinary baseline48750249320 independently confirmed persistent wrong rich-paste formatting before and after the completion marker (proofb9726ec4). The separate source-instrumented diagnostic48752894556 observed captured range0..0 followed by actual head25/readtext25. Independent pure mapper replay maps that wrong range to the observed styles; final diagnostic audit was interrupted by the user stop and is not promoted here. The exact707480B official ZIP17aef25f…e792 and original API/request/member records are retained verbatim. Instrumentation timing/logging and missing post-failure full verification remain limitations. No product fix or current candidate runtime PASS follows from these observations.
+
+The403 private producer is WIP, NOT_READY, default-off, with no build or host. Its transient manifest/results must not be used as execution authority. No GUI/capture was started today by root; do not infer disappearance of a Windows capture indicator from this status. Nothing belonging to the other computer or shared processes was stopped.

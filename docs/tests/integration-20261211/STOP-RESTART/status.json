@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-11T09:27:43.052Z",
+  "state": "STOPPED_AT_USER_REQUEST_FOR_RESTART",
+  "automaticResume": false,
+  "newAllocations": false,
+  "newBuilds": false,
+  "newTests": false,
+  "newMerges": false,
+  "mainObserved": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "rootMainWrites": false,
+  "publication": false,
+  "releaseOwner": "other computer",
+  "ownRuns": [
+    {
+      "id": 48749335348,
+      "status": "completed",
+      "conclusion": "failure",
+      "head": "c1a562e91adf31d76e072253e0a2e71510f4c207",
+      "attempt": 1
+    },
+    {
+      "id": 48750249320,
+      "status": "completed",
+      "conclusion": "failure",
+      "head": "7382e9b4d2abc9eb95d542ce4944b9af034e889d",
+      "attempt": 1
+    },
+    {
+      "id": 48752894556,
+      "status": "completed",
+      "conclusion": "failure",
+      "head": "35c87cb7750f00ad43a6964989a57d0b081b7068",
+      "attempt": 1
+    }
+  ],
+  "branches": [
+    {
+      "branch": "codex/integration-control-20261211",
+      "head": "eeaf07c205f1f23a8875a95d0563035c1f5b15e1",
+      "clean": true,
+      "remoteExact": true
+    },
+    {
+      "branch": "codex/writer-paste-ci-20261211",
+      "head": "7382e9b4d2abc9eb95d542ce4944b9af034e889d",
+      "clean": true,
+      "remoteExact": true
+    },
+    {
+      "branch": "codex/writer435-diagnostic-20261211",
+      "head": "35c87cb7750f00ad43a6964989a57d0b081b7068",
+      "clean": true,
+      "remoteExact": true
+    },
+    {
+      "branch": "codex/writer-433435-candidate-20261211",
+      "head": "8aafeb2a897ca38fef6a4ae951abb01316c8b309",
+      "clean": true,
+      "remoteExact": true
+    }
+  ],
+  "rootCommandSessions": "none after this safety checkpoint exits",
+  "ownRootGuiCaptureStarted": false,
+  "headlessCleanup": "Writer actual reports confirm all owned contexts/browser/server closed; no local GUI/capture/runtime was started",
+  "candidate": {
+    "branch": "codex/writer-433435-candidate-20261211",
+    "head": "8aafeb2a897ca38fef6a4ae951abb01316c8b309",
+    "mainReady": false,
+    "combinationTested": false,
+    "blocker": "435 global keydown/beforeinput guard can cancel pending rich formatting when Save-as filename is typed; do not change consumer or add wait workaround",
+    "laterInputBatchPaste": "unresolved limits"
+  },
+  "otherOwners": {
+    "writer433": {
+      "head": "ed5150938c0121df11d0cc70fbc701bc05db93f8",
+      "stopConfirmed": true,
+      "pushedClean": true,
+      "resources": "none"
+    },
+    "writer435": {
+      "head": "3fe0bda55791fde02b9bcf110301037c4af1a3e5",
+      "productLeaf": "92df2495e650496d1dfb4c0dc0cde3786ebb8483",
+      "stopConfirmed": true,
+      "pushedClean": true,
+      "resources": "none"
+    },
+    "producer403": {
+      "head": "30a7f34197ce0a75753581575d2b74ce85af09f6",
+      "stopConfirmed": true,
+      "pushedClean": true,
+      "ready": false,
+      "resources": "none",
+      "limits": "controller/fingerprint/cleanup WIP, manifests stale; no build/host/package/runtime authority"
+    },
+    "diagnosticReviewer": "STOP requested; exact final acknowledgement recorded separately when available"
+  }
+}
