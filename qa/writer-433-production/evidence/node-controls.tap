@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: fixture-specific direct-format control is recognized
+ok 1 - fixture-specific direct-format control is recognized
+  ---
+  duration_ms: 41.7406
+  type: 'test'
+  ...
+# Subtest: fast plain-then-rich fixture is recognized
+ok 2 - fast plain-then-rich fixture is recognized
+  ---
+  duration_ms: 61.068
+  type: 'test'
+  ...
+# Subtest: actual bug shape with both fast contributions plain is rejected
+ok 3 - actual bug shape with both fast contributions plain is rejected
+  ---
+  duration_ms: 103.1963
+  type: 'test'
+  ...
+# Subtest: accidental rich formatting on the first plain contribution is rejected
+ok 4 - accidental rich formatting on the first plain contribution is rejected
+  ---
+  duration_ms: 128.4967
+  type: 'test'
+  ...
+# Subtest: changed text is rejected even when formatting still looks rich
+ok 5 - changed text is rejected even when formatting still looks rich
+  ---
+  duration_ms: 37.3544
+  type: 'test'
+  ...
+# Subtest: missing ordinary second paste is rejected
+ok 6 - missing ordinary second paste is rejected
+  ---
+  duration_ms: 39.9761
+  type: 'test'
+  ...
+# Subtest: hidden inline tab is rejected
+ok 7 - hidden inline tab is rejected
+  ---
+  duration_ms: 70.1138
+  type: 'test'
+  ...
+# Subtest: pending allocation rejects before any browser or output side effect
+ok 8 - pending allocation rejects before any browser or output side effect
+  ---
+  duration_ms: 2.01
+  type: 'test'
+  ...
+# Subtest: control rejects the original misplaced prefix style even if pasted text is rich
+ok 9 - control rejects the original misplaced prefix style even if pasted text is rich
+  ---
+  duration_ms: 37.013
+  type: 'test'
+  ...
+# Subtest: original start0 mapping failure is rejected without changing its acceptance criteria
+ok 10 - original start0 mapping failure is rejected without changing its acceptance criteria
+  ---
+  duration_ms: 32.9676
+  type: 'test'
+  ...
+# Subtest: Mac document-boundary chords match the actual locked input adapter
+ok 11 - Mac document-boundary chords match the actual locked input adapter
+  ---
+  duration_ms: 220.8698
+  type: 'test'
+  ...
+# Subtest: Windows/Linux keep their established document-boundary chords
+ok 12 - Windows/Linux keep their established document-boundary chords
+  ---
+  duration_ms: 0.168
+  type: 'test'
+  ...
+# Subtest: Windows/Linux require three actual delivery records in command order
+ok 13 - Windows/Linux require three actual delivery records in command order
+  ---
+  duration_ms: 0.6562
+  type: 'test'
+  ...
+# Subtest: original actual Mac Q3 three-key/two-paste log is not accepted as two delivered pastes
+ok 14 - original actual Mac Q3 three-key/two-paste log is not accepted as two delivered pastes
+  ---
+  duration_ms: 2.0492
+  type: 'test'
+  ...
+# Subtest: untrusted synthetic runtime paste records would be rejected
+ok 15 - untrusted synthetic runtime paste records would be rejected
+  ---
+  duration_ms: 0.2781
+  type: 'test'
+  ...
+# Subtest: plain command delivering HTML is not accepted as plain
+ok 16 - plain command delivering HTML is not accepted as plain
+  ---
+  duration_ms: 0.4018
+  type: 'test'
+  ...
+# Subtest: wrong body ownership is not delivery qualification
+ok 17 - wrong body ownership is not delivery qualification
+  ---
+  duration_ms: 0.231
+  type: 'test'
+  ...
+# Subtest: wrong ordinary rich MIME contents are rejected
+ok 18 - wrong ordinary rich MIME contents are rejected
+  ---
+  duration_ms: 4.2672
+  type: 'test'
+  ...
+# Subtest: missing ordinary second paste remains unqualified
+ok 19 - missing ordinary second paste remains unqualified
+  ---
+  duration_ms: 0.2131
+  type: 'test'
+  ...
+# Subtest: 1500ms gap does not satisfy the fast-pair contract
+ok 20 - 1500ms gap does not satisfy the fast-pair contract
+  ---
+  duration_ms: 0.1756
+  type: 'test'
+  ...
+# Subtest: Mac native-chord classifier distinguishes semantics from Writer intent coverage
+ok 21 - Mac native-chord classifier distinguishes semantics from Writer intent coverage
+  ---
+  duration_ms: 0.1549
+  type: 'test'
+  ...
+# Subtest: Mac ordinary unqualified ShiftMetaV is not silently relabelled as native plain delivery
+ok 22 - Mac ordinary unqualified ShiftMetaV is not silently relabelled as native plain delivery
+  ---
+  duration_ms: 0.2403
+  type: 'test'
+  ...
+# Subtest: observer truncation cannot qualify successful delivery
+ok 23 - observer truncation cannot qualify successful delivery
+  ---
+  duration_ms: 0.2044
+  type: 'test'
+  ...
+# Subtest: out-of-order event receipts do not qualify delivery
+ok 24 - out-of-order event receipts do not qualify delivery
+  ---
+  duration_ms: 0.1756
+  type: 'test'
+  ...
+# Subtest: locked Playwright Mac key-command table cannot silently supply an absent plain shortcut
+ok 25 - locked Playwright Mac key-command table cannot silently supply an absent plain shortcut
+  ---
+  duration_ms: 8.8488
+  type: 'test'
+  ...
+# Subtest: functional Mac packet has one public edit command and no Alt modifier
+ok 26 - functional Mac packet has one public edit command and no Alt modifier
+  ---
+  duration_ms: 0.589
+  type: 'test'
+  ...
+# Subtest: functional Mac delivery is separately classified and covers the real intent modifiers
+ok 27 - functional Mac delivery is separately classified and covers the real intent modifiers
+  ---
+  duration_ms: 0.2235
+  type: 'test'
+  ...
+# Subtest: functional mode cannot accept native Option modifiers as intent coverage
+ok 28 - functional mode cannot accept native Option modifiers as intent coverage
+  ---
+  duration_ms: 0.2603
+  type: 'test'
+  ...
+# Subtest: an unknown Mac mode is not a fallback
+ok 29 - an unknown Mac mode is not a fallback
+  ---
+  duration_ms: 0.2804
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1263.4918
