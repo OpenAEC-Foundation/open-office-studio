@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "dbus-run-session",
+    "--",
+    "xvfb-run",
+    "-a",
+    "-s",
+    "-screen 0 1600x1200x24",
+    "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+    "/home/runner/work/open-office-studio/open-office-studio/qa/issue403-ci-20261211/fingerprint.py"
+  ],
+  "cwd": "/home/runner/work/open-office-studio/open-office-studio",
+  "started": 1796986483.6207864,
+  "normal": false,
+  "ownedChildPid": 13571,
+  "leader": {
+    "pid": 13571,
+    "ppid": 13479,
+    "pgid": 13571,
+    "sid": 13571,
+    "start": 60578,
+    "uid": 1001,
+    "state": "R"
+  },
+  "exitCode": 1,
+  "primaryError": "AssertionError('First command failure')",
+  "closure": {
+    "interventions": [],
+    "remaining": []
+  },
+  "finished": 1796986484.6407032,
+  "acknowledged": true,
+  "ownershipQualified": true,
+  "remaining": [],
+  "ownedRootExitObserved": true,
+  "leaseClosed": true,
+  "actualReturnCode": 1,
+  "stdoutSha256": "263405fbb03b2d66076547c00bacdc4103e9f1cc36895c05b559795990ee846d",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
