@@ -510,7 +510,10 @@ export function TekstBewerken({
       vorigeModus = modus;
     });
     const toets = (e: KeyboardEvent) => {
-      if (inOpslaanAls(e.target)) return;
+      if (inOpslaanAls(e.target)) {
+        plakAlsTekst.current = null;
+        return;
+      }
       bewaking.toets(e);
       if (!(e.target instanceof HTMLElement) || !e.target.classList.contains("paged-editor__yrs-input") || !recent.current.zichtbaar || !recent.current.bewerkbaar) {
         plakAlsTekst.current = null;
@@ -521,7 +524,10 @@ export function TekstBewerken({
       else if (past("Ctrl+V", e) || past("Shift+Insert", e)) plakAlsTekst.current = null;
     };
     const plakken = (e: ClipboardEvent) => {
-      if (inOpslaanAls(e.target)) return;
+      if (inOpslaanAls(e.target)) {
+        plakAlsTekst.current = null;
+        return;
+      }
       bewaking.verander();
       const doel = e.target;
       if (!(doel instanceof HTMLTextAreaElement) || !doel.classList.contains("paged-editor__yrs-input") || !recent.current.zichtbaar || !recent.current.bewerkbaar) {
