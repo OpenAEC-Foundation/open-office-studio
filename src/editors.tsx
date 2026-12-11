@@ -1,3 +1,4 @@
+import { qaSaveTrace, qaSaveTraceId } from "./presentatie/saveTrace";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { DocxEditor, type DocxEditorRef } from "@betteroffice/docx-react";
 import { configureDefaultFonts } from "@betteroffice/docx/layout";
@@ -534,6 +535,7 @@ export default function OfficeEditor(props: EditorProps) {
   );
   const gereedPptx = useCallback(
     (nativeApi: PptxEditorApi) => {
+      qaSaveTrace("editor.ready", nativeApi, {handle:qaSaveTraceId(nativeApi.handle)});
       const api = metRijkeNotities(
         nativeApi,
         herladenRecent.current.bytes,
@@ -547,12 +549,20 @@ export default function OfficeEditor(props: EditorProps) {
       // Directe engine-bewerkingen uit het lint lopen buiten onChange om.
       stopDiaWijzigingen.current?.();
       stopDiaWijzigingen.current = api.handle.onUpdate((_, herkomst) => {
+        qaSaveTrace("editor.update", api, {handle:qaSaveTraceId(api.handle),origin:herkomst});
         if (herkomst === "local") recent.current.gewijzigd();
       });
       props.registreer(Object.assign(
         async () => {
+          qaSaveTrace("editor.flush.enter", api, {handle:qaSaveTraceId(api.handle)});
           await api.flushPendingInput();
-          return werkDianummersBij(api.save(), true);
+          qaSaveTrace("editor.flush.exit", api);
+          qaSaveTrace("editor.save.enter", api);
+          const qaBytes = api.save();
+          qaSaveTrace("editor.save.exit", api, {bytes:qaBytes.byteLength});
+          const qaResult = werkDianummersBij(qaBytes, true);
+          qaSaveTrace("editor.postprocess.exit", api, {bytes:qaResult.byteLength});
+          return qaResult;
         },
         { bereidVoor: () => api.flushPendingInput() },
       ));

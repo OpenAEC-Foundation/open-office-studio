@@ -1,0 +1,172 @@
+{
+  "status": "PASS_SOURCE_PURE_ONLY",
+  "base": "6b3affdc39376ae0d99e43db52381f40e791bf4e",
+  "checks": [
+    {
+      "name": "disabled recorder does not inspect throwing objects",
+      "passed": true
+    },
+    {
+      "name": "module flag remains off without QA global endpoint",
+      "passed": true
+    },
+    {
+      "name": "identities stable per object and distinct across fresh lifecycle",
+      "passed": true
+    },
+    {
+      "name": "primitive metadata and strict sequence",
+      "passed": true
+    },
+    {
+      "name": "full error stack, no truncation",
+      "passed": true
+    },
+    {
+      "name": "unavailable missing stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable deleted stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable empty stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable nonstring stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable whitespace stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable undefined stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "unavailable null stack explicitly loses completeness",
+      "passed": true
+    },
+    {
+      "name": "output snapshot cannot mutate internal evidence",
+      "passed": true
+    },
+    {
+      "name": "entry overflow reports incomplete, keeps earlier chronology",
+      "passed": true
+    },
+    {
+      "name": "oversize full stack fails closed rather than truncating",
+      "passed": true
+    },
+    {
+      "name": "throwing error accessor cannot replace product exception",
+      "passed": true
+    },
+    {
+      "name": "non-scalar field rejects without serializing document/model object",
+      "passed": true
+    },
+    {
+      "name": "SDK source identity and exact anchors qualify",
+      "passed": true
+    },
+    {
+      "name": "wrong source bytes cannot receive trace hooks",
+      "passed": true
+    },
+    {
+      "name": "SDK gate default-off has no transform plugin",
+      "passed": true
+    },
+    {
+      "name": "SDK gate requires exact explicit 1",
+      "passed": true
+    },
+    {
+      "name": "transformed save returns exact bytes once, synchronous",
+      "passed": true
+    },
+    {
+      "name": "transformed save rethrows identical exception, full stack, no retry",
+      "passed": true
+    },
+    {
+      "name": "missing stack never replaces product exception or retries",
+      "passed": true
+    },
+    {
+      "name": "disabled observer leaves save success/error semantics intact",
+      "passed": true
+    },
+    {
+      "name": "transformed dispose frees renderer/document once and records actual completion",
+      "passed": true
+    },
+    {
+      "name": "transformed dispose keeps original first error normalization and frees both",
+      "passed": true
+    },
+    {
+      "name": "all original language tokens retained after removing only named observer additions src/editors.tsx",
+      "passed": true
+    },
+    {
+      "name": "same await count src/editors.tsx",
+      "passed": true
+    },
+    {
+      "name": "all original language tokens retained after removing only named observer additions src/opslag.ts",
+      "passed": true
+    },
+    {
+      "name": "same await count src/opslag.ts",
+      "passed": true
+    },
+    {
+      "name": "all original language tokens retained after removing only named observer additions src/OfficeStudio.tsx",
+      "passed": true
+    },
+    {
+      "name": "same await count src/OfficeStudio.tsx",
+      "passed": true
+    },
+    {
+      "name": "all original language tokens retained after removing only named observer additions src/werkbestand.ts",
+      "passed": true
+    },
+    {
+      "name": "same await count src/werkbestand.ts",
+      "passed": true
+    },
+    {
+      "name": "all original language tokens retained after removing only named observer additions vite.config.ts",
+      "passed": true
+    },
+    {
+      "name": "same await count vite.config.ts",
+      "passed": true
+    },
+    {
+      "name": "coediting and notes proxy remain exact current source",
+      "passed": true
+    }
+  ],
+  "SDK": {
+    "sha256": "bc579100b9fc5daa7e05ad348c29ef83026f80bc1caef0400088f400a4902b37",
+    "initialized": false,
+    "wasmExecuted": false
+  },
+  "tools": {
+    "node": "v24.22.3",
+    "typescript": "5.9.3"
+  },
+  "limits": [
+    "Synthetic renderer boundaries verify one-call return/error identity, not actual native/WASM failure.",
+    "Token comparison removes only named observer additions; it does not claim default-off timing equivalence.",
+    "No frontend/app build, package, native host or activation."
+  ]
+}

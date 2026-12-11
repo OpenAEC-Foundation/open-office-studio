@@ -1,0 +1,44 @@
+{
+  "status": "PASS_LOCAL_TYPECHECK_NO_BUILD",
+  "command": [
+    "node",
+    "node_modules/typescript/lib/tsc.js",
+    "--noEmit"
+  ],
+  "exit": 0,
+  "stdoutStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "typescript": "5.9.3",
+  "compilerEntrySha256": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983",
+  "dependencies": "Read-only junction to already-present oos-ctrl-backspace-20261130/node_modules; no installation or new frozen dependency provenance claimed",
+  "workingInputHashes": {
+    "src/editors.tsx": "b283d56b157ee3afb27f1f27adfeebbe4a70c66c58d59db8855fee328766eedf",
+    "src/opslag.ts": "1448f29e832543d84be99107dd08ca0d033d217d066bbf5f6bdf17706362fd13",
+    "src/OfficeStudio.tsx": "7a36d591fa4a542227d9a375bc9d4da72bd0fee850c7fbb520fee21f022c3b76",
+    "src/werkbestand.ts": "0f7292f7d27e5a2d7812aabfef6db66e01058ca74d5e8b5f6b9156f06bcee944",
+    "src/presentatie/saveTrace.ts": "331baec8dab28df80049255558864558ae988534ae06fc0d5031993e6e141ee7",
+    "scripts/issue403-save-trace.ts": "65886ef5464e60e61174898376a10beae9e6da2a80b4fe4c4287f852b71688bf",
+    "vite.config.ts": "a025be31de2788cf6f31daf1749387abdf66d9b30f186bba1bec0a0f3faaeafb",
+    "tsconfig.json": "fd7093f9c982ba9e633f064d89a926c2eb9c77bc51318d34deb06bef01422164",
+    "package.json": "5671e012dd80a26ca97b29804750556707655269e20bb6bb496dd397b096c7b8",
+    "pnpm-lock.yaml": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+    "src/presentatie/notitiesSessie.ts": "ab78eee91a947ed405cd6007e8452d5f38c0d8a581c35623c97228b2a672cb8e",
+    "src/samen/kleuren.ts": "589221fec1029e1b82812928ca8b794adfbd3576c55cdab46a3ea54381769114"
+  },
+  "pluginSemanticTypecheck": {
+    "command": [
+      "node",
+      "node_modules/typescript/lib/tsc.js",
+      "--noEmit",
+      "--project",
+      "qa/issue403-research-20261211/tsconfig.tools.json"
+    ],
+    "exit": 0
+  },
+  "optionalAllViteConfigCheck": {
+    "exit": 2,
+    "diagnostic": "TS7016 scripts/worker-ingang.mjs; exact canonical-base in-memory control has same sole diagnostic",
+    "originalFailureRetained": true,
+    "normalProjectIncludesViteConfig": false
+  },
+  "sourceModelSDKOrNativeExecution": false
+}
