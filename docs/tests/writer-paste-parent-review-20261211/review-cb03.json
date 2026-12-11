@@ -1,0 +1,58 @@
+{
+  "head": "cb03f727b8189376b62316928f8e99c77b1f2a92",
+  "tree": "ae31ba3470b5b0a90a03e72fa70bf94aa8ca0b0e",
+  "status": "CHANGES_REQUIRED",
+  "findings": [
+    {
+      "source": "cb03f727b8189376b62316928f8e99c77b1f2a92",
+      "status": "CHANGES_REQUIRED",
+      "severity": "P2",
+      "finding": "Writer child inherits up to 7m40s remaining input budget from its 8m route; exact reviewed consumer rejects budgets above five minutes.",
+      "routeMs": 480000,
+      "inputMs": 460000,
+      "maximumConsumerMs": 300000,
+      "rejection": "Keep the existing five-minute parent interaction budget",
+      "browserTouched": false,
+      "requiredClosure": "Derive a separate <=5 minute consumer input deadline at actual child start, intersected with original route/work/inputStop limits; keep original cleanup/supervisor deadline.",
+      "simulationOnly": true
+    }
+  ],
+  "canonicalManifestEntriesVerified": 20,
+  "ownCommandExactReuse": {
+    "source": "bb5bc39e147feed7361edf435879c3adfdf4d30d",
+    "path": "qa/fix-round-20261210/own-command.mjs",
+    "bytes": 3324,
+    "sha256": "ead46e273d621879060c780fbcba80c0f45c84d4d498c85e6cf147330f7e7613",
+    "byteIdentical": true,
+    "newOSQualification": false
+  },
+  "tests": {
+    "baseActualFunctionsAndTempGit": 67,
+    "baseYAMLWithCorrectExistingBundle": 1,
+    "note": "Initial workflow parser invocation used a nonexistent dependency path and failed MODULE_NOT_FOUND; only that test was rerun with the existing validate-writer433 checkout bundle and passed. No source/guard change."
+  },
+  "reviewedChain": [
+    "First authority/35+5+3 clock before both immutable checkouts, strict day/actor/ref/workflow/attempt/run and <=5min start window",
+    "Exact APP and QA Git trees, allowed QA-only diff, immutable dependency/builder equality, canonical manifest plus separate consumer/helper hashes",
+    "Original normal browser job and PR paths preserved; private defaults disabled; no main/release authority",
+    "Fixed child command choices, offline QA store, source-bound standard production builds on root and hosted routes",
+    "Each route uses existing tabs/Writer-combination and one reviewed consumer call; functional Mac lane distinct from physical shortcut acceptance",
+    "Receipt-only loopback serving, HTTP/WS/SW controls, receipt/source verification before/after, owned context/browser/server cleanup, child hard supervisor"
+  ],
+  "pending": [
+    "Five-minute child budget closure",
+    "Exact forthcoming diagnostic baseline purpose/module/observer delta and final root-assembled consumer closure",
+    "No runtime host/build/browser/native acceptance"
+  ],
+  "cleanup": {
+    "GUI": false,
+    "capture": false,
+    "browser": false,
+    "clipboard": false,
+    "host": false,
+    "build": false,
+    "main": false,
+    "publication": false,
+    "temporaryGitControlsDisposed": true
+  }
+}

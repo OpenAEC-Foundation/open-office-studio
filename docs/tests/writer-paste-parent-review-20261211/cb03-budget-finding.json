@@ -1,0 +1,13 @@
+{
+  "source": "cb03f727b8189376b62316928f8e99c77b1f2a92",
+  "status": "CHANGES_REQUIRED",
+  "severity": "P2",
+  "finding": "Writer child inherits up to 7m40s remaining input budget from its 8m route; exact reviewed consumer rejects budgets above five minutes.",
+  "routeMs": 480000,
+  "inputMs": 460000,
+  "maximumConsumerMs": 300000,
+  "rejection": "Keep the existing five-minute parent interaction budget",
+  "browserTouched": false,
+  "requiredClosure": "Derive a separate <=5 minute consumer input deadline at actual child start, intersected with original route/work/inputStop limits; keep original cleanup/supervisor deadline.",
+  "simulationOnly": true
+}
