@@ -10,7 +10,7 @@ const root=path.resolve(fileURLToPath(new URL('../..',import.meta.url)));
 function plan(end){return{firstStepAtMs:end-35*60000,workEndMs:end,cleanupEndMs:end+5*60000,uploadEndMs:end+8*60000,requestSha256:'c'.repeat(64),request:{appSource:'a'.repeat(40),qaSource:'b'.repeat(40)}};}
 const alive=pid=>{try{process.kill(pid,0);return true;}catch(e){if(e.code==='ESRCH')return false;throw e;}};
 test('Whole-round watchdog receipt and streams are inside the actual uploaded parent folder',()=>{const spec=roundSpec(root,root,plan(Date.now()+10000)),relative=path.relative(root,path.dirname(spec.receiptPath)).split(path.sep).join('/'),workflow=fs.readFileSync(path.join(root,'.github/workflows/office-tab-focus.yml'),'utf8').replace(/\r\n/g,'\n');assert.equal(relative,'.local/presentation-layout-parent');assert(workflow.includes('.local/control/'+relative+'/'));assert(spec.receiptPath.endsWith('round-supervisor.json'));});
-async function fixture(mode){const temp=fs.mkdtempSync(path.join(os.tmpdir(),'layout-round-envelope-')),dir=path.join(temp,'qa/presentation-layout-round-20261215');fs.mkdirSync(dir,{recursive:true});let receipt;
+async function fixture(mode){const temp=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'layout-round-envelope-'))),dir=path.join(temp,'qa/presentation-layout-round-20261215');fs.mkdirSync(dir,{recursive:true});let receipt;
  try{
   const body=`import fs from 'node:fs';import path from 'node:path';if(process.env.LAYOUT_ROUND_ENTRY_PID!==String(process.ppid))throw Error('wrong owner');if(process.argv[2]!=='--run'||process.argv[3]!==process.cwd())throw Error('wrong fixed args');fs.writeFileSync('phase.json',JSON.stringify({pid:process.pid,parent:process.ppid,mode:${JSON.stringify(mode)}}));console.log(${JSON.stringify(mode)});${mode==='pass'?'process.exit(0);':mode==='exit-failure'?'process.exit(7);':"setInterval(()=>{},1000);await new Promise(()=>{});"}`;
   fs.writeFileSync(path.join(dir,'run.mjs'),body);
@@ -25,7 +25,7 @@ async function fixture(mode){const temp=fs.mkdtempSync(path.join(os.tmpdir(),'la
   return receipt;
  }finally{
   if(receipt?.ownedChildPid&&alive(receipt.ownedChildPid))process.kill(receipt.ownedChildPid,'SIGKILL');
-  assert.equal(path.dirname(temp),path.resolve(os.tmpdir()));assert(path.basename(temp).startsWith('layout-round-envelope-'));fs.rmSync(temp,{recursive:true,force:true});
+  assert.equal(path.dirname(temp),fs.realpathSync(os.tmpdir()));assert(path.basename(temp).startsWith('layout-round-envelope-'));fs.rmSync(temp,{recursive:true,force:true});
  }
 }
 test('Actual owned entry observes normal child exit and preserves original deadline/reserves',async()=>{await fixture('pass');});

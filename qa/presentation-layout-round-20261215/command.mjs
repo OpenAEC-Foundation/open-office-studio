@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadPlan } from "./plan.mjs";
-import { checkClock } from "./authority.mjs";
+import { checkClock, APP_SOURCE } from "./authority.mjs";
 import { qualifySources } from "./source.mjs";
 import { superviseOwnCommand } from "./own-command.mjs";
 export function commandSpec(kind, appRoot, qaRoot) {
@@ -13,6 +13,7 @@ export function commandSpec(kind, appRoot, qaRoot) {
   const choices = {
     "app-install": { ...pnpm(["install", "--frozen-lockfile", "--ignore-scripts"]), cwd: appRoot, minimumMs: 16 * 60_000 },
     "qa-install": { ...pnpm(["install", "--offline", "--frozen-lockfile", "--ignore-scripts"]), cwd: qaRoot, minimumMs: 16 * 60_000 },
+    "test-inputs": { command: "git", args: ["fetch", "--no-tags", "--depth=1", "origin", APP_SOURCE], cwd: qaRoot, minimumMs: 16 * 60_000 },
     "parent-checks": { command: process.execPath, args: ["--test", "--test-reporter=tap", "qa/presentation-layout-round-20261215/contract.checks.mjs", "qa/presentation-layout-round-20261215/entry.checks.mjs", "qa/presentation-layout-history-20261215/contract.checks.mjs"], cwd: qaRoot, minimumMs: 16 * 60_000 },
     "browser-install": { ...pnpm(["exec", "playwright", "install", "--with-deps", "chromium"]), cwd: appRoot, minimumMs: 16 * 60_000 },
     "build-root": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/presentation-layout-dist", "/"], cwd: appRoot, minimumMs: 16 * 60_000 },
