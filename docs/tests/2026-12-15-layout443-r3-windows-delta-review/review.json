@@ -1,0 +1,109 @@
+{
+  "status": "ACTUAL_R3_WINDOWS_FAIL_SAME_UNEXPLAINED_AUTOFIT_DELTA",
+  "run": 49517132712,
+  "attempt": 1,
+  "jobId": 152446651718,
+  "artifactId": 16868515784,
+  "zipBytes": 740754,
+  "zipSHA256": "896b915aef4c0a041128954035fccdcec02202fd676ee5090cefd01f4b72747f",
+  "members": 31,
+  "QA": "4272681c10a206030bfe8ef1abec5b807591efc1",
+  "QAtree": "cad5d1249b14b7bc1c746e152decce43b1fc7bbc",
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "requestSHA256": "5716fd8215ec9a69ba56bee0b0c313c0c88332456ccd51677ddee0d995bcad2f",
+  "nonceConsumed": true,
+  "sourceInputs": 6919,
+  "buildReceipts": [
+    {
+      "route": "/",
+      "bytes": 76537,
+      "sha256": "f51e7ed41c508decfcf6913234b8fee1acf17aeb05f354fe77239d1d7c5dd27d",
+      "files": 717,
+      "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+      "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+      "sourceTextStyles": {
+        "lockSha256": "exact-uniform-CRLF-checkout",
+        "builder": "exact-uniform-CRLF-checkout"
+      }
+    },
+    {
+      "route": "/office/",
+      "bytes": 67179,
+      "sha256": "16bc83c3f95cac12051ef141fa9ca83d541dc7db0ac4a08c1a4adb13b38256f0",
+      "files": 625,
+      "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+      "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+      "sourceTextStyles": {
+        "lockSha256": "exact-uniform-CRLF-checkout",
+        "builder": "exact-uniform-CRLF-checkout"
+      }
+    }
+  ],
+  "servedLedgerJoins": 79,
+  "outputs": [
+    {
+      "name": "baseline.pptx",
+      "bytes": 37962,
+      "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+      "identicalToPriorLinuxMac": true
+    },
+    {
+      "name": "edited.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "identicalToPriorLinuxMac": true
+    }
+  ],
+  "firstError": "sameTitleEdit complete XML-tree assertion after baseline and edited saved outputs",
+  "boundaries": {
+    "titleQ": "Actual editable Outline textarea input and savedXML prefix Q",
+    "savedFiles": 2,
+    "layoutActionsReached": false,
+    "historyUndoRedo": false,
+    "freshReopen": false,
+    "hostedConsumer": "NOT_RUN",
+    "nativeAcceptance": false
+  },
+  "sharedXMLConclusion": {
+    "priorProofCommit": "9a3d817901efaa24cfa6218ef62737fbeab5b427",
+    "priorReceiptSHA256": "89e5e3ace36595dca69c934ee861228e236e8f34bbebd4b36d261c9073dd8ca5",
+    "entirePPTXBytesIdenticalToLinuxMac": true,
+    "unchangedParts": 47,
+    "changedPart": "ppt/slides/slide1.xml",
+    "qualifiedSerialization": [
+      "Declaration quote delimiters",
+      "Attribute ordering only"
+    ],
+    "unqualifiedSemanticDelta": "New title999 bodyPr/normAutofit(fontScale85000,lnSpcReduction20000); not justified as inherited source equivalence",
+    "otherContent": "Authored geometry/unknownparts/relationships and all other XML nodes match prior qualified comparison; exact package byte-equality permits reuse"
+  },
+  "originalPNGReview": {
+    "file": "Windows-original-failure.png",
+    "sha256": "e0294efcde86836436cee9c3eca69a98be56083e259c79e202942d68625dc23b",
+    "viewedDirectly": true,
+    "observations": [
+      "Original full application frame shows first selected slide in Normal view; added title is visible as QLayout history / title above original Samen ruimte maken.",
+      "No Save As modal remains visible; download-requested notification is visible.",
+      "Visible app warning says custom XML data not fully supported; saved custom XML bytes independently remain unchanged."
+    ],
+    "limits": [
+      "Single failure frame does not establish text metric/font identity, fit equivalence, complete-document fidelity, saved-state cleanliness or layout/history/reopen acceptance."
+    ]
+  },
+  "cleanup": {
+    "contextsClosed": true,
+    "browserClosed": true,
+    "serverClosed": true,
+    "finalPostVerified": true,
+    "childExit": 1,
+    "childSignal": null,
+    "timedOut": false
+  },
+  "limits": [
+    "Retained official metadata, no new API/download.",
+    "Actual dist bytes not retained; served hashes join receipt only.",
+    "No oracle, fixture, product or code changes and no host/browser/GUI/SDK/CI execution.",
+    "No443layout action reached; no cause/productbug attributed to443."
+  ]
+}
