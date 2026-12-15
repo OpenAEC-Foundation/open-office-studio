@@ -1,0 +1,7 @@
+# Layout443 parent6c independent delta review
+
+Final source6c631068 is qualified with runtime gates OPEN. The reviewer assessed root's controller changes only, reusing independent oracle reviews00aa6b77 and bd9ff063 and upstream whole-entry reviews2ae9d816/9fac1178. The authored case/leaf is byte-identical to14d and was not self-reviewed again.
+
+A concrete d73 blocker was reproduced with actual local Git: after a separate shallow QA checkout, fetching APP at depth1 makes APP a shallow boundary. Its required BASE ancestry test fails even though the BASE object is available through QA. The tiny fixed opaque-ID Git model retained the failure and a bounded depth16 positive. Root6c changes only that fetch depth, its pure expectation and the manifest; the source closure matches the actual positive control.
+
+All34 canonical manifest inputs and exactAPP/QA/leaf/pin/source boundaries were checked. Seven selected parent/clock/upload/default-CLI checks and three final wiring checks passed. No hanging OS models, browser, SDK, host, app build, network or CI operation was run by this reviewer. The fixed46 checks MUST actually pass separately on every hosted runner before Chromium or UI. Previous Windows quota failures and original443 failures remain retained; source review gives no runtime or allocation authority. BASE is exactly16th within depth16, so no extra candidate commit fits unchanged bounds.

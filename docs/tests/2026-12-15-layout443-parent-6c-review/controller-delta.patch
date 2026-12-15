@@ -1,0 +1,315 @@
+diff --git a/.github/workflows/office-tab-focus.yml b/.github/workflows/office-tab-focus.yml
+index 24bc8f22..1931eb06 100644
+--- a/.github/workflows/office-tab-focus.yml
++++ b/.github/workflows/office-tab-focus.yml
+@@ -299,6 +299,10 @@ jobs:
+         run: node .local/control/qa/presentation-layout-round-20261215/command.mjs app-install .local/app
+       - name: Materialize QA dependencies from that same offline pnpm store
+         run: node .local/control/qa/presentation-layout-round-20261215/command.mjs qa-install .local/app
++      - name: Fetch only the exact application object required by isolated controller tests
++        run: node .local/control/qa/presentation-layout-round-20261215/command.mjs test-inputs .local/app
++      - name: Require actual controller and title checks on this isolated runner before browser input
++        run: node .local/control/qa/presentation-layout-round-20261215/command.mjs parent-checks .local/app
+       - name: Install Chromium inside original work clock
+         run: node .local/control/qa/presentation-layout-round-20261215/command.mjs browser-install .local/app
+       - name: Build source-bound original APP at root route
+@@ -306,7 +310,7 @@ jobs:
+       - name: Build source-bound original APP at hosted route
+         run: node .local/control/qa/presentation-layout-round-20261215/command.mjs build-hosted .local/app
+       - name: Execute the fixed reviewed Presentation443 case on both routes
+-        run: node .local/control/qa/presentation-layout-round-20261215/run.mjs --run .local/app
++        run: node .local/control/qa/presentation-layout-round-20261215/round-entry.mjs --run .local/app
+       - name: Require full upload reserve on the original first-step clock
+         if: always() && env.LAYOUT_ALLOCATION_FILE != ''
+         id: layout_upload_gate
+diff --git a/qa/presentation-layout-round-20261215/README.md b/qa/presentation-layout-round-20261215/README.md
+index 1dfb3ad2..284c5b72 100644
+--- a/qa/presentation-layout-round-20261215/README.md
++++ b/qa/presentation-layout-round-20261215/README.md
+@@ -31,3 +31,5 @@ node --test qa/presentation-layout-round-20261215/contract.checks.mjs qa/present
+ ## Reviewed refit assembly
+ 
+ This separate private branch binds the exact title-refit QA child14d38d3e and new caseSHA33fb9db7. APPb214/treefa11 and all input/history/lifecycle/budget criteria remain fixed. Only the private ref, case pin and bounded fetchdepth16 replace the earlier controller values; both canonical authority embeddings remain byte-identical to their module. The exact APP/QA BASE distances are qualified before dispatch. Original failures and all older receipts remain historical. The new child and controller still require independent review and a fresh root allocation; no automatic execution or main/release authority.
++
++The whole-round entry is adapted from exact feature-parent632ef946/entrySHA10747264 (independent closure must be confirmed before execution). Only fixed layout paths, receipt/owner labels and the original two-route12-minute floor differ. Original35+5+3 clock stays fixed; inner6-minute routes finish at least10seconds before workEnd. Global timeout/cleanup failure stays FAIL. A detached POSIX group kill alone is not represented as universal browser-descendant cleanup. No current source authorizes dispatch; root still requires independent case/controller review.
+diff --git a/qa/presentation-layout-round-20261215/command.mjs b/qa/presentation-layout-round-20261215/command.mjs
+index cb7eb909..970fafb5 100644
+--- a/qa/presentation-layout-round-20261215/command.mjs
++++ b/qa/presentation-layout-round-20261215/command.mjs
+@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { loadPlan } from "./plan.mjs";
+-import { checkClock } from "./authority.mjs";
++import { checkClock, APP_SOURCE } from "./authority.mjs";
+ import { qualifySources } from "./source.mjs";
+ import { superviseOwnCommand } from "./own-command.mjs";
+ export function commandSpec(kind, appRoot, qaRoot) {
+@@ -13,6 +13,8 @@ export function commandSpec(kind, appRoot, qaRoot) {
+   const choices = {
+     "app-install": { ...pnpm(["install", "--frozen-lockfile", "--ignore-scripts"]), cwd: appRoot, minimumMs: 16 * 60_000 },
+     "qa-install": { ...pnpm(["install", "--offline", "--frozen-lockfile", "--ignore-scripts"]), cwd: qaRoot, minimumMs: 16 * 60_000 },
++    "test-inputs": { command: "git", args: ["fetch", "--no-tags", "--depth=16", "origin", APP_SOURCE], cwd: qaRoot, minimumMs: 16 * 60_000 },
++    "parent-checks": { command: process.execPath, args: ["--test", "--test-reporter=tap", "qa/presentation-layout-round-20261215/contract.checks.mjs", "qa/presentation-layout-round-20261215/entry.checks.mjs", "qa/presentation-layout-history-20261215/contract.checks.mjs"], cwd: qaRoot, minimumMs: 16 * 60_000 },
+     "browser-install": { ...pnpm(["exec", "playwright", "install", "--with-deps", "chromium"]), cwd: appRoot, minimumMs: 16 * 60_000 },
+     "build-root": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/presentation-layout-dist", "/"], cwd: appRoot, minimumMs: 16 * 60_000 },
+     "build-hosted": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/presentation-layout-dist-hosted", "/office/"], cwd: appRoot, minimumMs: 16 * 60_000 },
+diff --git a/qa/presentation-layout-round-20261215/contract.checks.mjs b/qa/presentation-layout-round-20261215/contract.checks.mjs
+index dd6dfd69..fc95fd4c 100644
+--- a/qa/presentation-layout-round-20261215/contract.checks.mjs
++++ b/qa/presentation-layout-round-20261215/contract.checks.mjs
+@@ -7,7 +7,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
+ import {fileURLToPath} from 'node:url';
+ import {authorize,checkClock,verifyPersistedPlan,sha256,APP_SOURCE,APP_TREE,PRIVATE_REF} from './authority.mjs';
+ import {tree,qualifyTrees,assertTextCheckout,BASE} from './source.mjs';
+-import {routePlan,buildReceiptOptions,childDeadline,budgetUntil,validateResult} from './run.mjs';
++import {routePlan,buildReceiptOptions,childDeadline,budgetUntil,validateResult,remainingRouteFloor,routeDeadline} from './run.mjs';
+ import {commandSpec} from './command.mjs';
+ import {allowedRequest,assetKey,guardContext} from './network.mjs';
+ import {resolveRuntimeTools} from './runtime-tools.mjs';
+@@ -16,6 +16,7 @@ export const pending={schema:'presentation-layout-round-20261215-v1',purpose:'pr
+ function context(){const now=Date.parse('2026-12-15T10:00:00Z'),r={...pending,executionApproved:true,qaSource:'a'.repeat(40),qaTree:'b'.repeat(40),nonce:'c'.repeat(32),manifestSha256:'d'.repeat(64),issuedAtUTC:'2026-12-15T09:59:59Z',startNotAfterUTC:'2026-12-15T10:04:59Z',stopAtUTC:'2026-12-15T11:00:00Z',inputStopAtUTC:'2026-12-15T10:50:00Z'};const env={CI:'true',GITHUB_ACTIONS:'true',GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_RUN_ATTEMPT:'1',GITHUB_JOB:'layout-private',GITHUB_RUN_ID:'123',GITHUB_ACTOR:'jungle-diff',GITHUB_TRIGGERING_ACTOR:'jungle-diff',GITHUB_REPOSITORY:'OpenAEC-Foundation/open-office-studio',RUNNER_OS:'Linux',GITHUB_REF:PRIVATE_REF,GITHUB_SHA:r.qaSource,GITHUB_WORKFLOW_SHA:r.qaSource,GITHUB_WORKFLOW_REF:`OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@${PRIVATE_REF}`,LAYOUT_PURPOSE:'presentation443'};return{r,env,now};}
+ const auth=c=>{const raw=Buffer.from(JSON.stringify(c.r));return authorize({raw,expectedHash:sha256(raw),env:c.env,now:c.now});};
+ test('Old private ref and old consumer pin remain closed after explicit assembly',()=>{const c=context(),old='refs/heads/codex/presentation-layout-ci-20261215';assert.throws(()=>auth({...c,r:{...c.r,qaRef:old}}));assert.throws(()=>auth({...c,env:{...c.env,GITHUB_REF:old}}));assert.throws(()=>auth({...c,r:{...c.r,consumerSha256:'72986e0726eff8fe92058d25d29077c9e4c71fbef69f1e0e8b10a5a540745c06'}}));});
++test('Complete inner route floors retain ten seconds before whole-round cleanup',()=>{const c=context(),p=auth(c);assert.equal(remainingRouteFloor(0),730000);assert.equal(remainingRouteFloor(1),370000);for(const index of[0,1]){const now=p.workEndMs-remainingRouteFloor(index)-1;assert(routeDeadline(index,p,now)+10000<p.workEndMs);assert.throws(()=>routeDeadline(index,p,p.workEndMs-remainingRouteFloor(index)));}assert.throws(()=>remainingRouteFloor(2));});
+ test('Actual authority: three platforms; 31 mutated requests/env/time reject',()=>{for(const platform of['Linux','Windows','macOS']){const c=context();c.env.RUNNER_OS=platform;assert.equal(auth(c).request.appSource,APP_SOURCE);}const c=context();for(const[k,v]of Object.entries({purpose:'other',executionApproved:false,native:true,buildByConsumer:true,main:true,publication:true,qaRef:'refs/heads/main',appSource:'e'.repeat(40),appTree:'e'.repeat(40),qaSource:'e'.repeat(40),nonce:'bad',consumerPath:'evil.mjs',consumerSha256:'e'.repeat(64),fixtureModuleSha256:'e'.repeat(64),fixturePath:'other',fixtureSha256:'e'.repeat(64),routeMinutes:7,workMinutes:36,cleanupMinutes:4,uploadMinutes:2,stopAtUTC:'2026-12-15T13:50:01Z',inputStopAtUTC:'2026-12-15T13:40:01Z',startNotAfterUTC:'2026-12-15T10:05:00Z'}))assert.throws(()=>auth({...c,r:{...c.r,[k]:v}}),k);for(const[k,v]of Object.entries({GITHUB_ACTOR:'other',GITHUB_TRIGGERING_ACTOR:'other',GITHUB_RUN_ATTEMPT:'2',GITHUB_EVENT_NAME:'push',GITHUB_REF:'refs/heads/main',GITHUB_WORKFLOW_SHA:'e'.repeat(40),RUNNER_OS:'Other',LAYOUT_PURPOSE:'other'}))assert.throws(()=>auth({...c,env:{...c.env,[k]:v}}),k);assert.throws(()=>auth({...c,now:c.now+6*60000}));assert.throws(()=>auth({...c,now:Date.parse('2026-12-16T10:00:00Z')}));});
+ test('Clock persists original budgets and cannot extend/tamper/reset',()=>{const c=context(),p=auth(c),raw=Buffer.from(JSON.stringify(c.r));verifyPersistedPlan(p,{raw,expectedHash:sha256(raw),env:c.env,now:c.now+100});assert.throws(()=>verifyPersistedPlan({...p,firstStepAtMs:p.firstStepAtMs+1},{raw,expectedHash:sha256(raw),env:c.env,now:c.now+100}));assert.throws(()=>checkClock(p,{now:p.workEndMs}));assert.throws(()=>checkClock(p,{now:p.workEndMs-100,minimumMs:100}));assert.equal(childDeadline({now:c.now,routeEndMs:c.now+360000,plan:p}),c.now+300000);});
+ test('Actual fixed APP14 vs QA-only trees; every changed and ordinary product mutation rejects',()=>{const base=tree(root,BASE),app=tree(root,APP_SOURCE),pins=JSON.parse(fs.readFileSync(path.join(root,'qa/presentation-layout-round-20261215/app-inputs.json')));assert.equal(qualifyTrees(base,app,base,pins.changes).appChanges.length,14);for(const e of pins.changes){const bad=new Map(app);bad.set(e.path,'100644 blob '+'f'.repeat(40));assert.throws(()=>qualifyTrees(base,bad,base,pins.changes));}const qa=new Map(base);qa.set('qa/presentation-layout-round-20261215/x.mjs','100644 blob '+'f'.repeat(40));qualifyTrees(base,app,qa,pins.changes);qa.set('src/OfficeStudio.tsx','100644 blob '+'f'.repeat(40));assert.throws(()=>qualifyTrees(base,app,qa,pins.changes));});
+diff --git a/qa/presentation-layout-round-20261215/entry.checks.mjs b/qa/presentation-layout-round-20261215/entry.checks.mjs
+new file mode 100644
+index 00000000..c26c20ee
+--- /dev/null
++++ b/qa/presentation-layout-round-20261215/entry.checks.mjs
+@@ -0,0 +1,36 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import os from 'node:os';
++import {spawnSync} from 'node:child_process';
++import {fileURLToPath} from 'node:url';
++import {roundSpec,superviseRound,validateRoundExit} from './round-entry.mjs';
++const root=path.resolve(fileURLToPath(new URL('../..',import.meta.url)));
++function plan(end){return{firstStepAtMs:end-35*60000,workEndMs:end,cleanupEndMs:end+5*60000,uploadEndMs:end+8*60000,requestSha256:'c'.repeat(64),request:{appSource:'a'.repeat(40),qaSource:'b'.repeat(40)}};}
++const alive=pid=>{try{process.kill(pid,0);return true;}catch(e){if(e.code==='ESRCH')return false;throw e;}};
++test('Whole-round watchdog receipt and streams are inside the actual uploaded parent folder',()=>{const spec=roundSpec(root,root,plan(Date.now()+10000)),relative=path.relative(root,path.dirname(spec.receiptPath)).split(path.sep).join('/'),workflow=fs.readFileSync(path.join(root,'.github/workflows/office-tab-focus.yml'),'utf8').replace(/\r\n/g,'\n');assert.equal(relative,'.local/presentation-layout-parent');assert(workflow.includes('.local/control/'+relative+'/'));assert(spec.receiptPath.endsWith('round-supervisor.json'));});
++async function fixture(mode){const temp=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'layout-round-envelope-'))),dir=path.join(temp,'qa/presentation-layout-round-20261215');fs.mkdirSync(dir,{recursive:true});let receipt;
++ try{
++  const body=`import fs from 'node:fs';import path from 'node:path';if(process.env.LAYOUT_ROUND_ENTRY_PID!==String(process.ppid))throw Error('wrong owner');if(process.argv[2]!=='--run'||process.argv[3]!==process.cwd())throw Error('wrong fixed args');fs.writeFileSync('phase.json',JSON.stringify({pid:process.pid,parent:process.ppid,mode:${JSON.stringify(mode)}}));console.log(${JSON.stringify(mode)});${mode==='pass'?'process.exit(0);':mode==='exit-failure'?'process.exit(7);':"setInterval(()=>{},1000);await new Promise(()=>{});"}`;
++  fs.writeFileSync(path.join(dir,'run.mjs'),body);
++  const p=plan(Date.now()+7000),spec=roundSpec(temp,temp,p);assert.equal(spec.deadlineEpochMs,p.workEndMs);assert.deepEqual(spec.args,[path.join(dir,'run.mjs'),'--run',temp]);
++  if(mode==='pass')await superviseRound(temp,temp,p);else await assert.rejects(superviseRound(temp,temp,p));
++  receipt=JSON.parse(fs.readFileSync(spec.receiptPath));assert.equal(receipt.deadlineEpochMs,p.workEndMs);assert.equal(receipt.firstStepAtMs,p.firstStepAtMs);assert.equal(receipt.cleanupEndMs,p.cleanupEndMs);assert.equal(receipt.uploadEndMs,p.uploadEndMs);assert.equal(receipt.ownedRootExitObserved,true);assert.equal(alive(receipt.ownedChildPid),false);assert(receipt.finishedEpochMs<p.workEndMs);
++  const phase=JSON.parse(fs.readFileSync(path.join(temp,'phase.json')));assert.equal(phase.pid,receipt.ownedChildPid);assert.equal(phase.mode,mode);
++  assert.equal(fs.readFileSync(spec.receiptPath+'.stdout','utf8').trim(),mode);
++  if(mode==='pass'){assert.equal(receipt.status,'PASS');assert.equal(receipt.timedOut,false);assert.equal(receipt.exitCode,0);assert.equal(receipt.signal,null);}
++  else if(mode==='exit-failure'){assert.equal(receipt.status,'FAIL');assert.equal(receipt.timedOut,false);assert.equal(receipt.exitCode,7);}
++  else{assert.equal(receipt.status,'TIMEOUT');assert.equal(receipt.timedOut,true);assert(receipt.kill);assert.notEqual(receipt.status,'PASS');}
++  return receipt;
++ }finally{
++  if(receipt?.ownedChildPid&&alive(receipt.ownedChildPid))process.kill(receipt.ownedChildPid,'SIGKILL');
++  assert.equal(path.dirname(temp),fs.realpathSync(os.tmpdir()));assert(path.basename(temp).startsWith('layout-round-envelope-'));fs.rmSync(temp,{recursive:true,force:true});
++ }
++}
++test('Actual owned entry observes normal child exit and preserves original deadline/reserves',async()=>{await fixture('pass');});
++test('Actual pre-route verifier-position hang is killed, retained TIMEOUT, own root gone',async()=>{await fixture('before-route-wait');});
++test('Actual post-route verifier-position hang is killed, retained TIMEOUT, own root gone',async()=>{await fixture('after-route-wait');});
++test('Actual child nonzero exit is retained and rejected without timeout/pass promotion',async()=>{await fixture('exit-failure');});
++test('Exit acceptance rejects changed deadline, unobserved, signalled, late or cleanup-unconfirmed receipt',()=>{const p=plan(Date.now()+10000),good={deadlineEpochMs:p.workEndMs,status:'PASS',ownedRootExitObserved:true,timedOut:false,signal:null,finishedEpochMs:p.workEndMs-100};validateRoundExit(good,p);for(const delta of[{deadlineEpochMs:p.workEndMs+1},{ownedRootExitObserved:false},{timedOut:true},{signal:'SIGTERM'},{finishedEpochMs:p.workEndMs},{cleanupUnconfirmed:true},{status:'TIMEOUT'}])assert.throws(()=>validateRoundExit({...good,...delta},p));});
++test('Entry import/default CLI has no execution authority',()=>{const p=spawnSync(process.execPath,['qa/presentation-layout-round-20261215/round-entry.mjs'],{cwd:root,encoding:'utf8'});assert.notEqual(p.status,0);assert(p.stderr.includes('DISABLED'));});
+diff --git a/qa/presentation-layout-round-20261215/manifest.json b/qa/presentation-layout-round-20261215/manifest.json
+index d1df319f..db18cefd 100644
+--- a/qa/presentation-layout-round-20261215/manifest.json
++++ b/qa/presentation-layout-round-20261215/manifest.json
+@@ -5,8 +5,8 @@
+   "inputs": [
+     {
+       "path": ".github/workflows/office-tab-focus.yml",
+-      "bytes": 26813,
+-      "sha256": "fd9dc3d769a12f9d40b706d380fbe847aac1a8dc5680e1489b40ef7fca4110e0"
++      "bytes": 27229,
++      "sha256": "b7aee10e478c261cc59c4c29dd202e76c59c9151ca28728d88e5ae2fe609550e"
+     },
+     {
+       "path": "qa/presentation-layout-history-20261215/README.md",
+@@ -75,8 +75,8 @@
+     },
+     {
+       "path": "qa/presentation-layout-round-20261215/README.md",
+-      "bytes": 5641,
+-      "sha256": "01568547614f2ae1585e955e0be6251c7c525eb934050adc7228d4eea7f71a4e"
++      "bytes": 6208,
++      "sha256": "2d7a5f362b73a66bf3fb2605a57bf0d7ccbbfc4afa56cce80275203398b32bec"
+     },
+     {
+       "path": "qa/presentation-layout-round-20261215/app-inputs.json",
+@@ -100,13 +100,18 @@
+     },
+     {
+       "path": "qa/presentation-layout-round-20261215/command.mjs",
+-      "bytes": 2708,
+-      "sha256": "f783257cfbac100ee6053011a5c735d64c4378a034b1c7f7e75e9a5c7a2c344d"
++      "bytes": 3174,
++      "sha256": "5bcec28e96871f6ac1680a8e55f7e270c744d8061706da397308a9e2b286ce14"
+     },
+     {
+       "path": "qa/presentation-layout-round-20261215/contract.checks.mjs",
+-      "bytes": 10982,
+-      "sha256": "49a9891f15a4d6aa8dddb0b01936d962e2afc64645cb91b329f32a1410cb36c0"
++      "bytes": 11475,
++      "sha256": "17c009576c4603e588d3b73d0d7f25bc7b28146c4465ad46732e279550b85328"
++    },
++    {
++      "path": "qa/presentation-layout-round-20261215/entry.checks.mjs",
++      "bytes": 5089,
++      "sha256": "82e2704480fce8757182ef2d424973f772e93a4a1a1f5ae4af16c43e5e523a31"
+     },
+     {
+       "path": "qa/presentation-layout-round-20261215/make-manifest.mjs",
+@@ -133,6 +138,11 @@
+       "bytes": 482,
+       "sha256": "eb0078717d4387c070b9c1eb3f287292cd422e9ff03b53a2a7db0170eaca520c"
+     },
++    {
++      "path": "qa/presentation-layout-round-20261215/preflight.checks.mjs",
++      "bytes": 2836,
++      "sha256": "904f30dd0db4d7582f4b5d1664acd0b3be866389ec8614aaace119a8f80afa40"
++    },
+     {
+       "path": "qa/presentation-layout-round-20261215/qualify.mjs",
+       "bytes": 977,
+@@ -143,10 +153,15 @@
+       "bytes": 1049,
+       "sha256": "6aa521b3714140cfb003432eb2099846869daaad40b572a2024ab06cfd2885dd"
+     },
++    {
++      "path": "qa/presentation-layout-round-20261215/round-entry.mjs",
++      "bytes": 2547,
++      "sha256": "44a6b2e1c5ee5e5d77f623f696f0c5f20664ac78c1bcfa79758c7aa163d33687"
++    },
+     {
+       "path": "qa/presentation-layout-round-20261215/run.mjs",
+-      "bytes": 10184,
+-      "sha256": "8b46330e64a29ce9c8257031d747d32cd932f72d9b141f92303e49b7aaa318a2"
++      "bytes": 10676,
++      "sha256": "10da430a8a4ee1b3b43a4894a08561fb62eeedecfa2aa49656ac8c28b9b5c582"
+     },
+     {
+       "path": "qa/presentation-layout-round-20261215/runtime-tools.mjs",
+diff --git a/qa/presentation-layout-round-20261215/preflight.checks.mjs b/qa/presentation-layout-round-20261215/preflight.checks.mjs
+new file mode 100644
+index 00000000..daf79d54
+--- /dev/null
++++ b/qa/presentation-layout-round-20261215/preflight.checks.mjs
+@@ -0,0 +1,25 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import {createRequire} from 'node:module';
++import {commandSpec} from './command.mjs';
++import {APP_SOURCE} from './authority.mjs';
++const require=createRequire(import.meta.url);
++test('Separate shallow QA store receives the exact fixed APP with bounded BASE ancestry before tests',()=>{const spec=commandSpec('test-inputs','/a','/q');assert.equal(spec.command,'git');assert.deepEqual(spec.args,['fetch','--no-tags','--depth=16','origin',APP_SOURCE]);assert.equal(spec.cwd,'/q');assert.equal(spec.minimumMs,16*60000);});
++test('CI preflight fixes the complete46-test command within original16min floor and QA cwd',()=>{
++ const spec=commandSpec('parent-checks','/fixed-app','/fixed-qa');assert.equal(spec.command,process.execPath);assert.equal(spec.cwd,'/fixed-qa');assert.equal(spec.minimumMs,16*60000);
++ assert.deepEqual(spec.args,['--test','--test-reporter=tap','qa/presentation-layout-round-20261215/contract.checks.mjs','qa/presentation-layout-round-20261215/entry.checks.mjs','qa/presentation-layout-history-20261215/contract.checks.mjs']);
++ const source=fs.readFileSync(new URL('./command.mjs',import.meta.url),'utf8');assert(source.includes('deadlineEpochMs: plan.workEndMs'));assert(source.includes('`${kind}-supervisor.json`'));assert(source.includes('assert.equal(result.status, "PASS")'));
++ assert.throws(()=>commandSpec('parent-checks --skip','/a','/q'));
++});
++test('Actual mandatory preflight precedes Chromium, both builds and input; upload retains all outputs',()=>{
++ const r=createRequire(require.resolve('playwright')),core=path.dirname(r.resolve('playwright-core')),yaml=require(path.join(core,'lib/utilsBundle.js')).yaml;
++ const workflow=yaml.parse(fs.readFileSync(new URL('../../.github/workflows/office-tab-focus.yml',import.meta.url),'utf8')),job=workflow.jobs['layout-private'],steps=job.steps;
++ const index=kind=>steps.findIndex(s=>s.run?.includes('/command.mjs '+kind+' ')),pre=index('parent-checks');assert(pre>index('app-install'));assert(pre>index('qa-install'));
++ assert(index('test-inputs')>index('qa-install'));assert(index('test-inputs')<pre);
++ for(const kind of['browser-install','build-root','build-hosted'])assert(pre<index(kind));assert(pre<steps.findIndex(s=>s.run?.includes('round-entry.mjs --run')));
++ assert.equal(steps[pre].if,undefined);assert.equal(steps[pre]['continue-on-error'],undefined);assert.equal(steps[pre].run,'node .local/control/qa/presentation-layout-round-20261215/command.mjs parent-checks .local/app');
++ assert.deepEqual(job.strategy.matrix.os,['ubuntu-22.04','windows-latest','macos-latest']);
++ const upload=steps.find(s=>s.uses==='actions/upload-artifact@v4');assert(upload.with.path.includes('.local/control/.local/presentation-layout-parent/'));
++});
+diff --git a/qa/presentation-layout-round-20261215/round-entry.mjs b/qa/presentation-layout-round-20261215/round-entry.mjs
+new file mode 100644
+index 00000000..2489447e
+--- /dev/null
++++ b/qa/presentation-layout-round-20261215/round-entry.mjs
+@@ -0,0 +1,34 @@
++/** Fixed owned envelope for the whole round, including its pre/post verifier awaits. */
++import assert from 'node:assert/strict';
++import {mkdirSync} from 'node:fs';
++import path from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {loadPlan} from './plan.mjs';
++import {checkClock} from './authority.mjs';
++import {superviseOwnCommand} from './own-command.mjs';
++const ownQaRoot=path.resolve(fileURLToPath(new URL('../..',import.meta.url)));
++export function roundSpec(appRoot,qaRoot,plan,env=process.env){
++ assert(path.isAbsolute(appRoot)&&path.isAbsolute(qaRoot));assert(Number.isFinite(plan.workEndMs));
++ return{command:process.execPath,args:[path.join(qaRoot,'qa/presentation-layout-round-20261215/run.mjs'),'--run',appRoot],cwd:appRoot,
++  env:{...env,LAYOUT_ROUND_ENTRY_PID:String(process.pid)},deadlineEpochMs:plan.workEndMs,
++  receiptPath:path.join(qaRoot,'.local/presentation-layout-parent/round-supervisor.json'),
++  metadata:{kind:'whole-layout-round',firstStepAtMs:plan.firstStepAtMs,workEndMs:plan.workEndMs,cleanupEndMs:plan.cleanupEndMs,uploadEndMs:plan.uploadEndMs,source:plan.request.appSource,qaSource:plan.request.qaSource,requestSha256:plan.requestSha256}};
++}
++export function validateRoundExit(result,plan){
++ assert.equal(result.deadlineEpochMs,plan.workEndMs,'Original work deadline must be retained');
++ assert.equal(result.status,'PASS','Whole round failed or exceeded its original deadline');
++ assert.equal(result.ownedRootExitObserved,true,'Owned main exit must be observed');
++ assert.equal(result.timedOut,false);assert.equal(result.signal,null);assert.notEqual(result.cleanupUnconfirmed,true);
++ assert(result.finishedEpochMs<plan.workEndMs,'Main exit must precede original work deadline');
++}
++export async function superviseRound(appRoot,qaRoot,plan,env=process.env){
++ const spec=roundSpec(appRoot,qaRoot,plan,env);
++ mkdirSync(path.dirname(spec.receiptPath),{recursive:true});
++ const result=await superviseOwnCommand(spec);validateRoundExit(result,plan);return result;
++}
++if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
++ assert.equal(process.argv[2],'--run','DISABLED: explicit --run/root allocation required');assert.equal(process.argv.length,4);
++ const plan=loadPlan();checkClock(plan,{minimumMs:12*60000+10000});
++ const result=await superviseRound(path.resolve(process.argv[3]),ownQaRoot,plan);
++ console.log(JSON.stringify({status:result.status,ownedRootExitObserved:result.ownedRootExitObserved,receipt:roundSpec(path.resolve(process.argv[3]),ownQaRoot,plan).receiptPath}));
++}
+diff --git a/qa/presentation-layout-round-20261215/run.mjs b/qa/presentation-layout-round-20261215/run.mjs
+index 30dfc59b..bad4ac5a 100644
+--- a/qa/presentation-layout-round-20261215/run.mjs
++++ b/qa/presentation-layout-round-20261215/run.mjs
+@@ -13,6 +13,8 @@ import {superviseOwnCommand} from './own-command.mjs';
+ const qaRoot=path.resolve(fileURLToPath(new URL('../..',import.meta.url)));
+ const detail=e=>({name:e?.name,message:e?.message??String(e),stack:e?.stack??null});
+ const write=(p,x)=>fs.writeFile(p,JSON.stringify(x,null,2)+'\n',{flag:'wx'});
++export function remainingRouteFloor(index){assert(index===0||index===1);return 360000*(2-index)+10000;}
++export function routeDeadline(index,plan,now=Date.now()){checkClock(plan,{now,minimumMs:remainingRouteFloor(index)});const end=now+360000;assert(end+10000<plan.workEndMs,'Inner route must finish before outer stop reserve');return end;}
+ export function routePlan(route,appRoot){assert(['/','/office/'].includes(route));const tag=route==='/'?'root':'hosted',dist=path.join(appRoot,'.local/presentation-layout-dist'+(tag==='root'?'':'-hosted'));return{route,tag,dist,receiptPath:dist+'.build.json'};}
+ export function buildReceiptOptions(appRoot,r){return{cwd:appRoot,outDir:r.dist,receiptPath:r.receiptPath,route:r.route};}
+ export function budgetUntil(end,now=Date.now){return{expiresAt:end,check(){assert(now()<end,'Original case input deadline');},timeout(ms){this.check();assert(Number.isFinite(ms)&&ms>0);return Math.max(1,Math.min(ms,end-now()));}};}
+@@ -23,7 +25,7 @@ async function child(appRoot,requestFile){
+  const started=Date.now(),plan=loadPlan(),r=JSON.parse(await fs.readFile(requestFile));
+  assert.equal(process.env.LAYOUT_PARENT_PID,String(process.ppid));assert.equal(r.parentPid,process.ppid);assert.equal(r.authoritySha256,plan.requestSha256);
+  const expected=routePlan(r.route,appRoot);for(const k of['route','tag','dist','receiptPath'])assert.equal(r[k],expected[k]);
+- assert(r.routeEndMs<=plan.workEndMs&&r.inputEndMs<r.routeEndMs&&r.inputEndMs<=Date.parse(plan.request.inputStopAtUTC));
++ assert(r.routeEndMs+10000<plan.workEndMs&&r.inputEndMs<r.routeEndMs&&r.inputEndMs<=Date.parse(plan.request.inputStopAtUTC));
+  assert(started<r.inputEndMs&&r.inputEndMs<=started+300000,'No child clock refresh');
+  qualifySources(appRoot,qaRoot,plan.request);
+  await fs.mkdir(r.output,{recursive:false});
+@@ -63,13 +65,13 @@ async function child(appRoot,requestFile){
+  if(report.status!=='PASS')process.exitCode=1;
+ }
+ async function main(appRoot){
+- const plan=loadPlan();checkClock(plan,{minimumMs:720000});const base=path.join(appRoot,'.local/presentation-layout-round');await fs.mkdir(base,{recursive:false});
++ const plan=loadPlan();checkClock(plan,{minimumMs:remainingRouteFloor(0)});const base=path.join(appRoot,'.local/presentation-layout-round');await fs.mkdir(base,{recursive:false});
+  const report={status:'RUNNING',source:plan.request.appSource,tree:plan.request.appTree,qaSource:plan.request.qaSource,qaTree:plan.request.qaTree,requestSha256:plan.requestSha256,firstStepAtMs:plan.firstStepAtMs,workEndMs:plan.workEndMs,startedAtMs:Date.now(),routes:[]};
+  try{
+   await write(path.join(base,'source-binding.json'),qualifySources(appRoot,qaRoot,plan.request));
+   const {verifyBuildReceipt}=await import(pathToFileURL(path.join(appRoot,'scripts/writer-proefbuild.mjs')));
+-  for(const route of ['/','/office/']){
+-   checkClock(plan,{minimumMs:360000});const started=Date.now(),rp=routePlan(route,appRoot),routeEndMs=started+360000;
++  for(const [routeIndex,route] of ['/','/office/'].entries()){
++   const started=Date.now(),rp=routePlan(route,appRoot),routeEndMs=routeDeadline(routeIndex,plan,started);
+    const receipt=await verifyBuildReceipt(buildReceiptOptions(appRoot,rp));assert.equal(receipt.source,plan.request.appSource);assert.equal(receipt.tree,plan.request.appTree);
+    const output=path.join(base,rp.tag),requestFile=path.join(base,rp.tag+'-child-request.json');
+    await write(requestFile,{...rp,output,parentPid:process.pid,authoritySha256:plan.requestSha256,receiptSha256:sha256(await fs.readFile(rp.receiptPath)),routeEndMs,inputEndMs:childDeadline({now:Date.now(),routeEndMs,plan})});
+@@ -86,5 +88,5 @@ async function main(appRoot){
+ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  assert.equal(process.argv[2],'--run','DISABLED: explicit --run/root allocation required');
+  const appRoot=path.resolve(process.argv[3]??'');
+- if(process.argv[4]==='--child'){assert.equal(process.argv.length,6);await child(appRoot,process.argv[5]);}else{assert.equal(process.argv.length,4);await main(appRoot);}
++ if(process.argv[4]==='--child'){assert.equal(process.argv.length,6);await child(appRoot,process.argv[5]);}else{assert.equal(process.argv.length,4);assert.equal(process.env.LAYOUT_ROUND_ENTRY_PID,String(process.ppid),'Whole round must be owned by the reviewed entry');await main(appRoot);}
+ }

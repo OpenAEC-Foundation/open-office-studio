@@ -1,0 +1,57 @@
+{
+  "status": "CHANGES_REQUIRED_ON_D73__CLOSED_ON_6C",
+  "id": "R443-ISOLATED-APP-SHALLOW-1",
+  "severity": "P2_BLOCKING_CI_PREFLIGHT",
+  "source": "d73ae108c3ba37d4caf16b8899318fab66e73130",
+  "path": "qa/presentation-layout-round-20261215/command.mjs:16",
+  "dependentGuard": "qa/presentation-layout-round-20261215/contract.checks.mjs: actual APP and current QA include required BASE within frozen depth16",
+  "trigger": "QA checkout has BASE within16, but APP commit is absent in separate shallow store. test-inputs fetches exact APP with depth1.",
+  "actualLocalGitResult": "The new APP is a shallow boundary; rev-list APP returns only APP although BASE object exists through QA history. Required commits.includes(BASE) is false. No actual hosted CI run of d73 is claimed.",
+  "counterexample": {
+    "status": "REPRODUCED_MANDATORY_ANCESTRY_FAIL_AFTER_DEPTH1_APP_FETCH",
+    "productionQA": "d73ae108c3ba37d4caf16b8899318fab66e73130",
+    "source": "qa/presentation-layout-round-20261215/command.mjs test-inputs + contract.checks.mjs current APP/QA BASE test",
+    "scope": "Actual local Git fetch/rev-list against a tiny synthetic divergent QA14/APP4 graph; opaque commit IDs differ from production. No network/CI/app/SDK/UI/build or hanging children.",
+    "base": "9d312cdd914aea6ead50e28fcfa96de2dcd8938f",
+    "QA": "340b88d01fbf6d25ef190ccc38e45a9035196272",
+    "APP": "7c2f0932e9074aaf2efad1108527892b80d181bb",
+    "initialQABASEReachable": true,
+    "APPInitiallyAbsent": true,
+    "productionShapedFetchARGV": [
+      "fetch",
+      "--no-tags",
+      "--depth=1",
+      "origin",
+      "7c2f0932e9074aaf2efad1108527892b80d181bb"
+    ],
+    "afterDepth1": {
+      "APPTraversal": [
+        "7c2f0932e9074aaf2efad1108527892b80d181bb"
+      ],
+      "BASEObjectStillPresent": true,
+      "BASEReachable": false,
+      "shallowFile": "7c2f0932e9074aaf2efad1108527892b80d181bb\n"
+    },
+    "boundedDepth16Control": {
+      "argv": [
+        "fetch",
+        "--no-tags",
+        "--depth=16",
+        "origin",
+        "7c2f0932e9074aaf2efad1108527892b80d181bb"
+      ],
+      "APPTraversal": [
+        "7c2f0932e9074aaf2efad1108527892b80d181bb",
+        "d30816595d711c49a0dce4860b0a400d68f75e0c",
+        "8e1fabee96aaafdb2716cf2722b984a145e735c1",
+        "257dada13473f68b9424fdf900db2d021c940793",
+        "9d312cdd914aea6ead50e28fcfa96de2dcd8938f"
+      ],
+      "BASEReachable": true
+    },
+    "firstFailure": "Current mandatory ancestry predicate commits.includes(BASE) is false for APP traversal; failclosed before Chromium/UI.",
+    "processes": "All synchronous owned Git commands exited. No native/helper/watch process started."
+  },
+  "closure": "Only test-inputs depth16, matching preflight expectation, manifest. The same actual local Git control with depth16 reaches BASE; fixed source argv matches it.",
+  "closedSource": "6c6310682d296b8232e2f8c12858993a165a47b2"
+}
