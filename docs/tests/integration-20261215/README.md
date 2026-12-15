@@ -13,3 +13,11 @@ The reviewed December11 QA code pin is `9201fc46514d0fb3a34739174c12465032baf52b
 Provisional conservative round limits: wind-down15:00CET, evidence/cleanup15:10CET, hardstop15:20CET; each proposed host must fit its full original execution/evidence/cleanup budget. No automatic retry or resume. User steering can replace today's limits explicitly.
 
 #403 remains PARKED by explicit user decision in `d3f488a5`: no analysis, tests, builds or allocations unless a new actual report/reproduction of the same fault arrives within a then-authorized task. Retain all old evidence and leave it unresolved. The backlog reader only proposes bounded useful work; no new product claim or issue write is inferred from that intake. Other PC retains release ownership.
+
+## First automatic native result
+
+[Run49493713109](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49493713109), attempt1/job152366384163, failed after a real first native save: no paste event was observed and the actual DOCX retained only `CONTROL: ` (nine characters). The package/source/focus and OS clipboard readback receipts qualify; real preflight input/save/normalexit0/newPID visible reopen passed. Both preflight PIDs exited normally; the main-case PID was force-cleaned after failure. The original16-member355476-byte artifact and independent audit are retained in `native435-allocation1/result`. There is no formatting-cause finding and no Undo/Redo/final-reopen acceptance. No automatic retry; any necessary source correction and fresh allocation remain separately reviewable.
+
+## Parallel product scopes
+
+Child#443 improves history preservation only when applying an existing layout to one slide with resetOFF. The original layout-placeholder geometry proposal is DEPENDENCY_NOT_READY because public SDK layout targets are rejected. Child#444 addresses independently reproduced CalDAV href deduplication after normalization, preserving the first calendar metadata and existing protocol filters. Each has one separate author/branch; no new candidate or merge is implied by these scopes. #24 NVDA is NOT_READY because no actual audio/receiver lane is qualified; its source-only feasibility proof is `0011f488`. No NVDA host or local desktop/audio operation is approved by that report.

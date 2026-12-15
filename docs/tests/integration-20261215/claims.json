@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "NATIVE435_QA_DATE_REVIEW_BEFORE_ALLOCATION",
+  "status": "NATIVE435_R1_FAILED_SOURCE_TRIAGE",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
     "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
@@ -9,6 +9,24 @@
   "controlBranch": "codex/integration-control-20261215",
   "controlPath": "C:/Users/alper/.codex/worktrees/integration-control-20261215/open-office-studio",
   "claims": {
+    "24": {
+      "owner": "/root/package_signature_acceptance",
+      "status": "NOT_READY_EXISTING_NVDA_AUDIO_LANE_UNQUALIFIED",
+      "proof": "0011f48881005537bc659cd6f4b7f2039d8f2065",
+      "source": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+      "nativeSpeech": "NOT_RUN",
+      "host": false,
+      "localGUI": false,
+      "newAllocation": false
+    },
+    "77": {
+      "owner": "/root/odf434_subset_review",
+      "child": 443,
+      "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
+      "status": "IMPLEMENTATION",
+      "branch": "codex/presentation-layout-history-20261215",
+      "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained"
+    },
     "403": {
       "status": "PARKED_BY_EXPLICIT_USER_DECISION",
       "recordedAt": "d3f488a5a26791fd13e9b1132f4ac829f2c5bb06",
@@ -23,15 +41,55 @@
       "qaAuthor": "Advice chat01a1bfcf",
       "reviewer": "Existing validator01a1a170",
       "scope": "One automatic isolated Windows no-build immediate-prefix native qualification",
-      "status": "SOURCE_DATE_DELTA_IN_PROGRESS",
+      "status": "FAIL_PASTE_DELIVERY_NOT_QUALIFIED",
       "application": "55944b6442c90074f53e9c02659993582a575710",
       "applicationTree": "daa88666552ce6194da294643d77d0e9c0b1616a",
       "packageArtifact": 16512045512,
       "packageSHA256": "70be23073bbc425fcaca10ff4ff058c10a74560d38a43441570fcc85420c4a1a",
       "priorQa": "9201fc46514d0fb3a34739174c12465032baf52b",
       "currentAllocation": null,
-      "dispatchCount": 0,
-      "nativeCase": "NOT_RUN_TODAY"
+      "dispatchCount": 1,
+      "nativeCase": "FAILED_PASTE_EVENT_NOT_OBSERVED",
+      "qa": "b701c126cc7e9c8b3c54e3777f66137afac3ce3b",
+      "qaTree": "b7faf6ce1e8c7632c4b12c6fb7281119f62074cc",
+      "review": "7226c933f9e3f643449ab9431b3c82ce78cdfeed",
+      "reviewSHA256": "0076112e62d838c43306588dcbc0e8f1406213f99c0f6bc380bc13f47c1dae02",
+      "lastConsumedAllocation": {
+        "nonce": "05fa6c3b12e1edbc67547ead106041e0a1e2579de57198ded3ba7e3e6cd9159e",
+        "run": 49493713109,
+        "job": 152366384163,
+        "attempt": 1,
+        "issued": "2026-12-15T08:03:57.103Z",
+        "actualHostStart": "2026-12-15T08:04:02Z",
+        "inputStopUTC": "2026-12-15T08:33:57.103Z",
+        "stopAtUTC": "2026-12-15T08:38:57.103Z",
+        "automaticRetry": false,
+        "conclusion": "failure"
+      },
+      "productCause": "UNPROVEN",
+      "artifact": {
+        "id": 16857315893,
+        "bytes": 355476,
+        "sha256": "d229bba353a6048a6a7dfa029293d53de065ff9121629debf5588da762fd07e1",
+        "members": 16,
+        "wholeDownloads": 1,
+        "requests": 1
+      },
+      "independentR1Audit": {
+        "commit": "ba2077484233195ee74799dc70141659cd1467f6",
+        "sha256": "548a89df07ba22f64467564c5027e6440642d4e558f6042cd74647de8763a15e",
+        "status": "AUDITED_REAL_FAILURE_DELIVERY_NOT_QUALIFIED"
+      }
+    },
+    "caldav": {
+      "owner": "/root/browser_evidence_audit",
+      "scope": "Reproduce and minimally fix calendar href dedup after normalization",
+      "status": "BASELINE_REPRODUCED_4_RED_MINIMAL_FIX",
+      "productPaths": [
+        "packages/email/src/agenda/caldav.ts",
+        "packages/email/src/agenda/caldav.test.ts"
+      ],
+      "child": 444
     }
   },
   "authority": {
@@ -48,5 +106,6 @@
   "timeLimitsBasis": "Conservative provisional carryover agreed by authors; not a new explicit user deadline",
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
-  "priorRound": ".local/history/integration-pointer-before-20261215.json"
+  "priorRound": ".local/history/integration-pointer-before-20261215.json",
+  "updatedAtUTC": "2026-12-15T08:15:11.599Z"
 }
