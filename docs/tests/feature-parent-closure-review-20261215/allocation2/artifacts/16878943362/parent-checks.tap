@@ -1,0 +1,149 @@
+TAP version 13
+# Subtest: actual production verifier receives outDir for both parent routes and child; stale assets still reject
+ok 1 - actual production verifier receives outDir for both parent routes and child; stale assets still reject
+  ---
+  duration_ms: 703.2873
+  type: 'test'
+  ...
+# Subtest: all actual parent and child verification calls use the reviewed adapter
+ok 2 - all actual parent and child verification calls use the reviewed adapter
+  ---
+  duration_ms: 1.2884
+  type: 'test'
+  ...
+# fatal: not a tree object
+# Subtest: Actual authority: three platforms; request, actor, purpose, source, reviews, queue and hardstop negatives
+ok 3 - Actual authority: three platforms; request, actor, purpose, source, reviews, queue and hardstop negatives
+  ---
+  duration_ms: 16.6283
+  type: 'test'
+  ...
+# Subtest: Original 35+5+3 clock cannot reset; both complete cases sum honestly within each route
+ok 4 - Original 35+5+3 clock cannot reset; both complete cases sum honestly within each route
+  ---
+  duration_ms: 2.885
+  type: 'test'
+  ...
+# Subtest: Actual runtime sequence: first exception or failed cleanup prevents second consumer; no replay
+ok 5 - Actual runtime sequence: first exception or failed cleanup prevents second consumer; no replay
+  ---
+  duration_ms: 0.9224
+  type: 'test'
+  ...
+# Subtest: Fixed APP7 vs QA-only trees; every product mutation and missing BASE rejects
+ok 6 - Fixed APP7 vs QA-only trees; every product mutation and missing BASE rejects
+  ---
+  duration_ms: 206.6627
+  type: 'test'
+  ...
+# Subtest: Actual bounded Git batch preserves text and binary bytes; malformed/truncated/extra/duplicate blobs reject
+ok 7 - Actual bounded Git batch preserves text and binary bytes; malformed/truncated/extra/duplicate blobs reject
+  ---
+  duration_ms: 148.5873
+  type: 'test'
+  ...
+# Subtest: Canonical checkout admits exact LF/CRLF only, mixed EOL or changes reject
+ok 8 - Canonical checkout admits exact LF/CRLF only, mixed EOL or changes reject
+  ---
+  duration_ms: 0.3757
+  type: 'test'
+  ...
+# Subtest: Private Git environment actually materializes canonical LF despite local core.autocrlf=true
+ok 9 - Private Git environment actually materializes canonical LF despite local core.autocrlf=true
+  ---
+  duration_ms: 301.4349
+  type: 'test'
+  ...
+# Subtest: Q4 f311 exact four canonical files load only qualified helper functions; real verifier refuses absent dist
+ok 10 - Q4 f311 exact four canonical files load only qualified helper functions; real verifier refuses absent dist
+  ---
+  duration_ms: 95.5211
+  type: 'test'
+  ...
+# Subtest: Both consumer folders remain byte-identical to reviewed leaves
+ok 11 - Both consumer folders remain byte-identical to reviewed leaves
+  ---
+  duration_ms: 855.5391
+  type: 'test'
+  ...
+# Subtest: Fixed command floors reserve full two-route work; no arbitrary commands
+ok 12 - Fixed command floors reserve full two-route work; no arbitrary commands
+  ---
+  duration_ms: 0.8053
+  type: 'test'
+  ...
+# Subtest: Runtime export selection is passive and rejects missing/ambiguous tooling
+ok 13 - Runtime export selection is passive and rejects missing/ambiguous tooling
+  ---
+  duration_ms: 0.3573
+  type: 'test'
+  ...
+# Subtest: Hard own-origin HTTP and all-WS gate exists before any page
+ok 14 - Hard own-origin HTTP and all-WS gate exists before any page
+  ---
+  duration_ms: 0.422
+  type: 'test'
+  ...
+# Subtest: Normal workflow job remains canonical unchanged; authority embedded twice; no new entry/default permission
+ok 15 - Normal workflow job remains canonical unchanged; authority embedded twice; no new entry/default permission
+  ---
+  duration_ms: 57.2779
+  type: 'test'
+  ...
+# Subtest: Import/default CLI cannot launch round or consumers
+ok 16 - Import/default CLI cannot launch round or consumers
+  ---
+  duration_ms: 62.3377
+  type: 'test'
+  ...
+# Subtest: Actual route scheduling reserves full remaining routes plus10s before original outer workEnd
+ok 17 - Actual route scheduling reserves full remaining routes plus10s before original outer workEnd
+  ---
+  duration_ms: 0.6678
+  type: 'test'
+  ...
+# Subtest: Actual owned entry observes normal child exit and preserves original deadline/reserves
+ok 18 - Actual owned entry observes normal child exit and preserves original deadline/reserves
+  ---
+  duration_ms: 89.1401
+  type: 'test'
+  ...
+# Subtest: Actual pre-route verifier-position hang is killed, retained TIMEOUT, own root gone
+ok 19 - Actual pre-route verifier-position hang is killed, retained TIMEOUT, own root gone
+  ---
+  duration_ms: 2104.3424
+  type: 'test'
+  ...
+# Subtest: Actual post-route verifier-position hang is killed, retained TIMEOUT, own root gone
+ok 20 - Actual post-route verifier-position hang is killed, retained TIMEOUT, own root gone
+  ---
+  duration_ms: 2060.9146
+  type: 'test'
+  ...
+# Subtest: Actual child nonzero exit is retained and rejected without timeout/pass promotion
+ok 21 - Actual child nonzero exit is retained and rejected without timeout/pass promotion
+  ---
+  duration_ms: 48.9109
+  type: 'test'
+  ...
+# Subtest: Exit acceptance rejects changed deadline, unobserved, signalled, late or cleanup-unconfirmed receipt
+ok 22 - Exit acceptance rejects changed deadline, unobserved, signalled, late or cleanup-unconfirmed receipt
+  ---
+  duration_ms: 0.962
+  type: 'test'
+  ...
+# Subtest: Entry import/default CLI has no execution authority
+ok 23 - Entry import/default CLI has no execution authority
+  ---
+  duration_ms: 48.8298
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4442.0559
