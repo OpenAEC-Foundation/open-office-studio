@@ -1,0 +1,40 @@
+{
+  "status": "ACTUAL_R3_FAIL_UNEXPLAINED_AUTOFIT_DELTA",
+  "run": 49517132712,
+  "attempt": 1,
+  "QA": "4272681c10a206030bfe8ef1abec5b807591efc1",
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "platforms": [
+    "Linux",
+    "macOS"
+  ],
+  "baselinePartsExactPreparedFixture": true,
+  "outputsIdenticalAcrossPlatforms": true,
+  "parts": 48,
+  "changedParts": [
+    "ppt/slides/slide1.xml"
+  ],
+  "unchangedParts": 47,
+  "provenSerializationDifferences": [
+    "XML declaration quote delimiters only; same version/encoding/standalone",
+    "Attribute order only; expanded names, namespaces and values preserved"
+  ],
+  "provenContentDifferences": [
+    "Exact intended title999 text prefix Q",
+    "New title999 bodyPr/normAutofit fontScale=85000 lnSpcReduction=20000"
+  ],
+  "otherSlideContent": "Whole attribute-set/namespace/text/child-order XML tree equals baseline after precisely reverting Q text and removing precisely the single observed new normAutofit. No other nodes/attributes/geometry/relationships/unknown-parts change.",
+  "sourceConclusion": "Outline app changes only precise text range via applyEdits/replaceText and refresh. Active blank layout7 has no title placeholder; connected master1 title has normAutofit with no attributes. No baseline XML contains either explicit observed autofit attribute. Source does not justify treating new85000/20000 as inherited bytes or serializer equivalence.",
+  "oracleDecision": "Only declaration quotes/attribute ordering are qualified serializer differences. New normAutofit is an additional semantic property and remains unqualified; do not blanket-normalize it. An XML serializer-equivalent oracle would still correctly fail this pair at the extra node.",
+  "causalLimits": [
+    "No layout443 action was reached; cannot attribute this ordinary text-edit delta to443fix.",
+    "No kernel-source or independent render/font-fit equivalence was established; master inheritance alone does not prove these explicit percentages are legitimate.",
+    "No productbug/cause or visible geometry/fidelity consequence inferred from this evidence.",
+    "Windows not yet audited here.",
+    "Hosted consumer and layout/history/Undo/Redo/fresh-reopen acceptance NOT_RUN.",
+    "Browser cleanup receipts are not native-app lifecycle or full dependency closure.",
+    "No new GET, GUI, browser, SDKinit, host, CI, appbuild or oracle/product edits."
+  ],
+  "requestNonceConsumed": true
+}

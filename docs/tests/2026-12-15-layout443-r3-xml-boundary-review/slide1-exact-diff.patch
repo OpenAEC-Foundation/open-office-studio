@@ -1,0 +1,185 @@
+--- baseline
+
++++ edited
+
+@@ -1,4 +1,4 @@
+
+-<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
++<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+ <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+ <p:cSld>
+ <p:bg>
+@@ -52,7 +52,7 @@
+
+ </a:fontRef>
+ </p:style>
+ <p:txBody>
+-<a:bodyPr rtlCol="0" anchor="ctr"/>
++<a:bodyPr anchor="ctr" rtlCol="0"/>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr algn="ctr"/>
+@@ -95,7 +95,7 @@
+
+ </a:fontRef>
+ </p:style>
+ <p:txBody>
+-<a:bodyPr rtlCol="0" anchor="ctr"/>
++<a:bodyPr anchor="ctr" rtlCol="0"/>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr algn="ctr"/>
+@@ -138,7 +138,7 @@
+
+ </a:fontRef>
+ </p:style>
+ <p:txBody>
+-<a:bodyPr rtlCol="0" anchor="ctr"/>
++<a:bodyPr anchor="ctr" rtlCol="0"/>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr algn="ctr"/>
+@@ -181,7 +181,7 @@
+
+ </a:fontRef>
+ </p:style>
+ <p:txBody>
+-<a:bodyPr rtlCol="0" anchor="ctr"/>
++<a:bodyPr anchor="ctr" rtlCol="0"/>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr algn="ctr"/>
+@@ -205,13 +205,13 @@
+
+ <a:noFill/>
+ </p:spPr>
+ <p:txBody>
+-<a:bodyPr wrap="square" lIns="0" tIns="0">
++<a:bodyPr lIns="0" tIns="0" wrap="square">
+ <a:spAutoFit/>
+ </a:bodyPr>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr>
+-<a:defRPr sz="1200" b="1">
++<a:defRPr b="1" sz="1200">
+ <a:solidFill>
+ <a:srgbClr val="A95606"/>
+ </a:solidFill>
+@@ -241,13 +241,13 @@
+
+ <a:noFill/>
+ </p:spPr>
+ <p:txBody>
+-<a:bodyPr wrap="square" lIns="0" tIns="0">
++<a:bodyPr lIns="0" tIns="0" wrap="square">
+ <a:spAutoFit/>
+ </a:bodyPr>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr>
+-<a:defRPr sz="4400" b="1">
++<a:defRPr b="1" sz="4400">
+ <a:solidFill>
+ <a:srgbClr val="28384B"/>
+ </a:solidFill>
+@@ -260,7 +260,7 @@
+
+ </a:p>
+ <a:p>
+ <a:pPr>
+-<a:defRPr sz="4400" b="1">
++<a:defRPr b="1" sz="4400">
+ <a:solidFill>
+ <a:srgbClr val="28384B"/>
+ </a:solidFill>
+@@ -290,13 +290,13 @@
+
+ <a:noFill/>
+ </p:spPr>
+ <p:txBody>
+-<a:bodyPr wrap="square" lIns="0" tIns="0">
++<a:bodyPr lIns="0" tIns="0" wrap="square">
+ <a:spAutoFit/>
+ </a:bodyPr>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr>
+-<a:defRPr sz="2100" b="0">
++<a:defRPr b="0" sz="2100">
+ <a:solidFill>
+ <a:srgbClr val="718094"/>
+ </a:solidFill>
+@@ -309,7 +309,7 @@
+
+ </a:p>
+ <a:p>
+ <a:pPr>
+-<a:defRPr sz="2100" b="0">
++<a:defRPr b="0" sz="2100">
+ <a:solidFill>
+ <a:srgbClr val="718094"/>
+ </a:solidFill>
+@@ -358,7 +358,7 @@
+
+ </a:fontRef>
+ </p:style>
+ <p:txBody>
+-<a:bodyPr rtlCol="0" anchor="ctr"/>
++<a:bodyPr anchor="ctr" rtlCol="0"/>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr algn="ctr"/>
+@@ -382,13 +382,13 @@
+
+ <a:noFill/>
+ </p:spPr>
+ <p:txBody>
+-<a:bodyPr wrap="square" lIns="0" tIns="0">
++<a:bodyPr lIns="0" tIns="0" wrap="square">
+ <a:spAutoFit/>
+ </a:bodyPr>
+ <a:lstStyle/>
+ <a:p>
+ <a:pPr>
+-<a:defRPr sz="1000" b="0">
++<a:defRPr b="0" sz="1000">
+ <a:solidFill>
+ <a:srgbClr val="718094"/>
+ </a:solidFill>
+@@ -401,12 +401,12 @@
+
+ </a:p>
+ </p:txBody>
+ </p:sp>
+-<p:sp xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
++<p:sp xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+ <p:nvSpPr>
+ <p:cNvPr id="999" name="Layout history title"/>
+ <p:cNvSpPr/>
+ <p:nvPr>
+-<p:ph type="title" idx="0"/>
++<p:ph idx="0" type="title"/>
+ </p:nvPr>
+ </p:nvSpPr>
+ <p:spPr>
+@@ -419,11 +419,13 @@
+
+ </a:prstGeom>
+ </p:spPr>
+ <p:txBody>
+-<a:bodyPr/>
+-<a:lstStyle/>
+-<a:p>
+-<a:r>
+-<a:t>Layout history title</a:t>
++<a:bodyPr>
++<a:normAutofit fontScale="85000" lnSpcReduction="20000"/>
++</a:bodyPr>
++<a:lstStyle/>
++<a:p>
++<a:r>
++<a:t>QLayout history title</a:t>
+ </a:r>
+ </a:p>
+ </p:txBody>
