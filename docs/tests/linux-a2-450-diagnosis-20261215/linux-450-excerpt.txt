@@ -1,0 +1,24 @@
+2026-12-15T11:15:06.0972472Z     "heropen-eerste": true,
+2026-12-15T11:15:06.0972855Z     "heropen-seconden": 0.86
+2026-12-15T11:15:06.0973237Z   },
+2026-12-15T11:15:06.0973535Z   "odt": {
+2026-12-15T11:15:06.0973862Z     "open-eerste": true,
+2026-12-15T11:15:06.0974260Z     "open-seconden": 0.77,
+2026-12-15T11:15:06.0974665Z     "heropen-eerste": true,
+2026-12-15T11:15:06.0975070Z     "heropen-seconden": 0.49
+2026-12-15T11:15:06.0975446Z   }
+2026-12-15T11:15:06.0975750Z }
+2026-12-15T11:15:06.0976182Z Traceback (most recent call last):
+2026-12-15T11:15:06.0977181Z   File "/home/runner/work/open-office-studio/open-office-studio/scripts/proef-native-editorbatch.py", line 506, in <module>
+2026-12-15T11:15:06.0978065Z     main()
+2026-12-15T11:15:06.0979122Z   File "/home/runner/work/open-office-studio/open-office-studio/scripts/proef-native-editorbatch.py", line 497, in main
+2026-12-15T11:15:06.0980145Z     rapport["xlsx"] = rekenblad(driver, programma, map_ / "Raster.xlsx")
+2026-12-15T11:15:06.0980832Z                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-15T11:15:06.0981801Z   File "/home/runner/work/open-office-studio/open-office-studio/scripts/proef-native-editorbatch.py", line 423, in rekenblad
+2026-12-15T11:15:06.0982935Z     wacht(lambda: driver.js(selectie) == "A2", "De invoer in A1 is nog niet vastgelegd.")
+2026-12-15T11:15:06.0984051Z   File "/home/runner/work/open-office-studio/open-office-studio/scripts/proef-native-editorbatch.py", line 34, in wacht
+2026-12-15T11:15:06.0984939Z     raise RuntimeError(omschrijving)
+2026-12-15T11:15:06.0985522Z RuntimeError: De invoer in A1 is nog niet vastgelegd.
+2026-12-15T11:15:06.1134754Z ##[error]Process completed with exit code 1.
+2026-12-15T11:15:06.1207622Z ##[group]Run actions/upload-artifact@v4
+2026-12-15T11:15:06.1207958Z with:
