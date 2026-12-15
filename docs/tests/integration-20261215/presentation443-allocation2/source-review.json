@@ -1,0 +1,81 @@
+{
+  "status": "ACTUAL_R1_FAIL__CHILD_SOURCE_PASS_WITH_RUNTIME_LIMITS",
+  "actualRun": 49509071588,
+  "actualAttempt": 1,
+  "actualQA": "8ba83dba7b31de47ac32391791af81046b96477f",
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "actualPlatforms": [
+    {
+      "platform": "Linux",
+      "jobId": 152418769091,
+      "artifactId": 16862338804,
+      "zipBytes": 698428,
+      "zipSHA256": "6a5cde1ce4aec34c523c4de1f5b685212b1d5abe923e84aaedac125f3561f31f",
+      "status": "FAIL_QA_FILE_UPLOAD_BEFORE_OPENED_STAGE"
+    },
+    {
+      "platform": "Windows",
+      "jobId": 152418769661,
+      "artifactId": 16863798005,
+      "zipBytes": 711598,
+      "zipSHA256": "e2584e8d5e605edae2172f0a652bf9a82ec3b97af2b64097624ed5dbe018329d",
+      "status": "FAIL_QA_FILE_UPLOAD_BEFORE_OPENED_STAGE"
+    },
+    {
+      "platform": "macOS",
+      "jobId": 152418769620,
+      "artifactId": 16863596915,
+      "zipBytes": 1859,
+      "zipSHA256": "07a8dc657b6039030fe021e73cf59f45e32eb3e64cd9e9782ba14f5aa97022bb",
+      "status": "FAIL_CHECKOUT_TIMEOUT_BEFORE_APP_SOURCE_QUALIFICATION"
+    }
+  ],
+  "actualBoundary": "Linux/Windows: first setInputFiles transfer fails at Playwright injected atob before opened stage; files/stages empty, first error retained. macOS:2minute APP checkout timeout, all producer/case steps skipped.",
+  "request": "One raw request SHA6c39a3494637101ede17bf379881f02c955d29adecebb6af131deffe35841dcf joined to all3 original first clocks; old nonce consumed, never renewed.",
+  "qualification": "Whole official cached ZIP digests/sizes,60 unique safe regular members with CRC/SHA, request/APP/QA/full source trees and build receipt/served ledgers independently joined. No new GET.",
+  "cleanup": "Linux/Windows retained context/browser/server close receipts true; owned child exits1/no signal/no timeout; final source/build verifier succeeded after failure. Mac only GitHub checkout post-cleanup/orphan-Git termination attested, no consumer/native lifecycle.",
+  "childQA": "11273533c38736b58830eb611ad85859009b409e",
+  "childTree": "9e95b0b277a20c74a6b006d0ddc6bc0c9c67a5a6",
+  "childManifestSHA256": "89deab296623d4180eab6697ad43bc41d46ab6870d4acb8207e3f6a26e4361e5",
+  "childConsumerSHA256": "b9f531e0f66a81c50e61e7159e282d256e5e5ba3d9ed88bb18c9a5f238ed8fa5",
+  "childSourceVerdict": "PASS_SOURCE_R1_BOUNDARY_CLOSURE_ONLY",
+  "childChanges": "Buffer copy of exact nonempty Uint8Array view at sole upload seam, including reopen Buffer; privateAPP/QA depth8, same2minute step timeout; consumer pin rebindings/test/metadata only. APP, fixture, oracles, history/input/clock/cleanup criteria unchanged.",
+  "childValidation": {
+    "suppliedPurePassed": 31,
+    "suppliedPureFailed": 0,
+    "suppliedPureSkipped": 0,
+    "actualOwnSubviewPPTXBase64Roundtrip": true,
+    "fixtureBytes": 37962,
+    "fixtureSHA256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+    "oldTypedArrayBase64Refused": true,
+    "actualYAMLDepthDefaultTimeouts": true,
+    "ancestryDistances": {
+      "APP": 4,
+      "QA": 5
+    },
+    "requiredBASEWithinNearest8": true
+  },
+  "limits": [
+    "Cached official metadata only; no new API/download.",
+    "ZIP SHA/CRC/members independently checked; actual dist asset bytes absent, served hashes joined to retained receipt only.",
+    "No PPTX document open/edit/history/save/reopen positive result; builds are not functional acceptance.",
+    "No native application/package/signature or OS-process closure approval.",
+    "No fresh runtime test of child112, no guarantee checkout depth8 finishes inside2minutes.",
+    "Build PASS is not document/UI/history acceptance; hosted consumer and all saved checkpoints remain NOT_RUN in R1.",
+    "No product-loss or product-layout regression inferred from QA transfer/checkout failures.",
+    "No native package/signature/PID closure, cross-OS pixel identity or complete dependency closure claim.",
+    "This review grants no execution authority; root alone may issue a fresh nonce/allocation."
+  ],
+  "reviewerActions": {
+    "GET": false,
+    "browser": false,
+    "host": false,
+    "GUI": false,
+    "SDKinit": false,
+    "appBuild": false,
+    "CI": false,
+    "productChange": false,
+    "main": false
+  }
+}
