@@ -1,0 +1,142 @@
+{
+  "status": "SOURCE_REVIEW_PASS_WITH_PLATFORM_LIMITS",
+  "issue": 447,
+  "materialFindings": [],
+  "productCommit": "f8687bf94a09c60413b452e642af52d51a36728a",
+  "productTree": "063b2e3a0223754f97e611b572496f2b0a2bbdc3",
+  "reviewedDocsHead": "90a4be4bc2dd8c58cb066f2ac27b70d7f8dbfd9e",
+  "reviewedDocsTree": "5c3bc88a03f305fe4fa238fca1b85cc686739855",
+  "base": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+  "freshOriginMainAtReview": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+  "scope": "Independent exact-source review, real current edit-WASM regressions and isolated controlled performance comparison only; not whole-app acceptance",
+  "checks": {
+    "exactProductReplacement": true,
+    "unchangedSelectionScrollTimersAndOtherProductBytes": true,
+    "actualTests": {
+      "command": "node node_modules/vitest/vitest.mjs run --config docs/tests/navigator447-review-20261215/review.vitest.config.ts --configLoader runner src/tekst/navigator/koppositie-engine.test.ts src/tekst/navigator/navigator.test.ts docs/tests/navigator447-review-20261215/independent.test.ts --maxWorkers 1 --testTimeout 30000 --hookTimeout 30000 --reporter json --outputFile .local/navigator447-review/vitest-result.json",
+      "observedExitCode": 0,
+      "pass": 16,
+      "failed": 0,
+      "pending": 0,
+      "groups": {
+        "existingModel": 6,
+        "authorRealEngine": 6,
+        "independentReview": 4
+      },
+      "raw": "vitest-result.json"
+    },
+    "benchmark": {
+      "command": "node docs/tests/performance-audit-20261215/probe.mjs",
+      "observedExitCode": 0,
+      "timedAnswers": 240,
+      "orderPerFixture": "A-B-B-A",
+      "allSameAnswersAndVersions": true,
+      "sameFunctionWasmSdkEntryAndFixtureHashesAsAuthor": true,
+      "freshCandidateCallsPerPhase": 30,
+      "candidateFullParagraphCallsPerPhase": 0,
+      "raw": "comparison-result.json",
+      "summary": [
+        {
+          "paragraphs": 600,
+          "method": "baseline",
+          "runIndex": 0,
+          "p50Ms": 23.634500000000116,
+          "p95Ms": 27.907799999999952,
+          "nativeParagraphCalls": 30,
+          "nativeSpanCalls": 0
+        },
+        {
+          "paragraphs": 600,
+          "method": "candidate",
+          "runIndex": 1,
+          "p50Ms": 3.0877999999997883,
+          "p95Ms": 3.9679000000000997,
+          "nativeParagraphCalls": 0,
+          "nativeSpanCalls": 30
+        },
+        {
+          "paragraphs": 600,
+          "method": "candidate",
+          "runIndex": 2,
+          "p50Ms": 4.167099999999664,
+          "p95Ms": 6.129800000000159,
+          "nativeParagraphCalls": 0,
+          "nativeSpanCalls": 30
+        },
+        {
+          "paragraphs": 600,
+          "method": "baseline",
+          "runIndex": 3,
+          "p50Ms": 22.819500000000062,
+          "p95Ms": 26.759700000000066,
+          "nativeParagraphCalls": 30,
+          "nativeSpanCalls": 0
+        },
+        {
+          "paragraphs": 3000,
+          "method": "baseline",
+          "runIndex": 0,
+          "p50Ms": 114.24830000000111,
+          "p95Ms": 139.79280000000017,
+          "nativeParagraphCalls": 30,
+          "nativeSpanCalls": 0
+        },
+        {
+          "paragraphs": 3000,
+          "method": "candidate",
+          "runIndex": 1,
+          "p50Ms": 21.081700000000637,
+          "p95Ms": 26.28320000000167,
+          "nativeParagraphCalls": 0,
+          "nativeSpanCalls": 30
+        },
+        {
+          "paragraphs": 3000,
+          "method": "candidate",
+          "runIndex": 2,
+          "p50Ms": 22.025900000000547,
+          "p95Ms": 29.494000000000597,
+          "nativeParagraphCalls": 0,
+          "nativeSpanCalls": 30
+        },
+        {
+          "paragraphs": 3000,
+          "method": "baseline",
+          "runIndex": 3,
+          "p50Ms": 106.83089999999902,
+          "p95Ms": 130.3652000000002,
+          "nativeParagraphCalls": 30,
+          "nativeSpanCalls": 0
+        }
+      ]
+    },
+    "typecheck": {
+      "authorReportedNonincrementalTSC": "PASS on exact product files and frozen dependency install, validation.json",
+      "independentlyRepeated": false
+    }
+  },
+  "semanticReview": [
+    "Only identity/order is consumed: numeric offsets, paragraph lengths, text content and page/paint positions do not rank headings. Native span and full paragraph IDs/order match actual test documents. SDK methods directly parse separate native readers without JS sorting/filtering.",
+    "Same loop preserves last qualifying supplied-list item, unknown/deleted IDs ignored, unknown target null; no change to behavior for reordered supplied heading lists.",
+    "No cache or retained session/version; real local split/delete/Undo/Redo, remote insert/delete, ref replacement, tables, Unicode and tracked edits covered.",
+    "Actual native headings and body selection tested; selection and session version preserved. Source of selection/scroll callbacks and 80ms/800ms behavior unchanged. No actual browser event test performed.",
+    "Missing-session guard unchanged; injected exact sentinel reader-error object propagated without retry or swallowing; no full-text fallback introduced.",
+    "Benchmark isolates exact production function from AST and adapts only engine/ref; both routes execute actual vendor-WASM readers in same session, target, supplied list and fixed hashed fixture. It is not a stubbed reader or whole-app benchmark."
+  ],
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "win32",
+    "sdkVersion": "0.5.1",
+    "editWasmSha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+    "dependencyReuse": "Ignored own node_modules junction to author own frozen current install. No install or shared cache/package edits. Author 298-offline-package installation receipt is reused as reported; actual loaded file hashes independently retained."
+  },
+  "limitations": [
+    "Windows Node/current edit-WASM only, no browser / or /office/ UI, native Windows/Linux/macOS, packages, HID, save/reopen or app build. Platform gates remain pending on a later candidate.",
+    "Host load and CPU were not controlled. Independent timing differs from author; no measured reason or whole-app responsiveness claim. 3000-paragraph candidate p95 remains above 16.7ms here.",
+    "Still O(number of paragraphs), one fresh native span read and map construction per lookup; no guaranteed frame/keystroke latency, memory reduction or low-end-device performance claim.",
+    "Synthetic one-story performance fixtures; test tables/revisions/Unicode expand semantics coverage but do not prove all arbitrary document variants.",
+    "No #437 reimplementation, clipboard, #403, NVDA, CalDAV, #443/#444 or b214 candidate acceptance/intake change.",
+    "No main change, PR comment, issue update, tag/publication, CI/host, package GET, GUI or capture. Other computer retains release ownership."
+  ],
+  "cleanup": "All explicit Yrs sessions destroyed in finally; test/benchmark console processes completed exit0. No recording/client/app session started. Own dependency junction and ignored local evidence intentionally retained."
+}
