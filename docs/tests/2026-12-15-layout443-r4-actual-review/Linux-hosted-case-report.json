@@ -1,0 +1,984 @@
+{
+  "status": "passed",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "receiptSha256": "f07273cf5671b132ac4494b03b86d659fe3de3534fd401f7ee2b4825d4c9042e",
+  "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+  "route": "/office/",
+  "nativeAcceptance": false,
+  "startedAtMs": 1797337410827,
+  "files": [
+    {
+      "name": "baseline.pptx",
+      "bytes": 37962,
+      "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+      "route": "dialog"
+    },
+    {
+      "name": "edited.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "same-layout.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "layout.pptx",
+      "bytes": 37969,
+      "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+      "route": "download"
+    },
+    {
+      "name": "undo-layout.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "undo-title.pptx",
+      "bytes": 37962,
+      "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+      "route": "download"
+    },
+    {
+      "name": "redo-title.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "redo-layout.pptx",
+      "bytes": 37969,
+      "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+      "route": "download"
+    },
+    {
+      "name": "reopened.pptx",
+      "bytes": 37969,
+      "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+      "route": "dialog"
+    }
+  ],
+  "stages": [
+    {
+      "name": "opened:Layout443.pptx",
+      "wallMs": 1797337412093
+    },
+    {
+      "name": "save:baseline:start",
+      "wallMs": 1797337412093
+    },
+    {
+      "name": "save:baseline:filename",
+      "wallMs": 1797337412136,
+      "field": {
+        "selector": ".opslaanals-naam input[type=text]",
+        "before": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "Layout443"
+        },
+        "after": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "baseline"
+        }
+      }
+    },
+    {
+      "name": "save:baseline:retained",
+      "wallMs": 1797337412313
+    },
+    {
+      "name": "save:edited:start",
+      "wallMs": 1797337413425
+    },
+    {
+      "name": "save:edited:retained",
+      "wallMs": 1797337413461
+    },
+    {
+      "name": "layout:applied:ppt/slideLayouts/slideLayout7.xml",
+      "wallMs": 1797337414049
+    },
+    {
+      "name": "save:same-layout:start",
+      "wallMs": 1797337414049
+    },
+    {
+      "name": "save:same-layout:retained",
+      "wallMs": 1797337414078
+    },
+    {
+      "name": "layout:applied:ppt/slideLayouts/slideLayout1.xml",
+      "wallMs": 1797337414881
+    },
+    {
+      "name": "save:layout:start",
+      "wallMs": 1797337414881
+    },
+    {
+      "name": "save:layout:retained",
+      "wallMs": 1797337414907
+    },
+    {
+      "name": "undo",
+      "wallMs": 1797337415045
+    },
+    {
+      "name": "save:undo-layout:start",
+      "wallMs": 1797337415045
+    },
+    {
+      "name": "save:undo-layout:retained",
+      "wallMs": 1797337415077
+    },
+    {
+      "name": "undo",
+      "wallMs": 1797337415172
+    },
+    {
+      "name": "save:undo-title:start",
+      "wallMs": 1797337415172
+    },
+    {
+      "name": "save:undo-title:retained",
+      "wallMs": 1797337415197
+    },
+    {
+      "name": "redo",
+      "wallMs": 1797337415289
+    },
+    {
+      "name": "save:redo-title:start",
+      "wallMs": 1797337415289
+    },
+    {
+      "name": "save:redo-title:retained",
+      "wallMs": 1797337415316
+    },
+    {
+      "name": "redo",
+      "wallMs": 1797337415412
+    },
+    {
+      "name": "save:redo-layout:start",
+      "wallMs": 1797337415412
+    },
+    {
+      "name": "save:redo-layout:retained",
+      "wallMs": 1797337415443
+    },
+    {
+      "name": "opened:Layout443-reopened.pptx",
+      "wallMs": 1797337416770
+    },
+    {
+      "name": "save:reopened:start",
+      "wallMs": 1797337416770
+    },
+    {
+      "name": "save:reopened:filename",
+      "wallMs": 1797337416810,
+      "field": {
+        "selector": ".opslaanals-naam input[type=text]",
+        "before": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "Layout443-reopened"
+        },
+        "after": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "reopened"
+        }
+      }
+    },
+    {
+      "name": "save:reopened:retained",
+      "wallMs": 1797337416974
+    }
+  ],
+  "events": [
+    {
+      "kind": "input",
+      "trusted": false,
+      "at": 399.79999999998836,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": false,
+      "at": 399.8999999999942,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 1227.2999999999884,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 1258.6000000000058,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 1259.2999999999884,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 1299.6000000000058,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 1382.2999999999884,
+      "target": "BUTTON",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 1382.3999999999942,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 1581.6000000000058,
+      "target": "path",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 2414.399999999994,
+      "target": "TEXTAREA",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 2416.899999999994,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Home",
+      "at": 2417.7000000000116,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Home",
+      "at": 2418,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 2418.2999999999884,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Q",
+      "at": 2423.399999999994,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 2423.7999999999884,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Q",
+      "at": 2503.2999999999884,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 2547.899999999994,
+      "target": "BUTTON",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 2548.100000000006,
+      "target": "TEXTAREA",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 2556.2000000000116,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 2585.7999999999884,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 2588,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 2781.2000000000116,
+      "target": "BUTTON",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 2814.2999999999884,
+      "target": "SPAN",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3082.2000000000116,
+      "target": "SELECT",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Enter",
+      "at": 3105.600000000006,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3148.899999999994,
+      "target": "BUTTON",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 3180.2000000000116,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 3203.600000000006,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 3205.100000000006,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3265,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3298.2000000000116,
+      "target": "SPAN",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3565.399999999994,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3597.7000000000116,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3630.7999999999884,
+      "target": "SPAN",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3898.7000000000116,
+      "target": "SELECT",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 3909.2999999999884,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 3909.600000000006,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Enter",
+      "at": 3911.2999999999884,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3948.2000000000116,
+      "target": "BUTTON",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4011.7000000000116,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 4032.899999999994,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4034.2999999999884,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 4131.899999999994,
+      "target": "CANVAS",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4135.100000000006,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "z",
+      "at": 4135.899999999994,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "z",
+      "at": 4169.700000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4173.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4177.799999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 4202.700000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4204.100000000006,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 4264.299999999988,
+      "target": "CANVAS",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4266.200000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "z",
+      "at": 4266.700000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "z",
+      "at": 4298.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4300.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4302.399999999994,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 4323.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4324.5,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 4380.899999999994,
+      "target": "CANVAS",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4382.799999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "y",
+      "at": 4414.700000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4416.600000000006,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4419.100000000006,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 4441.399999999994,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4442.799999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 4502.299999999988,
+      "target": "CANVAS",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4504.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "y",
+      "at": 4537.100000000006,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4540.600000000006,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 4542.799999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 4568.100000000006,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 4569.899999999994,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": false,
+      "at": 368.20000000001164,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": false,
+      "at": 368.29999999998836,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Control",
+      "at": 1196.3999999999942,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 1226.8999999999942,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Control",
+      "at": 1231.3999999999942,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 1261.2000000000116,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 1345.7000000000116,
+      "target": "BUTTON",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 1345.7999999999884,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    }
+  ],
+  "errors": [],
+  "networkAttempts": [],
+  "cleanup": {
+    "contextsClosed": true,
+    "errors": []
+  },
+  "originalTitle": "Layout history title",
+  "titleEditOracle": {
+    "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+    "beforeSha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+    "afterSha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+    "shapeId": "999",
+    "text": "QLayout history title",
+    "layout": "ppt/slideLayouts/slideLayout7.xml",
+    "master": "ppt/slideMasters/slideMaster1.xml",
+    "inheritedMode": "Normal",
+    "refit": {
+      "fontScale": 85000,
+      "lnSpcReduction": 20000,
+      "meaning": "source-qualified save-time Normal refit; numeric/pixel fit not independently verified"
+    }
+  },
+  "finishedAtMs": 1797337417086
+}

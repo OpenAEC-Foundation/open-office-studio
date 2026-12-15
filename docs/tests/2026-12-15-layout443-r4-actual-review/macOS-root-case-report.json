@@ -1,0 +1,139 @@
+{
+  "status": "failed",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "receiptSha256": "db6a1b7a65a81e463861b76d629127d3f9a7be49d65777c0a5b26750be85a0ce",
+  "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+  "route": "/",
+  "nativeAcceptance": false,
+  "startedAtMs": 1797337482543,
+  "files": [
+    {
+      "name": "baseline.pptx",
+      "bytes": 37962,
+      "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+      "route": "dialog"
+    },
+    {
+      "name": "edited.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "same-layout.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    }
+  ],
+  "stages": [
+    {
+      "name": "opened:Layout443.pptx",
+      "wallMs": 1797337485241
+    },
+    {
+      "name": "save:baseline:start",
+      "wallMs": 1797337485241
+    },
+    {
+      "name": "save:baseline:filename",
+      "wallMs": 1797337485384,
+      "field": {
+        "selector": ".opslaanals-naam input[type=text]",
+        "before": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "Layout443"
+        },
+        "after": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "baseline"
+        }
+      }
+    },
+    {
+      "name": "save:baseline:retained",
+      "wallMs": 1797337485611
+    },
+    {
+      "name": "save:edited:start",
+      "wallMs": 1797337486896
+    },
+    {
+      "name": "save:edited:retained",
+      "wallMs": 1797337487026
+    },
+    {
+      "name": "layout:applied:ppt/slideLayouts/slideLayout7.xml",
+      "wallMs": 1797337487579
+    },
+    {
+      "name": "save:same-layout:start",
+      "wallMs": 1797337487579
+    },
+    {
+      "name": "save:same-layout:retained",
+      "wallMs": 1797337487618
+    }
+  ],
+  "events": [],
+  "errors": [],
+  "networkAttempts": [],
+  "cleanup": {
+    "contextsClosed": true,
+    "errors": []
+  },
+  "originalTitle": "Layout history title",
+  "titleEditOracle": {
+    "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+    "beforeSha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+    "afterSha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+    "shapeId": "999",
+    "text": "QLayout history title",
+    "layout": "ppt/slideLayouts/slideLayout7.xml",
+    "master": "ppt/slideMasters/slideMaster1.xml",
+    "inheritedMode": "Normal",
+    "refit": {
+      "fontScale": 85000,
+      "lnSpcReduction": 20000,
+      "meaning": "source-qualified save-time Normal refit; numeric/pixel fit not independently verified"
+    }
+  },
+  "error": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'ppt/slideLayouts/slideLayout7.xml'\n- 'ppt/slideLayouts/slideLayout1.xml'\n                               ^\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'ppt/slideLayouts/slideLayout7.xml'\n- 'ppt/slideLayouts/slideLayout1.xml'\n                               ^\n\n    at guardedChoose (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-history-20261215/case.mjs:239:9)\n    at async apply (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-history-20261215/case.mjs:470:5)\n    at async runPresentationLayoutHistory (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-history-20261215/case.mjs:542:5)\n    at async child (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:51:15)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:91:70"
+  },
+  "failureFields": [],
+  "finishedAtMs": 1797337488299
+}

@@ -1,0 +1,7 @@
+# Layout443 R4 actual evidence review
+
+Linux and Windows pass the bounded production-browser case on both root and hosted routes. All36 saved PPTX checkpoints were independently checked; each has48parts. The edited reference is the exact previously qualified R3 file. Layout changes only the raw selected relationship Target; Undo/Redo and the fresh-context save reproduce the exact expected baseline/edited/layout bytes. Authored geometry, unknown content and all other parts remain intact. Three unique files are retained once with39checkpoint joins.
+
+All three hosted runners actually pass the mandatory46-test preflight. macOS then saves baseline, edited and same-layout files but fails the different-layout selector readback (actual7, requested1) before Apply. No different-layout save, history, fresh reopen or hosted case is accepted on Mac. Its cause is still open; a driver or product cause is not inferred.
+
+Whole original ZIP CRC/digests, all member hashes, exact source/build/request/clock joins and owned browser cleanup were independently checked from root's one-time local downloads. All nine original PNGs were directly reviewed and retained. The source-qualified title refit oracle is reused from independent00aa/bd9reviews, without self-review or relaxation. This is not native-app, complete-document, numeric-fit or overall3OS acceptance. No host, GUI, input, SDK, build, CI or network operation was performed.
