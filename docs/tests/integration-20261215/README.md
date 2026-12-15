@@ -90,3 +90,8 @@ Feature auditd2d21a99 preserves all three real R3 failures; there is no saved/hi
 ## Safe final handoff
 
 See [FINAL-HANDOFF.md](FINAL-HANDOFF.md). PR452 merged as75cf4eaf after all three regular jobs passed; merge tree equals the tested tree. All owned jobs and reviewers completed. PR446 remains separately unmerged despite bounded browser acceptance; PR450 remains blocked. No automatic resume or release. Local model temporary-directory policy restrictions remain explicitly retained.
+
+
+## Explicit new instruction at14:17CET
+
+The earlier safe stop remains historical. Alper explicitly authorized five bounded parallel follow-ups:447 dirty-tab observer,448 saved-value automatic acceptance,Linux450 A2 diagnosis,66 chart-regression gaps,and read-only release intake. Existing owners are reused; no broad CI/local GUI/403 work/main merge/publication. Wind-down14:40CET,evidence/cleanup14:50,hardstop15:00 remain unchanged. Results will be recorded separately in ADDENDUM-1417.md; no automatic continuation is granted.

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "SAFE_STOP_COMPLETED_PR452_MERGED_443_TESTED_450_BLOCKED",
+  "status": "EXPLICIT_1417_LIMITED_PARALLEL_AUTOMATIC_FOLLOWUP",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
     "commit": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
@@ -697,7 +697,7 @@
     "normalCI": "49543987863_ALL3_SUCCESS"
   },
   "newFullAllocationsClosedAtUTC": "2026-12-15T12:52:00Z",
-  "closedAtUTC": "2026-12-15T13:12:07.410Z",
+  "closedAtUTC": null,
   "allOwnJobs": [
     {
       "run": 49543474231,
@@ -723,8 +723,8 @@
     "localClipboard": false,
     "localCapture": false,
     "localBrowserOrServer": false,
-    "knownOwnCommandSessions": "ALL_EXITED",
-    "activeReviewAgents": 0,
+    "knownOwnCommandSessions": "Only transient read/test commands in this newly authorized round",
+    "activeReviewAgents": 3,
     "ownCI": "ALL_COMPLETED",
     "automaticResume": false,
     "newAllocation": false,
@@ -751,5 +751,50 @@
       },
       "automaticResume": false
     }
+  },
+  "previousSafeStop": {
+    "status": "SAFE_STOP_COMPLETED_PR452_MERGED_443_TESTED_450_BLOCKED",
+    "closedAtUTC": "2026-12-15T13:12:07.410Z",
+    "control": "f929bb321c09553a5700a654193fefca100d627c"
+  },
+  "reopenedAtUTC": "2026-12-15T13:20:05.759Z",
+  "followup1417": {
+    "authorization": "New explicit Alper instruction after safe stop",
+    "scopes": [
+      {
+        "issue": 447,
+        "owner": "existing author01a1bf84",
+        "scope": "Reviewed c65 observer: actual dirty-tab filename test, no product change"
+      },
+      {
+        "issue": 448,
+        "owner": "existing author01a1bf9c",
+        "scope": "Additional public-handler/WASM saved-value acceptance"
+      },
+      {
+        "issue": "450/Linux A2",
+        "owner": "/root/package_signature_acceptance",
+        "scope": "Focused read-only diagnosis against retained actual FAIL and passing control"
+      },
+      {
+        "issue": 66,
+        "owner": "/root/browser_evidence_audit",
+        "scope": "One chart regression gap; bounded public-engine test if justified"
+      },
+      {
+        "issue": "release intake",
+        "owner": "/root/odf434_subset_review",
+        "scope": "Read-only actual release freeze vs merged main fixes"
+      }
+    ],
+    "noBroadCI": true,
+    "noLocalGUI": true,
+    "no403": true,
+    "noMerge": true,
+    "noPublication": true,
+    "windDownUTC": "2026-12-15T13:40:00Z",
+    "evidenceCleanupUTC": "2026-12-15T13:50:00Z",
+    "hardStopUTC": "2026-12-15T14:00:00Z",
+    "automaticResume": false
   }
 }
