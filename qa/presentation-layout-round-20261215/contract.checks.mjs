@@ -24,5 +24,24 @@ test('Actual buildReceiptOptions uses outDir on both routes',async()=>{const{ver
 test('Budget/result reject late/failed/cleanup, preserve errors',()=>{const b=budgetUntil(100,()=>50);assert.equal(b.timeout(200),50);assert.throws(()=>budgetUntil(100,()=>100).check());validateResult({status:'passed',cleanup:{contextsClosed:true,errors:[]}});assert.throws(()=>validateResult({status:'failed',cleanup:{contextsClosed:true,errors:[]}}));assert.throws(()=>validateResult({status:'passed',cleanup:{contextsClosed:false,errors:['original']}}));});
 test('Named/default exports passive and ambiguous/missing refuse',()=>{const chromium={launch(){}},preview=()=>{};assert.equal(resolveRuntimeTools({default:{preview}},{default:{chromium}}).chromium,chromium);assert.equal(resolveRuntimeTools({preview},{chromium}).preview,preview);assert.throws(()=>resolveRuntimeTools({preview,default:{preview(){}}},{chromium}));assert.throws(()=>resolveRuntimeTools({preview},{}));});
 test('HTTP own origin only; WS closes without server connect before pages',async()=>{assert(allowedRequest('http://127.0.0.1:123/office/a','http://127.0.0.1:123'));for(const s of['https://evil.test','http://127.0.0.1:124/','ws://127.0.0.1:123/'])assert(!allowedRequest(s,'http://127.0.0.1:123'));let handler;const attempts=[],context={async route(){},async unroute(){},async routeWebSocket(_,h){handler=h;}};await guardContext(context,'http://127.0.0.1:123',attempts);let close=0,connect=0;await handler({url:()=> 'ws://127.0.0.1:123/x',async close(){close++;},connectToServer(){connect++;}});assert.equal(close,1);assert.equal(connect,0);assert.equal(attempts.length,1);await assert.rejects(guardContext({route(){},unroute(){}},'http://127.0.0.1:123',[]));});
-test('Workflow normal job bytes unchanged except purpose if; bootstrap byte-exact twice',()=>{const now=fs.readFileSync(path.join(root,'.github/workflows/office-tab-focus.yml'),'utf8'),base=execFileSync('git',['show',BASE+':.github/workflows/office-tab-focus.yml'],{cwd:root,encoding:'utf8'}),normal=now.slice(now.indexOf('  browser:\n'),now.indexOf('  layout-private:\n')).replace("    if: github.event_name != 'workflow_dispatch' || !inputs.layout_private_qa\n",'');assert.equal(normal,base.slice(base.indexOf('  browser:\n')));const auth=fs.readFileSync(path.join(root,'qa/presentation-layout-round-20261215/authority.mjs'),'utf8');const indented=auth.split('\n').map(l=>l?'          '+l:'').join('\n');assert(now.includes(indented.trimEnd()));assert(!now.includes('push:\n'));assert(now.includes('default: false'));});
+function canonicalCheckout(file, actual = fs.readFileSync(path.join(root, file))) {
+ const canonical = execFileSync('git', ['show', 'HEAD:' + file], {cwd: root});
+ assertTextCheckout(actual, canonical);
+ return canonical.toString('utf8');
+}
+test('Workflow normal job and authority qualify checkout LF/CRLF before canonical comparison',()=>{
+ const workflowPath = '.github/workflows/office-tab-focus.yml', authorityPath = 'qa/presentation-layout-round-20261215/authority.mjs';
+ const workflow = canonicalCheckout(workflowPath), authority = canonicalCheckout(authorityPath);
+ const base = execFileSync('git',['show',BASE+':'+workflowPath],{cwd:root,encoding:'utf8'});
+ for (const [file, canonical] of [[workflowPath, workflow], [authorityPath, authority]]) {
+  for (const actual of [Buffer.from(canonical), Buffer.from(canonical.replace(/\n/g,'\r\n'))]) assert.equal(canonicalCheckout(file,actual),canonical);
+  assert.throws(()=>canonicalCheckout(file,Buffer.from(canonical.replace('\n','\r\n'))),'mixed EOL must reject');
+  assert.throws(()=>canonicalCheckout(file,Buffer.from(canonical+'\n')),'other bytes must reject');
+ }
+ const normal=workflow.slice(workflow.indexOf('  browser:\n'),workflow.indexOf('  layout-private:\n')).replace("    if: github.event_name != 'workflow_dispatch' || !inputs.layout_private_qa\n",'');
+ assert.equal(normal,base.slice(base.indexOf('  browser:\n')));
+ const indented=authority.split('\n').map(l=>l?'          '+l:'').join('\n');
+ assert.equal(workflow.split(indented.trimEnd()).length-1,2,'two verbatim canonical authority embeddings');
+ assert(!workflow.includes('push:\n'));assert(workflow.includes('default: false'));
+});
 test('Import/default CLI cannot launch round',()=>{const p=spawnSync(process.execPath,['qa/presentation-layout-round-20261215/run.mjs'],{cwd:root,encoding:'utf8'});assert.notEqual(p.status,0);assert(p.stderr.includes('DISABLED'));});

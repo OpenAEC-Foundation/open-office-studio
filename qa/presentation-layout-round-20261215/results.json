@@ -11,7 +11,7 @@
     "workflowYAML": "PASS via actual locked Playwright-core YAML reader",
     "actualPublicBuildVerifier": "two temporary Git routes PASS; stale assets reject"
   },
-  "controlsSha256": "a61018736c14d5b8fc3723d359371cbb0bdf5572f592ed6c769e6097df048fa0",
+  "controlsSha256": "f09f71dceac1b858ed5095d9e21bd0851cd5962c48a136806e2711a3fd888a53",
   "exactReused": {
     "own-command.mjs": {
       "source": "34710c76d42f59bb94fabb175cf99c4bc139a173",
@@ -36,5 +36,55 @@
     "First new negative verifier test omitted receiptPath, so observed required-receipt AssertionError before intended outDir TypeError; test corrected and actual temporary-Git positive/stale checks PASS",
     "First manifest generation rejected mixed CRLF/LF in newly appended README; new QA text canonicalized LF; original ef9 remains unchanged",
     "Initial local YAML loader used nonexistent Playwright lib path; existing locked playwright-core lib/utilsBundle.js resolved and actual YAML parsed"
-  ]
+  ],
+  "portabilityClosure": {
+    "parent": "d0caa2eaa518a7c6d95cdb6a350e06cda7f3007f",
+    "finding": "TEST_PORTABILITY_ONLY: raw CRLF workflow slicing expected LF",
+    "runtimeUnchanged": true,
+    "qualification": "Actual checkout must equal HEAD Git canonical LF or its exact uniform CRLF representation before canonical normal-job and authority comparisons",
+    "negativeGuards": [
+      "mixed EOL rejected for both workflow and authority",
+      "other bytes rejected for both workflow and authority"
+    ],
+    "checks": {
+      "LF": {
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0,
+        "sha256": "b2fbae793ea86e4869882f1b0faf1c902b062bcdd276b49b8a9d80559067284c"
+      },
+      "physicalCRLF": {
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0,
+        "status": "PASS",
+        "source": "d0caa2eaa518a7c6d95cdb6a350e06cda7f3007f",
+        "modifiedTestOnly": true,
+        "physicalCRLFFiles": [
+          ".github/workflows/office-tab-focus.yml",
+          "qa/presentation-layout-round-20261215/authority.mjs",
+          "qa/presentation-layout-round-20261215/build-options.checks.mjs",
+          "qa/presentation-layout-round-20261215/checkpoint.mjs",
+          "qa/presentation-layout-round-20261215/command.mjs",
+          "qa/presentation-layout-round-20261215/contract.checks.mjs",
+          "qa/presentation-layout-round-20261215/make-manifest.mjs",
+          "qa/presentation-layout-round-20261215/network.mjs",
+          "qa/presentation-layout-round-20261215/own-command.mjs",
+          "qa/presentation-layout-round-20261215/plan.mjs",
+          "qa/presentation-layout-round-20261215/qualify.mjs",
+          "qa/presentation-layout-round-20261215/run.mjs",
+          "qa/presentation-layout-round-20261215/runtime-tools.mjs",
+          "qa/presentation-layout-round-20261215/source.mjs",
+          "qa/presentation-layout-history-20261215/case.mjs",
+          "qa/presentation-layout-history-20261215/contract.checks.mjs",
+          "qa/presentation-layout-history-20261215/fixture.mjs"
+        ],
+        "restoredExact": true,
+        "exitCode": 0,
+        "sha256": "acb9e06fa9f3895ee533f1bec4afb94ed39b7214494ae51fe22aad71fc1cb208"
+      }
+    },
+    "yaml": "PASS actual locked Playwright-core reader",
+    "syntax": "PASS"
+  }
 }
