@@ -130,6 +130,53 @@ describe("CalDAV: antwoorden lezen (#103)", () => {
     ]);
   });
 
+  describe("deduplicatie van agendaverwijzingen", () => {
+    const basis = "https://dav.test/dav/calendars/anna/";
+    const verzameling = (href: string, naam: string, kleur: string) =>
+      `<D:response><D:href>${href}</D:href><D:propstat><D:prop><D:resourcetype><D:collection/><C:calendar/></D:resourcetype><D:displayname>${naam}</D:displayname><K:calendar-color>${kleur}</K:calendar-color><C:supported-calendar-component-set><C:comp name="VEVENT"/></C:supported-calendar-component-set></D:prop><D:status>HTTP/1.1 200 OK</D:status></D:propstat></D:response>`;
+    const multistatus = (...verzamelingen: string[]) =>
+      `<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav" xmlns:K="http://apple.com/ns/ical/">${verzamelingen.join("")}</D:multistatus>`;
+
+    it.each([
+      ["twee zonder slash", "werk", "werk"],
+      ["zonder en met slash", "werk", "werk/"],
+      ["met en zonder slash", "werk/", "werk"],
+      ["twee met slash", "werk/", "werk/"],
+      ["relatief en absoluut", "werk", `${basis}werk`],
+    ])("bewaart dezelfde agenda één keer met de eerste naam en kleur: %s", (_geval, eerste, tweede) => {
+      const xml = multistatus(verzameling(eerste, "Eerste", "#FF0000"), verzameling(tweede, "Latere", "#2e8b57").replace("VEVENT", "VTODO"));
+      expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([{ href: `${basis}werk/`, naam: "Eerste", kleur: "crimson", onderdelen: ["VEVENT"] }]);
+    });
+
+    it("houdt twee verschillende agendapaden afzonderlijk", () => {
+      const xml = multistatus(verzameling("werk", "Werk", "#FF0000"), verzameling("privé", "Privé", "#2e8b57"));
+      expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([
+        { href: `${basis}werk/`, naam: "Werk", kleur: "crimson", onderdelen: ["VEVENT"] },
+        { href: `${basis}priv%C3%A9/`, naam: "Privé", kleur: "seagreen", onderdelen: ["VEVENT"] },
+      ]);
+    });
+
+    it("laat een ongeschikte eerste verzameling geen geldige agenda met hetzelfde adres verbergen", () => {
+      const xml = multistatus(verzameling("werk", "Dagboek", "#2e8b57").replace("VEVENT", "VJOURNAL"), verzameling("werk", "Werk", "#FF0000"));
+      expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([{ href: `${basis}werk/`, naam: "Werk", kleur: "crimson", onderdelen: ["VEVENT"] }]);
+    });
+
+    it("ontdekt één agenda via de echte PROPFIND-route bij herhaalde verwijzingen zonder slash", async () => {
+      const xml = multistatus(verzameling("werk", "Eerste", "#FF0000"), verzameling("werk", "Latere", "#2e8b57"));
+      const { stuur, gevraagd } = server({
+        "PROPFIND https://dav.test/dav/": antwoord(207, BEGIN),
+        "PROPFIND https://dav.test/dav/principals/anna/": antwoord(207, PRINCIPAAL),
+        [`PROPFIND ${basis}`]: antwoord(207, xml),
+      });
+      expect(await ontdek(stuur, account)).toEqual([{ href: `${basis}werk/`, naam: "Eerste", kleur: "crimson", onderdelen: ["VEVENT"] }]);
+      expect(gevraagd.map((v) => [v.methode, v.url, v.diepte])).toEqual([
+        ["PROPFIND", account.url, "0"],
+        ["PROPFIND", "https://dav.test/dav/principals/anna/", "0"],
+        ["PROPFIND", basis, "1"],
+      ]);
+    });
+  });
+
   it("zet een kleur van de server om naar het eigen palet", () => {
     expect(paletkleur("#FF0000")).toBe("crimson");
     expect(paletkleur("#2e8b57")).toBe("seagreen");
