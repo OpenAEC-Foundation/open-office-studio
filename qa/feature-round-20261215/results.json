@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_PREPARATION_PASS_BROWSER_NOT_RUN",
+  "status": "WIRING_PREPARATION_PASS_ACTUAL_RUNNER_GATE_PENDING",
   "appSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
   "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
   "qaBase": "f7681531b1921820d84f06d5c2f50e32cb772f3f",
@@ -94,5 +94,40 @@
       "skipped": 0,
       "codeSource": "c7c5148a"
     }
+  },
+  "actualRunnerPreflight": {
+    "parent": "632ef946b311530d96b561747c7fc6e370634737",
+    "requiredTests": 23,
+    "when": "After APP/QA dependency installation, before Chromium/build/input on every private matrix runner",
+    "command": "fixed parent-checks choice, Node --test --test-reporter=tap contract/build-options/entry",
+    "minimumRemainingMs": 1260000,
+    "deadline": "original plan.workEndMs",
+    "stdoutAndStderr": "existing .local/feature-round-parent/parent-checks-supervisor.json.{stdout,stderr}",
+    "failure": "normal nonzero command exit aborts later steps, no retry/fallback/continue-on-error",
+    "reportedLocalWindows": {
+      "source": "632ef946",
+      "passed": 21,
+      "failed": 2,
+      "reportedBy": "root and independent package peer",
+      "failure": "taskkill Quota violation/ETIMEDOUT on short owned hang child; unconfirmed cleanup correctly rejected",
+      "independentlyRerunHere": false,
+      "notReclassifiedPass": true
+    },
+    "localWiringChecks": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "b4223af926f44aa452fcfaa202d95b14e0dac2d9e164813ac1ef70a41d22649e",
+      "rawBase64": "4pyUIENJIHByZWZsaWdodCBpcyB0aGUgZXhhY3QgZnVsbDIzLXRlc3QgVEFQIGNvbW1hbmQgd2l0aCBvcmlnaW5hbDIxbWluIGZsb29yIGFuZCBRQSBjd2QgKDMuNzI4MW1zKQ0K4pyUIENJIHByZWZsaWdodCBpcyB1bmNvbmRpdGlvbmFsIGFmdGVyIGJvdGggaW5zdGFsbHMgYW5kIGJlZm9yZSBDaHJvbWl1bSwgYm90aCBidWlsZHMgYW5kIGlucHV0OyBhcnRpZmFjdCByZXRhaW5zIGl0cyBwcm9vZiBtYXAgKDI2Ny41OTltcykNCuKEuSB0ZXN0cyAyDQrihLkgc3VpdGVzIDANCuKEuSBwYXNzIDINCuKEuSBmYWlsIDANCuKEuSBjYW5jZWxsZWQgMA0K4oS5IHNraXBwZWQgMA0K4oS5IHRvZG8gMA0K4oS5IGR1cmF0aW9uX21zIDQyOS44OTYyDQo="
+    },
+    "all23OnNewActualRunners": "NOT_RUN",
+    "unchanged": [
+      "APP747",
+      "consumer copies",
+      "authority",
+      "35+5+3 clock",
+      "own-command",
+      "existing23tests"
+    ]
   }
 }
