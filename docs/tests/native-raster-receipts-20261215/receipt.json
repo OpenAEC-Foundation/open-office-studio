@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "status": "PURE_SOURCE_PASS_NATIVE_NOT_RUN_PENDING_ROOT_REVIEW",
+  "createdUTC": "2026-12-15T11:57:41.243880+00:00",
+  "controlledBase": {
+    "commit": "f7681531b1921820d84f06d5c2f50e32cb772f3f",
+    "tree": "71f4c55f51ab42dbb0580f903322db681eee3830",
+    "originalScriptSha256": "beed456446a145529bb1080c9ed3f3e6b4f52a549fb01bf9716fd59910a22071",
+    "freshOriginMainAtStart": "5ba360f9e5b6c9a91933a769cd8a72254cc125a0",
+    "choice": "explicit controlled f768 as instructed; newer main not retargeted"
+  },
+  "originalFailurePreserved": {
+    "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "run": 49522769341,
+    "job": 152466369121,
+    "proofCommit": "3ef7796edf0ecbfeaec57f593f320a37ed2aec9a",
+    "cause": "UNPROVEN; patch is observability, no fix/acceptance claimed"
+  },
+  "sourceFiles": {
+    "scripts/proef-native-editorbatch.py": {
+      "bytes": 45584,
+      "sha256": "e4699d6aee30d22f90e6a1be67bee398f526609f6eaf8de296a009def9f3e069"
+    },
+    "tests/test_native_raster_receipts.py": {
+      "bytes": 14819,
+      "sha256": "9feebfacd0a83e845416ecd882253d2a8d49bf77a2196a18b5bf0970d7146db1"
+    },
+    "tests/native_raster_receipts.checks.cjs": {
+      "bytes": 5927,
+      "sha256": "c258114473c15be8a96be61a5afcd771c1456557c33b2bafaf79f8a47ec91d11"
+    },
+    "tests/native_raster_baseline.json": {
+      "bytes": 1188,
+      "sha256": "0967ae1077d068bb6fde6e9dd0dd35b1c632c7454f59e5a5a6e1a9131ed5c468"
+    }
+  },
+  "byteQualifiedUnchanged": {
+    "wacht": "ec1f4ad928766538aff1c5f3d6106347f671e2d158ceff2eb4ffc516dd338ca9",
+    "WebKit": "76ad5201248911b9e0af6c8db4a44d584bf54aea752f35ec8b0aa96616a8a577",
+    "lees_dia": "1c93c6c6dc94f96474d8385fa40cea5cb198ab1a78f2aa10d5d3d8bfb945132d",
+    "lees_scherm": "408f46d5a20fab8b62a7ed29ee65ef6ca9ff50bb021eebea9f5c297d04c59c61",
+    "lees_pagina": "de456b606dcef30e48edb089ce77a89517f908289b11716268f5da2dfe37dbb8",
+    "writer": "edf0e082e2d66e54f9474ace3eff46c163f21e3526984a736e5737366275f2f0",
+    "presentatie": "775fb9c5b99cb424b00169ddfae145aecc91227ee89b12b9376c2e13b5453029",
+    "sorter_en_thema": "8d07090ce033d26fd3f3cb723b501fe6a4146f2396d3ca338ea5211830fc4f03"
+  },
+  "semanticQualified": {
+    "legacyKeyActionAstSha256": "06cbf4a28d5eb0cef8b97a13217585ab3a2747262669c0b09b463a57394165f4",
+    "legacyFocusArgumentAstSha256": "8c365a135e07656f9a3dc18b07bf008c0af08ba9be788f6fc60cdf015d26e070",
+    "mainAstExceptProofDirectoryKeywordSha256": "ae7dce16b5d70fb91d8ae72860c3201eda070f1c2854a14943898cb9bfdb3f24",
+    "originalWaitSeconds": 45,
+    "originalWebDriverTimeoutSeconds": 60,
+    "singleExistingCommitEnter": true,
+    "exactA2EqualityAndFailureMessage": true,
+    "extraWebDriverRequests": 0,
+    "extraUiActions": 0,
+    "sdkModelGettersOrSetters": 0
+  },
+  "controls": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python tests/test_native_raster_receipts.py",
+    "nativeOverhead": "NOTRUN",
+    "initialRedRetained": [
+      "observer closure unbound local corrected",
+      "source-test UTF8 decoding corrected",
+      "missing new focus baseline entry corrected before final freeze"
+    ],
+    "finalLog": "raw/final-controls.txt"
+  },
+  "caps": {
+    "eventRows": 64,
+    "eventCpuMs": 10,
+    "probeCpuMs": 100,
+    "perProbeCheckedMs": 2,
+    "pythonObserverMs": 100,
+    "retainedChangedSnapshots": 8,
+    "domPrefixNodes": 16,
+    "selectedAddresses": 16,
+    "valueCharacters": 128,
+    "observationJsonBytes": 8192,
+    "eventJsonBytes": 1024,
+    "finalJsonBytes": 131072,
+    "perDiskCopyBytes": 8388608,
+    "copyIoWarningMs": 200,
+    "meaning": "caps flag unavailable/incomplete; preserve original predicate/error, no timer renewal; single DOM/OS operations can overshoot and are not preempted"
+  },
+  "measurements": {
+    "fakeDom": {
+      "pass": true,
+      "probes": 200,
+      "wallMs": 20.201999999999998,
+      "fullWrapperCompiles": 200,
+      "fullWrapperWallMs": 29.720400000000005,
+      "fullWrapperSourceBytes": 5037,
+      "probeCpuMsBeforeForcedCap": 29.334900000000033,
+      "maxTransportJsonBytes": 16354,
+      "events": 64,
+      "dropped": 937,
+      "domNodes": 16,
+      "directUiOrSdkActions": 0,
+      "nativeOverhead": "NOTRUN; fake-DOM measurement only"
+    },
+    "pureCopyObserver": {
+      "pureWallMs": 17.819600005168468,
+      "copyBytes": 2097152,
+      "copyIoMs": 12.564999982714653,
+      "observerMs": 3.4802001318894327,
+      "receiptBytes": 1864,
+      "nativeOverhead": "NOTRUN"
+    }
+  },
+  "runtime": "NO_APP_DRIVER_BROWSER_HOST_BUILD_CI_OR_RETRY",
+  "stop": {
+    "hardStopCET": "2026-12-15T15:00:00+01:00",
+    "windDownCET": "2026-12-15T14:40:00+01:00",
+    "proofCleanupCET": "2026-12-15T14:50:00+01:00",
+    "autoResume": false
+  },
+  "newPersistentRuntimeResources": [],
+  "rawSha256": {
+    "final-controls.txt": "7ad2658818b6ddd69f94f6e1aa9012cf6e726bf80178ce77f0935f2f4624e968",
+    "initial-controls-red.txt": "32a585f0ba8ce09e0f6112bcc3507dacca9327e84db755d722b4b7c55fe5aaa6",
+    "initial-focus-fixture-error.txt": "f5a5dd4ce8e5dab15ea725d770637ebf7f1fc092c17f1df2ddb33fd35b4b0f15",
+    "js-overhead.json": "ac444be3287ef087542425e81d378cacc533a732805bfb7a075e06184e086ef0",
+    "python-overhead.json": "0c31e5e3230e63c5fc4dd7f092d355af06d0d0ab0a840d5644b2b11a616d8f70"
+  }
+}

@@ -1,0 +1,23 @@
+{"rasterDiagnosticsIncomplete": [{"label": "observe", "error": "cannot access local variable 'sample' where it is not associated with a value"}]}
+.....FF...
+======================================================================
+FAIL: test_first_changed_last_and_event_caps_are_explicit (__main__.Receipts.test_first_changed_last_and_event_caps_are_explicit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\linux-raster-receipts-20261215\open-office-studio\tests\test_native_raster_receipts.py", line 107, in test_first_changed_last_and_event_caps_are_explicit
+    self.assertEqual(len(self.proof.data['changed']), 8)
+AssertionError: 0 != 8
+
+======================================================================
+FAIL: test_full_controller_wait_and_other_flows_byte_unchanged (__main__.Receipts.test_full_controller_wait_and_other_flows_byte_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\linux-raster-receipts-20261215\open-office-studio\tests\test_native_raster_receipts.py", line 150, in test_full_controller_wait_and_other_flows_byte_unchanged
+    self.assertEqual(ast.get_source_segment(old, node), ast.get_source_segment(new, new_nodes[name]), name)
+AssertionError: 'clas[2823 chars]en ge�mporteerde ODT opent als bewerkbare DOCX[3460 chars]")))' != 'clas[2823 chars]en geïmporteerde ODT opent als bewerkbare DOC[3463 chars]")))'
+Diff is 6738 characters long. Set self.maxDiff to None to see it. : WebKit
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.330s
+
+FAILED (failures=2)

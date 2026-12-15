@@ -1,0 +1,15 @@
+{"rasterDiagnosticsIncomplete": [{"label": "observe", "error": "Object of type object is not JSON serializable"}]}
+.......E........
+======================================================================
+ERROR: test_full_controller_wait_and_other_flows_byte_unchanged (__main__.Receipts.test_full_controller_wait_and_other_flows_byte_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\linux-raster-receipts-20261215\open-office-studio\tests\test_native_raster_receipts.py", line 167, in test_full_controller_wait_and_other_flows_byte_unchanged
+    self.assertEqual(ast_fingerprint(focus[0].args[0]), baseline['focusArgumentAstSha256'])
+                                                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'focusArgumentAstSha256'
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.315s
+
+FAILED (errors=1)
