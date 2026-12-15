@@ -1,11 +1,10 @@
 {
   "date": "2026-12-15",
-  "status": "450_SOURCE_AND_BROWSER_BASELINE_PASS_LINUX_NATIVE_FAIL_FEATURE_R1_PREFLIGHT_FAIL_R2_REVIEW",
+  "status": "450_TARGETED_UI_R2_FAIL_NAVIGATOR_FOCUS_BOUNDARY_443_R4_LINUX_WINDOWS_PASS_MAC_SELECTION_FAIL",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
-    "commit": "5ba360f9e5b6c9a91933a769cd8a72254cc125a0",
-    "tree": "bf336467e99de8ba75d5d477c84532dead59edfd",
-    "observation": "External release-preparation PR451; not merged by this integration task",
+    "commit": "e71cd7735ae57de7689b5a0b8f43849358be7996",
+    "observation": "External PR445 merge after external version-only PR451; not merged by this integration task. Exact CalDAV product blobs already included in both frozen candidates.",
     "appRoundNotRetargeted": true
   },
   "controlBranch": "codex/integration-control-20261215",
@@ -25,7 +24,7 @@
       "owner": "/root/odf434_subset_review",
       "child": 443,
       "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
-      "status": "SOURCE_EXPLAINED_SAVE_TIME_REFIT_QA_CONTRACT_AND_CONTROLLER_REVIEW_PENDING",
+      "status": "R4_LINUX_WINDOWS_TWO_ROUTES_RECORDED_PASS_MAC_SELECT_GUARD_FAIL_AUDIT_PENDING",
       "branch": "codex/presentation-layout-history-20261215",
       "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained",
       "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
@@ -156,7 +155,41 @@
           "sha256": "2e1112b56a2449d6add317368ef0d7ff44defa367f626bbbf968147a3604f449"
         }
       },
-      "rootAssembly": "6c6310682d296b8232e2f8c12858993a165a47b2"
+      "rootAssembly": "6c6310682d296b8232e2f8c12858993a165a47b2",
+      "uiAllocation4": {
+        "run": 49538627432,
+        "qa": "6c6310682d296b8232e2f8c12858993a165a47b2",
+        "application": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+        "preflight": "46_PASS_EACH_PLATFORM",
+        "Linux": "RECORDED_PASS_BOTH_ROUTES",
+        "Windows": "RECORDED_PASS_BOTH_ROUTES",
+        "macOS": "FAIL_SELECT_VALUE_7_INSTEAD_OF_1_BEFORE_LAYOUT_APPLY",
+        "artifacts": [
+          {
+            "id": 16878322255,
+            "name": "layout-private-20261215-Linux",
+            "bytes": 1641439,
+            "sha256": "0da7bcc7eeeacff2fd08d90949329ed2f23b6fac8bfaff9247e506b375f8bad1",
+            "members": 65
+          },
+          {
+            "id": 16878692895,
+            "name": "layout-private-20261215-Windows",
+            "bytes": 1663141,
+            "sha256": "00acb3c93cf6ddcd727bc0ae92878d1f054f1e8ea77cc084df875fd31a9aafc9",
+            "members": 65
+          },
+          {
+            "id": 16879266998,
+            "name": "layout-private-20261215-macOS",
+            "bytes": 796215,
+            "sha256": "36dc3f9e700f1e7da2eb574da55c6a9dd902db51f9eeea81e0b8b176644cbb62",
+            "members": 41
+          }
+        ],
+        "independentAudit": "IN_PROGRESS",
+        "automaticRetry": false
+      }
     },
     "400": {
       "owner": "/root/counter366_followup_20261130",
@@ -326,7 +359,7 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T12:14:35.409Z",
+  "updatedAtUTC": "2026-12-15T12:31:59.352Z",
   "candidate": {
     "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
     "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
@@ -453,7 +486,40 @@
     },
     "activeUIAllocation": null,
     "nextQa": "5fb58bd72a4b9de0c991de4a8379e7fed64e6241",
-    "nextQaStatus": "SOURCE_R2_REVIEW_PENDING_NO_DISPATCH"
+    "nextQaStatus": "NO_NEW_ALLOCATION; SOURCE_TRIAGE_ONLY",
+    "featureAllocation2": {
+      "run": 49538193780,
+      "qa": "5fb58bd72a4b9de0c991de4a8379e7fed64e6241",
+      "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "status": "ALL3_FAIL_NAVIGATOR_FIRST_CHOOSE",
+      "preflight": "23_PASS_EACH_PLATFORM",
+      "boundary": "Chosen BRAVO; current ALPHA; inputFocused false; waitForFunction timeout. No edit/save/448/hosted execution. Cause not proven.",
+      "artifacts": [
+        {
+          "id": 16879826222,
+          "name": "feature-private-20261215-Linux",
+          "bytes": 897182,
+          "sha256": "37c01fcd5a57c6ea53d2a4ae19f06f9426b700f168c12e2e8e14d697dd69d162",
+          "members": 63
+        },
+        {
+          "id": 16878943362,
+          "name": "feature-private-20261215-Windows",
+          "bytes": 894763,
+          "sha256": "08a97b0be6b946337788a058b437d1fa2f2394c0f82ad473781e097f5174052d",
+          "members": 63
+        },
+        {
+          "id": 16880296075,
+          "name": "feature-private-20261215-macOS",
+          "bytes": 894734,
+          "sha256": "8b35e2373d6b193189c498ce4c2511d7d7577d4067a231d51c1c454c1a1c5c14",
+          "members": 63
+        }
+      ],
+      "independentAudit": "IN_PROGRESS",
+      "automaticRetry": false
+    }
   },
   "mainAtIntake": {
     "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
@@ -504,6 +570,14 @@
       "attempts": 2,
       "bypass": false
     },
+    "automaticResume": false
+  },
+  "deadlines": {
+    "date": "2026-12-15",
+    "timezone": "Europe/Amsterdam",
+    "windDown": "14:40",
+    "evidenceCleanup": "14:50",
+    "hardStop": "15:00",
     "automaticResume": false
   }
 }

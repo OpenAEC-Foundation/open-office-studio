@@ -55,3 +55,12 @@ Child#443 improves history preservation only when applying an existing layout to
 ## CalDAV candidate1
 
 PR445/source8f6632e0 is frozen independently of the Presentation work. Independent reviewe568bae4 reports59 targeted tests and SOURCE_REVIEW_PASS_WITH_PLATFORM_LIMITS; author51 tests/TypeScript pass separately. Run49496635775 now performs the normal project workflow on Windows/Linux/macOS with the same explicit PR-head checkout. Build success will not be promoted to native CalDAV/server UI acceptance. No main merge or publication has occurred. New Presentation changes cannot be added to this source without a new candidate and required checks.
+
+
+## Actual targeted results at 13:30 CET
+
+Frozen APP747f / QA5fb run49538193780 completed with all three 23-check preflights passing, then failed at the first Navigator BRAVO focus/current-heading wait. No document edit/save/history/reopen, Spreadsheet448 case or hosted route was reached. This is a retained real failure, with cause pending source/driver qualification. Normal Linux native A2 failure remains separate.
+
+Frozen APPb214 / QA6c run49538627432 completed: Linux and Windows recorded both-route layout/history/save/reopen PASS; macOS stopped with select value layout7 instead of requested layout1 before Apply. All three 46-check preflights passed. Independent actual package/content audits are in progress. Both complete original three-platform artifact sets are retained here. No identical retry or main-ready claim.
+
+Latest observed main e71 is an external PR445 merge after external version preparation PR451. Its CalDAV blobs were already included in the frozen candidates. Neither application point is retargeted to version51.1. Root performed only the separately authorized PR449 merge, no release. Hard stop15:00CET, wind-down14:40 and evidence/cleanup14:50 remain binding.
