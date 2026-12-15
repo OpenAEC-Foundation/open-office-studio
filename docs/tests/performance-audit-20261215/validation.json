@@ -1,0 +1,59 @@
+{
+  "issue": 447,
+  "app": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+  "tree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
+  "productCommit": "f8687bf94a09c60413b452e642af52d51a36728a",
+  "productTree": "063b2e3a0223754f97e611b572496f2b0a2bbdc3",
+  "dependencyInstallation": {
+    "command": "pnpm install --frozen-lockfile --offline --ignore-scripts",
+    "status": "PASS",
+    "packagesReused": 298,
+    "packagesDownloaded": 0,
+    "sharedTargetModified": false,
+    "lockfileSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e"
+  },
+  "checks": [
+    {
+      "command": "vitest run --config .local/navigator-vitest.config.ts --configLoader runner src/tekst/navigator/koppositie-engine.test.ts src/tekst/navigator/navigator.test.ts --maxWorkers 1 --testTimeout 30000 --hookTimeout 30000",
+      "status": "PASS",
+      "files": 2,
+      "tests": 12,
+      "context": "Final run on own frozen dependencies; observed CLI exit 0"
+    },
+    {
+      "command": "tsc --noEmit --incremental false",
+      "status": "PASS",
+      "context": "Final run on own frozen dependencies; observed CLI exit 0"
+    },
+    {
+      "command": "node docs/tests/performance-audit-20261215/probe.mjs",
+      "status": "PASS",
+      "timedLookups": 240,
+      "fixtures": 2,
+      "orderPerFixture": "A-B-B-A",
+      "nativeTextReadsPerCandidatePhase": 0,
+      "unchangedVersions": true
+    }
+  ],
+  "initialEnvironmentLimit": "Earlier full TSC with the older external performance dependencies failed on missing current PPTX/xmldom/mathjax types; this is not counted as a product failure or accepted TSC result. The own frozen install resolved that environment issue.",
+  "sourceDelta": [
+    "src/tekst/navigator/engine.ts",
+    "src/tekst/navigator/koppositie-engine.test.ts"
+  ],
+  "builds": {
+    "Windows": "NOTRUN",
+    "Linux": "NOTRUN",
+    "macOS": "NOTRUN",
+    "browser": "NOTRUN"
+  },
+  "functionalUI": {
+    "WindowsNative": "NOTRUN",
+    "LinuxNative": "NOTRUN",
+    "macOSNative": "NOTRUN",
+    "browserRootAndOffice": "NOTRUN"
+  },
+  "independentCodeReview": "PENDING_INTEGRATION_COORDINATOR",
+  "mainChanged": false,
+  "CIHostOrGUIStarted": false,
+  "localResources": "All Yrs sessions destroyed in finally; own console processes exited. No app, clipboard, browser, capture or recording client started. Own dependency installation and ignored evidence remain; shared target was preserved."
+}
