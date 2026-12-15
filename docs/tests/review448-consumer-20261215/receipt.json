@@ -1,0 +1,109 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "consumerCommit": "63c48e01f81bc0dcebe4f7487f26d8eb5fee57f0",
+  "consumerTree": "caa0c7c72d761e7747b5bd4a8d7b122019be6f49",
+  "scope": "QA consumer only; product semantics already reviewed by root, no repeat product review",
+  "materialFindings": [
+    {
+      "id": "R448-1",
+      "path": "qa/spreadsheet448-20261215/consumer.mjs:131",
+      "issue": "Mandatory product hash loop execFileSync(git show WASM) has default1MiB maxBuffer; pinned WASM is7797977bytes and actual call fails ENOBUFS before context creation.",
+      "actualProof": [
+        "buffer-countercase.mjs",
+        "buffer-countercase.json",
+        "validator-countercase.json"
+      ],
+      "positiveControl": "Same exact Git object with explicit16MiB maxBuffer returns7797977bytes and pinnedSHA5ec2ba8b...; reads bytes only, no WASM execution.",
+      "requiredClosure": "Stream/hash the exact Git bytes or supply a bounded sufficient maxBuffer; negative and actual exact-file positive controls. No skip/hash weakening."
+    },
+    {
+      "id": "R448-2",
+      "path": "qa/spreadsheet448-20261215/consumer.mjs:8,118-126",
+      "issue": "verifyBuildReceipt is statically imported from consumer sibling ../../scripts/writer-proefbuild.mjs. Runtime qualifies a different file under allocation.q4Root. The sibling loaded validator is absent from files.json and its loaded bytes are not bound to the four Q4 pins.",
+      "currentSourcePrecision": "At this exact Gitpoint both helpers are canonical and byte-identical; this is a runtime dependency qualification gap, not a claim that current helper is malicious.",
+      "actualProof": [
+        "validator-countercase.mjs",
+        "validator-countercase.json"
+      ],
+      "countercase": "Isolated temporary assembly leaves consumer, runtime manifest, fixtures and all four canonicalQ4 files unchanged. Replacing only the unmanifested sibling validator causes that fake verifier to be called on a nonexistent dist. Then the independent R448-1 ENOBUFS guard stops the case; zero browser contexts and no UI bypass claimed.",
+      "requiredClosure": "Bind and load the actually used validator from the hash-qualified Q4 path, or explicitly qualify the real local loaded dependency before use. Preserve complete transitive built-in-only closure and no old Q4 run/authority reuse."
+    }
+  ],
+  "checks": {
+    "repeatedAuthorNodeControls": {
+      "pass": 22,
+      "fail": 0,
+      "skipped": 0,
+      "raw": "node-controls.tap"
+    },
+    "repeatedPythonOracleMethods": {
+      "methods": 2,
+      "raw": "python-controls.txt",
+      "cases": "six fixed positives and nine concrete value/cache/formula/style/extra/duplicate/locale mutants"
+    },
+    "existingSixEngineOutputsIndependentXML": {
+      "pass": 6,
+      "raw": "compat-xml.json",
+      "newEngineExecution": false
+    },
+    "actualNodeCountercases": {
+      "buffer": "Reproduced default ENOBUFS; bounded exact-object positive passes",
+      "unhashedSibling": "Reproduced actual fake validator call; no real browser/server/build/network"
+    },
+    "Q4CanonicalCopies": {
+      "qa/paste-special-20261210/browser.mjs": {
+        "bytes": 22286,
+        "sha256": "18fe7948cc8b1731df483a33855b20dd48f1fca151c0068e10e38e07f25f00bf",
+        "canonicalGit": "f311b7e5daefca656895304732749cd45d55a25e",
+        "actualLocalCopyEqual": true
+      },
+      "qa/paste-special-20261210/oracle.py": {
+        "bytes": 11440,
+        "sha256": "26ae8347af20a6e5c87573509aafbef5ef311fbcce0bb79b72e8773b1c609071",
+        "canonicalGit": "f311b7e5daefca656895304732749cd45d55a25e",
+        "actualLocalCopyEqual": true
+      },
+      "qa/paste-special-20261210/source.xlsx": {
+        "bytes": 2182,
+        "sha256": "1ffcb5152b1c71bc3460f1dbe965fb7d416f6b9266dd3f9891c67b67bf0e4bcd",
+        "canonicalGit": "f311b7e5daefca656895304732749cd45d55a25e",
+        "actualLocalCopyEqual": true
+      },
+      "scripts/writer-proefbuild.mjs": {
+        "bytes": 6576,
+        "sha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
+        "canonicalGit": "f311b7e5daefca656895304732749cd45d55a25e",
+        "actualLocalCopyEqual": true
+      }
+    },
+    "transitiveSourceClosure": "Q4browser static imports only node:* plus its relative Q4writerhelper. Q4writerhelper has built-in-only top-level imports; Vite/build imports stay in uncalled functions and CLI guard. Q4oracle imports standard library only (including posixpath inside function). Old Q4 run()/gate()/CLI authority not called by currentconsumer. Actual consumer adds its separate local validator dependency, findingR448-2.",
+    "runtimeManifest": {
+      "sha256": "99a5b9a256d995c8304522e76f175070ebf0008fab4ff8ec6074025656b98fac",
+      "allDeclaredFilesGitSHAEqual": true
+    },
+    "directLocalValidatorAtThisPin": {
+      "sha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
+      "equalsCanonicalQ4AtSource": true,
+      "runtimePinEnforced": false
+    }
+  },
+  "sourceReviewWithoutAdditionalFinding": [
+    "Guarded pointer and trusted intended-field focus; real platform SelectAll/type and exact raw field value. Earliest capture listener records trusted modifierEnter and active intended field before app callback; committed grid selection is independently read, not name-box draft.",
+    "Exactly one modified Enter per fresh locale context, distinct enUS/nlNL fixtures, actual first save retained before independent XML assertion. Undo to original baseline and Redo to final plus fresh-context reopen and formula readback are required. No expectation adaptation or repeated input after failure.",
+    "Oracle extends exactQ4 hand-enumerated values; checks all populated cells/formulas/duplicate addresses, unchanged style bytes/indices, formula attributes/text/structure and hidden region setting. Source fixtures and helper bytes checked again after success.",
+    "Original work/cleanup deadlines shared; bounded transport races do not grant time renewal. Pending newContext promises accounted for before cleanup; first exception preserved and no later mainline case executed. Parent process supervision remains necessary for in-flight calls/expired cleanup, explicitly not native wait0 lifecycle proof.",
+    "Parent owns loopback server and loaded build/runtime; consumer relies on parent-serving verified assets, pre/post verifyBuildReceipt and allocation source/tree/receipt checks. Browser/serviceworker/WebSocket/clipboard restrictions remain; no own browser/host launch entrypoint."
+  ],
+  "initialLocalProbeDiagnostic": "First reviewer probe expected browserNewContext to be reached, but actual0 revealed the separate mandatory ENOBUFS failure. Original initial-probe report retained. Final countercase correctly reports fake-validator call plus later buffer stop, no UI pass.",
+  "runtime": {
+    "browserRoutes": "NOTRUN",
+    "nativeWindowsLinuxMac": "NOTRUN",
+    "WasmOrProductEngine": "NOTRUN by reviewer; only saved author compatibility output XML reread",
+    "buildHostGUIClipboardGET": "NONE"
+  },
+  "limits": [
+    "CHANGES_REQUIRED applies only to consumer63c48e01. No sourcePASS/authority/runtime evidence borrowed from oldQ4 or prior448product review.",
+    "Default disabled request remains false/all placeholders; no actual allocation issued or consumed.",
+    "Appb214 and product source unchanged; next intake remains separate. No author files, main, CI, issues, tag or publication modified."
+  ]
+}
