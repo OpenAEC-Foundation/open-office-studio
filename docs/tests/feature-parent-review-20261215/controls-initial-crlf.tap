@@ -1,0 +1,95 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pnpm-lock.yaml', LF will be replaced by CRLF the next time Git touches it
+✔ actual production verifier receives outDir for both parent routes and child; stale assets still reject (6178.1952ms)
+✔ all actual parent and child verification calls use the reviewed adapter (1.4461ms)
+fatal: not a tree object
+✔ Actual authority: three platforms; request, actor, purpose, source, reviews, queue and hardstop negatives (103.0325ms)
+✔ Original 35+5+3 clock cannot reset; both complete cases sum honestly within each route (14.6301ms)
+✔ Actual runtime sequence: first exception or failed cleanup prevents second consumer; no replay (6.2975ms)
+✔ Fixed APP7 vs QA-only trees; every product mutation and missing BASE rejects (4044.0925ms)
+✔ Actual bounded Git batch preserves text and binary bytes; malformed/truncated/extra/duplicate blobs reject (988.0797ms)
+✔ Canonical checkout admits exact LF/CRLF only, mixed EOL or changes reject (0.3587ms)
+✔ Private Git environment actually materializes canonical LF despite local core.autocrlf=true (968.6237ms)
+✔ Q4 f311 exact four canonical files load only qualified helper functions; real verifier refuses absent dist (363.2645ms)
+✖ Both consumer folders remain byte-identical to reviewed leaves (2069.5957ms)
+✔ Fixed command floors reserve full two-route work; no arbitrary commands (0.5894ms)
+✔ Runtime export selection is passive and rejects missing/ambiguous tooling (0.3703ms)
+✔ Hard own-origin HTTP and all-WS gate exists before any page (0.4192ms)
+✔ Normal workflow job remains canonical unchanged; authority embedded twice; no new entry/default permission (272.6549ms)
+✔ Import/default CLI cannot launch round or consumers (131.8879ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9982.4213
+
+✖ failing tests:
+
+test at qa\feature-round-20261215\contract.checks.mjs:28:1
+✖ Both consumer folders remain byte-identical to reviewed leaves (2069.5957ms)
+  AssertionError [ERR_ASSERTION]: qa/spreadsheet448-20261215/.gitattributes
+  + actual - expected
+  ... Skipped lines
+  
+  + Buffer(104) [Uint8Array] [
+  - Buffer(99) [Uint8Array] [
+      42,
+      46,
+      109,
+      106,
+      115,
+  ...
+      102,
+  +   13,
+      10,
+      42,
+      46,
+      112,
+      121,
+  ...
+      102,
+  +   13,
+      10,
+      42,
+      46,
+      106,
+      115,
+  ...
+      102,
+  +   13,
+      10,
+      42,
+      46,
+      109,
+      100,
+  ...
+      102,
+  +   13,
+      10,
+      102,
+      105,
+      120,
+      116,
+  ...
+      102,
+  +   13,
+      10
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/alper/.codex/worktrees/review-feature-parent-20261215/open-office-studio/qa/feature-round-20261215/contract.checks.mjs:28:385)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: <Buffer 2a 2e 6d 6a 73 20 74 65 78 74 20 65 6f 6c 3d 6c 66 0d 0a 2a 2e 70 79 20 74 65 78 74 20 65 6f 6c 3d 6c 66 0d 0a 2a 2e 6a 73 6f 6e 20 74 65 78 74 20 65 ... 54 more bytes>,
+    expected: <Buffer 2a 2e 6d 6a 73 20 74 65 78 74 20 65 6f 6c 3d 6c 66 0a 2a 2e 70 79 20 74 65 78 74 20 65 6f 6c 3d 6c 66 0a 2a 2e 6a 73 6f 6e 20 74 65 78 74 20 65 6f 6c ... 49 more bytes>,
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
