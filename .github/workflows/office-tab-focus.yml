@@ -210,7 +210,7 @@ jobs:
             assert(hex64(r.manifestSha256) && hex64(r.consumerSha256) && hex64(r.fixtureSha256));
             assert.equal(r.appSource, APP_SOURCE); assert.equal(r.appTree, APP_TREE);
             assert.equal(r.consumerPath, "qa/presentation-layout-history-20261215/case.mjs");
-            assert.equal(r.consumerSha256, "b9f531e0f66a81c50e61e7159e282d256e5e5ba3d9ed88bb18c9a5f238ed8fa5");
+            assert.equal(r.consumerSha256, "72986e0726eff8fe92058d25d29077c9e4c71fbef69f1e0e8b10a5a540745c06");
             assert.equal(r.fixtureModuleSha256, "a614cdafeb2699e20bcdb530b0eb397e4a39100a6c8976fe4f5160ab6c50957b");
             assert.equal(r.fixturePath, "docs/voorbeelden/Ontwerpvisie.pptx");
             assert.equal(r.fixtureSha256, "08e6720f7820dae375fe7b39f26bd66698fdc8e0b4edee88ae28e561ccb8fca4");
@@ -219,7 +219,7 @@ jobs:
             const issued = utc(r.issuedAtUTC), startNotAfter = utc(r.startNotAfterUTC), stop = utc(r.stopAtUTC), inputStop = utc(r.inputStopAtUTC);
             assert(Number.isFinite(now) && new Date(now).toISOString().startsWith(DAY));
             assert(issued <= now && now <= startNotAfter && startNotAfter <= issued + 5 * minute, "Stale/future allocation or queue reserve unavailable");
-            assert(stop <= Date.parse(`${DAY}T14:10:00Z`) && inputStop <= Date.parse(`${DAY}T14:00:00Z`));
+            assert(stop <= Date.parse(`${DAY}T13:50:00Z`) && inputStop <= Date.parse(`${DAY}T13:40:00Z`));
             assert(inputStop <= stop && now + 35 * minute <= inputStop, "Full original work budget must fit before input winddown");
             assert(now + 43 * minute <= stop, "Full work, cleanup and upload reserve do not fit; stop before checkout");
             return { schema: "presentation-layout-clock-v1", requestSha256: expectedHash, request: r,
@@ -234,7 +234,7 @@ jobs:
             assert.equal(plan.workEndMs - plan.firstStepAtMs, 35 * minute);
             assert.equal(plan.cleanupEndMs - plan.workEndMs, 5 * minute);
             assert.equal(plan.uploadEndMs - plan.cleanupEndMs, 3 * minute);
-            assert(plan.uploadEndMs <= plan.absoluteEndMs && plan.absoluteEndMs <= Date.parse(`${DAY}T14:10:00Z`));
+            assert(plan.uploadEndMs <= plan.absoluteEndMs && plan.absoluteEndMs <= Date.parse(`${DAY}T13:50:00Z`));
             const end = phase === "work" ? plan.workEndMs : phase === "cleanup" ? plan.cleanupEndMs : plan.uploadEndMs;
             assert(now + minimumMs < end, `Original ${phase} clock expired or full reserve missing`);
             return end;
@@ -359,7 +359,7 @@ jobs:
             assert(hex64(r.manifestSha256) && hex64(r.consumerSha256) && hex64(r.fixtureSha256));
             assert.equal(r.appSource, APP_SOURCE); assert.equal(r.appTree, APP_TREE);
             assert.equal(r.consumerPath, "qa/presentation-layout-history-20261215/case.mjs");
-            assert.equal(r.consumerSha256, "b9f531e0f66a81c50e61e7159e282d256e5e5ba3d9ed88bb18c9a5f238ed8fa5");
+            assert.equal(r.consumerSha256, "72986e0726eff8fe92058d25d29077c9e4c71fbef69f1e0e8b10a5a540745c06");
             assert.equal(r.fixtureModuleSha256, "a614cdafeb2699e20bcdb530b0eb397e4a39100a6c8976fe4f5160ab6c50957b");
             assert.equal(r.fixturePath, "docs/voorbeelden/Ontwerpvisie.pptx");
             assert.equal(r.fixtureSha256, "08e6720f7820dae375fe7b39f26bd66698fdc8e0b4edee88ae28e561ccb8fca4");
@@ -368,7 +368,7 @@ jobs:
             const issued = utc(r.issuedAtUTC), startNotAfter = utc(r.startNotAfterUTC), stop = utc(r.stopAtUTC), inputStop = utc(r.inputStopAtUTC);
             assert(Number.isFinite(now) && new Date(now).toISOString().startsWith(DAY));
             assert(issued <= now && now <= startNotAfter && startNotAfter <= issued + 5 * minute, "Stale/future allocation or queue reserve unavailable");
-            assert(stop <= Date.parse(`${DAY}T14:10:00Z`) && inputStop <= Date.parse(`${DAY}T14:00:00Z`));
+            assert(stop <= Date.parse(`${DAY}T13:50:00Z`) && inputStop <= Date.parse(`${DAY}T13:40:00Z`));
             assert(inputStop <= stop && now + 35 * minute <= inputStop, "Full original work budget must fit before input winddown");
             assert(now + 43 * minute <= stop, "Full work, cleanup and upload reserve do not fit; stop before checkout");
             return { schema: "presentation-layout-clock-v1", requestSha256: expectedHash, request: r,
@@ -383,7 +383,7 @@ jobs:
             assert.equal(plan.workEndMs - plan.firstStepAtMs, 35 * minute);
             assert.equal(plan.cleanupEndMs - plan.workEndMs, 5 * minute);
             assert.equal(plan.uploadEndMs - plan.cleanupEndMs, 3 * minute);
-            assert(plan.uploadEndMs <= plan.absoluteEndMs && plan.absoluteEndMs <= Date.parse(`${DAY}T14:10:00Z`));
+            assert(plan.uploadEndMs <= plan.absoluteEndMs && plan.absoluteEndMs <= Date.parse(`${DAY}T13:50:00Z`));
             const end = phase === "work" ? plan.workEndMs : phase === "cleanup" ? plan.cleanupEndMs : plan.uploadEndMs;
             assert(now + minimumMs < end, `Original ${phase} clock expired or full reserve missing`);
             return end;

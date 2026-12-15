@@ -80,8 +80,8 @@
   "modules": [
     {
       "path": "qa/presentation-layout-history-20261215/case.mjs",
-      "bytes": 19911,
-      "sha256": "b9f531e0f66a81c50e61e7159e282d256e5e5ba3d9ed88bb18c9a5f238ed8fa5"
+      "bytes": 23446,
+      "sha256": "72986e0726eff8fe92058d25d29077c9e4c71fbef69f1e0e8b10a5a540745c06"
     },
     {
       "path": "qa/presentation-layout-history-20261215/fixture.mjs",
@@ -90,13 +90,18 @@
     },
     {
       "path": "qa/presentation-layout-history-20261215/contract.checks.mjs",
-      "bytes": 11733,
-      "sha256": "524cc1a4b8e652bb9ecc8b54dc05ca7df560a6ba07d8dd41c13aa49fc335cdbe"
+      "bytes": 16882,
+      "sha256": "40aacc14953504ada12dc4ac49c63c1211d2d0af90ee56346acd7d8835240e17"
     },
     {
       "path": "qa/presentation-layout-history-20261215/README.md",
       "bytes": 4365,
       "sha256": "184aba2cc3611590c7de194462bba80e62712912cb3cb202311e6480cfbd8962"
+    },
+    {
+      "path": "qa/presentation-layout-history-20261215/control-source.json",
+      "bytes": 1800,
+      "sha256": "203510de6969d6e3cb131a46fc9d44a5fb243691aad02161836fa27945a4ba67"
     }
   ],
   "fixture": {
@@ -120,7 +125,7 @@
     "MacNative": "NOT_RUN",
     "productionBrowser": "NOT_RUN"
   },
-  "pureChecks": 17,
+  "pureChecks": 19,
   "syntax": "PASS",
   "parentRequirements": [
     "Exact reviewed candidate/source/fixture and all module/transitive hashes",
@@ -130,9 +135,9 @@
   ],
   "stop": {
     "dateUTC": "2026-12-15",
-    "inputNoLaterUTC": "14:00:00Z",
-    "evidenceUTC": "14:10:00Z",
-    "hardUTC": "14:20:00Z"
+    "inputNoLaterUTC": "13:40:00Z",
+    "evidenceUTC": "13:50:00Z",
+    "hardUTC": "14:00:00Z"
   },
   "originalConsumerSource": "ef9b2366a398a87349da7c46fc9120f57f33ab0c",
   "qaSuccessor": {
@@ -143,7 +148,9 @@
       "Relationships root/namespace and complete XML apart from selected Target",
       "Every actual input has original work-clock guard before/after; choose overrun emits no late keys",
       "Explicit native textarea document-start command by platform; no fallback",
-      "Actual setInputFiles seam wraps its byte view in Buffer.from; exact fixture/view/reopened/base64 controls"
+      "Actual setInputFiles seam wraps its byte view in Buffer.from; exact fixture/view/reopened/base64 controls",
+      "Save-as filename has one fixed source-qualified selector plus ownership/label/extension/focus guards; all other label selectors verified on actual candidate JSX/English",
+      "Latest hardstop15:00CET explicitly bounds input13:40UTC and proof13:50UTC; original durations unchanged"
     ]
   }
 }

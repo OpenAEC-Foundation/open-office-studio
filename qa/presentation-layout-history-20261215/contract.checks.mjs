@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { execFileSync } from "node:child_process";
@@ -11,6 +13,7 @@ import {
   guardedChoose,
   titleStartShortcut,
   presentationFilePayload,
+  fillSaveAsFilename,
   layoutTarget,
   sameLayoutChange,
   titleText,
@@ -27,7 +30,7 @@ const allocation = {
   receiptSha256: "c".repeat(64),
   fixtureSha256: FIXTURE_SHA256,
   caseId: "presentation443-one-slide-layout-history",
-  stopAtUTC: "2026-12-15T14:00:00Z",
+  stopAtUTC: "2026-12-15T13:40:00Z",
 };
 const fixture = readFileSync("docs/voorbeelden/Ontwerpvisie.pptx");
 test("import is passive and unapproved entry refuses before using browser/output", async () => {
@@ -49,7 +52,7 @@ test("wrong purpose/hash/route/day/absolute deadline or lost reserve refuse", ()
   for (const a of [
     { ...allocation, caseId: "another" },
     { ...allocation, source: "main" },
-    { ...allocation, stopAtUTC: "2026-12-15T14:00:00.001Z" },
+    { ...allocation, stopAtUTC: "2026-12-15T13:40:00.001Z" },
   ])
     assert.throws(() =>
       validateAllocation(a, budget, "http://127.0.0.1/", now),
@@ -243,4 +246,33 @@ test('invalid upload payloads refuse before setInputFiles; actual open seam dele
  for(const value of[null,undefined,[],[1,2],new ArrayBuffer(4),'PK',new Uint8Array()])assert.throws(()=>presentationFilePayload(value,'bad.pptx'));
  assert.throws(()=>presentationFilePayload(new Uint8Array([1]),'bad.docx'));
  const source=readFileSync(new URL('./case.mjs',import.meta.url),'utf8');assert.equal((source.match(/setInputFiles\(presentationFilePayload\(bytes, name\)\)/g)||[]).length,1);assert(!source.includes('buffer: bytes'));
+});
+
+test('actual filename helper uses one fixed selector and the real passive probe; invalid ownership/label/extension stops before fill',async()=>{
+ const realDocument=globalThis.document,realStyle=globalThis.getComputedStyle;
+ async function scenario(change={}){
+  let fills=0;const style={display:'block',visibility:'visible'},owner={matches:()=>true,querySelector:()=>({textContent:'Save as'}),getBoundingClientRect:()=>({width:640,height:400})},label={matches:()=>true,childNodes:[{nodeType:3,nodeValue:'File name'}]},extension={textContent:'.pptx'},span={tagName:'SPAN',parentElement:label,querySelectorAll:()=>[extension]},node={isConnected:true,tagName:'INPUT',type:'text',labels:[label],parentElement:span,disabled:false,readOnly:false,value:'original',getBoundingClientRect:()=>({width:250,height:30}),closest:s=>s==='[role="dialog"]'?owner:s==='label'?label:null};
+  const state={owner,label,span,node,extension,modals:[owner],style,fieldCount:1,dialogCount:1};change.mutate?.(state);
+  globalThis.document={activeElement:null,querySelectorAll:()=>state.modals};globalThis.getComputedStyle=()=>state.style;
+  const field={async count(){return state.fieldCount;},async evaluate(fn){return fn(node);},async fill(value){fills++;node.value=value;document.activeElement=node;}};
+  const dialog={async count(){return state.dialogCount;},locator(selector){assert.equal(selector,'.opslaanals-naam input[type=text]');return field;}};
+  const input=async action=>{if(change.expired)throw Error('original clock');return action();};
+  let error,result;try{result=await fillSaveAsFilename(dialog,'baseline',input);}catch(e){error=e;}return{fills,error,result};
+ }
+ try{
+  const pass=await scenario();assert.equal(pass.error,undefined);assert.equal(pass.fills,1);assert.equal(pass.result.after.value,'baseline');
+  for(const mutate of[s=>s.fieldCount=0,s=>s.fieldCount=2,s=>s.dialogCount=2,s=>s.node.isConnected=false,s=>s.owner.matches=()=>false,s=>s.modals.push(s.owner),s=>s.label.matches=()=>false,s=>s.node.labels=[],s=>s.label.childNodes[0].nodeValue='Other',s=>s.extension.textContent='.pdf',s=>s.span.parentElement=null,s=>s.node.disabled=true,s=>s.node.readOnly=true,s=>s.node.getBoundingClientRect=()=>({width:0,height:10}),s=>s.style.visibility='hidden',s=>s.node.type='password',s=>s.owner.querySelector=()=>({textContent:'Other dialog'})]){const result=await scenario({mutate});assert(result.error);assert.equal(result.fills,0);}
+  const expired=await scenario({expired:true});assert(expired.error);assert.equal(expired.fills,0);
+ }finally{if(realDocument===undefined)delete globalThis.document;else globalThis.document=realDocument;if(realStyle===undefined)delete globalThis.getComputedStyle;else globalThis.getComputedStyle=realStyle;}
+});
+test('all remaining exact labels are qualified on the frozen APP JSX and English strings',()=>{
+ const APP='b214cc9fb7554954a385b8e69cdcb694eea51b2a',ts=createRequire(import.meta.url)('typescript'),pins=JSON.parse(readFileSync(new URL('./control-source.json',import.meta.url)));
+ const source=Object.fromEntries(pins.sources.map(p=>{const b=execFileSync('git',['show',APP+':'+p.path]);assert.equal(b.length,p.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),p.sha256);return[p.path,b.toString()];}));
+ const design=ts.createSourceFile('DiaOntwerp.tsx',source['src/presentatie/DiaOntwerp.tsx'],ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),save=ts.createSourceFile('OpslaanAlsDialoog.tsx',source['src/OpslaanAlsDialoog.tsx'],ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+ const elements=[];function visit(n){if(ts.isJsxElement(n))elements.push(n);ts.forEachChild(n,visit);}visit(design);
+ const attr=(e,name)=>e.openingElement.attributes.properties.find(p=>ts.isJsxAttribute(p)&&p.name.getText(design)===name),textAttr=(e,name)=>attr(e,name)?.initializer?.getText(design);
+ for(const key of['scope','choose']){const matches=elements.filter(e=>e.openingElement.tagName.getText(design)==='select'&&textAttr(e,'aria-label')===`{t("design.${key}")}`);assert.equal(matches.length,1);}
+ const reset=elements.filter(e=>e.openingElement.tagName.getText(design)==='label'&&e.children.some(n=>ts.isJsxExpression(n)&&n.expression?.getText(design)==='t("design.reset")'));assert.equal(reset.length,1);assert.equal(reset[0].children.filter(ts.isJsxSelfClosingElement).length,1);assert(reset[0].getText(design).includes('type="checkbox"'));assert(!reset[0].getText(design).includes('<p>'));
+ assert(source['src/OpslaanAlsDialoog.tsx'].includes('<label className="opslaanals-naam">'));assert(source['src/OpslaanAlsDialoog.tsx'].includes('<em>.{gekozen.ext}</em>'));assert.equal(save.parseDiagnostics.length,0);
+ const en=JSON.parse(source['src/i18n/locales/en/presentation.json']),back=JSON.parse(source['src/i18n/locales/en/backstage.json']);assert.equal(en.design.scope,'Apply to');assert.equal(en.design.choose,'Master or layout');assert.equal(en.design.reset,'Reset placeholder positions');assert.equal(back.saveAs.fileName,'File name');assert.equal(back.saveAs.title,'Save as');
 });

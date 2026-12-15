@@ -21,7 +21,7 @@ export function validateAllocation(allocation, budget, url, now = Date.now()) {
   assert.equal(allocation.fixtureSha256, FIXTURE_SHA256);
   assert.equal(allocation.caseId, "presentation443-one-slide-layout-history");
   const stop = Date.parse(allocation.stopAtUTC);
-  assert(Number.isFinite(stop) && stop <= Date.parse("2026-12-15T14:00:00Z"));
+  assert(Number.isFinite(stop) && stop <= Date.parse("2026-12-15T13:40:00Z"));
   assert.equal(new Date(now).toISOString().slice(0, 10), "2026-12-15");
   assert(
     budget.expiresAt > now && budget.expiresAt <= Math.min(stop, now + 300000),
@@ -183,6 +183,33 @@ export function presentationFilePayload(bytes, name) {
   assert(typeof name === "string" && name.endsWith(".pptx"));
   return { name, mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation", buffer: Buffer.from(bytes) };
 }
+/** Source-qualified filename field: one fixed selector, no label-name fallback. */
+export function assertFilenameObservation(o) {
+ for (const key of ["connected", "owned", "onlyModal", "ownLabel", "spanWrapper", "visible", "enabled", "writable"]) assert.equal(o[key], true, "Filename guard: " + key);
+ assert.equal(o.tag, "INPUT"); assert.equal(o.type, "text"); assert.equal(o.labelCount, 1);
+ assert.equal(o.labelText, "File name"); assert.equal(o.extensionCount, 1); assert.equal(o.extension, ".pptx"); assert.equal(o.title, "Save as");
+}
+export async function fillSaveAsFilename(dialog, value, input) {
+ assert.equal(await dialog.count(), 1, "One source-qualified Save as dialog");
+ const field = dialog.locator(".opslaanals-naam input[type=text]");
+ assert.equal(await field.count(), 1, "One source-qualified filename control");
+ const observe = node => {
+  const owner = node.closest('[role="dialog"]'), label = node.closest('label'), span = node.parentElement;
+  const visible = n => {const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.display!=="none"&&s.visibility!=="hidden";};
+  const modals = [...document.querySelectorAll('[role="dialog"][aria-modal="true"]')].filter(visible);
+  const extensions = span?.querySelectorAll('em') ?? [];
+  return {connected:node.isConnected,owned:!!owner?.matches('.office-dialoog.opslaanals[aria-modal="true"]'),onlyModal:modals.length===1&&modals[0]===owner,
+   ownLabel:!!label?.matches('label.opslaanals-naam')&&node.labels?.[0]===label,labelCount:node.labels?.length??0,
+   spanWrapper:span?.tagName==="SPAN"&&span.parentElement===label,tag:node.tagName,type:node.type,
+   labelText:[...(label?.childNodes??[])].filter(n=>n.nodeType===3).map(n=>n.nodeValue).join('').trim(),extensionCount:extensions.length,extension:extensions[0]?.textContent,
+   title:owner?.querySelector('h2')?.textContent,visible:visible(node),enabled:!node.disabled&&!node.closest('fieldset[disabled]'),writable:!node.readOnly,
+   focused:document.activeElement===node,value:node.value};
+ };
+ const before = await field.evaluate(observe); assertFilenameObservation(before);
+ await input(() => field.fill(value));
+ const after = await field.evaluate(observe); assertFilenameObservation(after); assert.equal(after.value, value); assert.equal(after.focused, true);
+ return {selector:".opslaanals-naam input[type=text]",before,after};
+}
 export async function runPresentationLayoutHistory({
   browser,
   url,
@@ -336,7 +363,7 @@ export async function runPresentationLayoutHistory({
     await input(() => page.keyboard.press(mod + "+s"));
     const how = await route;
     if (how === "dialog") {
-      await input(() => dialog.getByLabel("File name", { exact: true }).fill(label));
+      report.stages.push({name:"save:"+label+":filename",wallMs:Date.now(),field:await fillSaveAsFilename(dialog,label,input)});
       await input(() => dialog.getByRole("button", { name: "Save", exact: true }).click());
     }
     const d = await download;
@@ -490,6 +517,20 @@ export async function runPresentationLayoutHistory({
     failure = e;
     report.status = "failed";
     report.error = { name: e.name, message: e.message, stack: e.stack };
+    if (current && budget.expiresAt > Date.now()) {
+      let diagnosticTimer;
+      try {
+        report.failureFields = await Promise.race([
+          current.page.locator('.office-dialoog[role="dialog"]').evaluateAll(dialogs => dialogs.map(d => ({
+            role:d.getAttribute('role'),className:d.className,modal:d.getAttribute('aria-modal'),title:d.querySelector('h2')?.textContent,
+            fields:[...d.querySelectorAll('input,select')].slice(0,32).map(n=>({tag:n.tagName,type:n.type,ariaLabel:n.getAttribute('aria-label'),labels:[...(n.labels??[])].map(l=>l.textContent),focused:document.activeElement===n,connected:n.isConnected,disabled:n.disabled,readOnly:n.readOnly,value:n.value}))
+          }))),
+          new Promise((_,no)=>{diagnosticTimer=setTimeout(()=>no(Error('Passive field receipt deadline')),Math.max(1,Math.min(1500,budget.expiresAt-Date.now())));})
+        ]);
+      } catch (diagnosticError) { report.failureFieldsError={name:diagnosticError.name,message:diagnosticError.message,stack:diagnosticError.stack}; }
+      finally { clearTimeout(diagnosticTimer); }
+    }
+
     if (current && budget.expiresAt > Date.now())
       try {
         await current.page.screenshot({

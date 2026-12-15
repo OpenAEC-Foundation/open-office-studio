@@ -158,5 +158,39 @@
         ]
       }
     }
+  },
+  "saveAsClosure": {
+    "parent": "11273533c38736b58830eb611ad85859009b409e",
+    "recordedR2": {
+      "run": "49512883393",
+      "LinuxArtifact": "16864438851",
+      "MacArtifact": "16865193453",
+      "phase": "PPTX opened and Save-as visible; exact File name label lookup timed out; zero saved files",
+      "status": "FAIL retained, not product acceptance"
+    },
+    "selector": ".opslaanals-naam input[type=text]",
+    "fallback": false,
+    "sourceContract": "qa/presentation-layout-history-20261215/control-source.json",
+    "consumerChecks": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    "guards": [
+      "one dialog/field",
+      "own modal/label/span",
+      "File name direct label + .pptx extension",
+      "connected/visible/enabled/writable",
+      "actual focus and exact value after one fill",
+      "same-clock passive failure fields"
+    ],
+    "originalClockDurationsUnchanged": true,
+    "latestStop": {
+      "inputUTC": "13:40:00Z",
+      "proofUTC": "13:50:00Z",
+      "hardUTC": "14:00:00Z"
+    },
+    "actualNewBrowser": "NOT_RUN",
+    "caseSha256": "72986e0726eff8fe92058d25d29077c9e4c71fbef69f1e0e8b10a5a540745c06"
   }
 }
