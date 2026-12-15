@@ -18,6 +18,7 @@ export function gate(env,now=Date.now(),platform=process.platform){
  assert(env.RUNNER_TEMP&&path.isAbsolute(env.RUNNER_TEMP));return deadline;
 }
 export function within(root,target){const rel=path.relative(path.resolve(root),path.resolve(target));assert(rel&&rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel));return target;}
+export function preflightDelivery(trace){return Array.isArray(trace)&&trace.some(e=>(e.kind==='beforeinput'||e.kind==='input')&&e.trusted===true&&e.body===true&&e.tag==='TEXTAREA'&&e.data==='5');}
 export function qualifyNativeFocus(o,pid,expectedHwnd=0){
  assert.equal(o.pid,pid);assert(Array.isArray(o.windows)&&o.windows.length<=64);assert(o.windows.every(w=>w.pid===pid));
  assert.deepEqual(o.visibleOwned,o.windows.filter(w=>w.visible).map(w=>w.hwnd));
