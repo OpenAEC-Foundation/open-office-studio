@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "kind": "MACOS_PRODUCER_BUNDLE_IDENTITY_WITNESS",
+  "app": "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app",
+  "collectionComplete": true,
+  "errors": [],
+  "nativeFunctionalAcceptance": false,
+  "releaseSignatureAcceptance": false,
+  "signatureClassification": "NOT_CLASSIFIED_RAW_COMMAND_RESULTS_ONLY",
+  "appWriteOrLaunchRequested": false,
+  "inventoryLimits": "Paths, modes, symlink targets and all regular bytes; extended attributes not collected",
+  "host": {
+    "system": "Darwin",
+    "release": "25.6.0",
+    "machine": "arm64"
+  },
+  "expected": {
+    "identifier": "org.openaec.office-studio",
+    "version": "2026.50.2",
+    "executable": "open-office-studio"
+  },
+  "commands": {
+    "lipo": {
+      "argv": [
+        "/usr/bin/lipo",
+        "-archs",
+        "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app/Contents/MacOS/open-office-studio"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": {
+        "bytes": 6,
+        "sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01",
+        "base64": "YXJtNjQK",
+        "utf8": "arm64\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "base64": "",
+        "utf8": ""
+      },
+      "durationSeconds": 1.568320624999842
+    },
+    "codesignVerify": {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=2",
+        "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app"
+      ],
+      "exitCode": 1,
+      "timedOut": false,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "base64": "",
+        "utf8": ""
+      },
+      "stderr": {
+        "bytes": 186,
+        "sha256": "34cd84ec623e4fc694121a406d5c65316ca1a16e327ca05dd501be80459a53d4",
+        "base64": "L1VzZXJzL3J1bm5lci93b3JrL29wZW4tb2ZmaWNlLXN0dWRpby9vcGVuLW9mZmljZS1zdHVkaW8vc3JjLXRhdXJpL3RhcmdldC9yZWxlYXNlL2J1bmRsZS9tYWNvcy9PcGVuIE9mZmljZSBTdHVkaW8uYXBwOiBjb2RlIGhhcyBubyByZXNvdXJjZXMgYnV0IHNpZ25hdHVyZSBpbmRpY2F0ZXMgdGhleSBtdXN0IGJlIHByZXNlbnQK",
+        "utf8": "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app: code has no resources but signature indicates they must be present\n"
+      },
+      "durationSeconds": 0.12102749999985463
+    },
+    "codesignDisplay": {
+      "argv": [
+        "/usr/bin/codesign",
+        "--display",
+        "--verbose=4",
+        "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "base64": "",
+        "utf8": ""
+      },
+      "stderr": {
+        "bytes": 946,
+        "sha256": "cc1ad00963f4ac194ea88ab69724f122bef73dac937893868766882fcf6765c0",
+        "base64": "RXhlY3V0YWJsZT0vVXNlcnMvcnVubmVyL3dvcmsvb3Blbi1vZmZpY2Utc3R1ZGlvL29wZW4tb2ZmaWNlLXN0dWRpby9zcmMtdGF1cmkvdGFyZ2V0L3JlbGVhc2UvYnVuZGxlL21hY29zL09wZW4gT2ZmaWNlIFN0dWRpby5hcHAvQ29udGVudHMvTWFjT1Mvb3Blbi1vZmZpY2Utc3R1ZGlvCklkZW50aWZpZXI9b3Blbl9vZmZpY2Vfc3R1ZGlvCkZvcm1hdD1hcHAgYnVuZGxlIHdpdGggTWFjaC1PIHRoaW4gKGFybTY0KQpDb2RlRGlyZWN0b3J5IHY9MjA0MDAgc2l6ZT02MjIzNjAgZmxhZ3M9MHgyMDAwMihhZGhvYyxsaW5rZXItc2lnbmVkKSBoYXNoZXM9MTk0NDUrMCBsb2NhdGlvbj1lbWJlZGRlZApWZXJzaW9uUGxhdGZvcm09MQpWZXJzaW9uTWluPTcyMDg5NgpWZXJzaW9uU0RLPTE3MDUyMTYKSGFzaCB0eXBlPXNoYTI1NiBzaXplPTMyCkNhbmRpZGF0ZUNESGFzaCBzaGEyNTY9YjdkZDgwMThlMGU1NThmMThlNTBhOGQ2ZTA0MzkzZDIxNTNmNDZhNgpDYW5kaWRhdGVDREhhc2hGdWxsIHNoYTI1Nj1iN2RkODAxOGUwZTU1OGYxOGU1MGE4ZDZlMDQzOTNkMjE1M2Y0NmE2M2M3NmRjOGUyYmI1MzgzMzBkMTUzY2M5Ckhhc2ggY2hvaWNlcz1zaGEyNTYKQ01TRGlnZXN0PWI3ZGQ4MDE4ZTBlNTU4ZjE4ZTUwYThkNmUwNDM5M2QyMTUzZjQ2YTYzYzc2ZGM4ZTJiYjUzODMzMGQxNTNjYzkKQ01TRGlnZXN0VHlwZT0yCkV4ZWN1dGFibGUgU2VnbWVudCBiYXNlPTAKRXhlY3V0YWJsZSBTZWdtZW50IGxpbWl0PTc5MDM2NDE2CkV4ZWN1dGFibGUgU2VnbWVudCBmbGFncz0weDEKUGFnZSBzaXplPTQwOTYKQ0RIYXNoPWI3ZGQ4MDE4ZTBlNTU4ZjE4ZTUwYThkNmUwNDM5M2QyMTUzZjQ2YTYKU2lnbmF0dXJlPWFkaG9jCkluZm8ucGxpc3Q9bm90IGJvdW5kClRlYW1JZGVudGlmaWVyPW5vdCBzZXQKU2VhbGVkIFJlc291cmNlcz1ub25lCkludGVybmFsIHJlcXVpcmVtZW50cz1ub25lCg==",
+        "utf8": "Executable=/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app/Contents/MacOS/open-office-studio\nIdentifier=open_office_studio\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=622360 flags=0x20002(adhoc,linker-signed) hashes=19445+0 location=embedded\nVersionPlatform=1\nVersionMin=720896\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=b7dd8018e0e558f18e50a8d6e04393d2153f46a6\nCandidateCDHashFull sha256=b7dd8018e0e558f18e50a8d6e04393d2153f46a63c76dc8e2bb538330d153cc9\nHash choices=sha256\nCMSDigest=b7dd8018e0e558f18e50a8d6e04393d2153f46a63c76dc8e2bb538330d153cc9\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=79036416\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=b7dd8018e0e558f18e50a8d6e04393d2153f46a6\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+      },
+      "durationSeconds": 0.010480417000053421
+    }
+  },
+  "inventory": {
+    "schema": "full-app-root-path-mode-link-file-sha256-v1",
+    "sha256": "87c04f94aa2e92efdce9bc6f03d1943e1832757ad97c1fe3c2b743783b3e79ff",
+    "entries": [
+      {
+        "path": ".",
+        "mode": 493,
+        "kind": "directory"
+      },
+      {
+        "path": "Contents",
+        "mode": 493,
+        "kind": "directory"
+      },
+      {
+        "path": "Contents/Info.plist",
+        "mode": 420,
+        "kind": "file",
+        "bytes": 4333,
+        "sha256": "17cbd79197de73429b095060993bb72a67edf8e8edab4bf5a16d9fff9bea2801"
+      },
+      {
+        "path": "Contents/MacOS",
+        "mode": 493,
+        "kind": "directory"
+      },
+      {
+        "path": "Contents/MacOS/open-office-studio",
+        "mode": 493,
+        "kind": "file",
+        "bytes": 80266304,
+        "sha256": "2cf954d4c1babaecafd5a08c72dd80cfb07c268b1e2353e69717519ca3823717"
+      },
+      {
+        "path": "Contents/Resources",
+        "mode": 493,
+        "kind": "directory"
+      },
+      {
+        "path": "Contents/Resources/icon.icns",
+        "mode": 420,
+        "kind": "file",
+        "bytes": 1062992,
+        "sha256": "e2be709c0437b3e36a8d0f68ba197d57fdca88f0cb005ce99554b0de03c14ca9"
+      }
+    ]
+  },
+  "infoPlist": {
+    "bytes": 4333,
+    "sha256": "17cbd79197de73429b095060993bb72a67edf8e8edab4bf5a16d9fff9bea2801",
+    "rawBase64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBsaXN0IFBVQkxJQyAiLS8vQXBwbGUvL0RURCBQTElTVCAxLjAvL0VOIiAiaHR0cDovL3d3dy5hcHBsZS5jb20vRFREcy9Qcm9wZXJ0eUxpc3QtMS4wLmR0ZCI+CjxwbGlzdCB2ZXJzaW9uPSIxLjAiPgo8ZGljdD4KCTxrZXk+Q0ZCdW5kbGVEZXZlbG9wbWVudFJlZ2lvbjwva2V5PgoJPHN0cmluZz5lbjwvc3RyaW5nPgoJPGtleT5DRkJ1bmRsZURpc3BsYXlOYW1lPC9rZXk+Cgk8c3RyaW5nPk9wZW4gT2ZmaWNlIFN0dWRpbzwvc3RyaW5nPgoJPGtleT5DRkJ1bmRsZUV4ZWN1dGFibGU8L2tleT4KCTxzdHJpbmc+b3Blbi1vZmZpY2Utc3R1ZGlvPC9zdHJpbmc+Cgk8a2V5PkNGQnVuZGxlSWRlbnRpZmllcjwva2V5PgoJPHN0cmluZz5vcmcub3BlbmFlYy5vZmZpY2Utc3R1ZGlvPC9zdHJpbmc+Cgk8a2V5PkNGQnVuZGxlSW5mb0RpY3Rpb25hcnlWZXJzaW9uPC9rZXk+Cgk8c3RyaW5nPjYuMDwvc3RyaW5nPgoJPGtleT5DRkJ1bmRsZU5hbWU8L2tleT4KCTxzdHJpbmc+T3BlbiBPZmZpY2UgU3R1ZGlvPC9zdHJpbmc+Cgk8a2V5PkNGQnVuZGxlUGFja2FnZVR5cGU8L2tleT4KCTxzdHJpbmc+QVBQTDwvc3RyaW5nPgoJPGtleT5DRkJ1bmRsZVNob3J0VmVyc2lvblN0cmluZzwva2V5PgoJPHN0cmluZz4yMDI2LjUwLjI8L3N0cmluZz4KCTxrZXk+Q0ZCdW5kbGVWZXJzaW9uPC9rZXk+Cgk8c3RyaW5nPjIwMjYuNTAuMjwvc3RyaW5nPgoJPGtleT5DU1Jlc291cmNlc0ZpbGVNYXBwZWQ8L2tleT4KCTx0cnVlLz4KCTxrZXk+TFNBcHBsaWNhdGlvbkNhdGVnb3J5VHlwZTwva2V5PgoJPHN0cmluZz5wdWJsaWMuYXBwLWNhdGVnb3J5LnByb2R1Y3Rpdml0eTwvc3RyaW5nPgoJPGtleT5MU01pbmltdW1TeXN0ZW1WZXJzaW9uPC9rZXk+Cgk8c3RyaW5nPjEwLjEzPC9zdHJpbmc+Cgk8a2V5PkNGQnVuZGxlRG9jdW1lbnRUeXBlczwva2V5PgoJPGFycmF5PgoJCTxkaWN0PgoJCQk8a2V5PkNGQnVuZGxlVHlwZUV4dGVuc2lvbnM8L2tleT4KCQkJPGFycmF5PgoJCQkJPHN0cmluZz5kb2N4PC9zdHJpbmc+CgkJCQk8c3RyaW5nPmRvY208L3N0cmluZz4KCQkJCTxzdHJpbmc+ZG90eDwvc3RyaW5nPgoJCQkJPHN0cmluZz5kb3RtPC9zdHJpbmc+CgkJCQk8c3RyaW5nPmRvYzwvc3RyaW5nPgoJCQkJPHN0cmluZz5kb3Q8L3N0cmluZz4KCQkJCTxzdHJpbmc+b2R0PC9zdHJpbmc+CgkJCQk8c3RyaW5nPm90dDwvc3RyaW5nPgoJCQk8L2FycmF5PgoJCQk8a2V5PkNGQnVuZGxlVHlwZU5hbWU8L2tleT4KCQkJPHN0cmluZz5PcGVuQUVDLk9mZmljZVN0dWRpby5UZWtzdDwvc3RyaW5nPgoJCQk8a2V5PkNGQnVuZGxlVHlwZVJvbGU8L2tleT4KCQkJPHN0cmluZz5FZGl0b3I8L3N0cmluZz4KCQkJPGtleT5MU0hhbmRsZXJSYW5rPC9rZXk+CgkJCTxzdHJpbmc+RGVmYXVsdDwvc3RyaW5nPgoJCTwvZGljdD4KCQk8ZGljdD4KCQkJPGtleT5DRkJ1bmRsZVR5cGVFeHRlbnNpb25zPC9rZXk+CgkJCTxhcnJheT4KCQkJCTxzdHJpbmc+cnRmPC9zdHJpbmc+CgkJCTwvYXJyYXk+CgkJCTxrZXk+TFNJdGVtQ29udGVudFR5cGVzPC9rZXk+CgkJCTxhcnJheT4KCQkJCTxzdHJpbmc+cHVibGljLnJ0Zjwvc3RyaW5nPgoJCQk8L2FycmF5PgoJCQk8a2V5PkNGQnVuZGxlVHlwZU5hbWU8L2tleT4KCQkJPHN0cmluZz5PcGVuQUVDLk9mZmljZVN0dWRpby5UZWtzdDwvc3RyaW5nPgoJCQk8a2V5PkNGQnVuZGxlVHlwZVJvbGU8L2tleT4KCQkJPHN0cmluZz5FZGl0b3I8L3N0cmluZz4KCQkJPGtleT5MU0hhbmRsZXJSYW5rPC9rZXk+CgkJCTxzdHJpbmc+RGVmYXVsdDwvc3RyaW5nPgoJCTwvZGljdD4KCQk8ZGljdD4KCQkJPGtleT5DRkJ1bmRsZVR5cGVFeHRlbnNpb25zPC9rZXk+CgkJCTxhcnJheT4KCQkJCTxzdHJpbmc+eGxzeDwvc3RyaW5nPgoJCQkJPHN0cmluZz54bHNtPC9zdHJpbmc+CgkJCQk8c3RyaW5nPnhsdHg8L3N0cmluZz4KCQkJCTxzdHJpbmc+eGx0bTwvc3RyaW5nPgoJCQkJPHN0cmluZz54bHNiPC9zdHJpbmc+CgkJCQk8c3RyaW5nPnhsczwvc3RyaW5nPgoJCQkJPHN0cmluZz54bHQ8L3N0cmluZz4KCQkJCTxzdHJpbmc+b2RzPC9zdHJpbmc+CgkJCQk8c3RyaW5nPm90czwvc3RyaW5nPgoJCQk8L2FycmF5PgoJCQk8a2V5PkNGQnVuZGxlVHlwZU5hbWU8L2tleT4KCQkJPHN0cmluZz5PcGVuQUVDLk9mZmljZVN0dWRpby5SZWtlbmJsYWQ8L3N0cmluZz4KCQkJPGtleT5DRkJ1bmRsZVR5cGVSb2xlPC9rZXk+CgkJCTxzdHJpbmc+RWRpdG9yPC9zdHJpbmc+CgkJCTxrZXk+TFNIYW5kbGVyUmFuazwva2V5PgoJCQk8c3RyaW5nPkRlZmF1bHQ8L3N0cmluZz4KCQk8L2RpY3Q+CgkJPGRpY3Q+CgkJCTxrZXk+Q0ZCdW5kbGVUeXBlRXh0ZW5zaW9uczwva2V5PgoJCQk8YXJyYXk+CgkJCQk8c3RyaW5nPnBwdHg8L3N0cmluZz4KCQkJCTxzdHJpbmc+cHB0bTwvc3RyaW5nPgoJCQkJPHN0cmluZz5wb3R4PC9zdHJpbmc+CgkJCQk8c3RyaW5nPnBvdG08L3N0cmluZz4KCQkJCTxzdHJpbmc+cHBzeDwvc3RyaW5nPgoJCQkJPHN0cmluZz5wcHM8L3N0cmluZz4KCQkJCTxzdHJpbmc+cHB0PC9zdHJpbmc+CgkJCQk8c3RyaW5nPnBvdDwvc3RyaW5nPgoJCQkJPHN0cmluZz5vZHA8L3N0cmluZz4KCQkJCTxzdHJpbmc+b3RwPC9zdHJpbmc+CgkJCTwvYXJyYXk+CgkJCTxrZXk+Q0ZCdW5kbGVUeXBlTmFtZTwva2V5PgoJCQk8c3RyaW5nPk9wZW5BRUMuT2ZmaWNlU3R1ZGlvLlByZXNlbnRhdGllPC9zdHJpbmc+CgkJCTxrZXk+Q0ZCdW5kbGVUeXBlUm9sZTwva2V5PgoJCQk8c3RyaW5nPkVkaXRvcjwvc3RyaW5nPgoJCQk8a2V5PkxTSGFuZGxlclJhbms8L2tleT4KCQkJPHN0cmluZz5EZWZhdWx0PC9zdHJpbmc+CgkJPC9kaWN0PgoJCTxkaWN0PgoJCQk8a2V5PkNGQnVuZGxlVHlwZUV4dGVuc2lvbnM8L2tleT4KCQkJPGFycmF5PgoJCQkJPHN0cmluZz5tZGI8L3N0cmluZz4KCQkJCTxzdHJpbmc+YWNjZGI8L3N0cmluZz4KCQkJPC9hcnJheT4KCQkJPGtleT5DRkJ1bmRsZVR5cGVOYW1lPC9rZXk+CgkJCTxzdHJpbmc+T3BlbkFFQy5PZmZpY2VTdHVkaW8uRGF0YWJhc2U8L3N0cmluZz4KCQkJPGtleT5DRkJ1bmRsZVR5cGVSb2xlPC9rZXk+CgkJCTxzdHJpbmc+Vmlld2VyPC9zdHJpbmc+CgkJCTxrZXk+TFNIYW5kbGVyUmFuazwva2V5PgoJCQk8c3RyaW5nPkRlZmF1bHQ8L3N0cmluZz4KCQk8L2RpY3Q+CgkJPGRpY3Q+CgkJCTxrZXk+Q0ZCdW5kbGVUeXBlRXh0ZW5zaW9uczwva2V5PgoJCQk8YXJyYXk+CgkJCQk8c3RyaW5nPmljczwvc3RyaW5nPgoJCQk8L2FycmF5PgoJCQk8a2V5PkNGQnVuZGxlVHlwZU5hbWU8L2tleT4KCQkJPHN0cmluZz5PcGVuQUVDLk9mZmljZVN0dWRpby5BZ2VuZGE8L3N0cmluZz4KCQkJPGtleT5DRkJ1bmRsZVR5cGVSb2xlPC9rZXk+CgkJCTxzdHJpbmc+Vmlld2VyPC9zdHJpbmc+CgkJCTxrZXk+TFNIYW5kbGVyUmFuazwva2V5PgoJCQk8c3RyaW5nPkRlZmF1bHQ8L3N0cmluZz4KCQk8L2RpY3Q+CgkJPGRpY3Q+CgkJCTxrZXk+Q0ZCdW5kbGVUeXBlRXh0ZW5zaW9uczwva2V5PgoJCQk8YXJyYXk+CgkJCQk8c3RyaW5nPmlmY3g8L3N0cmluZz4KCQkJPC9hcnJheT4KCQkJPGtleT5DRkJ1bmRsZVR5cGVOYW1lPC9rZXk+CgkJCTxzdHJpbmc+T3BlbkFFQy5PZmZpY2VTdHVkaW8uSUZDWDwvc3RyaW5nPgoJCQk8a2V5PkNGQnVuZGxlVHlwZVJvbGU8L2tleT4KCQkJPHN0cmluZz5FZGl0b3I8L3N0cmluZz4KCQkJPGtleT5MU0hhbmRsZXJSYW5rPC9rZXk+CgkJCTxzdHJpbmc+RGVmYXVsdDwvc3RyaW5nPgoJCTwvZGljdD4KCTwvYXJyYXk+Cgk8a2V5PkNGQnVuZGxlSWNvbkZpbGU8L2tleT4KCTxzdHJpbmc+aWNvbi5pY25zPC9zdHJpbmc+Cgk8a2V5PkxTUmVxdWlyZXNDYXJib248L2tleT4KCTx0cnVlLz4KCTxrZXk+TlNIaWdoUmVzb2x1dGlvbkNhcGFibGU8L2tleT4KCTx0cnVlLz4KCTxrZXk+TlNIdW1hblJlYWRhYmxlQ29weXJpZ2h0PC9rZXk+Cgk8c3RyaW5nPsKpIDIwMjYgT3BlbkFFQyBGb3VuZGF0aW9uPC9zdHJpbmc+Cgk8a2V5PkNGQnVuZGxlQWxsb3dNaXhlZExvY2FsaXphdGlvbnM8L2tleT4KCTx0cnVlLz4KCTxrZXk+Q0ZCdW5kbGVMb2NhbGl6YXRpb25zPC9rZXk+Cgk8YXJyYXk+CgkJPHN0cmluZz5ubDwvc3RyaW5nPgoJCTxzdHJpbmc+ZW48L3N0cmluZz4KCQk8c3RyaW5nPmRlPC9zdHJpbmc+CgkJPHN0cmluZz5mcjwvc3RyaW5nPgoJCTxzdHJpbmc+ZXM8L3N0cmluZz4KCQk8c3RyaW5nPml0PC9zdHJpbmc+CgkJPHN0cmluZz5wdC1CUjwvc3RyaW5nPgoJCTxzdHJpbmc+emgtSGFuczwvc3RyaW5nPgoJPC9hcnJheT4KPC9kaWN0Pgo8L3BsaXN0Pg==",
+    "identifier": "org.openaec.office-studio",
+    "version": "2026.50.2",
+    "bundleVersion": "2026.50.2",
+    "executable": "open-office-studio"
+  },
+  "mainMachO": {
+    "path": "Contents/MacOS/open-office-studio",
+    "bytes": 80266304,
+    "sha256": "2cf954d4c1babaecafd5a08c72dd80cfb07c268b1e2353e69717519ca3823717",
+    "magicHex": "cffaedfe",
+    "recognizedMachOMagic": true
+  },
+  "identityMatchesExpected": true,
+  "displayFields": {
+    "CDHash": [
+      "b7dd8018e0e558f18e50a8d6e04393d2153f46a6"
+    ],
+    "CDHashFull": [],
+    "flags": [
+      "0x20002(adhoc,linker-signed)",
+      "0x1"
+    ],
+    "Identifier": [
+      "open_office_studio"
+    ],
+    "TeamIdentifier": [
+      "not set"
+    ]
+  },
+  "inventoryAfterSha256": "87c04f94aa2e92efdce9bc6f03d1943e1832757ad97c1fe3c2b743783b3e79ff",
+  "bundleEntriesUnchanged": true,
+  "scriptSha256": "5caf82e18424b5395be6e6fed9f76d335b720503724e2861533653c8e822ed19",
+  "configSha256": "8a36a3e71d259d1f2ee0c3b4e798e8ed83e35157d3c7e5383b59ced10db2bdb0",
+  "producer": {
+    "GITHUB_SHA": "751ba859c9bb5949268ff6446d5cbbb2dfee99b5",
+    "GITHUB_RUN_ID": "49503134467",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_JOB": "desktop",
+    "RUNNER_OS": "macOS",
+    "RUNNER_ARCH": "ARM64"
+  },
+  "sourceHead": {
+    "argv": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": {
+      "bytes": 41,
+      "sha256": "17aa30560ecdcbf0053c70061dc6d87d1a7d291b9369d0b4828810cdbe3c9e97",
+      "base64": "YjIxNGNjOWZiNzU1NDk1NGEzODViOGU2OWNkY2I2OTRlZWE1MWIyYQo=",
+      "utf8": "b214cc9fb7554954a385b8e69cdcb694eea51b2a\n"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base64": "",
+      "utf8": ""
+    },
+    "durationSeconds": 0.852898333000212
+  },
+  "sourceTree": {
+    "argv": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": {
+      "bytes": 41,
+      "sha256": "956481e58079cac29f4973f332ed4cf2423988dc2aca6aca6bd903853892edac",
+      "base64": "ZmExMWRlMjIwZDMyMDdhYWFhZWE0ZDk5OWFkZTYyOTMyMTAxZjFkNgo=",
+      "utf8": "fa11de220d3207aaaaea4d999ade62932101f1d6\n"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "base64": "",
+      "utf8": ""
+    },
+    "durationSeconds": 0.035000625000066066
+  }
+}

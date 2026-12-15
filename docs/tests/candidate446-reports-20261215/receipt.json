@@ -1,0 +1,365 @@
+{
+  "status": "OFFICIAL_CACHED_WINDOWS_MAC_REPORTS_QUALIFIED_WITH_EXPLICIT_SIGNATURE_AND_SCOPE_LIMITS",
+  "sourceCommit": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "sourceTree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "version": "2026.50.2",
+  "PR": 446,
+  "run": 49503134467,
+  "attempt": 1,
+  "retainedRunSnapshot": {
+    "status": "completed",
+    "conclusion": "success",
+    "runStartedAt": "2026-12-15T09:00:51Z",
+    "updatedAt": "2026-12-15T09:27:44Z",
+    "wholeRunConclusionNotInferred": true
+  },
+  "platformJobs": [
+    {
+      "id": 152398390326,
+      "head": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-15T09:00:54Z",
+      "completedAt": "2026-12-15T09:19:37Z",
+      "labels": [
+        "windows-latest"
+      ],
+      "successfulSteps": [
+        "Set up job",
+        "Run actions/checkout@v4",
+        "Run actions/setup-node@v4",
+        "Run pnpm/action-setup@v4",
+        "Run dtolnay/rust-toolchain@stable",
+        "Run actions/setup-python@v5",
+        "Run pnpm install --frozen-lockfile",
+        "Lettertypencache",
+        "Run node scripts/haal-lettertypen.mjs",
+        "Woordenboekencache",
+        "Run node scripts/haal-woordenboeken.mjs",
+        "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+        "Run node scripts/bouw-spelling-wasm.mjs",
+        "Run pnpm versie:check",
+        "Fetch pinned database test fixtures",
+        "Verify the two external import regressions on this platform",
+        "Windows-loader voorbereiden",
+        "Windows-pakket bouwen",
+        "Native document-link path regressions",
+        "Verify the packaged database parser on this platform",
+        "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+        "Windows-installer werkelijk uitpakken en controleren",
+        "Run actions/upload-artifact@v4",
+        "Pakketrapport bewaren",
+        "Post Woordenboekencache",
+        "Post Lettertypencache",
+        "Post Run actions/setup-python@v5",
+        "Post Run pnpm/action-setup@v4",
+        "Post Run actions/setup-node@v4",
+        "Post Run actions/checkout@v4",
+        "Complete job"
+      ],
+      "skippedSteps": [
+        "Linux-bouwafhankelijkheden",
+        "Conversieruntime installeren",
+        "Fetch encryption test fixtures",
+        "Build the native OpenDocument test adapter",
+        "Run editor tests including native OpenDocument round trips",
+        "Independently recalculate published spreadsheet fixtures",
+        "Validate the edited ODF files against the OASIS schemas",
+        "Check Database Studio parser and native core",
+        "Run python -m unittest discover -s tests -v",
+        "Run node scripts/test-kantoor-engines.mjs",
+        "Run pnpm test:opdrachten",
+        "Experimenteel IFCX-bewaarvoorstel controleren",
+        "Linux-pakket bouwen",
+        "macOS-pakket bouwen",
+        "Chromium voor offline Writer-opslag",
+        "Writer werkelijk offline bewerken, opslaan en heropenen",
+        "ODF, oudere formaten en PDF werkelijk converteren",
+        "Geconverteerde inhoud onafhankelijk controleren",
+        "Werkelijke macOS-bundelidentiteit en handtekening vastleggen",
+        "Bestandskoppelingen in de gebouwde macOS-app controleren",
+        "Bestanden native via macOS openen bij starten en in de draaiende app",
+        "Linux-installers werkelijk uitpakken en controleren",
+        "Native Linux Writer edit, save and full application reopen",
+        "Check native Presentation title saves and Writer first paint",
+        "Verify the installed Office MCP server",
+        "Preserve actual native Linux roundtrip proof"
+      ]
+    },
+    {
+      "id": 152398391142,
+      "head": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-15T09:00:55Z",
+      "completedAt": "2026-12-15T09:19:44Z",
+      "labels": [
+        "macos-latest"
+      ],
+      "successfulSteps": [
+        "Set up job",
+        "Run actions/checkout@v4",
+        "Run actions/setup-node@v4",
+        "Run pnpm/action-setup@v4",
+        "Run dtolnay/rust-toolchain@stable",
+        "Run actions/setup-python@v5",
+        "Run pnpm install --frozen-lockfile",
+        "Lettertypencache",
+        "Run node scripts/haal-lettertypen.mjs",
+        "Woordenboekencache",
+        "Run node scripts/haal-woordenboeken.mjs",
+        "Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib",
+        "Run node scripts/bouw-spelling-wasm.mjs",
+        "Run pnpm versie:check",
+        "Fetch pinned database test fixtures",
+        "Verify the two external import regressions on this platform",
+        "macOS-pakket bouwen",
+        "Native document-link path regressions",
+        "Verify the packaged database parser on this platform",
+        "Run cargo test --manifest-path src-tauri/Cargo.toml --locked",
+        "Werkelijke macOS-bundelidentiteit en handtekening vastleggen",
+        "Bestandskoppelingen in de gebouwde macOS-app controleren",
+        "Bestanden native via macOS openen bij starten en in de draaiende app",
+        "Run actions/upload-artifact@v4",
+        "Pakketrapport bewaren",
+        "Post Woordenboekencache",
+        "Post Lettertypencache",
+        "Post Run actions/setup-python@v5",
+        "Post Run pnpm/action-setup@v4",
+        "Post Run actions/setup-node@v4",
+        "Post Run actions/checkout@v4",
+        "Complete job"
+      ],
+      "skippedSteps": [
+        "Linux-bouwafhankelijkheden",
+        "Conversieruntime installeren",
+        "Fetch encryption test fixtures",
+        "Build the native OpenDocument test adapter",
+        "Run editor tests including native OpenDocument round trips",
+        "Independently recalculate published spreadsheet fixtures",
+        "Validate the edited ODF files against the OASIS schemas",
+        "Check Database Studio parser and native core",
+        "Run python -m unittest discover -s tests -v",
+        "Run node scripts/test-kantoor-engines.mjs",
+        "Run pnpm test:opdrachten",
+        "Experimenteel IFCX-bewaarvoorstel controleren",
+        "Windows-loader voorbereiden",
+        "Linux-pakket bouwen",
+        "Windows-pakket bouwen",
+        "Chromium voor offline Writer-opslag",
+        "Writer werkelijk offline bewerken, opslaan en heropenen",
+        "ODF, oudere formaten en PDF werkelijk converteren",
+        "Geconverteerde inhoud onafhankelijk controleren",
+        "Linux-installers werkelijk uitpakken en controleren",
+        "Windows-installer werkelijk uitpakken en controleren",
+        "Native Linux Writer edit, save and full application reopen",
+        "Check native Presentation title saves and Writer first paint",
+        "Verify the installed Office MCP server",
+        "Preserve actual native Linux roundtrip proof"
+      ]
+    }
+  ],
+  "linux": "Not audited or accepted here. Cached API snapshot still in_progress; no new API request and no Linux report borrowed from another run.",
+  "artifacts": [
+    {
+      "id": 16860439798,
+      "metadata": {
+        "id": 16860439798,
+        "node_id": "MDg6QXJ0aWZhY3QxNjg2MDQzOTc5OA==",
+        "name": "pakketcontrole-Windows",
+        "size_in_bytes": 541,
+        "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16860439798",
+        "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16860439798/zip",
+        "expired": false,
+        "digest": "sha256:bd23a98814bf581fec88cc8e31e3112f2d780181f2fd5b4cf73a202a343848c2",
+        "created_at": "2026-12-15T09:19:32Z",
+        "updated_at": "2026-12-15T09:19:32Z",
+        "expires_at": "2027-03-15T09:00:52Z",
+        "workflow_run": {
+          "id": 49503134467,
+          "repository_id": 1427673882,
+          "head_repository_id": 1427673882,
+          "head_branch": "codex/layout-caldav-candidate-20261215",
+          "head_sha": "b214cc9fb7554954a385b8e69cdcb694eea51b2a"
+        }
+      },
+      "CRCAndAllMemberHashesVerified": true,
+      "memberCount": 1
+    },
+    {
+      "id": 16861504348,
+      "metadata": {
+        "id": 16861504348,
+        "node_id": "MDg6QXJ0aWZhY3QxNjg2MTUwNDM0OA==",
+        "name": "pakketcontrole-macOS",
+        "size_in_bytes": 1194612,
+        "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16861504348",
+        "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16861504348/zip",
+        "expired": false,
+        "digest": "sha256:535b88225a0479d902b6bd809ee041b8547dca7a008a9574ca969127839d878b",
+        "created_at": "2026-12-15T09:19:38Z",
+        "updated_at": "2026-12-15T09:19:38Z",
+        "expires_at": "2027-03-15T09:00:52Z",
+        "workflow_run": {
+          "id": 49503134467,
+          "repository_id": 1427673882,
+          "head_repository_id": 1427673882,
+          "head_branch": "codex/layout-caldav-candidate-20261215",
+          "head_sha": "b214cc9fb7554954a385b8e69cdcb694eea51b2a"
+        }
+      },
+      "CRCAndAllMemberHashesVerified": true,
+      "memberCount": 26
+    }
+  ],
+  "offlineAudit": {
+    "observedExitCode": 0,
+    "raw": "offline-audit-result.json",
+    "wholeZIPs": 2,
+    "totalZIPBytes": 1195153,
+    "members": 27,
+    "commandsRawStreamBase64LengthSHAUTF8Checked": true,
+    "inventoryCanonicalSHAAndBeforeAfterChecked": true,
+    "InfoPlistRawSHAAndIdentityVersionChecked": true,
+    "sameCollectorWorkflowConfigAs8fReview": true
+  },
+  "sourceBinding": {
+    "Mac": "Actual sourceHead/sourceTree raw command receipts match b214/fa11; script+config SHA match exact Git files.",
+    "Windows": "Official run/job/artifact head+attempt and unchanged explicit PR-head workflow checkout; no separate actual Windows checkout-log witness was supplied or fetched. Old8f checkout is not reused as new actual evidence.",
+    "mergeContext": "Mac GITHUB_SHA751ba859 is PR merge context; actual sourceHead is b214. They are retained separately, not required to be identical.",
+    "reviewLogicReuse": "61a96926 audit logic/source review reused only for byte-equal workflow/collector/package scripts/config; actual current report/archive/members are newly checked."
+  },
+  "Windows": {
+    "structuralPackageReport": {
+      "platform": "windows",
+      "programma": "open-office-studio",
+      "versie": "2026.50.2",
+      "pakketten": [
+        {
+          "naam": "Open Office Studio_2026.50.2_x64-setup.exe",
+          "bytes": 74181546,
+          "sha256": "f6d046e386cfa8808aa7581cc529dc7efda4e8636e19a6f78e343fcb1fa12959",
+          "controles": [
+            "NSIS-archief leesbaar",
+            "programma en WebView2-loader x64",
+            "WebView2-bootstrapper aanwezig",
+            "installer- en programma-iconen bytegelijk aan goedgekeurde bron",
+            "zonder geneste LibreOffice-installatie"
+          ]
+        }
+      ],
+      "installatie_en_native_bediening": "niet_gecontroleerd"
+    },
+    "installerBytesReadByReviewer": false,
+    "nativeOperation": "NOT_CHECKED"
+  },
+  "macOS": {
+    "collectionComplete": true,
+    "errors": [],
+    "signatureVerify": "FAIL",
+    "codesignVerifyExitCode": 1,
+    "verifyStderr": "/Users/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/macos/Open Office Studio.app: code has no resources but signature indicates they must be present\n",
+    "displayFields": {
+      "CDHash": [
+        "b7dd8018e0e558f18e50a8d6e04393d2153f46a6"
+      ],
+      "CDHashFull": [],
+      "flags": [
+        "0x20002(adhoc,linker-signed)",
+        "0x1"
+      ],
+      "Identifier": [
+        "open_office_studio"
+      ],
+      "TeamIdentifier": [
+        "not set"
+      ]
+    },
+    "sealedResources": "none (retained codesignDisplay output)",
+    "mainMachO": {
+      "path": "Contents/MacOS/open-office-studio",
+      "bytes": 80266304,
+      "sha256": "2cf954d4c1babaecafd5a08c72dd80cfb07c268b1e2353e69717519ca3823717",
+      "magicHex": "cffaedfe",
+      "recognizedMachOMagic": true
+    },
+    "inventorySHA256": "87c04f94aa2e92efdce9bc6f03d1943e1832757ad97c1fe3c2b743783b3e79ff",
+    "bundleEntriesUnchanged": true,
+    "releaseSignatureAcceptance": false,
+    "notarizationStaplerGatekeeper": "NOT_CHECKED",
+    "associationCount": 32,
+    "launchServicesCases": [
+      {
+        "naam": "Rekenblad met spaties %.xlsx",
+        "sha256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544",
+        "viaLaunchServicesVerwerkt": true,
+        "eenAppProces": true,
+        "bronOngewijzigd": true
+      },
+      {
+        "naam": "Tweede document.docx",
+        "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+        "viaLaunchServicesVerwerkt": true,
+        "eenAppProces": true,
+        "bronOngewijzigd": true
+      }
+    ],
+    "writerReadiness": [
+      {
+        "format": "docx",
+        "action": "open",
+        "PID": 36399,
+        "firstCaptureReadable": false,
+        "secondsUntilReadable": 8.77,
+        "previousClosure": "NSRunningApplication.terminate"
+      },
+      {
+        "format": "docx",
+        "action": "heropen",
+        "PID": 36749,
+        "firstCaptureReadable": false,
+        "secondsUntilReadable": 11.41,
+        "previousClosure": "NSRunningApplication.terminate"
+      },
+      {
+        "format": "odt",
+        "action": "open",
+        "PID": 37096,
+        "firstCaptureReadable": false,
+        "secondsUntilReadable": 9.81,
+        "previousClosure": "NSRunningApplication.terminate"
+      },
+      {
+        "format": "odt",
+        "action": "heropen",
+        "PID": 37437,
+        "firstCaptureReadable": false,
+        "secondsUntilReadable": 11.42,
+        "previousClosure": "SIGTERM"
+      }
+    ],
+    "ownAppClosedReported": true,
+    "independentOriginalFinalPNGReview": "original-final-png-review.json",
+    "nativeFunctionalAcceptance": false,
+    "limits": [
+      "All four first captures unreadable; later readiness is8.77/11.41/9.81/11.42s. All four final originals separately viewed for legibility.",
+      "Closure includes NSRunningApplication.terminate and SIGTERM; no complete normal-quit/exit0 lifecycle acceptance.",
+      "No saved edited document, native CalDAV UI/server/credentials, native #443 layout operation, per-PID executable/loaded frontend identity or complete app acceptance established by these reports."
+    ]
+  },
+  "acquisition": {
+    "byReviewer": "No GET, API fetch, log request or binary installer acquisition. Only supplied root cache read/copied/rehashed.",
+    "owner": "Root is sole downloader for these two small ZIPs; original download receipts preserved unmodified.",
+    "sourceCache": "C:/Users/alper/Desktop/Documents/ChatGPT/code slaafjes/.local/integration-20261215/layout-caldav-candidate2",
+    "networkRequestCountNotClaimed": true
+  },
+  "limits": [
+    "Run/job SUCCESS does not change codesign verify FAIL. No signed release or publication approval.",
+    "No full PR446 combination acceptance or #443 native acceptance; no general CalDAV native/server/UI proof.",
+    "No evidence from former8f packages is promoted to actual b214 runtime evidence.",
+    "No new build, host, GUI, live account/server, Office ZIP/DEB/AppImage/DMG, issue write, main/tag/publication. #447, #403 and NVDA are not resumed.",
+    "Other computer retains release ownership."
+  ]
+}
