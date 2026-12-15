@@ -1,0 +1,145 @@
+{
+  "schema": "release-source-intake-v1",
+  "observedUTC": "2026-12-15T13:20:41.426Z",
+  "main": {
+    "head": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+    "tree": "e0a95820030b3187374f77d8e128c10fe394c32d",
+    "officialAPI": "75cf4eaf6612afc769c03cad7110a9a363c304ca"
+  },
+  "release": {
+    "id": 483186318,
+    "tag": "v2026.51.1",
+    "url": "https://github.com/OpenAEC-Foundation/open-office-studio/releases/tag/v2026.51.1",
+    "publishedAt": "2026-12-15T12:28:40Z",
+    "tagObject": "f5183b640498f5eabc9702142dd4d8fe5b83aecf",
+    "tagCommit": "5ba360f9e5b6c9a91933a769cd8a72254cc125a0",
+    "tree": "bf336467e99de8ba75d5d477c84532dead59edfd",
+    "declaredProductFreeze": "f7681531b1921820d84f06d5c2f50e32cb772f3f",
+    "freezeIsAncestor": true,
+    "mainContainsRelease": true,
+    "assetMetadataCount": 60
+  },
+  "producer": {
+    "run": 49528808522,
+    "head": "5ba360f9e5b6c9a91933a769cd8a72254cc125a0",
+    "event": "push",
+    "branch": "v2026.51.1",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow": ".github/workflows/release.yml",
+    "jobCount": 5,
+    "allJobsSuccess": true,
+    "interpretation": "Official producer metadata joins the release commit; no package bytes/signature/digest independently inspected in this read-only intake"
+  },
+  "merged": [
+    {
+      "pr": 449,
+      "title": "AGENTS.md – werkafspraken voor tokenzuinige samenwerking",
+      "mergedAt": "2026-12-15T09:52:06Z",
+      "merge": "f7681531b1921820d84f06d5c2f50e32cb772f3f",
+      "inMain": true,
+      "inRelease": true,
+      "files": [
+        "AGENTS.md"
+      ],
+      "classification": "POLICY_DOCUMENTATION_IN_RELEASE"
+    },
+    {
+      "pr": 445,
+      "title": "Calendar: deduplicate normalized CalDAV collection hrefs",
+      "mergedAt": "2026-12-15T12:10:40Z",
+      "merge": "e71cd7735ae57de7689b5a0b8f43849358be7996",
+      "inMain": true,
+      "inRelease": false,
+      "files": [
+        "packages/email/src/agenda/caldav.test.ts",
+        "packages/email/src/agenda/caldav.ts"
+      ],
+      "classification": "PRODUCT_FIX_OUT_OF_RELEASE"
+    },
+    {
+      "pr": 452,
+      "title": "Correct interface language count and cover separated CalDAV duplicates",
+      "mergedAt": "2026-12-15T13:10:04Z",
+      "merge": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+      "inMain": true,
+      "inRelease": false,
+      "files": [
+        "README.md",
+        "packages/email/src/agenda/caldav.test.ts"
+      ],
+      "classification": "TEST_AND_DOCUMENTATION_ONLY_OUT_OF_RELEASE"
+    }
+  ],
+  "releaseToMainChangedPaths": [
+    "README.md",
+    "packages/email/src/agenda/caldav.test.ts",
+    "packages/email/src/agenda/caldav.ts"
+  ],
+  "caldav": {
+    "release": {
+      "gitBlob": "d16853580395162401951f562ca8fc937ed7075e",
+      "bytes": 28559,
+      "sha256": "5b50f7f4c1660ab358fb5ed350905a4fcc24945b5a9631bffc1e7e23790176ac"
+    },
+    "main": {
+      "gitBlob": "d17323223a718f14c3fb895260414142b971330e",
+      "bytes": 28574,
+      "sha256": "ef8a72a218a425ce50f98a3873c8f728cd887dcb32f1473ce229d7dfefc767e9"
+    },
+    "originalFixHead": {
+      "gitBlob": "d17323223a718f14c3fb895260414142b971330e",
+      "bytes": 28574,
+      "sha256": "ef8a72a218a425ce50f98a3873c8f728cd887dcb32f1473ce229d7dfefc767e9"
+    }
+  },
+  "open": [
+    {
+      "pr": 446,
+      "title": "Preserve single-slide layout Undo and deduplicate CalDAV discovery",
+      "state": "open",
+      "mergedAt": null,
+      "head": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+      "headAncestorOfMain": false,
+      "headAncestorOfRelease": false,
+      "caldavProductBlobAlreadyMatchesMain": true,
+      "note": "Whole PR unmerged; the shared CalDAV product component is already in main via #445, outside this release"
+    },
+    {
+      "pr": 450,
+      "title": "Fix calendar deduplication, Navigator reads and regional Ctrl+Enter input",
+      "state": "open",
+      "mergedAt": null,
+      "head": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "headAncestorOfMain": false,
+      "headAncestorOfRelease": false,
+      "caldavProductBlobAlreadyMatchesMain": true,
+      "note": "Whole PR unmerged; the shared CalDAV product component is already in main via #445, outside this release"
+    }
+  ],
+  "issue443": {
+    "state": "open",
+    "title": "Presentation: preserve Undo history when applying an existing layout to one slide",
+    "deliveryPR": 446,
+    "note": "No merged Presentation layout-history feature in current main/release"
+  },
+  "limits": [
+    "Read-only source/metadata intake; not a new product or platform acceptance review",
+    "No Office asset/archive downloads, signing validation or runtime inspection",
+    "Release asset digest fields and release signing claims are publisher/GitHub metadata only",
+    "No release/tag/cancel/CI/PR comment/merge/GUI action",
+    "Other computer remains release owner"
+  ],
+  "freezeToReleaseChangedPaths": [
+    "apps/database-studio/src-tauri/Cargo.lock",
+    "apps/database-studio/src-tauri/Cargo.toml",
+    "apps/database-studio/src-tauri/tauri.conf.json",
+    "docs/release-notes/v2026.51.1.md",
+    "package.json",
+    "src-tauri/Cargo.lock",
+    "src-tauri/Cargo.toml",
+    "src-tauri/tauri.conf.json",
+    "versie.json"
+  ],
+  "freezeToReleaseClassification": "Nine version/packaging/release-note files; no src or packages application source delta"
+}
