@@ -1,0 +1,7 @@
+# R3 save-time autofit source follow-up
+
+The registry metadata for the exact locked @betteroffice/pptx0.5.1 declares source4e982c3aea0065578604c3fe7727938533888f66. Six relevant local Rust source files were independently matched to that public commit by Git blob hashes and to the existing complete source archive. The exact package integrity matches APPb214's lock, and its existing WASM identity is3a4be932…e5563. This is registry-declared source qualification, not a reproducible rebuild.
+
+The canonical JS save wrapper calls renderer.saveBytes. With fonts available, the renderer refits an edited story whose body cascade inherits Normal autofit. The known title999 inherits Normal{} from master1 despite blank layout7 lacking a title placeholder. The fit search includes(85000,20000); save writes those percentages when different from inherited defaults(1,0). This concretely explains the observed extra node as a save-time operation rather than serializer equivalence or inherited byte-copy. Its exact numeric fit has not been independently recomputed here.
+
+All three actual R3 failures remain FAIL and #443 layout/history acceptance remains unreached. No oracle, fixture or product was changed. The accompanying QA contract is a proposal for a separately reviewed child only. No app, SDK, browser, host, GUI, build or CI execution occurred. Public source metadata reads were limited to the exact package version and six pinned source paths; there was no application/CI-artifact download.

@@ -1,0 +1,11 @@
+# Proposal only: text edit followed by inherited Normal autofit
+
+This proposal changes no runtime/oracle and grants no allocation. Root must review a separately frozen minimal QA child after #450. All earlier R3 failures remain intact.
+
+The first genuine Outline title edit can materialize a renderer-computed Normal autofit result on exactly the known edited title999 when its unchanged source-to-layout-to-master chain proves Normal mode. The preceding baseline must still preserve every source part. Do not treat autofit as XML serialization or silently ignore bodyPr nodes.
+
+A bounded future comparator may classify declaration quote delimiters and attribute ordering only, retaining expanded names, namespaces, unknown attributes/nodes, comments/PIs, text and child order. It must enforce the exact Q prefix and original title identity/placeholder, unchanged authored xfrm/geometry, every other shape and all47 other parts. For the one edited title, any explicit fit delta must be separately recorded and match the pinned renderer Normal-refit contract: only normAutofit, no unknown attributes, one of the source fit pairs, and preserved pre-existing authored attributes. Missing inherited Normal, noAutofit/shapeAutoFit, wrong shape/story, extra nodes or attributes, out-of-step values, altered geometry or unknown-part/relationship loss must fail.
+
+The observed85%/20% result is source-explained but not independently numerically recomputed. A future QA decision may accept this recorded fit materialization as an ordinary editor operation; it must not claim pixel-fit correctness or use an unrestricted allowlist. It must retain the actual edited checkpoint as the exact reference for subsequent no-op/layout/Undo/Redo/fresh-reopen assertions. No later layout operation may recompute arbitrary fit changes under this exception.
+
+Required future negative controls include wrong title identity, missing/different inherited Normal, pre-existing unknown autofit attribute lost, duplicate autofit node, out-of-step reduction19999, changed authored xfrm, dropped unknown XML/comment, unrelated relationship or another-part mutation. They are proposed tests, not executed results in this read-only source follow-up.

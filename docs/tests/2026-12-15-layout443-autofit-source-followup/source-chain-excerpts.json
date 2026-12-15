@@ -1,0 +1,1258 @@
+[
+  {
+    "path": "crates/pptx-wasm/src/lib.rs",
+    "startLine": 118,
+    "endLine": 123,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "ea0e6c42e537d5748577053ccb15a925ac996400b21a8ca60f40b5029d052117",
+    "lines": [
+      {
+        "line": 118,
+        "text": "    }"
+      },
+      {
+        "line": 119,
+        "text": ""
+      },
+      {
+        "line": 120,
+        "text": "    #[wasm_bindgen(js_name = saveBytes)]"
+      },
+      {
+        "line": 121,
+        "text": "    pub fn save_bytes(&self, document: &PptxDocument) -> Result<Vec<u8>, JsValue> {"
+      },
+      {
+        "line": 122,
+        "text": "        self.renderer.save(document.session()).map_err(js_error)"
+      },
+      {
+        "line": 123,
+        "text": "    }"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-render/src/layout.rs",
+    "startLine": 604,
+    "endLine": 632,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "62de2f8519ebd82d48b35a08a7e10b9c0c63e55f539258399da8a3847c00f582",
+    "lines": [
+      {
+        "line": 604,
+        "text": "    #[doc(hidden)]"
+      },
+      {
+        "line": 605,
+        "text": "    pub fn save(&self, session: &pptx_edit::DeckSession) -> pptx_edit::EditResult<Vec<u8>> {"
+      },
+      {
+        "line": 606,
+        "text": "        if self.fallback_font().is_none() {"
+      },
+      {
+        "line": 607,
+        "text": "            return session.save();"
+      },
+      {
+        "line": 608,
+        "text": "        }"
+      },
+      {
+        "line": 609,
+        "text": "        session.save_with_autofit_resolver(|snapshot, baseline| {"
+      },
+      {
+        "line": 610,
+        "text": "            let mut autofit = HashMap::new();"
+      },
+      {
+        "line": 611,
+        "text": "            for (index, slide) in snapshot.slides.iter().enumerate() {"
+      },
+      {
+        "line": 612,
+        "text": "                let base = baseline.slides.iter().find(|base| base.id == slide.id);"
+      },
+      {
+        "line": 613,
+        "text": "                let parents = SlideParents::resolve("
+      },
+      {
+        "line": 614,
+        "text": "                    session.package(),"
+      },
+      {
+        "line": 615,
+        "text": "                    slide.source_part_path.as_deref(),"
+      },
+      {
+        "line": 616,
+        "text": "                    slide.layout_part_path.as_deref(),"
+      },
+      {
+        "line": 617,
+        "text": "                );"
+      },
+      {
+        "line": 618,
+        "text": "                if !has_autofit_edits("
+      },
+      {
+        "line": 619,
+        "text": "                    &slide.shapes,"
+      },
+      {
+        "line": 620,
+        "text": "                    base.map_or(&[], |base| &base.shapes),"
+      },
+      {
+        "line": 621,
+        "text": "                    &parents,"
+      },
+      {
+        "line": 622,
+        "text": "                ) {"
+      },
+      {
+        "line": 623,
+        "text": "                    continue;"
+      },
+      {
+        "line": 624,
+        "text": "                }"
+      },
+      {
+        "line": 625,
+        "text": "                let rendered = self"
+      },
+      {
+        "line": 626,
+        "text": "                    .layout_slide(session.package(), snapshot, index)"
+      },
+      {
+        "line": 627,
+        "text": "                    .map_err(|error| pptx_edit::EditError::Write(error.to_string()))?;"
+      },
+      {
+        "line": 628,
+        "text": "                autofit.extend(rendered.autofit);"
+      },
+      {
+        "line": 629,
+        "text": "            }"
+      },
+      {
+        "line": 630,
+        "text": "            Ok(autofit)"
+      },
+      {
+        "line": 631,
+        "text": "        })"
+      },
+      {
+        "line": 632,
+        "text": "    }"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-render/src/layout.rs",
+    "startLine": 742,
+    "endLine": 782,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "62de2f8519ebd82d48b35a08a7e10b9c0c63e55f539258399da8a3847c00f582",
+    "lines": [
+      {
+        "line": 742,
+        "text": "fn has_autofit_edits("
+      },
+      {
+        "line": 743,
+        "text": "    current: &[ShapeSnapshot],"
+      },
+      {
+        "line": 744,
+        "text": "    baseline: &[ShapeSnapshot],"
+      },
+      {
+        "line": 745,
+        "text": "    parents: &SlideParents<'_>,"
+      },
+      {
+        "line": 746,
+        "text": ") -> bool {"
+      },
+      {
+        "line": 747,
+        "text": "    current.iter().any(|shape| {"
+      },
+      {
+        "line": 748,
+        "text": "        let base = baseline.iter().find(|base| base.id == shape.id);"
+      },
+      {
+        "line": 749,
+        "text": "        if has_autofit_edits("
+      },
+      {
+        "line": 750,
+        "text": "            &shape.children,"
+      },
+      {
+        "line": 751,
+        "text": "            base.map_or(&[], |base| &base.children),"
+      },
+      {
+        "line": 752,
+        "text": "            parents,"
+      },
+      {
+        "line": 753,
+        "text": "        ) {"
+      },
+      {
+        "line": 754,
+        "text": "            return true;"
+      },
+      {
+        "line": 755,
+        "text": "        }"
+      },
+      {
+        "line": 756,
+        "text": "        if base.is_some_and(|base| base.text_stories == shape.text_stories) {"
+      },
+      {
+        "line": 757,
+        "text": "            return false;"
+      },
+      {
+        "line": 758,
+        "text": "        }"
+      },
+      {
+        "line": 759,
+        "text": "        let original = parents"
+      },
+      {
+        "line": 760,
+        "text": "            .slide"
+      },
+      {
+        "line": 761,
+        "text": "            .and_then(|slide| find_node(&slide.shapes, shape.source_id));"
+      },
+      {
+        "line": 762,
+        "text": "        let layout = shape.placeholder.as_ref().and_then(|placeholder| {"
+      },
+      {
+        "line": 763,
+        "text": "            parents"
+      },
+      {
+        "line": 764,
+        "text": "                .layout"
+      },
+      {
+        "line": 765,
+        "text": "                .and_then(|layout| find_placeholder(&layout.shapes, placeholder))"
+      },
+      {
+        "line": 766,
+        "text": "        });"
+      },
+      {
+        "line": 767,
+        "text": "        let master = shape.placeholder.as_ref().and_then(|placeholder| {"
+      },
+      {
+        "line": 768,
+        "text": "            parents"
+      },
+      {
+        "line": 769,
+        "text": "                .master"
+      },
+      {
+        "line": 770,
+        "text": "                .and_then(|master| find_placeholder(&master.shapes, placeholder))"
+      },
+      {
+        "line": 771,
+        "text": "        });"
+      },
+      {
+        "line": 772,
+        "text": "        matches!("
+      },
+      {
+        "line": 773,
+        "text": "            [original, layout, master]"
+      },
+      {
+        "line": 774,
+        "text": "                .into_iter()"
+      },
+      {
+        "line": 775,
+        "text": "                .flatten()"
+      },
+      {
+        "line": 776,
+        "text": "                .find_map(|node| node_text(node)?.autofit.as_ref()),"
+      },
+      {
+        "line": 777,
+        "text": "            Some(TextAutofit::Normal { .. })"
+      },
+      {
+        "line": 778,
+        "text": "        )"
+      },
+      {
+        "line": 779,
+        "text": "    })"
+      },
+      {
+        "line": 780,
+        "text": "}"
+      },
+      {
+        "line": 781,
+        "text": ""
+      },
+      {
+        "line": 782,
+        "text": "#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-render/src/layout.rs",
+    "startLine": 1168,
+    "endLine": 1179,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "62de2f8519ebd82d48b35a08a7e10b9c0c63e55f539258399da8a3847c00f582",
+    "lines": [
+      {
+        "line": 1168,
+        "text": "            ShapeKind::GraphicFrame => None,"
+      },
+      {
+        "line": 1169,
+        "text": "            ShapeKind::Shape | ShapeKind::Picture | ShapeKind::Group => {"
+      },
+      {
+        "line": 1170,
+        "text": "                shape.text_stories.first().map(|story| {"
+      },
+      {
+        "line": 1171,
+        "text": "                    let mut content = content_from_story(story);"
+      },
+      {
+        "line": 1172,
+        "text": "                    content.refit_autofit ="
+      },
+      {
+        "line": 1173,
+        "text": "                        matches!(body_cascade.autofit(), Some(TextAutofit::Normal { .. }))"
+      },
+      {
+        "line": 1174,
+        "text": "                            && body_cascade.primary.is_some_and(|body| {"
+      },
+      {
+        "line": 1175,
+        "text": "                                self.renderer.story_edited(story, body, self.theme)"
+      },
+      {
+        "line": 1176,
+        "text": "                            });"
+      },
+      {
+        "line": 1177,
+        "text": "                    content"
+      },
+      {
+        "line": 1178,
+        "text": "                })"
+      },
+      {
+        "line": 1179,
+        "text": "            }"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-render/src/layout.rs",
+    "startLine": 2220,
+    "endLine": 2276,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "62de2f8519ebd82d48b35a08a7e10b9c0c63e55f539258399da8a3847c00f582",
+    "lines": [
+      {
+        "line": 2220,
+        "text": "        let mut scale = if content.refit_autofit {"
+      },
+      {
+        "line": 2221,
+        "text": "            let steps = ["
+      },
+      {
+        "line": 2222,
+        "text": "                (100_000, 0),"
+      },
+      {
+        "line": 2223,
+        "text": "                (100_000, 10_000),"
+      },
+      {
+        "line": 2224,
+        "text": "                (100_000, 20_000),"
+      },
+      {
+        "line": 2225,
+        "text": "                (92_500, 20_000),"
+      },
+      {
+        "line": 2226,
+        "text": "                (85_000, 20_000),"
+      },
+      {
+        "line": 2227,
+        "text": "                (77_500, 20_000),"
+      },
+      {
+        "line": 2228,
+        "text": "                (70_000, 20_000),"
+      },
+      {
+        "line": 2229,
+        "text": "                (62_500, 20_000),"
+      },
+      {
+        "line": 2230,
+        "text": "                (55_000, 20_000),"
+      },
+      {
+        "line": 2231,
+        "text": "                (47_500, 20_000),"
+      },
+      {
+        "line": 2232,
+        "text": "                (40_000, 20_000),"
+      },
+      {
+        "line": 2233,
+        "text": "                (32_500, 20_000),"
+      },
+      {
+        "line": 2234,
+        "text": "                (25_000, 20_000),"
+      },
+      {
+        "line": 2235,
+        "text": "            ];"
+      },
+      {
+        "line": 2236,
+        "text": "            let mut low = 0;"
+      },
+      {
+        "line": 2237,
+        "text": "            let mut high = steps.len() - 1;"
+      },
+      {
+        "line": 2238,
+        "text": "            while low < high {"
+      },
+      {
+        "line": 2239,
+        "text": "                let mid = (low + high) / 2;"
+      },
+      {
+        "line": 2240,
+        "text": "                let (scale, reduction) = steps[mid];"
+      },
+      {
+        "line": 2241,
+        "text": "                for paragraph in &mut resolved.paragraphs {"
+      },
+      {
+        "line": 2242,
+        "text": "                    paragraph.line_space_reduction = reduction as f32 / 100_000.0;"
+      },
+      {
+        "line": 2243,
+        "text": "                }"
+      },
+      {
+        "line": 2244,
+        "text": "                let text = self.layout_text_columns("
+      },
+      {
+        "line": 2245,
+        "text": "                    &resolved,"
+      },
+      {
+        "line": 2246,
+        "text": "                    content_rect,"
+      },
+      {
+        "line": 2247,
+        "text": "                    cascade,"
+      },
+      {
+        "line": 2248,
+        "text": "                    scale as f32 / 100_000.0,"
+      },
+      {
+        "line": 2249,
+        "text": "                )?;"
+      },
+      {
+        "line": 2250,
+        "text": "                if text.total_height <= content_rect.h"
+      },
+      {
+        "line": 2251,
+        "text": "                    && text.lines.iter().all(|line| {"
+      },
+      {
+        "line": 2252,
+        "text": "                        line.x >= content_rect.x"
+      },
+      {
+        "line": 2253,
+        "text": "                            && visible_right(line)"
+      },
+      {
+        "line": 2254,
+        "text": "                                <= content_rect.x + content_rect.w + FIT_EPSILON_PX"
+      },
+      {
+        "line": 2255,
+        "text": "                    })"
+      },
+      {
+        "line": 2256,
+        "text": "                {"
+      },
+      {
+        "line": 2257,
+        "text": "                    high = mid;"
+      },
+      {
+        "line": 2258,
+        "text": "                } else {"
+      },
+      {
+        "line": 2259,
+        "text": "                    low = mid + 1;"
+      },
+      {
+        "line": 2260,
+        "text": "                }"
+      },
+      {
+        "line": 2261,
+        "text": "            }"
+      },
+      {
+        "line": 2262,
+        "text": "            let (scale, reduction) = steps[low];"
+      },
+      {
+        "line": 2263,
+        "text": "            for paragraph in &mut resolved.paragraphs {"
+      },
+      {
+        "line": 2264,
+        "text": "                paragraph.line_space_reduction = reduction as f32 / 100_000.0;"
+      },
+      {
+        "line": 2265,
+        "text": "            }"
+      },
+      {
+        "line": 2266,
+        "text": "            self.autofit.insert("
+      },
+      {
+        "line": 2267,
+        "text": "                content.story_id.clone(),"
+      },
+      {
+        "line": 2268,
+        "text": "                TextAutofit::Normal {"
+      },
+      {
+        "line": 2269,
+        "text": "                    font_scale: Some(f64::from(scale) / 100_000.0),"
+      },
+      {
+        "line": 2270,
+        "text": "                    line_space_reduction: Some(f64::from(reduction) / 100_000.0),"
+      },
+      {
+        "line": 2271,
+        "text": "                },"
+      },
+      {
+        "line": 2272,
+        "text": "            );"
+      },
+      {
+        "line": 2273,
+        "text": "            scale as f32 / 100_000.0"
+      },
+      {
+        "line": 2274,
+        "text": "        } else {"
+      },
+      {
+        "line": 2275,
+        "text": "            autofit_font_scale(cascade.autofit())"
+      },
+      {
+        "line": 2276,
+        "text": "        };"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-render/src/layout.rs",
+    "startLine": 2782,
+    "endLine": 2788,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "62de2f8519ebd82d48b35a08a7e10b9c0c63e55f539258399da8a3847c00f582",
+    "lines": [
+      {
+        "line": 2782,
+        "text": "    fn autofit(&self) -> Option<&TextAutofit> {"
+      },
+      {
+        "line": 2783,
+        "text": "        self.primary"
+      },
+      {
+        "line": 2784,
+        "text": "            .and_then(|body| body.autofit.as_ref())"
+      },
+      {
+        "line": 2785,
+        "text": "            .or_else(|| self.layout.and_then(|body| body.autofit.as_ref()))"
+      },
+      {
+        "line": 2786,
+        "text": "            .or_else(|| self.master.and_then(|body| body.autofit.as_ref()))"
+      },
+      {
+        "line": 2787,
+        "text": "    }"
+      },
+      {
+        "line": 2788,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-edit/src/save.rs",
+    "startLine": 53,
+    "endLine": 66,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "fd6e5089808226cf6fb4ffe695e23704b45e26ad265a308b0d2bca4391f062c4",
+    "lines": [
+      {
+        "line": 53,
+        "text": "                \"run {attribute} could not be recovered from the source file for some \\"
+      },
+      {
+        "line": 54,
+        "text": "                 restored text, and saving now would drop it\""
+      },
+      {
+        "line": 55,
+        "text": "            )));"
+      },
+      {
+        "line": 56,
+        "text": "        }"
+      },
+      {
+        "line": 57,
+        "text": "        let baseline = baseline_snapshot(&self.package)?;"
+      },
+      {
+        "line": 58,
+        "text": "        if current == baseline {"
+      },
+      {
+        "line": 59,
+        "text": "            return pptx_parse::write_pptx(&self.package)"
+      },
+      {
+        "line": 60,
+        "text": "                .map_err(|error| EditError::Write(error.to_string()));"
+      },
+      {
+        "line": 61,
+        "text": "        }"
+      },
+      {
+        "line": 62,
+        "text": "        let autofit = resolve(&current, &baseline)?;"
+      },
+      {
+        "line": 63,
+        "text": "        let copy_origins = comment_copy_origins(&self.doc.transact())?;"
+      },
+      {
+        "line": 64,
+        "text": "        let deck = deck_write(&current, &baseline, &self.package, &autofit, &copy_origins)?;"
+      },
+      {
+        "line": 65,
+        "text": "        pptx_parse::write_pptx_with_edits(&self.package, &deck)"
+      },
+      {
+        "line": 66,
+        "text": "            .map_err(|error| EditError::Write(error.to_string()))"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-edit/src/save.rs",
+    "startLine": 666,
+    "endLine": 683,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "fd6e5089808226cf6fb4ffe695e23704b45e26ad265a308b0d2bca4391f062c4",
+    "lines": [
+      {
+        "line": 666,
+        "text": "            continue;"
+      },
+      {
+        "line": 667,
+        "text": "        }"
+      },
+      {
+        "line": 668,
+        "text": "        let target = text_target(&story.id, &shape.id)?;"
+      },
+      {
+        "line": 669,
+        "text": "        let owned_autofit = node_autofit(source);"
+      },
+      {
+        "line": 670,
+        "text": "        let inherited_autofit = inherited_autofit(shape, context);"
+      },
+      {
+        "line": 671,
+        "text": "        let autofit = autofit"
+      },
+      {
+        "line": 672,
+        "text": "            .get(&story.id)"
+      },
+      {
+        "line": 673,
+        "text": "            .filter(|value| {"
+      },
+      {
+        "line": 674,
+        "text": "                matches!(target, TextTarget::TableCell { .. })"
+      },
+      {
+        "line": 675,
+        "text": "                    || matches!(owned_autofit, Some(TextAutofit::Normal { .. }))"
+      },
+      {
+        "line": 676,
+        "text": "                    || autofit_values(Some(*value)) != autofit_values(inherited_autofit)"
+      },
+      {
+        "line": 677,
+        "text": "            })"
+      },
+      {
+        "line": 678,
+        "text": "            .cloned();"
+      },
+      {
+        "line": 679,
+        "text": "        patch.texts.push(TextWrite {"
+      },
+      {
+        "line": 680,
+        "text": "            target,"
+      },
+      {
+        "line": 681,
+        "text": "            autofit,"
+      },
+      {
+        "line": 682,
+        "text": "            paragraphs: paragraph_writes(story, base_story)?,"
+      },
+      {
+        "line": 683,
+        "text": "        });"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-edit/src/save.rs",
+    "startLine": 704,
+    "endLine": 729,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "fd6e5089808226cf6fb4ffe695e23704b45e26ad265a308b0d2bca4391f062c4",
+    "lines": [
+      {
+        "line": 704,
+        "text": "fn inherited_autofit<'a>("
+      },
+      {
+        "line": 705,
+        "text": "    shape: &ShapeSnapshot,"
+      },
+      {
+        "line": 706,
+        "text": "    context: &SlideParents<'a>,"
+      },
+      {
+        "line": 707,
+        "text": ") -> Option<&'a TextAutofit> {"
+      },
+      {
+        "line": 708,
+        "text": "    let placeholder = shape.placeholder.as_ref()?;"
+      },
+      {
+        "line": 709,
+        "text": "    ["
+      },
+      {
+        "line": 710,
+        "text": "        context.layout.map(|layout| layout.shapes.as_slice()),"
+      },
+      {
+        "line": 711,
+        "text": "        context.master.map(|master| master.shapes.as_slice()),"
+      },
+      {
+        "line": 712,
+        "text": "    ]"
+      },
+      {
+        "line": 713,
+        "text": "    .into_iter()"
+      },
+      {
+        "line": 714,
+        "text": "    .flatten()"
+      },
+      {
+        "line": 715,
+        "text": "    .find_map(|nodes| find_placeholder(nodes, placeholder).and_then(node_autofit))"
+      },
+      {
+        "line": 716,
+        "text": "}"
+      },
+      {
+        "line": 717,
+        "text": ""
+      },
+      {
+        "line": 718,
+        "text": "fn autofit_values(autofit: Option<&TextAutofit>) -> (f64, f64) {"
+      },
+      {
+        "line": 719,
+        "text": "    match autofit {"
+      },
+      {
+        "line": 720,
+        "text": "        Some(TextAutofit::Normal {"
+      },
+      {
+        "line": 721,
+        "text": "            font_scale,"
+      },
+      {
+        "line": 722,
+        "text": "            line_space_reduction,"
+      },
+      {
+        "line": 723,
+        "text": "        }) => ("
+      },
+      {
+        "line": 724,
+        "text": "            font_scale.unwrap_or(1.0),"
+      },
+      {
+        "line": 725,
+        "text": "            line_space_reduction.unwrap_or(0.0),"
+      },
+      {
+        "line": 726,
+        "text": "        ),"
+      },
+      {
+        "line": 727,
+        "text": "        _ => (1.0, 0.0),"
+      },
+      {
+        "line": 728,
+        "text": "    }"
+      },
+      {
+        "line": 729,
+        "text": "}"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-parse/src/write.rs",
+    "startLine": 2850,
+    "endLine": 2882,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "d3b2ae810f9638ff05524ff6c055bd64f87dd01230f30fe8f253460592001c3b",
+    "lines": [
+      {
+        "line": 2850,
+        "text": "    };"
+      },
+      {
+        "line": 2851,
+        "text": "    let body = body.ok_or_else(|| write_error(part, \"text target has no body\"))?;"
+      },
+      {
+        "line": 2852,
+        "text": "    if let Some(TextAutofit::Normal {"
+      },
+      {
+        "line": 2853,
+        "text": "        font_scale,"
+      },
+      {
+        "line": 2854,
+        "text": "        line_space_reduction,"
+      },
+      {
+        "line": 2855,
+        "text": "    }) = &text.autofit"
+      },
+      {
+        "line": 2856,
+        "text": "    {"
+      },
+      {
+        "line": 2857,
+        "text": "        if body.child(\"bodyPr\").is_none() {"
+      },
+      {
+        "line": 2858,
+        "text": "            body.children.insert("
+      },
+      {
+        "line": 2859,
+        "text": "                0,"
+      },
+      {
+        "line": 2860,
+        "text": "                XmlNode::Element(XmlElement::new(prefixes.drawing(\"bodyPr\"))),"
+      },
+      {
+        "line": 2861,
+        "text": "            );"
+      },
+      {
+        "line": 2862,
+        "text": "        }"
+      },
+      {
+        "line": 2863,
+        "text": "        let properties = body.child_mut(\"bodyPr\").unwrap();"
+      },
+      {
+        "line": 2864,
+        "text": "        if properties.child(\"normAutofit\").is_none() {"
+      },
+      {
+        "line": 2865,
+        "text": "            let position = properties.children.iter().position(|child| {"
+      },
+      {
+        "line": 2866,
+        "text": "                matches!(child, XmlNode::Element(element) if matches!(element.local_name(), \"scene3d\" | \"sp3d\" | \"flatTx\" | \"extLst\"))"
+      },
+      {
+        "line": 2867,
+        "text": "            }).unwrap_or(properties.children.len());"
+      },
+      {
+        "line": 2868,
+        "text": "            properties.children.insert("
+      },
+      {
+        "line": 2869,
+        "text": "                position,"
+      },
+      {
+        "line": 2870,
+        "text": "                XmlNode::Element(XmlElement::new(prefixes.drawing(\"normAutofit\"))),"
+      },
+      {
+        "line": 2871,
+        "text": "            );"
+      },
+      {
+        "line": 2872,
+        "text": "        }"
+      },
+      {
+        "line": 2873,
+        "text": "        let autofit = properties.child_mut(\"normAutofit\").unwrap();"
+      },
+      {
+        "line": 2874,
+        "text": "        if let Some(scale) = font_scale {"
+      },
+      {
+        "line": 2875,
+        "text": "            autofit.set_attribute(\"fontScale\", format_fixed(scale * 100_000.0));"
+      },
+      {
+        "line": 2876,
+        "text": "        }"
+      },
+      {
+        "line": 2877,
+        "text": "        if let Some(reduction) = line_space_reduction {"
+      },
+      {
+        "line": 2878,
+        "text": "            autofit.set_attribute(\"lnSpcReduction\", format_fixed(reduction * 100_000.0));"
+      },
+      {
+        "line": 2879,
+        "text": "        }"
+      },
+      {
+        "line": 2880,
+        "text": "    }"
+      },
+      {
+        "line": 2881,
+        "text": "    rebuild_paragraphs(body, &text.paragraphs, theme, prefixes)?;"
+      },
+      {
+        "line": 2882,
+        "text": "    Ok(())"
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-edit/src/paragraph.rs",
+    "startLine": 352,
+    "endLine": 370,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "9dd751a7183fadc6188b065ef3b2c4a74ce6972c93510cfc0cbe791a8c4109b7",
+    "lines": [
+      {
+        "line": 352,
+        "text": "/// The first shape in `nodes`, groups included, whose placeholder matches `target`."
+      },
+      {
+        "line": 353,
+        "text": "pub fn find_placeholder<'a>(nodes: &'a [ShapeNode], target: &Placeholder) -> Option<&'a ShapeNode> {"
+      },
+      {
+        "line": 354,
+        "text": "    for node in nodes {"
+      },
+      {
+        "line": 355,
+        "text": "        if shape_base(node)"
+      },
+      {
+        "line": 356,
+        "text": "            .placeholder"
+      },
+      {
+        "line": 357,
+        "text": "            .as_ref()"
+      },
+      {
+        "line": 358,
+        "text": "            .is_some_and(|value| value.matches(target))"
+      },
+      {
+        "line": 359,
+        "text": "        {"
+      },
+      {
+        "line": 360,
+        "text": "            return Some(node);"
+      },
+      {
+        "line": 361,
+        "text": "        }"
+      },
+      {
+        "line": 362,
+        "text": "        if let ShapeNode::Group(group) = node"
+      },
+      {
+        "line": 363,
+        "text": "            && let Some(found) = find_placeholder(&group.children, target)"
+      },
+      {
+        "line": 364,
+        "text": "        {"
+      },
+      {
+        "line": 365,
+        "text": "            return Some(found);"
+      },
+      {
+        "line": 366,
+        "text": "        }"
+      },
+      {
+        "line": 367,
+        "text": "    }"
+      },
+      {
+        "line": 368,
+        "text": "    None"
+      },
+      {
+        "line": 369,
+        "text": "}"
+      },
+      {
+        "line": 370,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "path": "crates/pptx-parse/src/model.rs",
+    "startLine": 381,
+    "endLine": 405,
+    "sourceGitHead": "4e982c3aea0065578604c3fe7727938533888f66",
+    "sourceSHA256": "f73818c20bbabffeb30051cb431e89a25f24f9bfbf9936d5ce390fb7fc0ce586",
+    "lines": [
+      {
+        "line": 381,
+        "text": "/// A slide holds one of each of these, so they inherit by type: PowerPoint"
+      },
+      {
+        "line": 382,
+        "text": "/// writes a slide number as `idx=\"12\"` over a master's `idx=\"4\"` and still"
+      },
+      {
+        "line": 383,
+        "text": "/// draws it where the master put it (#797)."
+      },
+      {
+        "line": 384,
+        "text": "const SINGLETON_PLACEHOLDERS: [&str; 5] = [\"title\", \"sldNum\", \"dt\", \"ftr\", \"hdr\"];"
+      },
+      {
+        "line": 385,
+        "text": ""
+      },
+      {
+        "line": 386,
+        "text": "impl Placeholder {"
+      },
+      {
+        "line": 387,
+        "text": "    /// Whether this placeholder and `other` fill the same slot, so one"
+      },
+      {
+        "line": 388,
+        "text": "    /// inherits from the other."
+      },
+      {
+        "line": 389,
+        "text": "    pub fn matches(&self, other: &Placeholder) -> bool {"
+      },
+      {
+        "line": 390,
+        "text": "        let left_type = normalize_placeholder_type(self.placeholder_type.as_deref());"
+      },
+      {
+        "line": 391,
+        "text": "        let right_type = normalize_placeholder_type(other.placeholder_type.as_deref());"
+      },
+      {
+        "line": 392,
+        "text": "        if SINGLETON_PLACEHOLDERS.contains(&left_type)"
+      },
+      {
+        "line": 393,
+        "text": "            || SINGLETON_PLACEHOLDERS.contains(&right_type)"
+      },
+      {
+        "line": 394,
+        "text": "        {"
+      },
+      {
+        "line": 395,
+        "text": "            return left_type == right_type;"
+      },
+      {
+        "line": 396,
+        "text": "        }"
+      },
+      {
+        "line": 397,
+        "text": "        match (self.index, other.index) {"
+      },
+      {
+        "line": 398,
+        "text": "            (Some(left), Some(right)) => left == right,"
+      },
+      {
+        "line": 399,
+        "text": "            _ => left_type == right_type,"
+      },
+      {
+        "line": 400,
+        "text": "        }"
+      },
+      {
+        "line": 401,
+        "text": "    }"
+      },
+      {
+        "line": 402,
+        "text": "}"
+      },
+      {
+        "line": 403,
+        "text": ""
+      },
+      {
+        "line": 404,
+        "text": "fn normalize_placeholder_type(value: Option<&str>) -> &str {"
+      },
+      {
+        "line": 405,
+        "text": "    match value.unwrap_or(\"body\") {"
+      }
+    ]
+  }
+]
