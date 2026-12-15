@@ -1,6 +1,14 @@
 # Disabled no-build native Windows #435 follow-up
 
-## Proposed R2 native delivery correction — not yet allocated
+## Proposed R3 document-window resolver — not yet allocated
+
+R2 really ran at d90ec8dc as49498928796. Its first prepare retained three visible HWNDs owned by the qualified app PID9220, with foreground262660. The former resolver required all visible owned windows to be a single window, so it selected none and stopped before input. No title, class, owner or bounds descriptors were retained then. Default false fields in that failed observation do not establish that the app was invisible or disabled. The original69953-byte proof and independent [actual audit](https://github.com/OpenAEC-Foundation/open-office-studio/tree/4bfd1d8d097ea4e57ac94f943df8422dd1baf7a3/docs/tests/writer435-native-r2-actual-audit-20261215) remain unchanged; which two HWNDs were auxiliary is unknown.
+
+R3 records a bounded complete inventory of own top-level windows with actual PID/thread, HWND/root/owner, caption/class, state and rectangle readback. It requires exactly one *document-root* candidate: exact fixed Writer filename/app/module caption, root=self, owner=0, visible/enabled, nonempty class and positive actual bounds. Foreground is verified after selection and is never a first-window/foreground fallback. Auxiliary windows remain in the raw inventory. Zero or two qualified document roots still stop. A handle-only R2 receipt cannot pass the new qualifier.
+
+The only two accepted captions are the fixed clean name and its exact dirty-bullet variant. They are source-qualified by `src/venstertitel.ts` and `src/useVensters.ts:zetVenstertitel`, which apply the same document/app/module title to the DOM and native window. This identity rule does not assert whether a clean or dirty state is currently correct. Pure synthetic descriptors test multiple auxiliary windows, ambiguous document candidates and wrong title/owner/root/PID/class/bounds; their captions/classes are not invented R2 observations. The real R2 descriptors remain unknown. Input batch, first-data/oracle, package, history, cleanup and date/clock requirements are unchanged from R2. Independent review and a fresh coordinator allocation remain required.
+
+## Historical R2 native delivery correction
 
 R1 at `b701c126` really ran as49493713109. Preflight saved `PREFLIGHT 435`, exited normally and reopened in a new process. The canonical attempt retained exactly `CONTROL: ` (nine characters) and zero paste events, despite separate correct OS CF_HTML readback. Its third app required forced cleanup; there was no canonical formatting/history/reopen PASS. The original16-member355476-byte proof and independent [audit ba207748](https://github.com/OpenAEC-Foundation/open-office-studio/tree/ba2077484233195ee74799dc70141659cd1467f6/docs/tests/writer435-native-r1-audit-20261215) remain unchanged. The cause of the missing event is unproven.
 

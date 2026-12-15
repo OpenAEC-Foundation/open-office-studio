@@ -30,7 +30,7 @@ try {
   $r.delivery=[Native435.Driver]::SendFixed($AppPid,$ExpectedHwnd,$Phase)
   if($r.delivery.inserted -ne $r.delivery.requested){throw 'Short SendInput count; no replay'}
   $a=$r.delivery.after
-  if($a.visibleOwned.Length -ne 1 -or $a.hwnd -ne $ExpectedHwnd -or $a.foreground -ne $ExpectedHwnd -or $a.foregroundPid -ne $AppPid -or -not $a.guiInfoRead -or $a.focusedRoot -ne $ExpectedHwnd){throw 'Native identity/focus changed during input'}
+  if($a.qualifiedTargets.Length -ne 1 -or $a.hwnd -ne $ExpectedHwnd -or $a.foreground -ne $ExpectedHwnd -or $a.foregroundPid -ne $AppPid -or -not $a.guiInfoRead -or $a.focusedRoot -ne $ExpectedHwnd){throw 'Native identity/focus changed during input'}
  }
  $r.afterIdentity=Identity;$r.status='passed'
 } catch { $r.status='failed';$r.error=$_.Exception.Message;throw }

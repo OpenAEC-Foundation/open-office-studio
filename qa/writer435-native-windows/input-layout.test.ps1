@@ -18,4 +18,12 @@ $ctrl=[Native435.Driver]::OwnReleases($pair,19);if($ctrl.Length -ne 1 -or $ctrl[
 $both=[Native435.Driver]::OwnReleases($pair,20);if($both.Length -ne 2 -or $both[0].data.keyboard.vk -ne 86 -or $both[1].data.keyboard.vk -ne 17){throw 'Own reverse key cleanup mismatch'}
 $last=[Native435.Driver]::OwnReleases($pair,21);if($last.Length -ne 1 -or $last[0].data.keyboard.vk -ne 17){throw 'Completed V must not be released again'}
 $refused=$false;try{[Native435.Driver]::Build('arbitrary') | Out-Null}catch{$refused=$true};if(-not $refused){throw 'Unexpected generic input fixture accepted'}
+function SyntheticWindow([long]$handle,[string]$title,[long]$owner=0){$w=[Native435.Driver+WindowObservation]::new();$w.hwnd=$handle;$w.root=$handle;$w.owner=$owner;$w.pid=123;$w.thread=12;$w.visible=$true;$w.enabled=$true;$w.rectRead=$true;$w.right=1024;$w.bottom=768;$w.className='synthetic';$w.caption=$title;return $w}
+$title='writer435.docx '+[char]0x2014+' Open Office Studio (Text)'
+$doc=SyntheticWindow 456 $title;$aux=SyntheticWindow 789 'synthetic helper' 456;$other=SyntheticWindow 890 'synthetic helper2'
+$c=[Native435.Driver]::SelectCandidates(@($doc,$aux,$other),123);if($c.Length -ne 1 -or $c[0] -ne 456){throw 'Unique document-root selection failed with auxiliary windows'}
+$duplicate=SyntheticWindow 789 $title;$c=[Native435.Driver]::SelectCandidates(@($doc,$duplicate,$other),123);if($c.Length -ne 2){throw 'Ambiguous document roots were silently selected'}
+$doc.owner=789;if([Native435.Driver]::SelectCandidates(@($doc,$aux,$other),123).Length -ne 0){throw 'Owned popup cannot be a document root'};$doc.owner=0
+$doc.caption='another.docx '+[char]0x2014+' Open Office Studio (Text)';if([Native435.Driver]::SelectCandidates(@($doc,$aux,$other),123).Length -ne 0){throw 'Wrong document title accepted'}
+$dirty='writer435.docx '+[char]0x2022+' '+[char]0x2014+' Open Office Studio (Text)';$doc.caption=$dirty;if([Native435.Driver]::SelectCandidates(@($doc,$aux,$other),123).Length -ne 1){throw 'Source-qualified dirty-title variant rejected'}
 'PURE INPUT LAYOUT/FIXTURE CONTRACT PASS: no Win32 calls, UI, clipboard or keyboard actions'

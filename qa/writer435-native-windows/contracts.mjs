@@ -18,7 +18,15 @@ export function gate(env,now=Date.now(),platform=process.platform){
  assert(env.RUNNER_TEMP&&path.isAbsolute(env.RUNNER_TEMP));return deadline;
 }
 export function within(root,target){const rel=path.relative(path.resolve(root),path.resolve(target));assert(rel&&rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel));return target;}
-export function qualifyNativeFocus(o,pid,expectedHwnd=0){assert.equal(o.pid,pid);assert.deepEqual(o.visibleOwned,[o.hwnd]);assert(Number.isSafeInteger(o.hwnd)&&o.hwnd>0);if(expectedHwnd)assert.equal(o.hwnd,expectedHwnd);assert.equal(o.visible,true);assert.equal(o.enabled,true);assert.equal(o.minimized,false);assert.equal(o.foreground,o.hwnd);assert.equal(o.foregroundPid,pid);assert.equal(o.guiInfoRead,true);assert.equal(o.focusedRoot,o.hwnd);return o.hwnd;}
+export function qualifyNativeFocus(o,pid,expectedHwnd=0){
+ assert.equal(o.pid,pid);assert(Array.isArray(o.windows)&&o.windows.length<=64);assert(o.windows.every(w=>w.pid===pid));
+ assert.deepEqual(o.visibleOwned,o.windows.filter(w=>w.visible).map(w=>w.hwnd));
+ const titles=['writer435.docx — Open Office Studio (Text)','writer435.docx • — Open Office Studio (Text)'];
+ const target=o.windows.filter(w=>w.pid===pid&&Number.isSafeInteger(w.hwnd)&&w.hwnd>0&&w.thread>0&&w.owner===0&&w.root===w.hwnd&&w.visible&&w.enabled&&w.rectRead&&w.right>w.left&&w.bottom>w.top&&typeof w.className==='string'&&w.className.length>0&&titles.includes(w.caption));
+ assert.equal(target.length,1);assert.equal(target[0].hwnd,o.hwnd);assert.deepEqual(o.qualifiedTargets,[o.hwnd]);
+ if(expectedHwnd)assert.equal(o.hwnd,expectedHwnd);assert.equal(o.visible,true);assert.equal(o.enabled,true);assert.equal(o.minimized,false);
+ assert.equal(o.foreground,o.hwnd);assert.equal(o.foregroundPid,pid);assert.equal(o.guiInfoRead,true);assert.equal(o.focusedRoot,o.hwnd);return o.hwnd;
+}
 export function cfhtml(fragment=HTML){
  const header='Version:0.9\r\nStartHTML:0000000000\r\nEndHTML:0000000000\r\nStartFragment:0000000000\r\nEndFragment:0000000000\r\n',before='<html><body><!--StartFragment-->',after='<!--EndFragment--></body></html>';
  const start=Buffer.byteLength(header),sf=start+Buffer.byteLength(before),ef=sf+Buffer.byteLength(fragment),end=ef+Buffer.byteLength(after);
