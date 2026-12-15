@@ -18,6 +18,7 @@ export function gate(env,now=Date.now(),platform=process.platform){
  assert(env.RUNNER_TEMP&&path.isAbsolute(env.RUNNER_TEMP));return deadline;
 }
 export function within(root,target){const rel=path.relative(path.resolve(root),path.resolve(target));assert(rel&&rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel));return target;}
+export function qualifyNativeFocus(o,pid,expectedHwnd=0){assert.equal(o.pid,pid);assert.deepEqual(o.visibleOwned,[o.hwnd]);assert(Number.isSafeInteger(o.hwnd)&&o.hwnd>0);if(expectedHwnd)assert.equal(o.hwnd,expectedHwnd);assert.equal(o.visible,true);assert.equal(o.enabled,true);assert.equal(o.minimized,false);assert.equal(o.foreground,o.hwnd);assert.equal(o.foregroundPid,pid);assert.equal(o.guiInfoRead,true);assert.equal(o.focusedRoot,o.hwnd);return o.hwnd;}
 export function cfhtml(fragment=HTML){
  const header='Version:0.9\r\nStartHTML:0000000000\r\nEndHTML:0000000000\r\nStartFragment:0000000000\r\nEndFragment:0000000000\r\n',before='<html><body><!--StartFragment-->',after='<!--EndFragment--></body></html>';
  const start=Buffer.byteLength(header),sf=start+Buffer.byteLength(before),ef=sf+Buffer.byteLength(fragment),end=ef+Buffer.byteLength(after);

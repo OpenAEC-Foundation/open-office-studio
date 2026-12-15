@@ -1,0 +1,21 @@
+# Compile and exercise only pure structure/fixture builders. No Win32 function is invoked.
+$ErrorActionPreference='Stop'
+Add-Type -Path "$PSScriptRoot/native-input.cs"
+if([IntPtr]::Size -ne 8 -or [Runtime.InteropServices.Marshal]::SizeOf([type][Native435.Driver+Input]) -ne 40){throw 'INPUT x64 size mismatch'}
+if([Runtime.InteropServices.Marshal]::OffsetOf([type][Native435.Driver+Input],'data').ToInt32() -ne 8){throw 'INPUT union offset mismatch'}
+if([Runtime.InteropServices.Marshal]::SizeOf([type][Native435.Driver+KeyboardInput]) -ne 24){throw 'KEYBDINPUT x64 size mismatch'}
+if([Runtime.InteropServices.Marshal]::OffsetOf([type][Native435.Driver+KeyboardInput],'extra').ToInt32() -ne 16){throw 'KEYBDINPUT extra-info offset mismatch'}
+$pre=[Native435.Driver]::Build('preflight');$pair=[Native435.Driver]::Build('canonical')
+if($pre.Count -ne 26 -or $pair.Count -ne 22){throw 'Fixed input count mismatch'}
+for($i=0;$i -lt 9;$i++){
+ if($pair[2*$i].data.keyboard.scan -ne [int]'CONTROL: '[$i] -or $pair[2*$i].data.keyboard.flags -ne 4 -or $pair[2*$i+1].data.keyboard.flags -ne 6 -or $pair[2*$i].data.keyboard.vk -ne 0){throw 'Prefix unicode input order mismatch'}
+}
+$expected=@(@(17,0),@(86,0),@(86,2),@(17,2))
+for($i=0;$i -lt 4;$i++){if($pair[18+$i].data.keyboard.vk -ne $expected[$i][0] -or $pair[18+$i].data.keyboard.flags -ne $expected[$i][1]){throw 'CtrlV down/up order mismatch'}}
+foreach($n in @(0,18,22)){if([Native435.Driver]::OwnReleases($pair,$n).Length -ne 0){throw 'Invented key cleanup'}}
+$unicode=[Native435.Driver]::OwnReleases($pair,1);if($unicode.Length -ne 1 -or $unicode[0].data.keyboard.scan -ne 67 -or $unicode[0].data.keyboard.flags -ne 6){throw 'Partial Unicode cleanup mismatch'}
+$ctrl=[Native435.Driver]::OwnReleases($pair,19);if($ctrl.Length -ne 1 -or $ctrl[0].data.keyboard.vk -ne 17 -or $ctrl[0].data.keyboard.flags -ne 2){throw 'Own Control cleanup mismatch'}
+$both=[Native435.Driver]::OwnReleases($pair,20);if($both.Length -ne 2 -or $both[0].data.keyboard.vk -ne 86 -or $both[1].data.keyboard.vk -ne 17){throw 'Own reverse key cleanup mismatch'}
+$last=[Native435.Driver]::OwnReleases($pair,21);if($last.Length -ne 1 -or $last[0].data.keyboard.vk -ne 17){throw 'Completed V must not be released again'}
+$refused=$false;try{[Native435.Driver]::Build('arbitrary') | Out-Null}catch{$refused=$true};if(-not $refused){throw 'Unexpected generic input fixture accepted'}
+'PURE INPUT LAYOUT/FIXTURE CONTRACT PASS: no Win32 calls, UI, clipboard or keyboard actions'
