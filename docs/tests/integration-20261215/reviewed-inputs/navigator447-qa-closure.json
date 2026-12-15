@@ -1,0 +1,123 @@
+{
+  "status": "SOURCE_REVIEW_PASS_WITH_RUNTIME_LIMITS",
+  "reviewedCommit": "3831849177162f8042b3aa3409a764c6135790fc",
+  "reviewedTree": "453b0e17e831f023c65de716dc148703cf50de0f",
+  "scope": "Only eightQA-file child delta overa063; no product/performance review repeated.",
+  "previousReview": {
+    "commit": "3e7bb5ba5659cedf941ac1b10f83828e3cf4cae7",
+    "receipt": "receipt.json",
+    "sha256": "ff8c6306355fd70c5f2fae4f129d884e66d87814c76afbef5ae88a6e16d50eb9",
+    "CHANGES_REQUIREDRetained": true
+  },
+  "changes": [
+    "qa/navigator447-20261215/README.md",
+    "qa/navigator447-20261215/check-closure.mjs",
+    "qa/navigator447-20261215/closure-artifacts.json",
+    "qa/navigator447-20261215/closure-result.json",
+    "qa/navigator447-20261215/consumer.mjs",
+    "qa/navigator447-20261215/index.json",
+    "qa/navigator447-20261215/preparation.json",
+    "qa/navigator447-20261215/qualification-worker.mjs"
+  ],
+  "closedFindings": {
+    "R447-1": "Actual allocation.build.cwd validator is read, canonicalLF-SHA checked, raw bytes snapshot-copied; actual worker hash checked and snapshot-copied. Isolated child rechecks raw helper/self and imports that exact helper copy. No consumer-sibling import remains; changed sibling ignored, selected changed helper/worker rejected before execution.",
+    "R447-2": "Pre-UI filesystem qualification uses original work deadline. Actual canonical verifier and all its synchronous commands run in an owned child with original remaining timeout, no new clock; sync commands receive clipped hard timeout+100ms drain margin. Callback/streams/errors and child terminal state retained before browser action. Original cleanup reserve writes final-report, including first failure; expired calls refuse invocation."
+  },
+  "actualIndependentChecks": {
+    "closureControls": {
+      "cases": 8,
+      "pass": 8,
+      "fail": 0,
+      "raw": "closure-controls.json"
+    },
+    "pureRequestAndOracleChecks": {
+      "pass": 22,
+      "enabledBrowserRuns": 0,
+      "raw": "closure-pure-checks.json"
+    },
+    "canonicalCurrentWorkerAndIndex": {
+      "pass": true,
+      "consumerSha256": "7a00ae5b4934807ba72251a264ffcb3b51c7f730ffc2af5f9c29f1169a6b20d3",
+      "workerSha256": "1bf82406f7121e20d7b5fcd39b8a53cd24cbe8ae307c38cfff3f0d99f401848d",
+      "indexSha256": "816d2c6a096108a00cae0c3671e6221bc03fff355775ee5a734bfee5aa29d4f4"
+    },
+    "modelTerminalReceipts": [
+      {
+        "case": "bad-worker-output",
+        "terminal": "closure-terminal/bad-worker-output.json",
+        "pid": null,
+        "qualificationClosed": null,
+        "exitCode": null,
+        "signal": null,
+        "cleanup": true,
+        "originalFailurePreserved": "AssertionError [ERR_ASSERTION]: Qualification worker bytes differ\n+ actual - expected\n\n+ '19de72dc7262128804f55e3aecb098a4d8113b4f99e5ff7280819df2ed1ce748'\n- '1bf82406f7121e20d7b5fcd39b8a53cd24cbe8ae307c38cfff3f0d99f401848d'\n"
+      },
+      {
+        "case": "canonical-missing-dist",
+        "terminal": "closure-terminal/canonical-missing-dist.json",
+        "pid": 34364,
+        "qualificationClosed": true,
+        "exitCode": 1,
+        "signal": null,
+        "cleanup": true,
+        "originalFailurePreserved": "Error: Error: ENOENT: no such file or directory, realpath 'C:\\Users\\alper\\.codex\\worktrees\\review-navigator447-20261215\\open-office-studio\\.local\\review447-closure\\.local\\navigator447-closure\\case-GLujPf\\DIST_DOES_NOT_EXIST'"
+      },
+      {
+        "case": "changed-real-helper-output",
+        "terminal": "closure-terminal/changed-real-helper-output.json",
+        "pid": null,
+        "qualificationClosed": null,
+        "exitCode": null,
+        "signal": null,
+        "cleanup": true,
+        "originalFailurePreserved": "AssertionError [ERR_ASSERTION]: Actually loaded validator bytes differ\n+ actual - expected\n\n+ 'a1ff9ce77c566f3cd1f76c0ba6f1575719858a7ac9333563a4ed7ab207d8e846'\n- '473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4'\n"
+      },
+      {
+        "case": "fake-helper-output",
+        "terminal": "closure-terminal/fake-helper-output.json",
+        "pid": 20616,
+        "qualificationClosed": true,
+        "exitCode": 1,
+        "signal": null,
+        "cleanup": true,
+        "originalFailurePreserved": "Error: Error: ENOENT: no such file or directory, realpath 'C:\\Users\\alper\\.codex\\worktrees\\review-navigator447-20261215\\open-office-studio\\.local\\review447-closure\\.local\\navigator447-closure\\case-GLujPf\\DIST_DOES_NOT_EXIST'"
+      },
+      {
+        "case": "sync-git-model",
+        "terminal": "closure-terminal/sync-git-model.json",
+        "pid": 12460,
+        "qualificationClosed": true,
+        "exitCode": 1,
+        "signal": null,
+        "cleanup": true,
+        "originalFailurePreserved": "Error: Error: spawnSync C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe ETIMEDOUT"
+      },
+      {
+        "case": "waiting-real-helper",
+        "terminal": "closure-terminal/waiting-real-helper.json",
+        "pid": 2988,
+        "qualificationClosed": true,
+        "exitCode": null,
+        "signal": "SIGKILL",
+        "cleanup": true,
+        "originalFailurePreserved": "Error: Parent work clock expired during read-only qualification"
+      }
+    ]
+  },
+  "sourceReviewNotes": [
+    "Only eightQApaths changed. Oracle/fixture/nativequalification/checks unchanged. Seven UI functions and main key/save sequence independently AST/string-compared by actual closure control, byte-identical after only line-ending projection.",
+    "Actual helper rawSHA is473a26... in this canonicalLF offline copy; author Windows report rawf4003... remains separate. Current policy deliberately allows CRLF-toLF canonical matching but snapshots/rechecks exact raw bytes and joins builder receipt to those raw helper bytes. No universal text normalization claim.",
+    "Qualification worker changes Node execFileSync envelope only inside its owned child. It runs canonical readonly validator/source checks, not a build; no old runner or authority inherited. Actual test-only NODE_OPTIONS changes FS/Git behavior in isolated child models and is restored by test wrapper. Parent must separately qualify clean actual Node/runtime/environment.",
+    "Waiting canonical-helper model closed withSIGKILL and parent-clock failure; sync model failedETIMEDOUT with clipped command timeout. These are expected negative models, not genuine filesystem/Git hang reports or native lifecycle passes.",
+    "Child callback closed flag and terminal reports cover owned Node qualification only. No browser context was created in these negative cases; native normal-exit0/newPID acceptance is not inferred."
+  ],
+  "models": "FS/Git waiting models alter only built-in behavior in owned child Node processes through test-only NODE_OPTIONS; exercised consumer and canonical validator bytes are unchanged in those models. No real filesystem or Git hang is claimed.",
+  "residualMaterialFindings": [],
+  "runtimeLimits": [
+    "Both actual browser routes and Windows/Linux/macOS native remain NOTRUN; Wheel/pixel/OCR and whole-app performance NOTQUALIFIED.",
+    "Source closure does not certify fresh actual loaded app/server/assets/browser/toolchain or global OS/process-tree behavior; root must issue and qualify the later allocation within the unchanged clocks.",
+    "No product/perf rerun, Office/WASM execution, GUI, build, host, GET, clipboard, main, CI, issues, tag or publication. Remains a later intake outside APPb214."
+  ],
+  "localReviewDiagnostic": "An initial exec tool call targeted the not-yet-created staging cwd and was rejected before process creation. Canonical staging was then created fromGit and the actual controls ran once; no source/criteria change or host retry.",
+  "cleanup": "All own test Node commands completed exit0. Six terminal model receipts retained; four attempted qualification children showclosedtrue. Test filesystem/Git stalls were isolated models, no real app/recording started. Own local proof snapshots retained."
+}
