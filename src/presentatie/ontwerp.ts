@@ -15,6 +15,7 @@ import {
 } from "../grafieken/xml";
 import { PATRONEN, patroonPng, type Patroon } from "./patroon";
 import { zetThemakeuzesOm, type Themakeuze } from "./themakeuzes";
+import type { PptxEditorApi } from "@betteroffice/pptx-react";
 
 const P = "http://schemas.openxmlformats.org/presentationml/2006/main";
 const A = "http://schemas.openxmlformats.org/drawingml/2006/main";
@@ -95,6 +96,70 @@ function info(p: Pakket): OntwerpInfo {
 }
 export const leesOntwerp = (bytes: Uint8Array) => info(new Pakket(bytes));
 export { info as leesOntwerpPakket };
+
+/** Alleen deze bestaande indelingstoewijzing heeft een publieke live schrijf-API. */
+export function enkeleLayoutMetGeschiedenis(
+  selectie: readonly number[],
+  reset: boolean,
+) {
+  return !reset && new Set(selectie).size === 1;
+}
+
+export interface EnkeleLayoutWijziging {
+  selectie: readonly number[];
+  reset: boolean;
+  layout: string;
+  versie: string;
+  dias: OntwerpInfo["dias"];
+}
+
+/** Eén SDK-bewerking; geen documentvervanging, meervoudige mutatie of foutfallback. */
+export async function wijzigEnkeleLayout(
+  api: Pick<PptxEditorApi, "handle" | "commands" | "flushPendingInput">,
+  verzoek: EnkeleLayoutWijziging,
+  actief: () => boolean,
+): Promise<boolean> {
+  const selectie = [...new Set(verzoek.selectie)];
+  if (
+    !enkeleLayoutMetGeschiedenis(selectie, verzoek.reset) ||
+    !Number.isInteger(selectie[0]) ||
+    selectie[0] < 0 ||
+    !verzoek.dias[selectie[0]]
+  )
+    throw new OntwerpFout("invalid");
+  const index = selectie[0],
+    verwacht = verzoek.dias[index];
+  const handle = api.handle;
+  const controleer = () => {
+    if (
+      !actief() ||
+      api.handle !== handle ||
+      !api.commands.getState("insertSlide").enabled ||
+      handle.version() !== verzoek.versie
+    )
+      throw new OntwerpFout("missing");
+    const dia = handle.snapshot().slides[index];
+    if (
+      !dia ||
+      dia.sourcePartPath !== verwacht.pad ||
+      dia.layoutPartPath !== verwacht.layout ||
+      !handle.layouts().some((l) => l.id === verzoek.layout)
+    )
+      throw new OntwerpFout("missing");
+    return dia;
+  };
+  controleer();
+  await api.flushPendingInput();
+  const dia = controleer();
+  if (dia.layoutPartPath === verzoek.layout) return false;
+  handle.addUndoBoundary();
+  try {
+    handle.setSlideLayout(dia.id, verzoek.layout);
+  } finally {
+    handle.addUndoBoundary();
+  }
+  return true;
+}
 /** Masters en indelingen delen één gereserveerd nummergebied. */
 export function ontwerpIds(p: Pakket) {
   const doc = document(p);
