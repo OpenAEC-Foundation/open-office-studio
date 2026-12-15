@@ -26,3 +26,16 @@ python -B docs/tests/candidate446-reports-20261215/audit.py
 ```
 
 `receipt.json`, `source-bindings.json`, ruwe rapporten/API's en originele ZIPs bewaren scope en bestandidentiteit. Auditlogica van review61a969 is alleen hergebruikt waar workflow/collectors/config bytegelijk zijn; nieuwe b214-resultaten zijn daadwerkelijk opnieuw geverifieerd. Geen nieuwe product-/testhost-/GUI-/server-/issue-/main-/tag-/publicatiehandeling, geen #403/NVDA-hervatting. Andere pc behoudt release-eigenaarschap.
+
+
+## Linuxdelta na voltooiing van dezelfde run
+
+De nieuwe bewaarde officiële snapshots melden nu run49503134467/a1 en alle drie jobs **SUCCESS**. De eerdere pending-snapshot en Windows/Mac-receipt blijven bytegelijk behouden; `linux-delta-receipt.json` vult uitsluitend Linux aan. De Mac codesignFAIL en Windows native-niet-gecontroleerd blijven gelden.
+
+Linuxjob152398390721 levert reportartifact16863196461 (694 bytes, SHA `c6d806f52a784c3f433fd020a26f64fb9bdc48fc66c2b15fea490487c309fa50`) en nativeartifact16863791167 (1.243.001 bytes, SHA `5e40b991cd3babc4f24681e63a02be74fe5da69afb9dd7a6864a3e4c0294313c`). Beide ZIPs, alle35 CRC/memberhashes en bron/attempt/uploadvensters zijn zelfstandig gecontroleerd uit rootcache; geen nieuwe GET. Een eerdere lokale Windows-padlimiet bij root bleef een extractiebeperking: originele ZIP ongewijzigd, complete membercontrole direct op ZIP herhaald, geen producerfalen.
+
+De producerreport-join is exact: DEB-SHA `38513a6e5957019681710584eb0751947c844e742cc99ad10aac0a6a7b342831` → packaged/installed ELF `e71b65292858606665bb1f78e37229811c0c238a117cee5cedbdffa5fefe72a2` → dezelfde editorbatch-ELF. De daadwerkelijke opgeslagen DOCX uit het artifact heeft SHA `0abe0cb3c135d74798d160b4ebac76b3e8fd402c1d05013499cb44c6264efdcd`; zelfstandige ZIP/XML-controle vindt precies één bodyalinea `NATIVE_LINUX_SAVED_MARKER Synthetic native Linux document.`. Beide originele Writerbeelden zijn bekeken: tekst/marker leesbaar, Find toont één resultaat na heropening. Fontsubstitutie blijft genoteerd.
+
+De Writerbron dwingt nul overeenkomende app-PIDs tussen WebDriver-sessies en een ander PID na heropening af. Het rapport bevat geen PID/birth-/normale exit0-ledger; WebDriver DELETE en driver-SIGTERM gelden niet als normale UI-quit. Editorbatch is slechts de gerapporteerde rookproef met eigen executablehash, geen onafhankelijke OOXML-hercontrole van ontbrekende batchoutputbestanden of #443 layout-acceptatie. De MCP-stap is officieel SUCCESS; exacte bronasserties behandelen manifest, Writer insert/read/search/undo, maar ruwe antwoorden, per-PID-identiteit en save/heropenbewijs ontbreken hier. Geen native CalDAV-server/UI-acceptatie of AppImage-bediening afgeleid.
+
+Offline Linuxdelta herhalen: `python -B docs/tests/candidate446-reports-20261215/audit-linux.py`. Geen product-, build-, host-, GUI-, main- of publicatieactie door reviewer.

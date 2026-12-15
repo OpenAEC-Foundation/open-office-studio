@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "sourceTree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "paths": {
+    ".github/workflows/desktop.yml": {
+      "sha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c",
+      "sameAs8f": true
+    },
+    "scripts/proef-native-linux-basis.mjs": {
+      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+      "sameAs8f": true
+    },
+    "scripts/proef-native-editorbatch.py": {
+      "sha256": "beed456446a145529bb1080c9ed3f3e6b4f52a549fb01bf9716fd59910a22071",
+      "sameAs8f": true
+    },
+    "scripts/proef-office-mcp.py": {
+      "sha256": "b771520cefcff5ce6b72864320cb39c1a56631a6b10b7b8a6a10de74349daada",
+      "sameAs8f": true
+    },
+    "scripts/controleer-installers.py": {
+      "sha256": "7fa042f99fdb80266b71bc733a7d02c8dc8563163e11c3d23c8fd38969b17593",
+      "sameAs8f": true
+    },
+    "public/templates/nieuw.docx": {
+      "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+      "sameAs8f": true
+    },
+    "public/mcp-tools.json": {
+      "sha256": "9ce5c56a48bce2ed2a4d882eb2eaf39666fa454cfbb388102f2626a85c7eeeda",
+      "sameAs8f": true
+    }
+  },
+  "scope": "Read exact source and current retained Linux reports. Reuse earlier audit logic only for byte-equal harnesses; no prior result borrowed as actual b214 result.",
+  "lifecycleSourceFacts": [
+    "Writer closeSession DELETEs WebDriver session and waits pgrep-exact executable-path count zero; next session must expose exactly one PID different from the first. These checks are executed guards, not retained per-process normal-exit0 or PID/birth/UID ledgers.",
+    "Editorbatch uses temporary profile, WebKit session cleanup and driver process terminate; no fresh-process/normal-exit0 certificate in batch JSON.",
+    "MCP source asserts initialize/list manifest, actual Writer insert/read/search and undo. stdin close + wait5s else terminate; no mandatory normal exit0 assertion or raw replies retained in small proof."
+  ],
+  "sourceScriptPaths": "Exact Git paths above are available at b214; nothing executed by reviewer."
+}
