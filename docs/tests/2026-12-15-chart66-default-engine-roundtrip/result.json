@@ -1,0 +1,329 @@
+{
+  "status": "PASS_BOUNDED_DEFAULT_VENDOR_ENGINE_REGRESSION",
+  "issue": 66,
+  "issueURL": "https://github.com/OpenAEC-Foundation/open-office-studio/issues/66",
+  "sourceCommit": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "sourceTree": "e0a95820030b3187374f77d8e128c10fe394c32d",
+  "appVersion": "2026.51.1",
+  "branch": "codex/chart66-testgap-20261215",
+  "productChanges": false,
+  "newBugReproduced": false,
+  "scope": "One XLSX invariant: unrelated Z31 edit, save, fresh engine open and second save preserve complete chart XML and drawing bytes, secondary axis and trendline metadata, references and unknown extension.",
+  "sourcePins": {
+    "package.json": {
+      "workingBytes": 3189,
+      "workingSha256": "1b64831925f7bbb09869455e81ba8ed7ffe1f2f1e1ed065d3e0a30232bc8be34",
+      "gitBytes": 3108,
+      "gitSha256": "ca69ebc0b448f5e203d8e20fd8cf027333cdc4cedf45a58279ea2eb4b5c94a4c",
+      "gitBlob": "1f29bdfaf2a42d218e5714f20d44e75b42f764e1"
+    },
+    "pnpm-lock.yaml": {
+      "workingBytes": 127213,
+      "workingSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "gitBytes": 123574,
+      "gitSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d"
+    },
+    "public/templates/nieuw.xlsx": {
+      "workingBytes": 4766,
+      "workingSha256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544",
+      "gitBytes": 4766,
+      "gitSha256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544",
+      "gitBlob": "16ea46727776d6df8baa0f8dbd8c50dfed197145"
+    },
+    "vendor/rekenbladengine/xlsx_wasm_bg.wasm": {
+      "workingBytes": 7797977,
+      "workingSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "gitBytes": 7797977,
+      "gitSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "gitBlob": "721b5d587d6b2a318e320b003e194390aa69e883"
+    },
+    "vendor/rekenbladengine/bouw.json": {
+      "workingBytes": 3043,
+      "workingSha256": "346b719b0ee40ed53a4cf5ce6dea0c1059601e5b9dceb55d164de706588fa9cd",
+      "gitBytes": 2965,
+      "gitSha256": "6a175260980aef14befda2ddc1ab4563d05fd6cef3d81e408e73d96fc8ae36ed",
+      "gitBlob": "c23a552979736a2312bbfb1ef194ff94e08f75df"
+    },
+    "src/grafieken/engine-behoud.test.ts": {
+      "workingBytes": 4040,
+      "workingSha256": "7c7a42ca946b7f38df95c0f0c849171939f48a94f91434ba91aa7decc64a3125",
+      "lineEndings": "LF"
+    },
+    "src/rekenblad/kern-testopzet.ts": {
+      "workingBytes": 608,
+      "workingSha256": "3f7ef14be2e95cbcfb30a43b3fafd37322e4081b920e0a2222bb806fc5060d46",
+      "gitBytes": 596,
+      "gitSha256": "f94278d59eb8de1264db7dc791c30226a5bed239267df2038ded2141f9410672",
+      "gitBlob": "860301b2feee6d9b1a9e64a58851a30e9c9cdded"
+    },
+    "src/rekenblad/kern.ts": {
+      "workingBytes": 99,
+      "workingSha256": "49e514fb3341d35c9ce616a9bb5a378dac15f8b5b50e1ad062928ebcadff6fd1",
+      "gitBytes": 98,
+      "gitSha256": "b581a06c5d9abc70d6aed2c17a90c74fd724ca617116cc41e7690d89b01b6ea5",
+      "gitBlob": "6d825cb8c8c65ef8774182dc1c00d2c1c53a3354"
+    },
+    "src/grafieken/assen.test.ts": {
+      "workingBytes": 6934,
+      "workingSha256": "987d6f42a29b462283c4556a46811deb08eaaa1a76e3f9588930f700f8920966",
+      "gitBytes": 6777,
+      "gitSha256": "83891f1c72a820218932c41939c4baa4c5c624d4a844e382d08fdc8fb2164678",
+      "gitBlob": "96e0618042dbe1637702763cc05ec146525349b3"
+    },
+    "src/grafieken/trendlijnen.test.ts": {
+      "workingBytes": 4682,
+      "workingSha256": "fb69bc2c0d12112fd1a48bf52fa033bf2b68bad8c53215797e452bae4daaac60",
+      "gitBytes": 4547,
+      "gitSha256": "909bf8b371b276b9ef3094fc49fb3820c1b0885131bda1b5bf9e038b7fdad443",
+      "gitBlob": "76e5518eea41050f8442fa515bac18f49b18c7b7"
+    },
+    "src/grafieken/grafieken.test.ts": {
+      "workingBytes": 26371,
+      "workingSha256": "bcf27e68ed2d8e7da6f930d6d0a5edd9ea588d0945dd72239b7a7cc49fac7aca",
+      "gitBytes": 25892,
+      "gitSha256": "ec9bc12fb5b83e126a6468f76096139a8e634d97a2b3d86275b0cf9097eefb0f",
+      "gitBlob": "abb73937e3fdd095d978ecf8440ad238f3a2e97b"
+    },
+    "src/grafieken/grafiekblad.test.ts": {
+      "workingBytes": 5967,
+      "workingSha256": "e97f2084672b8ca094b02e24539c80849ae7e4a85333dbfa5d966bc29f71e0aa",
+      "gitBytes": 5848,
+      "gitSha256": "60554598d0486ba8922af4dfa359769c54106e08d125b85f7123f60cbde91071",
+      "gitBlob": "f3ea1c174262d1503ec359e1ca651829e898c970"
+    },
+    "src/grafieken/documenten.ts": {
+      "workingBytes": 41040,
+      "workingSha256": "3e419d7183fee44acd6173bbcaffac4ce8002822d2237ffd4ce86a4d081975e0",
+      "gitBytes": 40165,
+      "gitSha256": "075845ee68cc15845bc19b3131d4fbfcdb433ad6f89b1c611148754c33cce1d2",
+      "gitBlob": "22cc5d8d1a0cbbb67869457d8715fcacb00bff51"
+    },
+    "src/editors.tsx": {
+      "workingBytes": 35617,
+      "workingSha256": "30712d442ef27fb9bcfb649548c61c48f08f66414820df06b09aaadac2162eed",
+      "gitBytes": 34851,
+      "gitSha256": "2c2371643e04fe5525e3d7bb58743ec8c2d445b92131766632231c7475490caa",
+      "gitBlob": "0d801e7e529c1882b5620943dd537907b3a11388"
+    },
+    "src/lint/rekenblad-filter.ts": {
+      "workingBytes": 26762,
+      "workingSha256": "cb73ca4478fdfd371e94a4e1138810abd9c7580c911a79bd695c66b3ca34d053",
+      "gitBytes": 26099,
+      "gitSha256": "b54b67da3beccd50fdb8e7a4ec0b3be1ae318060cf89aeb50f70a90e628f7ab1",
+      "gitBlob": "5443cc00e314a229f091f2d156813ec9ee8df97b"
+    },
+    "src/rekenblad/tekenAnkers.ts": {
+      "workingBytes": 9090,
+      "workingSha256": "2d3c494789984ffc1f49f4e1aaf23bfff16d655e33b7461f17f4f5b7abdcafb9",
+      "gitBytes": 8817,
+      "gitSha256": "d870fdcab24579aca1a0196509d2362cb1584049619b08af3988f4477d7bbae9",
+      "gitBlob": "0354c73710f3a51b02f8f347157f372dce53ee02"
+    }
+  },
+  "archives": {
+    "source.xlsx": {
+      "bytes": 7825,
+      "sha256": "9416c2d6d91912e5a6bda983fd68d843b064497f510aad2ce2a10398722faedf",
+      "zipCRC": "PASS",
+      "uniqueParts": 13,
+      "parts": {
+        "[Content_Types].xml": {
+          "bytes": 1274,
+          "sha256": "a28027afec57c76045bf9138a0a8a2f2db8b3cc8397dfe758d7744186041fad8"
+        },
+        "_rels/.rels": {
+          "bytes": 586,
+          "sha256": "54adb7adeb5bdb529ca2fc01de4a75a3960922b522e2b18fde05f0fa5d67d150"
+        },
+        "docProps/app.xml": {
+          "bytes": 183,
+          "sha256": "625324af19eec9188b0616e156a8d78c266692cb05e6fbb98077a9fd13c8d4e8"
+        },
+        "docProps/core.xml": {
+          "bytes": 547,
+          "sha256": "7a34e8a5e4ae7288d105fad4439563d287108d9c0e7b62e9b6299ba412da9c34"
+        },
+        "xl/_rels/workbook.xml.rels": {
+          "bytes": 559,
+          "sha256": "9f4425811b0b20ec4f2034031f340af0654a75033cff3369fabdb5d486ef17c6"
+        },
+        "xl/charts/chart1.xml": {
+          "bytes": 6945,
+          "sha256": "889f8e5d9c704ef367e2fe75c3a5c1fb58e7f4d40314c2689ddb458dad13ef44"
+        },
+        "xl/drawings/_rels/drawing1.xml.rels": {
+          "bytes": 292,
+          "sha256": "94e44809df14b68fb9178f901cdec00ba80ea5b63bbc1c0e811c930f99957495"
+        },
+        "xl/drawings/drawing1.xml": {
+          "bytes": 1036,
+          "sha256": "154d98708e9405dfd5da67d05148df5c78c085acbda6d5b9f323588bcc884766"
+        },
+        "xl/styles.xml": {
+          "bytes": 2550,
+          "sha256": "ceabc26839ae8c5285c667366bffa538562f76e219eb4f2f5188626232d96900"
+        },
+        "xl/theme/theme1.xml": {
+          "bytes": 10140,
+          "sha256": "d15e8ebf78ef7b9720839d7ae8fdc81a7df5bc24706d8e137df61a5683c358d9"
+        },
+        "xl/workbook.xml": {
+          "bytes": 625,
+          "sha256": "bea8cd2ab6dcdeac057c2fd7e55652b05410ea104eff48c9378655c4cee99561"
+        },
+        "xl/worksheets/_rels/sheet1.xml.rels": {
+          "bytes": 298,
+          "sha256": "959a2cb8f146e52e35ae2867b15312494897ae807bcc2d6939be16a41d94da42"
+        },
+        "xl/worksheets/sheet1.xml": {
+          "bytes": 1153,
+          "sha256": "d24c572fa5d697e95da5b5e77ebeb0366f8e9efb2dc9733d66953296b4c1440b"
+        }
+      }
+    },
+    "saved.xlsx": {
+      "bytes": 7852,
+      "sha256": "7e9d2be32fa9045fbd3ba853a0b1cc73904c5265b46dbe83a3e0781c4c6ffc8d",
+      "zipCRC": "PASS",
+      "uniqueParts": 13,
+      "parts": {
+        "[Content_Types].xml": {
+          "bytes": 1274,
+          "sha256": "a28027afec57c76045bf9138a0a8a2f2db8b3cc8397dfe758d7744186041fad8"
+        },
+        "_rels/.rels": {
+          "bytes": 586,
+          "sha256": "54adb7adeb5bdb529ca2fc01de4a75a3960922b522e2b18fde05f0fa5d67d150"
+        },
+        "docProps/app.xml": {
+          "bytes": 183,
+          "sha256": "625324af19eec9188b0616e156a8d78c266692cb05e6fbb98077a9fd13c8d4e8"
+        },
+        "docProps/core.xml": {
+          "bytes": 547,
+          "sha256": "7a34e8a5e4ae7288d105fad4439563d287108d9c0e7b62e9b6299ba412da9c34"
+        },
+        "xl/_rels/workbook.xml.rels": {
+          "bytes": 559,
+          "sha256": "9f4425811b0b20ec4f2034031f340af0654a75033cff3369fabdb5d486ef17c6"
+        },
+        "xl/charts/chart1.xml": {
+          "bytes": 6945,
+          "sha256": "889f8e5d9c704ef367e2fe75c3a5c1fb58e7f4d40314c2689ddb458dad13ef44"
+        },
+        "xl/drawings/_rels/drawing1.xml.rels": {
+          "bytes": 292,
+          "sha256": "94e44809df14b68fb9178f901cdec00ba80ea5b63bbc1c0e811c930f99957495"
+        },
+        "xl/drawings/drawing1.xml": {
+          "bytes": 1036,
+          "sha256": "154d98708e9405dfd5da67d05148df5c78c085acbda6d5b9f323588bcc884766"
+        },
+        "xl/styles.xml": {
+          "bytes": 2550,
+          "sha256": "ceabc26839ae8c5285c667366bffa538562f76e219eb4f2f5188626232d96900"
+        },
+        "xl/theme/theme1.xml": {
+          "bytes": 10140,
+          "sha256": "d15e8ebf78ef7b9720839d7ae8fdc81a7df5bc24706d8e137df61a5683c358d9"
+        },
+        "xl/workbook.xml": {
+          "bytes": 625,
+          "sha256": "bea8cd2ab6dcdeac057c2fd7e55652b05410ea104eff48c9378655c4cee99561"
+        },
+        "xl/worksheets/_rels/sheet1.xml.rels": {
+          "bytes": 298,
+          "sha256": "959a2cb8f146e52e35ae2867b15312494897ae807bcc2d6939be16a41d94da42"
+        },
+        "xl/worksheets/sheet1.xml": {
+          "bytes": 1258,
+          "sha256": "1789cac472a297da50587293f5abf980132bd3c2495ae373c7943e7c01aaf66a"
+        }
+      }
+    },
+    "fresh-resaved.xlsx": {
+      "bytes": 7852,
+      "sha256": "7e9d2be32fa9045fbd3ba853a0b1cc73904c5265b46dbe83a3e0781c4c6ffc8d",
+      "zipCRC": "PASS",
+      "uniqueParts": 13,
+      "parts": {
+        "[Content_Types].xml": {
+          "bytes": 1274,
+          "sha256": "a28027afec57c76045bf9138a0a8a2f2db8b3cc8397dfe758d7744186041fad8"
+        },
+        "_rels/.rels": {
+          "bytes": 586,
+          "sha256": "54adb7adeb5bdb529ca2fc01de4a75a3960922b522e2b18fde05f0fa5d67d150"
+        },
+        "docProps/app.xml": {
+          "bytes": 183,
+          "sha256": "625324af19eec9188b0616e156a8d78c266692cb05e6fbb98077a9fd13c8d4e8"
+        },
+        "docProps/core.xml": {
+          "bytes": 547,
+          "sha256": "7a34e8a5e4ae7288d105fad4439563d287108d9c0e7b62e9b6299ba412da9c34"
+        },
+        "xl/_rels/workbook.xml.rels": {
+          "bytes": 559,
+          "sha256": "9f4425811b0b20ec4f2034031f340af0654a75033cff3369fabdb5d486ef17c6"
+        },
+        "xl/charts/chart1.xml": {
+          "bytes": 6945,
+          "sha256": "889f8e5d9c704ef367e2fe75c3a5c1fb58e7f4d40314c2689ddb458dad13ef44"
+        },
+        "xl/drawings/_rels/drawing1.xml.rels": {
+          "bytes": 292,
+          "sha256": "94e44809df14b68fb9178f901cdec00ba80ea5b63bbc1c0e811c930f99957495"
+        },
+        "xl/drawings/drawing1.xml": {
+          "bytes": 1036,
+          "sha256": "154d98708e9405dfd5da67d05148df5c78c085acbda6d5b9f323588bcc884766"
+        },
+        "xl/styles.xml": {
+          "bytes": 2550,
+          "sha256": "ceabc26839ae8c5285c667366bffa538562f76e219eb4f2f5188626232d96900"
+        },
+        "xl/theme/theme1.xml": {
+          "bytes": 10140,
+          "sha256": "d15e8ebf78ef7b9720839d7ae8fdc81a7df5bc24706d8e137df61a5683c358d9"
+        },
+        "xl/workbook.xml": {
+          "bytes": 625,
+          "sha256": "bea8cd2ab6dcdeac057c2fd7e55652b05410ea104eff48c9378655c4cee99561"
+        },
+        "xl/worksheets/_rels/sheet1.xml.rels": {
+          "bytes": 298,
+          "sha256": "959a2cb8f146e52e35ae2867b15312494897ae807bcc2d6939be16a41d94da42"
+        },
+        "xl/worksheets/sheet1.xml": {
+          "bytes": 1258,
+          "sha256": "1789cac472a297da50587293f5abf980132bd3c2495ae373c7943e7c01aaf66a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "targeted": "36 PASS: new default-vendor regression 1, axes 19, trendlines 16",
+    "typescript": "pnpm exec tsc --noEmit exit 0; empty retained log",
+    "independentStdlib": "All three ZIP CRC/unique members checked; two value axes, one linear trendline and unknown extension checked; complete chart/drawing parts byte-identical; saved/fresh Z31 marker decoded from real worksheet string XML."
+  },
+  "dependencyReuse": {
+    "lockEqualTo": "4272681c10a206030bfe8ef1abec5b807591efc1",
+    "lockDiff": "empty",
+    "packageDifference": "version only, 2026.50.2 to 2026.51.1",
+    "OOS_REKENBLAD_WASM": "unset"
+  },
+  "applicationSaveBoundary": {
+    "editorRegistration": "src/editors.tsx:490 waits api.version then calls werkboekBytes",
+    "wrapper": "src/lint/rekenblad-filter.ts:649 calls api.save, metFilters, then cell-note/drawing anchors, raster choice and split preservation",
+    "qualification": "Source reviewed only. The new test invokes the public default-vendor engine, not the editor registration or application save wrapper."
+  },
+  "limits": [
+    "Synthetic chart assembled with existing public chart writer and template; not independent imported real-world chart coverage.",
+    "No application save/UI, browser, native Windows/Linux/macOS, visual rendering, ODS, chart editing, numeric fit or full issue-66 acceptance claim.",
+    "No product issue created because this invariant passes; remaining issue-66 requirements stay open."
+  ],
+  "clock": "2026-12-15; user hard stop 15:00 CET, winddown 14:40 CET",
+  "ownershipCleanup": "All three owned workbook handles disposed in finally; no app/browser/driver/capture/host launched."
+}
