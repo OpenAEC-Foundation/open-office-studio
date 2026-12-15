@@ -1,5 +1,15 @@
 # Integration — 15 December 2026
 
+## Current frozen round
+
+PR [446](https://github.com/OpenAEC-Foundation/open-office-studio/pull/446) freezes application `b214cc9fb7554954a385b8e69cdcb694eea51b2a`, tree `fa11de220d3207aaaaea4d999ade62932101f1d6`. Its 14 changed files exactly match the separately reviewed #443 and #444 sources. The combined 84 targeted tests and full TypeScript check passed. Existing browser regressions passed on Windows/Linux/macOS and Presentation ODF checks passed on Linux. Desktop project/package checks are running in [49503134467](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49503134467). The new production-browser layout/history/save/reopen case remains under independent QA review; no native layout interaction or live CalDAV-server acceptance is inferred. No main merge or release has occurred.
+
+CalDAV-only PR445/source `8f6632e0` completed its separate three-OS project workflow successfully in run49496635775. Those results are not substituted for the combined candidate.
+
+Native #435 has three retained actual failures, each with a fresh reviewed source and allocation. R1 retained only the nine-character prefix with no paste event. R2 stopped before input on three visible owned windows without enough descriptors. R3 correctly selected the document window and completed its first real input/save/normal exit, then Windows denied foreground activation for the second lifetime. Its preflight trace contained both `beforeinput` and `input` for the final `5`; the separately reviewed `846e` predicate child does not fix that actual R3 failure. Canonical rich paste, history and final reopen remain unqualified. The original complete artifacts and independently hashed audit receipts for R2/R3 are in `native435-allocation2` and `native435-allocation3`. Forced cleanup is retained, not counted as normal quit. No next host allocation is implied.
+
+The following intake text records the initial state, before the additional parallel product scopes were selected.
+
 Fresh `origin/main`: `e482327ef97da7eded8a8ae98698a02f729b9abe`, tree `1b617b6628191e19e6628a1b46ac9f809aafb502`. The only observed open PRs at intake are the existing draft PR317 and PR116; neither is included in this work.
 
 The explicit continuation scope is one automatic, isolated Windows no-build qualification of the remaining #435 immediate-prefix native case. The existing advice chat remains sole QA author and the existing #433 validator remains independent reviewer. The integration chat is the sole CI dispatcher/main coordinator. No local GUI, clipboard or capture; no application edit or release action.

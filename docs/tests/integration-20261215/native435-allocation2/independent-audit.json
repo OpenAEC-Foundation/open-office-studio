@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-15T08:40:48.967Z",
+  "status": "AUDITED_REAL_FAILURE_BEFORE_INPUT",
+  "source": "55944b6442c90074f53e9c02659993582a575710",
+  "qa": "d90ec8dc234f45eecec41c8695bcef1f9d7aa449",
+  "run": 49498928796,
+  "attempt": 1,
+  "job": 152384107623,
+  "artifact": 16858592433,
+  "archiveSha256": "7c5b9b1b742d47c48e422a5e022676be376823f70ec3d022be3313855cd742f1",
+  "members": [
+    {
+      "name": "failure.png",
+      "bytes": 64724,
+      "sha256": "a94c7b24d619891e59bfb6ee8f8af12342ec8872d7a74eea38681bce0fae2400"
+    },
+    {
+      "name": "native-0-0-prepare.json",
+      "bytes": 1005,
+      "sha256": "2369cd739de7caa7a5725a65765d8374a6e496260919dc33a6dfd48aaca7291b"
+    },
+    {
+      "name": "outer-supervisor.json",
+      "bytes": 579,
+      "sha256": "e53a5dead3af8e653b39b00da3e8f793f4416a729b5093da6b5aa4b7e9b9ec84"
+    },
+    {
+      "name": "outer-supervisor.json.stderr",
+      "bytes": 887,
+      "sha256": "6f1cd59f9fc9eac853030448792bfffd495ca1851b30c1aa640ba4e6dce32867"
+    },
+    {
+      "name": "outer-supervisor.json.stdout",
+      "bytes": 4520,
+      "sha256": "f16ae9491dccbe0178a353f9fe15a6c25358720a2c1890e743788db9109dc36a"
+    },
+    {
+      "name": "parent-cleanup.json",
+      "bytes": 127,
+      "sha256": "b18dc18bb473ac917af2bf5cab72b11530f5baa57a5f6dfb54c86e54bdc9f84d"
+    },
+    {
+      "name": "qa-inputs.json",
+      "bytes": 6636,
+      "sha256": "91895419b5ebf31d696782c839d3618e295a0ed1027b42d993861a0154c5a62a"
+    },
+    {
+      "name": "report.json",
+      "bytes": 5787,
+      "sha256": "a9e4c901335ac9c236d16d5db3a5eb9ba24e928523158395f7c30fcb6df00d75"
+    },
+    {
+      "name": "supervisor.json",
+      "bytes": 699,
+      "sha256": "db3198e1f2fadfada0a11129b8860d774ef65419467007ae65acf46a32633f6a"
+    },
+    {
+      "name": "supervisor.json.stderr",
+      "bytes": 1356,
+      "sha256": "e06dccfc2e14af73ab1b0a5956cfc9fa166c1a0fbed4e6cdc67f45b28d174a49"
+    },
+    {
+      "name": "supervisor.json.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "qaInputCount": 25,
+  "process": {
+    "pid": 9220,
+    "exe": "D:\\a\\_temp\\writer435-49498928796\\installed\\open-office-studio.exe",
+    "hash": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+    "startedAt": 1797323815522,
+    "windowsHide": false,
+    "stdout": "",
+    "stderr": "",
+    "identity": {
+      "version": "2026.50.1",
+      "pid": 9220,
+      "path": "D:\\a\\_temp\\writer435-49498928796\\installed\\open-office-studio.exe",
+      "signature": "NotSigned",
+      "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+      "bytes": 85124608,
+      "birth": "2026-12-15T08:36:55.4389475Z"
+    },
+    "nativeReceipts": [
+      "native-0-0-prepare.json"
+    ],
+    "exit": {
+      "code": 1,
+      "signal": null,
+      "at": 1797323821430
+    }
+  },
+  "preparation": {
+    "pressedKeysBefore": [],
+    "beforeActionIdentity": {
+      "path": "D:\\a\\_temp\\writer435-49498928796\\installed\\open-office-studio.exe",
+      "birth": "2026-12-15T08:36:55.4389475Z",
+      "pid": 9220
+    },
+    "physicalHID": false,
+    "error": "Exception calling \"Prepare\" with \"1\" argument(s): \"Unique enabled owned window required before activation\"",
+    "startedAt": 1797323820434,
+    "observationBefore": {
+      "pid": 9220,
+      "visibleOwned": [
+        262660,
+        524442,
+        786838
+      ],
+      "hwnd": 0,
+      "foreground": 262660,
+      "focusedRoot": 0,
+      "foregroundPid": 9220,
+      "visible": false,
+      "enabled": false,
+      "minimized": false,
+      "guiInfoRead": false
+    },
+    "softwareGenerated": true,
+    "beforeIdentity": {
+      "path": "D:\\a\\_temp\\writer435-49498928796\\installed\\open-office-studio.exe",
+      "birth": "2026-12-15T08:36:55.4389475Z",
+      "pid": 9220
+    },
+    "finishedAt": 1797323821095,
+    "phase": "prepare",
+    "status": "failed"
+  },
+  "supervisors": [
+    {
+      "name": "supervisor.json",
+      "source": "55944b6442c90074f53e9c02659993582a575710",
+      "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+      "qa": "d90ec8dc234f45eecec41c8695bcef1f9d7aa449",
+      "nonce": "3c5d5fe69200c17cd5aa2e16719118a4a9163a876880881c56122a96567a3151",
+      "status": "FAIL",
+      "supervisorPid": 1144,
+      "deadlineEpochMs": 1797325672281,
+      "startedEpochMs": 1797323802733,
+      "ownedChildPid": 6640,
+      "timedOut": false,
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "ownedRootExitObserved": true,
+      "finishedEpochMs": 1797323824442,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e06dccfc2e14af73ab1b0a5956cfc9fa166c1a0fbed4e6cdc67f45b28d174a49"
+    },
+    {
+      "name": "outer-supervisor.json",
+      "scope": "pnpm + public contracts + native in one absolute clock",
+      "qa": "d90ec8dc234f45eecec41c8695bcef1f9d7aa449",
+      "status": "FAIL",
+      "supervisorPid": 4824,
+      "deadlineEpochMs": 1797325552281,
+      "startedEpochMs": 1797323788864,
+      "ownedChildPid": 1036,
+      "timedOut": false,
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "ownedRootExitObserved": true,
+      "finishedEpochMs": 1797323824578,
+      "stdoutSha256": "f16ae9491dccbe0178a353f9fe15a6c25358720a2c1890e743788db9109dc36a",
+      "stderrSha256": "6f1cd59f9fc9eac853030448792bfffd495ca1851b30c1aa640ba4e6dce32867"
+    }
+  ],
+  "parentCleanup": {
+    "errors": [],
+    "policyRestoreCompleted": true,
+    "finishedAt": "2026-12-15T08:37:05.0608868Z",
+    "forcedPids": []
+  },
+  "runtime": {
+    "node": "v24.23.0",
+    "versions": {
+      "node": "24.23.0",
+      "acorn": "8.19.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.1",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.4.4",
+      "merve": "1.2.2",
+      "modules": "137",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.71.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "3.5.9",
+      "simdjson": "5.1.1",
+      "simdutf": "6.4.0",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "7.30.2",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "13.6.233.17-node.66",
+      "zlib": "1.3.2.1-motley-9f9f52c",
+      "zstd": "1.5.7"
+    },
+    "arch": "x64",
+    "platform": "win32"
+  },
+  "observations": [
+    "Three visible-owned HWNDs were enumerated; no unique root was selected",
+    "hwnd0/visiblefalse/enabledfalse/guiInfoReadfalse are unpopulated defaults when root count is not1; they do not prove app invisibility or disabled state",
+    "Foreground HWND262660 belongs to PID9220; no per-window descriptors or focused-root qualification were recorded",
+    "FailurePNG visually shows empty Writer document and caret; no text entered",
+    "Stopped in first prepare before preflight SendInput, clipboard preparation or DOCX save",
+    "No formatting/history/save-reopen acceptance from R2; original R1 evidence remains separate",
+    "Forced main exit1 preserved; parent forcedPids empty is not normal app exit"
+  ],
+  "limits": [
+    "Cause of multiple HWNDs unresolved; no class/owner/title descriptors available",
+    "No SendInput call or physical keyboard coverage established",
+    "Package/PE/runtime observations are source-bound host receipts; no new binary download by reviewer",
+    "Browser/policy/parent cleanup receipts verified, not a global process inventory or temp-install deletion proof"
+  ],
+  "cleanup": {
+    "reviewerGUI": false,
+    "reviewerClipboard": false,
+    "reviewerCapture": false,
+    "reviewerHost": false,
+    "reviewerDownloads": 0,
+    "reviewerDriverEdits": 0
+  }
+}
