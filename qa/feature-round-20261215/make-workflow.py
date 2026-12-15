@@ -102,7 +102,7 @@ job+='''          FEATURE_AUTHORITY
       - name: Build source-bound original APP at hosted route
         run: node .local/control/qa/feature-round-20261215/command.mjs build-hosted .local/app
       - name: Execute the fixed reviewed Navigator447 + Spreadsheet448 case on both routes
-        run: node .local/control/qa/feature-round-20261215/run.mjs --run .local/app
+        run: node .local/control/qa/feature-round-20261215/round-entry.mjs --run .local/app
       - name: Require full upload reserve on the original first-step clock
         if: always() && env.FEATURE_ALLOCATION_FILE != ''
         id: feature_upload_gate

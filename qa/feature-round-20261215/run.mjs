@@ -15,6 +15,8 @@ const qaRoot=path.resolve(fileURLToPath(new URL('../..',import.meta.url)));
 const detail=e=>({name:e?.name,message:e?.message??String(e),stack:e?.stack??null});
 const write=(p,x)=>fs.writeFile(p,JSON.stringify(x,null,2)+'\n',{flag:'wx'});
 export const ROUTE_MS=570000;
+export function remainingRouteFloor(index){assert(index===0||index===1);return ROUTE_MS*(2-index)+10000;}
+export function routeDeadline(index,plan,now=Date.now()){checkClock(plan,{now,minimumMs:remainingRouteFloor(index)});const end=now+ROUTE_MS;assert(end+10000<plan.workEndMs,'Inner route must finish before outer stop reserve');return end;}
 export const CASES=Object.freeze({navigator447:{workMs:180000,cleanupMs:20000},spreadsheet448:{workMs:300000,cleanupMs:20000}});
 export function routePlan(route,appRoot){assert(['/','/office/'].includes(route));const tag=route==='/'?'root':'hosted',dist=path.join(appRoot,'.local/feature-round-dist'+(tag==='root'?'':'-hosted'));return{route,tag,dist,receiptPath:dist+'.build.json'};}
 export function buildReceiptOptions(appRoot,r){return{cwd:appRoot,outDir:r.dist,receiptPath:r.receiptPath,route:r.route};}
@@ -34,7 +36,7 @@ async function child(appRoot,requestFile){
  const started=Date.now(),plan=loadPlan(),r=JSON.parse(await fs.readFile(requestFile));
  assert.equal(process.env.FEATURE_PARENT_PID,String(process.ppid));assert.equal(r.parentPid,process.ppid);assert.equal(r.authoritySha256,plan.requestSha256);
  const expected=routePlan(r.route,appRoot);for(const k of['route','tag','dist','receiptPath'])assert.equal(r[k],expected[k]);
- assert(r.routeEndMs<=plan.workEndMs&&r.routeEndMs-started<=ROUTE_MS&&started<r.routeEndMs);
+ assert(r.routeEndMs+10000<plan.workEndMs&&r.routeEndMs-started<=ROUTE_MS&&started<r.routeEndMs);
  qualifySources(appRoot,qaRoot,plan.request,{deadlineEpochMs:plan.workEndMs});await fs.mkdir(r.output,{recursive:false});
  const report={status:'RUNNING',source:plan.request.appSource,tree:plan.request.appTree,qaSource:plan.request.qaSource,qaTree:plan.request.qaTree,requestSha256:plan.requestSha256,route:r.route,startedAtMs:started,routeEndMs:r.routeEndMs,resources:resourceLedger(),cleanup:{contexts:false,browser:false,server:false},nativeAcceptance:'NOT_RUN',cases:[]};
  const {verifyBuildReceipt}=await import(pathToFileURL(path.join(appRoot,'scripts/writer-proefbuild.mjs')));
@@ -90,13 +92,13 @@ async function child(appRoot,requestFile){
  if(report.status!=='PASS')process.exitCode=1;
 }
 async function main(appRoot){
- const plan=loadPlan();checkClock(plan,{minimumMs:ROUTE_MS*2});const base=path.join(appRoot,'.local/feature-round');await fs.mkdir(base,{recursive:false});
+ const plan=loadPlan();checkClock(plan,{minimumMs:remainingRouteFloor(0)});const base=path.join(appRoot,'.local/feature-round');await fs.mkdir(base,{recursive:false});
  const report={status:'RUNNING',source:plan.request.appSource,tree:plan.request.appTree,qaSource:plan.request.qaSource,qaTree:plan.request.qaTree,requestSha256:plan.requestSha256,firstStepAtMs:plan.firstStepAtMs,workEndMs:plan.workEndMs,startedAtMs:Date.now(),routes:[]};
  try{
   await write(path.join(base,'source-binding.json'),qualifySources(appRoot,qaRoot,plan.request,{deadlineEpochMs:plan.workEndMs}));
   const {verifyBuildReceipt}=await import(pathToFileURL(path.join(appRoot,'scripts/writer-proefbuild.mjs')));
   for(const [routeIndex,route] of ['/','/office/'].entries()){
-   checkClock(plan,{minimumMs:ROUTE_MS*(2-routeIndex)});const started=Date.now(),rp=routePlan(route,appRoot),routeEndMs=started+ROUTE_MS;
+   const started=Date.now(),rp=routePlan(route,appRoot),routeEndMs=routeDeadline(routeIndex,plan,started);
    const receipt=await verifyBuildReceipt(buildReceiptOptions(appRoot,rp));assert.equal(receipt.source,plan.request.appSource);assert.equal(receipt.tree,plan.request.appTree);
    const output=path.join(base,rp.tag),requestFile=path.join(base,rp.tag+'-child-request.json');
    await write(requestFile,{...rp,output,parentPid:process.pid,authoritySha256:plan.requestSha256,receiptSha256:sha256(await fs.readFile(rp.receiptPath)),routeEndMs});
@@ -110,5 +112,5 @@ async function main(appRoot){
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  assert.equal(process.argv[2],'--run','DISABLED: explicit --run/root allocation required');const appRoot=path.resolve(process.argv[3]??'');
- if(process.argv[4]==='--child'){assert.equal(process.argv.length,6);await child(appRoot,process.argv[5]);}else{assert.equal(process.argv.length,4);await main(appRoot);}
+ if(process.argv[4]==='--child'){assert.equal(process.argv.length,6);await child(appRoot,process.argv[5]);}else{assert.equal(process.argv.length,4);assert.equal(process.env.FEATURE_ROUND_ENTRY_PID,String(process.ppid),'Whole round must be owned by the reviewed entry');await main(appRoot);}
 }

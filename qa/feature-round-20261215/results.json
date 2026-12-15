@@ -56,5 +56,37 @@
     "CI host/dispatch",
     "SDK initialization"
   ],
-  "historicalLocalFailure": "Precommit canonical-HEAD workflow test correctly refused uncommitted new workflow; exact committed53885 controls then16PASS. No runtime gate changed."
+  "historicalLocalFailure": "Precommit canonical-HEAD workflow test correctly refused uncommitted new workflow; exact committed53885 controls then16PASS. No runtime gate changed.",
+  "parentReviewClosure": {
+    "parent": "531a8f0a099f0354d9ef9a545e4423487cfd8089",
+    "reviewSource": "d5547e38",
+    "reviewSha256": "2db90e53d4182f64e1f642494f63263cd03453b80cfb3a145235a3a57007d8c9",
+    "changes": [
+      "fixed owned whole-round entry on original workEndMs including verifier awaits",
+      "exact consumer448 review receipt c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352",
+      "full remaining routes plus10s at route-start; unchanged case/route/35+5+3 durations"
+    ],
+    "entryChecks": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "actualOwnChildTests": [
+        "normal exit0",
+        "pre-route-position real wait timeout+owned root gone",
+        "post-route-position real wait timeout+owned root gone",
+        "exit7 retained FAIL"
+      ],
+      "receiptNegatives": [
+        "deadline changed",
+        "root unobserved",
+        "timeout",
+        "signal",
+        "late exit",
+        "cleanup unconfirmed"
+      ]
+    },
+    "processLimit": "Inherited own-command controls its created process group; entry root exit alone is not universal proof about independently detached descendant groups. Routes retain their own earlier deadlines/receipts,10s scheduling gap, unconfirmed cleanup FAIL and job teardown fallback.",
+    "sourceAndConsumersUnchanged": true,
+    "actualAppBrowser": "NOT_RUN"
+  }
 }
