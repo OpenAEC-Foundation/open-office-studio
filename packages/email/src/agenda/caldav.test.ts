@@ -148,6 +148,18 @@ describe("CalDAV: antwoorden lezen (#103)", () => {
       expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([{ href: `${basis}werk/`, naam: "Eerste", kleur: "crimson", onderdelen: ["VEVENT"] }]);
     });
 
+    it("behoudt de volgorde en eerste gegevens als een agenda na een andere opnieuw voorkomt", () => {
+      const xml = multistatus(
+        verzameling("werk/", "Werk", "#FF0000"),
+        verzameling("privé", "Privé", "#2e8b57"),
+        verzameling("werk", "Latere", "#2e8b57").replace("VEVENT", "VTODO"),
+      );
+      expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([
+        { href: `${basis}werk/`, naam: "Werk", kleur: "crimson", onderdelen: ["VEVENT"] },
+        { href: `${basis}priv%C3%A9/`, naam: "Privé", kleur: "seagreen", onderdelen: ["VEVENT"] },
+      ]);
+    });
+
     it("houdt twee verschillende agendapaden afzonderlijk", () => {
       const xml = multistatus(verzameling("werk", "Werk", "#FF0000"), verzameling("privé", "Privé", "#2e8b57"));
       expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([
