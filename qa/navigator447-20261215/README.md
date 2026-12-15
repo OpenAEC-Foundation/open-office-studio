@@ -144,3 +144,12 @@ limits; its referenced ignored directory retains the complete raw outputs.
 
 This closure is submitted for the same peer's delta review. It grants no
 browser/build/host execution authority and changes no product or main files.
+
+
+## Portal-focuscorrectie na R2 (voorbereiding, niet uitgevoerd)
+
+Run 49538193780 blokkeert op alle drie platforms vóór tekstbewerking in de oude bodyfocusvoorwaarde. SDK 0.5.1 rendert de echte Writer-textarea via `createPortal(Nr, document.body)`; de oude verplichte `.office-tekst`-ancestor kan daarom niet kloppen. De werkelijke productieadapters zijn als pure teksttransforms toegepast op de vastgezette SDK-bron; textarea en bodyportal blijven behouden. Bron- en rawproofhashes staan in `portal-source-qualification.json` en `portal-focus-result.json`. De laatste oorspronkelijke milestone ligt vóór Enter: post-Enter focus of een productfout is daarmee niet bewezen.
+
+De nieuwe gedeelde read-only observer kwalificeert uitsluitend deze verse één-documentcontext: één zichtbare Writer met canvas, één Navigator, exact één geselecteerd document met de huidige naam, exact één aangesloten textarea onder hetzelfde `document.body`, dezelfde `data-testid`, body-story, toegankelijke naam en schrijfbaarheid, én dat element als echte `document.activeElement`. Duplicaten, verkeerde eigenaar/naam/story, verborgen/readonly input, modals of ontbrekende canvas weigeren. Geen DOMfocussetter of model/API-injectie. Zowel kiezen als alle latere bodykeys gebruiken dezelfde observer; raw focusvelden worden behouden. Een portal is geen algemene app-eigenaarschapsverklaring buiten deze begrensde context.
+
+`node qa/navigator447-20261215/check-portal-focus.mjs`: 30 pure controles, inclusief 25 negatieve groepen en de werkelijke productieadapters. De bestaande 22 request/XML/broncontroles slagen. Geen browser gestart. Alle edit/UndoRedo/documentnavigatie/Save/freshcontext-OOXML-criteria en oorspronkelijke klok blijven gehandhaafd. Oude QA- en reviewreceipts blijven historische bytes; de actuele `index.json` is de nieuwe bestandsfreeze. Geen uitvoeringsvrijgave; integratiechat laat de exacte delta onafhankelijk beoordelen en verdeelt eventuele verse uitvoering.
