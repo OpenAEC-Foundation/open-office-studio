@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-15T08:08:41.791Z",
+  "app": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+  "tree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
+  "version": "2026.50.2",
+  "claim": "root assigned sole bounded existing layout-placeholder geometry author; no issue/product edits after public API gate",
+  "duplicateSearch": {
+    "repo": "OpenAEC-Foundation/open-office-studio",
+    "states": "open and closed (gh issue list --state all)",
+    "queries": [
+      "placeholder in:title,body",
+      "plaatshouder in:title,body",
+      "layout master in:title,body",
+      "layout position in:title,body",
+      "placeholder geometry in:title,body",
+      "master edit in:title,body"
+    ],
+    "read": [
+      {
+        "number": 77,
+        "kind": "issue",
+        "scope": "Open parent master/layout editing; general placeholder editing and propagation still open"
+      },
+      {
+        "number": 78,
+        "kind": "issue",
+        "scope": "Closed theme customization; independent from geometry"
+      },
+      {
+        "number": 87,
+        "kind": "issue",
+        "scope": "Closed slide numbers/footer feature; broader positioning refers77"
+      },
+      {
+        "number": 233,
+        "kind": "pull_request",
+        "scope": "Merged existing layoutcopy/rename/delete/apply/reset; package design reload/history limit documented"
+      },
+      {
+        "number": 33,
+        "kind": "issue",
+        "scope": "Closed ODP format support"
+      },
+      {
+        "number": 375,
+        "kind": "issue",
+        "scope": "Closed UOP explicitfill import defect"
+      },
+      {
+        "number": 373,
+        "kind": "issue",
+        "scope": "Closed legacy STI size-precision research"
+      },
+      {
+        "number": 4,
+        "kind": "issue",
+        "scope": "Closed original PPTXengine selection"
+      }
+    ],
+    "finding": "No standalone matching layout-placeholder geometry duplicate;77 remains parent. No new issue because required public mutation API is unavailable.",
+    "openPullRequests": [
+      116,
+      317
+    ]
+  },
+  "sourceFacts": {
+    "geometry": "Public geometry edits require a slide-owned shape, no layout/master/OPC mutation target is exposed.",
+    "currentCaller": "DiaOntwerp.open snapshots document/version; layouts Apply calls pasLayoutToe; opslaan versions checks then herlaad.vervang.",
+    "history": "Herladen.vervang explicitly discards editor undo history; the dialog also warns about reload.",
+    "alternative": "Public setSlideLayout on existing slide retains genuine history; multiple calls emit separate updates and need independent admission/rollback policy if selected."
+  },
+  "inputs": [
+    {
+      "file": "src/presentatie/DiaOntwerp.tsx",
+      "bytes": 31478,
+      "sha256": "946d787be0b3a0c922f42d00c55fdbf75e4d7c44d178d662424022ab03dfc46f",
+      "representation": "actual local Windows checkout or locked installed SDK bytes",
+      "canonicalGitSha256": "542446d4901d54e84ed0e769ffd587d88ad1b5a9260e45e113ae31363840ccd9",
+      "gitBlob": "4322462b6993845f6c22a498d16c5d655b986574"
+    },
+    {
+      "file": "src/presentatie/ontwerp.ts",
+      "bytes": 31349,
+      "sha256": "b8cc7ac4816e9b0fc228b6e42e3f9c63844a15509069784ec2e306025a242d1c",
+      "representation": "actual local Windows checkout or locked installed SDK bytes",
+      "canonicalGitSha256": "e46e29e05975f9e303d47e2a39769ba13c39109da77bd599f2444a87428269cb",
+      "gitBlob": "07a2e6eb9d91cd64ea72f2362aec048202f27701"
+    },
+    {
+      "file": "src/lint/editorApi.ts",
+      "bytes": 3114,
+      "sha256": "73b44bb3034e3b44dd5f9fd84dffaed9e2ba537c2fc1fd1d4693d57ca7366654",
+      "representation": "actual local Windows checkout or locked installed SDK bytes",
+      "canonicalGitSha256": "a3b43831017b3a6aa01797de048d8f83c454a73d8b5ec6d92eff8507595db429",
+      "gitBlob": "d2ef89cc142d458a67f8e2874780503b701e7b26"
+    },
+    {
+      "file": "node_modules/@betteroffice/pptx/dist/editorSession-Cl_EWgAi.d.ts",
+      "bytes": 62646,
+      "sha256": "27c63c76bd42ddc484a8a4918f3f8bd99a99944a8ee24d7d2d38fef4eaf44d07",
+      "representation": "actual local Windows checkout or locked installed SDK bytes"
+    },
+    {
+      "file": "node_modules/@betteroffice/pptx/dist/chunk-DDNX2Z7E.js",
+      "bytes": 53697,
+      "sha256": "bc579100b9fc5daa7e05ad348c29ef83026f80bc1caef0400088f400a4902b37",
+      "representation": "actual local Windows checkout or locked installed SDK bytes"
+    },
+    {
+      "file": "node_modules/@betteroffice/pptx/dist/generated/pptx_wasm_bg.wasm",
+      "bytes": 6302176,
+      "sha256": "3a4be9329de1bca77437137ce6417c7910e35c1c7c0e78571bb81f9fe16e5563",
+      "representation": "actual local Windows checkout or locked installed SDK bytes"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "bytes": 127213,
+      "sha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "representation": "actual local Windows checkout or locked installed SDK bytes",
+      "canonicalGitSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d"
+    }
+  ],
+  "execution": "Node public SDK/WASM pure in-memory targeted controls only, no browser/GUI/nativeapp/build/CI/host/GET. pnpm offline install reused298/downloaded0. Windows execution; Linux/macOS/UI not run. No private API, vendor/lock/source modifications, issue, PR, main or release."
+}
