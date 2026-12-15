@@ -1,0 +1,13 @@
+# Independent review: Presentation443 assembly544
+
+Candidate `544db6aeba2c64d92ab6893fa419633406bd46bf` / tree `dfdc78c68c775fdd61f37f8729ab639c073a502f`; APP remains b214 / fa11. Outcome: **CHANGES_REQUIRED for one root port/evidence path; new title-refit oracle PASS_SOURCE_WITH_LIMITS.**
+
+The new supervisor writes to `.local/presentation-layout-round-parent/`, while artifact upload collects only `.local/control/.local/presentation-layout-parent/`. The owned-main exit/timeout receipt and streams would be omitted. Correct the fixed receipt folder or upload the exact additional folder and regenerate the manifest before a host starts. No product/oracle change is needed for this finding.
+
+The oracle admits only the genuine preceding Q title edit on the exact prepared fixture/baseline floor. Registry-declared 0.5.1 source, exact package/lock/WASM identities and actual source chain justify the Normal save-time refit mode and finite thirteen-step set; this is not mere numeric inheritance or a reproducible source-to-WASM rebuild. The selected numeric fit/pixels are not independently recalculated or accepted as fidelity. The actual R3 failures remain failures. Forty-seven other parts, unknown attributes/content, authored geometry and other shapes stay strict. All later layout, no-op, Undo/Redo and fresh-reopen checks use the actual edited checkpoint and retain its exact fit state. The tail after the one precursor call is byte-identical to427.
+
+Nine independent offline checks passed, including original R3 package admission, literal thirteen-step equality, additional namespace/duplicate/body/declaration/geometry negatives, all47 other-part mutants and late-history rejection. Six existing oracle package/source controls were independently rerun:6PASS/0skip. These checks initialized no SDK/WASM and started no app, browser/server, build, host, GUI, input or download.
+
+This author implemented the feature632 entry and does **not** claim an independent review of that implementation. The root-authored443 path/label/kind/12-minute port and integration bindings were independently compared. Independent package-peer closure of632 is an explicit outstanding dependency at this receipt; source review here grants no dispatch authority. Root alone reviews/allocates/dispatches, other PC owns releases.
+
+`audit.mjs` is a read-only reproducible package/source review against frozen544, using the existing candidate's installed parser dependencies and unchanged oracle. `review-544.json` retains the exact scope, blocker and dependency. Long upstream/API evidence remains referenced by existing immutable Git objects rather than copied again. No candidate or frozenQA file was edited.
