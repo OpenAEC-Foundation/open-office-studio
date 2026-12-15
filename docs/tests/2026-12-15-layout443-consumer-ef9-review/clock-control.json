@@ -1,0 +1,32 @@
+{
+  "source": "ef9b2366a398a87349da7c46fc9120f57f33ab0c",
+  "actualSourceFunctionExtracted": "choose",
+  "scope": "Pure controlled clock/select/page objects; no browser, timer, SDK or input operation.",
+  "workEnd": 1000,
+  "calls": [
+    {
+      "kind": "pointer",
+      "now": 999
+    },
+    {
+      "kind": "key",
+      "key": "Home",
+      "now": 1001,
+      "afterWorkEnd": true
+    },
+    {
+      "kind": "key",
+      "key": "ArrowDown",
+      "now": 1001,
+      "afterWorkEnd": true
+    },
+    {
+      "kind": "key",
+      "key": "Enter",
+      "now": 1001,
+      "afterWorkEnd": true
+    }
+  ],
+  "completedAfterWorkEndWithoutConsumerCheck": true,
+  "parentIntegrationGate": "Parent must independently cut input at this consumer workEnd or consumer must check before each subsequent input; final status/whole-process expiry alone is not a pre-input guard."
+}

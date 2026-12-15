@@ -1,0 +1,133 @@
+{
+  "source": "ef9b2366a398a87349da7c46fc9120f57f33ab0c",
+  "actualExtractedFunction": "history",
+  "calls": [
+    {
+      "kind": "canvasClick",
+      "now": 999
+    },
+    {
+      "kind": "key",
+      "key": "Control+z",
+      "now": 1001,
+      "afterWorkEnd": true
+    }
+  ],
+  "scope": "Pure controlled clock/select/page objects; no browser, timer, SDK or input operation.",
+  "allActualInputCallSites": [
+    {
+      "function": "open",
+      "line": 263,
+      "source": "page.goto(url)"
+    },
+    {
+      "function": "open",
+      "line": 264,
+      "source": "page.bringToFront()"
+    },
+    {
+      "function": "open",
+      "line": 275,
+      "source": "page.locator(\".office input[type=file]\").first().setInputFiles({\n      name,\n      mimeType:\n        \"application/vnd.openxmlformats-officedocument.presentationml.presentation\",\n      buffer: bytes,\n    })"
+    },
+    {
+      "function": "save",
+      "line": 298,
+      "source": "page.keyboard.press(mod + \"+s\")"
+    },
+    {
+      "function": "save",
+      "line": 301,
+      "source": "dialog.getByLabel(\"File name\", { exact: true }).fill(label)"
+    },
+    {
+      "function": "save",
+      "line": 302,
+      "source": "dialog.getByRole(\"button\", { name: \"Save\", exact: true }).click()"
+    },
+    {
+      "function": "choose",
+      "line": 324,
+      "source": "select.click()"
+    },
+    {
+      "function": "choose",
+      "line": 325,
+      "source": "current.page.keyboard.press(\"Home\")"
+    },
+    {
+      "function": "choose",
+      "line": 327,
+      "source": "current.page.keyboard.press(\"ArrowDown\")"
+    },
+    {
+      "function": "choose",
+      "line": 328,
+      "source": "current.page.keyboard.press(\"Enter\")"
+    },
+    {
+      "function": "layoutDialog",
+      "line": 333,
+      "source": "p.getByRole(\"tab\", { name: \"Slide\", exact: true }).click()"
+    },
+    {
+      "function": "layoutDialog",
+      "line": 334,
+      "source": "p\n      .getByRole(\"button\", { name: \"Masters and layouts\", exact: true })\n      .click()"
+    },
+    {
+      "function": "apply",
+      "line": 365,
+      "source": "d.getByRole(\"button\", { name: \"Apply\", exact: true }).click()"
+    },
+    {
+      "function": "history",
+      "line": 370,
+      "source": "current.page\n      .locator('[data-testid=\"pptx-slide-canvas\"]')\n      .click({ position: { x: 5, y: 5 } })"
+    },
+    {
+      "function": "history",
+      "line": 373,
+      "source": "current.page.keyboard.press(mod + \"+\" + (op === \"undo\" ? \"z\" : \"y\"))"
+    },
+    {
+      "function": "runPresentationLayoutHistory",
+      "line": 382,
+      "source": "page.getByRole(\"button\", { name: \"Outline\", exact: true }).click()"
+    },
+    {
+      "function": "runPresentationLayoutHistory",
+      "line": 399,
+      "source": "target.click()"
+    },
+    {
+      "function": "runPresentationLayoutHistory",
+      "line": 400,
+      "source": "page.keyboard.press(mod + \"+Home\")"
+    },
+    {
+      "function": "runPresentationLayoutHistory",
+      "line": 407,
+      "source": "page.keyboard.type(\"Q\")"
+    },
+    {
+      "function": "runPresentationLayoutHistory",
+      "line": 409,
+      "source": "page\n      .getByRole(\"button\", { name: \"Normal view\", exact: true })\n      .click()"
+    },
+    {
+      "function": "runPresentationLayoutHistory",
+      "line": 426,
+      "source": "d.getByRole(\"button\", { name: \"Cancel\", exact: true }).click()"
+    }
+  ],
+  "clusters": [
+    "open: goto/bringToFront/file upload",
+    "title: Outline click/target click/Home/Q/Normal view",
+    "choose: select click/Home/ArrowDown/Enter",
+    "layoutDialog/apply: tab/button/choose/read/Apply",
+    "history: canvas click then Undo/Redo key",
+    "save: shortcut then file-name fill then Save click"
+  ],
+  "finding": "These original actual input calls have no fresh workEnd fence after each awaited step; next timeout()/final status cannot retroactively prevent them."
+}
