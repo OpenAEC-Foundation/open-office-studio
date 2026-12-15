@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "450_TARGETED_UI_R2_FAIL_NAVIGATOR_FOCUS_BOUNDARY_443_R4_LINUX_WINDOWS_PASS_MAC_SELECTION_FAIL",
+  "status": "REVIEWED_TARGETED_RETESTS_STARTED_NO_MAIN_READY_CLAIM",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
     "commit": "e71cd7735ae57de7689b5a0b8f43849358be7996",
@@ -24,7 +24,7 @@
       "owner": "/root/odf434_subset_review",
       "child": 443,
       "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
-      "status": "R4_LINUX_WINDOWS_TWO_ROUTES_RECORDED_PASS_MAC_SELECT_GUARD_FAIL_AUDIT_PENDING",
+      "status": "R5_REVIEWED_MAC_SELECT_RETEST_STARTED",
       "branch": "codex/presentation-layout-history-20261215",
       "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained",
       "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
@@ -187,7 +187,16 @@
             "members": 41
           }
         ],
-        "independentAudit": "IN_PROGRESS",
+        "independentAudit": "da0fa090/67408dbc: LINUX_WINDOWS_BOTH_ROUTES_36PPTX_PASS; MAC_FAIL_BEFORE_APPLY",
+        "automaticRetry": false
+      },
+      "activeUIAllocation": {
+        "run": 49543482075,
+        "status": "queued",
+        "qa": "bf68c681c4c4b3bad43cc38e6c40a583be0d3067",
+        "application": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+        "nonce": "73138febc971bff7235b7beefcdc0bb9",
+        "deadline": "2026-12-15T13:35:00Z",
         "automaticRetry": false
       }
     },
@@ -359,7 +368,7 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T12:31:59.352Z",
+  "updatedAtUTC": "2026-12-15T12:48:40.326Z",
   "candidate": {
     "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
     "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
@@ -484,9 +493,17 @@
       "functionalFeatureAcceptance": "NOT_RUN",
       "automaticRetry": false
     },
-    "activeUIAllocation": null,
+    "activeUIAllocation": {
+      "run": 49543474231,
+      "status": "queued",
+      "qa": "3e2d00a33ee6e11346f57cd13f26dac1cf16c649",
+      "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "nonce": "b10b195bff1ae8a6c2eb5b37c2075ca0",
+      "deadline": "2026-12-15T13:35:24Z",
+      "automaticRetry": false
+    },
     "nextQa": "5fb58bd72a4b9de0c991de4a8379e7fed64e6241",
-    "nextQaStatus": "NO_NEW_ALLOCATION; SOURCE_TRIAGE_ONLY",
+    "nextQaStatus": "FROZEN_3e_NO_MORE_SOURCE_CHANGE",
     "featureAllocation2": {
       "run": 49538193780,
       "qa": "5fb58bd72a4b9de0c991de4a8379e7fed64e6241",
@@ -517,7 +534,7 @@
           "members": 63
         }
       ],
-      "independentAudit": "IN_PROGRESS",
+      "independentAudit": "9389f946/998d0adc: ACTUAL23_PASS_EACH; FAIL_FIRST_BODY_FOCUS_WAIT; NO_EDIT_SAVE_448_HOSTED",
       "automaticRetry": false
     }
   },
@@ -579,5 +596,12 @@
     "evidenceCleanup": "14:50",
     "hardStop": "15:00",
     "automaticResume": false
+  },
+  "lastSourceRepairs": {
+    "feature43": "Rejected stale module SHA; no host",
+    "featureFc765": "Old depth8 QA assertion failed; no host",
+    "featureFinal3e": "20 local contract/build/wiring PASS; consumer30+22 and independent4 binding checks; actual CI24 required",
+    "layoutBf68": "10 helper +11 independent models; prior oracle unchanged; actual CI56 required",
+    "executionPointsChanged": false
   }
 }

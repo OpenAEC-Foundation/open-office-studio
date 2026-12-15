@@ -64,3 +64,8 @@ Frozen APP747f / QA5fb run49538193780 completed with all three 23-check prefligh
 Frozen APPb214 / QA6c run49538627432 completed: Linux and Windows recorded both-route layout/history/save/reopen PASS; macOS stopped with select value layout7 instead of requested layout1 before Apply. All three 46-check preflights passed. Independent actual package/content audits are in progress. Both complete original three-platform artifact sets are retained here. No identical retry or main-ready claim.
 
 Latest observed main e71 is an external PR445 merge after external version preparation PR451. Its CalDAV blobs were already included in the frozen candidates. Neither application point is retargeted to version51.1. Root performed only the separately authorized PR449 merge, no release. Hard stop15:00CET, wind-down14:40 and evidence/cleanup14:50 remain binding.
+
+
+## Final reviewed targeted allocations
+
+At12:47UTC the coordinator dispatched exactly one fresh allocation per reviewed correction: feature run49543474231 (QA3e2d00a3/APP747f) and layout run49543482075 (QAbf68c681/APPb214). Absolute end13:35:24/13:35UTC is before14:40CET wind-down. Fresh actor/ref/main/queue/source/review/hash checks passed. Mandatory CI preflight is24/56 checks respectively; no result is assumed. The independent R2/R4 content audits and new source-review receipts are retained in reviewed-inputs. No change to app points, product scope, old failures, native Linux A2 blocker or merge permission.
