@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "COMBINED_443_444_PLATFORM_CHECKS_RUNNING_435_FOREGROUND_TRIAGE",
+  "status": "COMBINED_PROJECT_CI_PASS_PRODUCTION_DRIVER_CORRECTIONS_REVIEW",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
     "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
@@ -23,13 +23,64 @@
       "owner": "/root/odf434_subset_review",
       "child": 443,
       "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
-      "status": "SOURCE_REVIEW_PASS_COMBINED_PLATFORM_RUNNING_UI_PARENT_IN_PREPARATION",
+      "status": "PRODUCT_SOURCE_AND_PROJECT_CI_PASS_UI_QA_CORRECTIONS_IN_REVIEW",
       "branch": "codex/presentation-layout-history-20261215",
       "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained",
       "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
       "reviewer": "/root/browser_evidence_audit",
       "author": "/root/odf434_subset_review",
-      "sourceReview": "c442f04a601834f999d6826cf3e3984240ef1058"
+      "sourceReview": "c442f04a601834f999d6826cf3e3984240ef1058",
+      "uiAllocation1": {
+        "status": "FAIL_DRIVER_FILE_PAYLOAD_AND_MAC_CHECKOUT",
+        "run": 49509071588,
+        "attempt": 1,
+        "qa": "8ba83dba7b31de47ac32391791af81046b96477f",
+        "application": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+        "artifacts": [
+          {
+            "id": 16862338804,
+            "name": "layout-private-20261215-Linux",
+            "bytes": 698428,
+            "sha256": "6a5cde1ce4aec34c523c4de1f5b685212b1d5abe923e84aaedac125f3561f31f",
+            "members": 29
+          },
+          {
+            "id": 16863596915,
+            "name": "layout-private-20261215-macOS",
+            "bytes": 1859,
+            "sha256": "07a8dc657b6039030fe021e73cf59f45e32eb3e64cd9e9782ba14f5aa97022bb",
+            "members": 2
+          },
+          {
+            "id": 16863798005,
+            "name": "layout-private-20261215-Windows",
+            "bytes": 711598,
+            "sha256": "e2584e8d5e605edae2172f0a652bf9a82ec3b97af2b64097624ed5dbe018329d",
+            "members": 29
+          }
+        ],
+        "Linux": "File upload InvalidCharacterError before app import; no saved checkpoint",
+        "Windows": "Case step failed; original proof retained, independent content audit pending",
+        "macOS": "Two-minute full-history APP checkout fetch timed out before production build/case",
+        "productCause": "NO_PRODUCT_FAILURE_PROVEN",
+        "nextQa": "11273533c38736b58830eb611ad85859009b409e",
+        "nextQaReview": "PENDING",
+        "nextAllocation": null,
+        "automaticRetry": false
+      }
+    },
+    "400": {
+      "owner": "/root/counter366_followup_20261130",
+      "status": "NO_REMAINING_APP_FAILURE_REPRODUCED",
+      "proof": "a1310017b0351a6994f9eb07ceac3cf7844d589b",
+      "currentCoreChecks": 71,
+      "application": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+      "remaining": [
+        "Original77c9/control fixture bytes",
+        "Current-core real UI/native refusal then recovery/save/reopen",
+        "Native preview"
+      ],
+      "productChange": false
     },
     "403": {
       "status": "PARKED_BY_EXPLICIT_USER_DECISION",
@@ -111,6 +162,36 @@
       "pendingReviewedChild": "846e7f10fd1db210c7ff90119cbeddf259d01526",
       "pendingChildFixesActualR3Failure": false
     },
+    "447": {
+      "author": "Mac chat01a1bf84",
+      "product": "f8687bf94a09c60413b452e642af52d51a36728a",
+      "review": "bd7b00adea5d1d2ec2cad9a344b73d5dbce44352",
+      "status": "SOURCE_REVIEW_PASS_WITH_PLATFORM_LIMITS",
+      "uiPreparation": "4b6ae7382bec5150081da9550b14143db47a306f",
+      "uiConsumerImplemented": false,
+      "inFrozenCandidate": false
+    },
+    "448": {
+      "author": "Linux chat01a1bf9c",
+      "parent": 59,
+      "product": "49c2b35559e1ea9d21d1bfa2cb0d54dfad34cc7d",
+      "review": "e82de74b5a5e806ce61f16f00685d425b3ad880c",
+      "status": "SOURCE_REVIEW_PASS_WITH_PLATFORM_LIMITS",
+      "independentChecks": 34,
+      "ui": "PREPARATION_ONLY",
+      "inFrozenCandidate": false
+    },
+    "449": {
+      "scope": "AGENTS.md seven added token-efficiency lines only",
+      "head": "8fff30e0ad23ae503d4179373ebb21b387fddd58",
+      "explicitSpecificUserApproval": true,
+      "review": "ROOT_DIFF_REVIEW_PASS",
+      "diffCheck": "PASS",
+      "ready": true,
+      "run": 49508090819,
+      "merge": "PENDING_CURRENT_CHECKS",
+      "publication": false
+    },
     "caldav": {
       "owner": "/root/browser_evidence_audit",
       "scope": "Reproduce and minimally fix calendar href dedup after normalization",
@@ -153,7 +234,7 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T09:02:13.484Z",
+  "updatedAtUTC": "2026-12-15T09:44:15.518Z",
   "candidate": {
     "application": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
     "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
@@ -168,13 +249,14 @@
     "typeScript": "PASS",
     "sourceBlobs": 14,
     "desktopRun": 49503134467,
-    "desktopStatus": "IN_PROGRESS_AT_SNAPSHOT",
+    "desktopStatus": "SUCCESS",
     "browserRun": 49501214504,
     "browserThreeOS": "SUCCESS_RECORDED",
     "presentationOdfRun": 49501214612,
     "presentationOdf": "SUCCESS_RECORDED",
-    "production443UI": "NOT_RUN",
+    "production443UI": "FAIL_DRIVER_FILE_PAYLOAD_AND_MAC_CHECKOUT",
     "mainMerge": false,
-    "publication": false
+    "publication": false,
+    "uiRun": 49509071588
   }
 }
