@@ -212,7 +212,7 @@ jobs:
             assert(typeof r.nonce === "string" && /^[a-f0-9]{32}$/.test(r.nonce));
             for (const key of ["manifestSha256","consumer447Sha256","consumer448Sha256","consumer447ReviewSha256","consumer448ReviewSha256"]) assert(hex64(r[key]) && !/^0+$/.test(r[key]), "Root must bind exact module/review hashes");
             assert.equal(r.consumer448ReviewSha256, "c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352");
-            assert.equal(r.consumer447ReviewSha256, "059ea0a202fa088fbc03044f4dbed5ef11cd0cbbf3602fc229d74e39473b6119");
+            assert.equal(r.consumer447ReviewSha256, "926905f2c66e9ec43342629abe444653fdbf7094e13cdab3c8726b5385c5b21c");
             assert.equal(r.appSource, APP_SOURCE); assert.equal(r.appTree, APP_TREE);
             assert.equal(r.consumer447Sha256, "7a00ae5b4934807ba72251a264ffcb3b51c7f730ffc2af5f9c29f1169a6b20d3");
             assert.equal(r.consumer448Sha256, "d0c05e3046659d08ea45a06ef26592413732c8e248dd2247c6d8014b6ee0718b");
@@ -364,7 +364,7 @@ jobs:
             assert(typeof r.nonce === "string" && /^[a-f0-9]{32}$/.test(r.nonce));
             for (const key of ["manifestSha256","consumer447Sha256","consumer448Sha256","consumer447ReviewSha256","consumer448ReviewSha256"]) assert(hex64(r[key]) && !/^0+$/.test(r[key]), "Root must bind exact module/review hashes");
             assert.equal(r.consumer448ReviewSha256, "c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352");
-            assert.equal(r.consumer447ReviewSha256, "059ea0a202fa088fbc03044f4dbed5ef11cd0cbbf3602fc229d74e39473b6119");
+            assert.equal(r.consumer447ReviewSha256, "926905f2c66e9ec43342629abe444653fdbf7094e13cdab3c8726b5385c5b21c");
             assert.equal(r.appSource, APP_SOURCE); assert.equal(r.appTree, APP_TREE);
             assert.equal(r.consumer447Sha256, "7a00ae5b4934807ba72251a264ffcb3b51c7f730ffc2af5f9c29f1169a6b20d3");
             assert.equal(r.consumer448Sha256, "d0c05e3046659d08ea45a06ef26592413732c8e248dd2247c6d8014b6ee0718b");

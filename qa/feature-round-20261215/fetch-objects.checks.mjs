@@ -9,7 +9,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {commandSpec} from './command.mjs';
 import {superviseOwnCommand} from './own-command.mjs';
-const root=path.resolve(fileURLToPath(new URL('../..',import.meta.url))),required=['747f0bc7244a5d56bdaceaa6374f2b4d4df74eea','3831849177162f8042b3aa3409a764c6135790fc','85d9990509d864e06c482e972c29c7833b77e4ac','f311b7e5daefca656895304732749cd45d55a25e'];
+const root=path.resolve(fileURLToPath(new URL('../..',import.meta.url))),required=['747f0bc7244a5d56bdaceaa6374f2b4d4df74eea','d711e0ad364a7e4d57687c6b4bf403d09f337f2a','85d9990509d864e06c482e972c29c7833b77e4ac','f311b7e5daefca656895304732749cd45d55a25e'];
 const isolatedEnv={...process.env};for(const key of['GIT_DIR','GIT_WORK_TREE','GIT_COMMON_DIR','GIT_OBJECT_DIRECTORY','GIT_ALTERNATE_OBJECT_DIRECTORIES'])delete isolatedEnv[key];
 test('Fixed object fetch admits only four immutable sources, depth8/no tags/submodules/HEAD updates, original21min floor',()=>{const s=commandSpec('preflight-objects','/app','/qa');assert.equal(s.command,'git');assert.equal(s.cwd,'/qa');assert.equal(s.minimumMs,21*60000);assert.deepEqual(s.args,['fetch','--depth=8','--no-tags','--no-recurse-submodules','--no-write-fetch-head','origin',...required]);assert.throws(()=>commandSpec('preflight-objects --all','/app','/qa'));});
 test('Actual four fixed SHAs become available in a genuinely separate store; HEAD/refs unchanged; bad SHA fails',async()=>{
@@ -23,7 +23,7 @@ test('Actual four fixed SHAs become available in a genuinely separate store; HEA
   const spec=commandSpec('preflight-objects',temp,temp),receiptPath=path.join(temp,'fetch-receipt.json'),result=await superviseOwnCommand({...spec,env:isolatedEnv,deadlineEpochMs:Date.now()+60000,receiptPath});
   assert.equal(result.status,'PASS');assert.equal(result.ownedRootExitObserved,true);assert.equal(result.timedOut,false);assert.equal(result.signal,null);
   for(const sha of required)assert.equal(git(['cat-file','-t',sha]).trim(),'commit');
-  const sample=[['747f0bc7244a5d56bdaceaa6374f2b4d4df74eea','src/tekst/navigator/engine.ts'],['3831849177162f8042b3aa3409a764c6135790fc','qa/navigator447-20261215/consumer.mjs'],['85d9990509d864e06c482e972c29c7833b77e4ac','qa/spreadsheet448-20261215/consumer.mjs'],['f311b7e5daefca656895304732749cd45d55a25e','qa/paste-special-20261210/browser.mjs']];
+  const sample=[['747f0bc7244a5d56bdaceaa6374f2b4d4df74eea','src/tekst/navigator/engine.ts'],['d711e0ad364a7e4d57687c6b4bf403d09f337f2a','qa/navigator447-20261215/consumer.mjs'],['85d9990509d864e06c482e972c29c7833b77e4ac','qa/spreadsheet448-20261215/consumer.mjs'],['f311b7e5daefca656895304732749cd45d55a25e','qa/paste-special-20261210/browser.mjs']];
   for(const[sha,file]of sample){const local=execFileSync('git',['show',sha+':'+file],{cwd:temp,env:isolatedEnv,maxBuffer:16*1024*1024}),original=execFileSync('git',['show',sha+':'+file],{cwd:root,maxBuffer:16*1024*1024});assert.deepEqual(local,original);}
   assert(git(['rev-list','--max-count=8',required[0]]).split('\n').includes('f7681531b1921820d84f06d5c2f50e32cb772f3f'),'APP ancestry reaches required BASE');
   assert.equal(git(['rev-parse','HEAD']).trim(),head);assert.equal(git(['for-each-ref','--format=%(refname) %(objectname)']),refs);assert.equal(fs.existsSync(path.join(temp,'.git/FETCH_HEAD')),false);assert.equal(fs.existsSync(path.join(temp,'.git/objects/info/alternates')),false);

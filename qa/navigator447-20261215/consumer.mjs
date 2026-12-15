@@ -88,6 +88,54 @@ export function validateRequest(
   return target;
 }
 
+/** Read-only public-DOM observer. SDK0.5.1 portals its textarea to document.body.
+ * Ownership is deliberately limited to this one-document/one-Writer context;
+ * neither a class alone nor an input nested under a guessed wrapper qualifies.
+ * This function is serialized by Playwright and must not capture module state.
+ */
+export function observeNavigator447({ documentName, waitForFocus = false } = {}) {
+  const visible = (n) => !!n?.isConnected && n.ownerDocument === document &&
+    n.getClientRects().length > 0 && !n.closest("[hidden], [inert]") &&
+    getComputedStyle(n).display !== "none" && getComputedStyle(n).visibility === "visible";
+  const a = document.activeElement;
+  const navs = Array.from(document.querySelectorAll(".tw-navigator")).filter(visible);
+  const writers = Array.from(document.querySelectorAll(".office-tekst")).filter(visible);
+  const tabs = Array.from(document.querySelectorAll('.office-tab[aria-selected="true"]'));
+  const inputs = Array.from(document.querySelectorAll('.paged-editor__yrs-input'));
+  const input = inputs.length === 1 ? inputs[0] : null;
+  const nav = navs.length === 1 ? navs[0] : null;
+  const canvases = writers.length === 1 ? Array.from(writers[0].querySelectorAll(".canvas-page canvas")).filter(visible) : [];
+  const modal = Array.from(document.querySelectorAll('[role="dialog"]')).some(visible);
+  const focus = {
+    contract: "SINGLE_WRITER_BODY_PORTAL_V1",
+    inputCount: inputs.length, writerCount: writers.length, navigatorCount: navs.length,
+    canvasCount: canvases.length, activeTabCount: tabs.length,
+    expectedDocument: documentName,
+    activeDocument: tabs.length === 1 ? tabs[0].textContent : null,
+    actualActiveInput: a === input && input !== null,
+    bodyPortal: !!input && input.parentElement === document.body,
+    textarea: input?.tagName === "TEXTAREA",
+    testId: input?.getAttribute("data-testid") ?? null,
+    story: input?.getAttribute("data-yrs-story") ?? null,
+    ariaLabel: input?.getAttribute("aria-label") ?? null,
+    writable: !!input && !input.readOnly && !input.disabled,
+    visible: visible(input),
+  };
+  const inputFocused = focus.actualActiveInput && focus.bodyPortal && focus.textarea &&
+    focus.testId === "yrs-input" && focus.story === "body" && focus.ariaLabel === "Document input" &&
+    focus.writable && focus.visible && focus.writerCount === 1 && focus.navigatorCount === 1 &&
+    focus.canvasCount > 0 && focus.activeTabCount === 1 && visible(tabs[0]) &&
+    typeof documentName === "string" && documentName.length > 0 && focus.activeDocument === documentName && !modal;
+  const state = {
+    time: Date.now(), inputFocused, focus,
+    current: Array.from(nav?.querySelectorAll(".nav-rij.is-huidig > .nav-label") ?? []).map(n => n.textContent),
+    chosen: Array.from(nav?.querySelectorAll(".nav-rij.is-gekozen > .nav-label") ?? []).map(n => n.textContent),
+    labels: Array.from(nav?.querySelectorAll(".nav-label") ?? []).map(n => n.textContent),
+    activeTabs: tabs.map(n => ({ text: n.textContent, dirty: n.classList.contains("is-gewijzigd") })), modal,
+  };
+  return waitForFocus ? inputFocused : state;
+}
+
 /** Caller owns browser, frontend server, source/build receipt and absolute clock. */
 export async function runNavigator447(options = {}) {
   if (options.allocation?.runNavigator447 !== true)
@@ -131,37 +179,9 @@ export async function runNavigator447(options = {}) {
   let verifiedFiles;
   let cleanupStarted = false;
   let page;
+  let documentName;
   async function passive() {
-    return bounded(
-      page.evaluate(() => {
-        const a = document.activeElement,
-          nav = document.querySelector(".tw-navigator");
-        return {
-          time: Date.now(),
-          inputFocused:
-            !!a?.classList.contains("paged-editor__yrs-input") &&
-            !!a.closest(".office-tekst"),
-          current: Array.from(
-            nav?.querySelectorAll(".nav-rij.is-huidig > .nav-label") ?? [],
-          ).map((n) => n.textContent),
-          chosen: Array.from(
-            nav?.querySelectorAll(".nav-rij.is-gekozen > .nav-label") ?? [],
-          ).map((n) => n.textContent),
-          labels: Array.from(nav?.querySelectorAll(".nav-label") ?? []).map(
-            (n) => n.textContent,
-          ),
-          activeTabs: Array.from(
-            document.querySelectorAll('.office-tab[aria-selected="true"]'),
-          ).map((n) => ({
-            text: n.textContent,
-            dirty: n.classList.contains("is-gewijzigd"),
-          })),
-          modal: Array.from(document.querySelectorAll('[role="dialog"]')).some(
-            (n) => n.getClientRects().length && !n.closest("[hidden], [inert]"),
-          ),
-        };
-      }),
-    );
+    return bounded(page.evaluate(observeNavigator447, { documentName }));
   }
   async function milestone(name) {
     report.phases.push({ name, ...(await passive()) });
@@ -200,6 +220,7 @@ export async function runNavigator447(options = {}) {
     await milestone("after-key:" + key);
   }
   async function open(bytes, name, labels) {
+    documentName = name;
     timeout();
     const receipt = {
       attempted: true,
@@ -334,11 +355,8 @@ export async function runNavigator447(options = {}) {
     timeout();
     await bounded(page.keyboard.press("Enter"));
     await page.waitForFunction(
-      () =>
-        !!document.activeElement?.classList.contains(
-          "paged-editor__yrs-input",
-        ) && !!document.activeElement.closest(".office-tekst"),
-      null,
+      observeNavigator447,
+      { documentName, waitForFocus: true },
       { timeout: timeout() },
     );
     await waitCurrent(label, labels);
