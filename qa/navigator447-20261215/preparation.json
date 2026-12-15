@@ -1,7 +1,7 @@
 {
   "issue": 447,
-  "status": "PREPARATION_ONLY_PUBLIC_ORACLE_NOT_YET_QUALIFIED",
-  "consumerImplemented": false,
+  "status": "REAL_HEADING_FIXTURE_QUALIFIED_UI_CONSUMER_DISABLED",
+  "consumerImplemented": true,
   "executionEnabled": false,
   "requestedInterface": "runNavigator447({browser,url,fixture,output,budget,allocation})",
   "productCommit": "f8687bf94a09c60413b452e642af52d51a36728a",
@@ -26,6 +26,62 @@
     {
       "path": "src/lint/tekst-opdrachten.tsx",
       "sha256": "7888ea362fc3d81bff0a7fcf52be0a2715755026759c4340400ce0be75ab0425"
+    },
+    {
+      "path": "src/lint/tekst.tsx",
+      "sha256": "2f4afafda750e805960ef4093e8201b875413f1489ee8b99aa875e1037d65094"
+    },
+    {
+      "path": "src/tekst/zoeken/ganaar.ts",
+      "sha256": "8961e3fcd79e7eea1435bdd38d3c2c5c491b67ddb760e27e3cdb2ee922a2e8df"
+    },
+    {
+      "path": "src/tekst/zoeken/ZoekPaneel.tsx",
+      "sha256": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0"
+    },
+    {
+      "path": "src/lint/sneltoetsen.ts",
+      "sha256": "abc2676d00787c1af4ae47a5c4defd5aa9317609e8ca309939d05902c209a7a6"
+    },
+    {
+      "path": "src/tekst/bewerken/TekstBewerken.tsx",
+      "sha256": "220f8425801a6b376e36f1b98476554f14ceb2019375f5ba146b2fdde7ae48ea"
+    },
+    {
+      "path": "scripts/tekstnavigatie-compatibiliteit.ts",
+      "sha256": "0f91f5edbf41e97ce9b8cfdd62c3e8edfe35ae404f3c91724c5665b43375effa"
+    },
+    {
+      "path": "src/i18n/locales/en/ribbon.json",
+      "sha256": "08080634bea464281fc5dc4aab903c363dfb78ffd776be47000d9ceabb836c35"
+    },
+    {
+      "path": "src/i18n/locales/en/writer.json",
+      "sha256": "9fdaf8f3eb5e02d5a6ef177cf38d7aa41894f7408cd9c8ca6f4229a360a6ce7d"
+    },
+    {
+      "path": "src/i18n/locales/en/backstage.json",
+      "sha256": "919dd85b31396cf7817f2962bb9e2d75630df15640f272ad80ab720311318086"
+    },
+    {
+      "path": "scripts/writer-proefbuild.mjs",
+      "sha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4"
+    },
+    {
+      "path": "src/TabBalk.tsx",
+      "sha256": "48199321beaecb1a26f6c89990d4224f4d48bf9e73d6433c8ac782838313f45c"
+    },
+    {
+      "path": "src/Ribbon.tsx",
+      "sha256": "18f62df19b4c30b2a65b4d7b028216c32af055353314d527fe34ca26763ed051"
+    },
+    {
+      "path": "src/openaec-lint/Lint.tsx",
+      "sha256": "2f0b62a1fc33a37f863f3aeb74eadcf3632695ff98990d61cca148e3a7982226"
+    },
+    {
+      "path": "src/OpslaanAlsDialoog.tsx",
+      "sha256": "64673350de62c548ab1ab1df7069147e4e8e3a3314d2a5f05e0476b80886bbc9"
     }
   ],
   "existingFixtures": [
@@ -49,8 +105,36 @@
   "UIAndPlatformStatus": "NOTRUN",
   "newBuildBrowserHostDownloadOrMainWrite": false,
   "limits": [
-    "Source-qualified preparation; no live scroll/caret/body acceptance",
-    "Benchmark injected heading IDs are not actual document headings",
-    "No independent public expected paragraph/heading at viewport scroll point qualified yet"
-  ]
+    "Original 600/3000 benchmark fixtures still have zero actual headings",
+    "New three-heading fixture qualified only with offline real-engine reads; browser case NOTRUN",
+    "No arbitrary viewport-point oracle is used or claimed",
+    "Source scroll callback and original engine tests unchanged"
+  ],
+  "qualifiedFixture": {
+    "path": "qa/navigator447-20261215/fixtures/three-headings.docx",
+    "sha256": "278ace9f78143dc951dc3b8b247549be8635b8c7af1c6731cace0e23db5f1eab",
+    "actualNativeHeadings": 3,
+    "nativeQualification": "qa/navigator447-20261215/fixture-native-qualification.json"
+  },
+  "limitedCase": [
+    "public Navigator button",
+    "real label click and Enter",
+    "actual focused document input",
+    "one-key heading edit",
+    "current marker readback",
+    "Undo/Redo visible heading",
+    "platform document start/end",
+    "real Save/Save As download",
+    "independent full DOCX paragraph/heading oracle",
+    "fresh context reopen and save/readback"
+  ],
+  "notQualified": [
+    "arbitrary Wheel/viewport-point acceptance",
+    "whole-app performance",
+    "native Windows/Linux/macOS acceptance"
+  ],
+  "hardStopUTC": "2026-12-15T14:00:00Z",
+  "windDownCET": "14:40",
+  "evidenceCleanupCET": "14:50",
+  "autoResume": false
 }
