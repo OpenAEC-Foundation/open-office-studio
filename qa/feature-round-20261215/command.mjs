@@ -13,6 +13,7 @@ export function commandSpec(kind, appRoot, qaRoot) {
   const choices = {
     "app-install": { ...pnpm(["install", "--frozen-lockfile", "--ignore-scripts"]), cwd: appRoot, minimumMs: 21 * 60_000 },
     "qa-install": { ...pnpm(["install", "--offline", "--frozen-lockfile", "--ignore-scripts"]), cwd: qaRoot, minimumMs: 21 * 60_000 },
+    "preflight-objects": { command: "git", args: ["fetch", "--depth=8", "--no-tags", "--no-recurse-submodules", "--no-write-fetch-head", "origin", "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea", "3831849177162f8042b3aa3409a764c6135790fc", "85d9990509d864e06c482e972c29c7833b77e4ac", "f311b7e5daefca656895304732749cd45d55a25e"], cwd: qaRoot, minimumMs: 21 * 60_000 },
     "parent-checks": { command: process.execPath, args: ["--test", "--test-reporter=tap", "qa/feature-round-20261215/contract.checks.mjs", "qa/feature-round-20261215/build-options.checks.mjs", "qa/feature-round-20261215/entry.checks.mjs"], cwd: qaRoot, minimumMs: 21 * 60_000 },
     "browser-install": { ...pnpm(["exec", "playwright", "install", "--with-deps", "chromium"]), cwd: appRoot, minimumMs: 21 * 60_000 },
     "build-root": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/feature-round-dist", "/"], cwd: appRoot, minimumMs: 19.5 * 60_000 },

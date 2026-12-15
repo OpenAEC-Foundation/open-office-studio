@@ -1,5 +1,5 @@
 {
-  "status": "WIRING_PREPARATION_PASS_ACTUAL_RUNNER_GATE_PENDING",
+  "status": "R2_SOURCE_WIRING_CHECKED_ACTUAL_RUNNER_23_GATE_PENDING",
   "appSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
   "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
   "qaBase": "f7681531b1921820d84f06d5c2f50e32cb772f3f",
@@ -128,6 +128,95 @@
       "35+5+3 clock",
       "own-command",
       "existing23tests"
+    ]
+  },
+  "allocation1Failure": {
+    "run": "49534406186",
+    "QA": "bc14033e01283dcc94ad3c1e49ca6cf990e7e32c",
+    "artifacts": [
+      "16877752466",
+      "16877377527",
+      "16877091987"
+    ],
+    "actualCountsReported": {
+      "Windows": "18/23",
+      "Linux": "18/23",
+      "macOS": "14/23"
+    },
+    "status": "CONSUMED_FAIL_BEFORE_UI",
+    "allPlatforms": "four pinned Git objects absent from isolated shallowQA clone; inherited false GitENV invalidated deliberate CRLF true-arm",
+    "Mac": "four fixture FAIL/phase.jsonENOENT; no individualfixturestderr retained, alias cause remains source-conditioned hypothesis",
+    "reclassifiedPass": false
+  },
+  "r2Closure": {
+    "fetch": "only4exactSHAs, boundeddepth8 for existing APP ancestry; no-tags/no-submodules/no-FETCH_HEAD/no-HEAD-ref-change",
+    "deadline": "unchanged original plan.workEndMs and21minminimum",
+    "modelOnlyChanges": [
+      "true-arm removes only inherited Git-config injection",
+      "own fixture temp/root/deletionparent realpathSync",
+      "original fixtureproof copied before cleanup, missingphase explicit"
+    ],
+    "watchdogAndRuntimeCriteriaUnchanged": true,
+    "actualAppSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "full23FreshCI": "NOT_RUN",
+    "independentStore": {
+      "result": {
+        "status": "PASS",
+        "supervisorPid": 3904,
+        "deadlineEpochMs": 1797336591280,
+        "startedEpochMs": 1797336531280,
+        "ownedChildPid": 29968,
+        "timedOut": false,
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1797336554244,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "initialMissing": [
+        "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+        "3831849177162f8042b3aa3409a764c6135790fc",
+        "85d9990509d864e06c482e972c29c7833b77e4ac",
+        "f311b7e5daefca656895304732749cd45d55a25e"
+      ],
+      "allFourNowAvailable": true,
+      "APPBASEWithinDepth8": true,
+      "noAlternates": true,
+      "HEADUnchanged": true,
+      "refsUnchanged": true,
+      "fetchHeadNotWritten": true,
+      "badSHARejected": true,
+      "unrequestedCommitAbsent": true,
+      "transport": "file:// existing local Git only; not a network GET"
+    },
+    "uniqueTargetedChecks": 10,
+    "groups": [
+      {
+        "name": "isolatedStoreAndProof",
+        "path": "r2-store-proof.tap",
+        "sha256": "c2aed65c2cbb9173b7558a70136f00445828f8984befd6f880f4327cce9a385e",
+        "rawBase64": "4pyUIEZpeGVkIG9iamVjdCBmZXRjaCBhZG1pdHMgb25seSBmb3VyIGltbXV0YWJsZSBzb3VyY2VzLCBkZXB0aDgvbm8gdGFncy9zdWJtb2R1bGVzL0hFQUQgdXBkYXRlcywgb3JpZ2luYWwyMW1pbiBmbG9vciAoMi4wNDIxbXMpDQrinJQgQWN0dWFsIGZvdXIgZml4ZWQgU0hBcyBiZWNvbWUgYXZhaWxhYmxlIGluIGEgZ2VudWluZWx5IHNlcGFyYXRlIHN0b3JlOyBIRUFEL3JlZnMgdW5jaGFuZ2VkOyBiYWQgU0hBIGZhaWxzICgyNjM5Ni45MjYxbXMpDQrinJQgT2JqZWN0IG1hdGVyaWFsaXphdGlvbiBzdGVwIGlzIHVuY29uZGl0aW9uYWwgYmVmb3JlIGZ1bGwyMyBwcmVmbGlnaHQgYW5kIGFsbCBidWlsZC9pbnB1dCAoNDA0LjM4NjltcykNCuKclCBGaXh0dXJlIEZBSUwgcmV0YWlucyBvcmlnaW5hbCBzdXBlcnZpc29yL3N0ZG91dC9zdGRlcnIgYW5kIGV4cGxpY2l0IG1pc3NpbmcgcGhhc2UgYmVmb3JlIGNsZWFudXAgKDMxLjk3MjJtcykNCuKclCBGaXh0dXJlIFBBU1Mga2VlcHMgYWN0dWFsIHBoYXNlIGFuZCBubyBzeW50aGV0aWMgY2F1c2UvY2xlYW51cCB2ZXJkaWN0ICgyMS4xMzE1bXMpDQrihLkgdGVzdHMgNQ0K4oS5IHN1aXRlcyAwDQrihLkgcGFzcyA1DQrihLkgZmFpbCAwDQrihLkgY2FuY2VsbGVkIDANCuKEuSBza2lwcGVkIDANCuKEuSB0b2RvIDANCuKEuSBkdXJhdGlvbl9tcyAyNjk5Mi4wMDIxDQo="
+      },
+      {
+        "name": "wiringAndRetention",
+        "path": "r2-wiring-retention.tap",
+        "sha256": "0c6bddca1d98f6dfdf8a17e9bcbdaf09fa351f2d4548c85192b9632f877dda89",
+        "rawBase64": "4pyUIEZpeHR1cmUgRkFJTCByZXRhaW5zIG9yaWdpbmFsIHN1cGVydmlzb3Ivc3Rkb3V0L3N0ZGVyciBhbmQgZXhwbGljaXQgbWlzc2luZyBwaGFzZSBiZWZvcmUgY2xlYW51cCAoMzUuNzM4NW1zKQ0K4pyUIEZpeHR1cmUgUEFTUyBrZWVwcyBhY3R1YWwgcGhhc2UgYW5kIG5vIHN5bnRoZXRpYyBjYXVzZS9jbGVhbnVwIHZlcmRpY3QgKDE4Ljk0MTVtcykNCuKclCBDSSBwcmVmbGlnaHQgaXMgdGhlIGV4YWN0IGZ1bGwyMy10ZXN0IFRBUCBjb21tYW5kIHdpdGggb3JpZ2luYWwyMW1pbiBmbG9vciBhbmQgUUEgY3dkICg0LjAwOThtcykNCuKclCBDSSBwcmVmbGlnaHQgaXMgdW5jb25kaXRpb25hbCBhZnRlciBib3RoIGluc3RhbGxzIGFuZCBiZWZvcmUgQ2hyb21pdW0sIGJvdGggYnVpbGRzIGFuZCBpbnB1dDsgYXJ0aWZhY3QgcmV0YWlucyBpdHMgcHJvb2YgbWFwICgyMjIuODM5OG1zKQ0K4oS5IHRlc3RzIDQNCuKEuSBzdWl0ZXMgMA0K4oS5IHBhc3MgNA0K4oS5IGZhaWwgMA0K4oS5IGNhbmNlbGxlZCAwDQrihLkgc2tpcHBlZCAwDQrihLkgdG9kbyAwDQrihLkgZHVyYXRpb25fbXMgMzg4LjAxMDINCg=="
+      },
+      {
+        "name": "inheritedGitModel",
+        "path": "r2-model-git.tap",
+        "sha256": "36a63223282e9513c53515beb908ec65646df1d6c064313b56679582dc5d6f12",
+        "rawBase64": "4pyUIFByaXZhdGUgR2l0IGVudmlyb25tZW50IGFjdHVhbGx5IG1hdGVyaWFsaXplcyBjYW5vbmljYWwgTEYgZGVzcGl0ZSBsb2NhbCBjb3JlLmF1dG9jcmxmPXRydWUgKDEwNTcuNjgwMm1zKQrihLkgdGVzdHMgMQrihLkgc3VpdGVzIDAK4oS5IHBhc3MgMQrihLkgZmFpbCAwCuKEuSBjYW5jZWxsZWQgMArihLkgc2tpcHBlZCAwCuKEuSB0b2RvIDAK4oS5IGR1cmF0aW9uX21zIDEyNDAuMDczNAo="
+      },
+      {
+        "name": "canonicalEntryNormalModels",
+        "path": "r2-model-entry.tap",
+        "sha256": "c21eeb1d677ef79e7aa792a1348c940da46d5c458fac8cb62e438df0ed729b6e",
+        "rawBase64": "4pyUIEFjdHVhbCBvd25lZCBlbnRyeSBvYnNlcnZlcyBub3JtYWwgY2hpbGQgZXhpdCBhbmQgcHJlc2VydmVzIG9yaWdpbmFsIGRlYWRsaW5lL3Jlc2VydmVzICgxMjQuODM4M21zKQrinJQgQWN0dWFsIGNoaWxkIG5vbnplcm8gZXhpdCBpcyByZXRhaW5lZCBhbmQgcmVqZWN0ZWQgd2l0aG91dCB0aW1lb3V0L3Bhc3MgcHJvbW90aW9uICg5OS4zNzE0bXMpCuKEuSB0ZXN0cyAyCuKEuSBzdWl0ZXMgMArihLkgcGFzcyAyCuKEuSBmYWlsIDAK4oS5IGNhbmNlbGxlZCAwCuKEuSBza2lwcGVkIDAK4oS5IHRvZG8gMArihLkgZHVyYXRpb25fbXMgMzQ2LjI3NAo="
+      }
     ]
   }
 }
