@@ -1,0 +1,174 @@
+{
+  "schema": "QA24_NVDA_FEASIBILITY_V1",
+  "status": "NOT_READY_EXISTING_NVDA_AUDIO_LANE_UNQUALIFIED",
+  "observedAtUTC": "2026-12-15T08:09:50.388051+00:00",
+  "scope": "Only Windows NVDA spoken-output feasibility, no product or issue change; no403work",
+  "repositoryBase": {
+    "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+    "tree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
+    "version": "2026.50.2",
+    "remoteMainObservedExact": true
+  },
+  "appComparisonCandidate": {
+    "source": "55944b6442c90074f53e9c02659993582a575710",
+    "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+    "version": "2026.50.1",
+    "producerRun": 48761149346,
+    "attempt": 1,
+    "job": 149901111493,
+    "artifact": 16512045512,
+    "archiveBytes": 74181136,
+    "archiveSHA256": "70be23073bbc425fcaca10ff4ff058c10a74560d38a43441570fcc85420c4a1a",
+    "officialArtifactMetadataOnly": true,
+    "archiveBytesReadByReviewer": false,
+    "memberExpected": "nsis/Open Office Studio_2026.50.1_x64-setup.exe",
+    "expectedInstaller": {
+      "bytes": 74174849,
+      "sha256": "07829d75ea57100a50462211d2220f6fe62ea072e078b4786ae187996865f717"
+    },
+    "expectedPE": {
+      "bytes": 85124608,
+      "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428"
+    },
+    "expectedSignature": "NotSigned",
+    "innerPinsSource": "Historical frozen QA source; no new payload-byte audit in this task"
+  },
+  "existingCandidateLane": {
+    "commit": "34b5ed11cdbfb9b673f5949be8730193de13738c",
+    "path": ".github/workflows/writer-thema-windows.yml",
+    "job": "writer435-c2",
+    "manualPurpose": "writer435-c2-native",
+    "runnerLabel": "windows-latest",
+    "status": "EXPIRED_OTHER_SCOPE_SOURCE_ONLY_NOT_NVDA_LANE",
+    "reusableDesign": [
+      "one artifact intake and private installation",
+      "expected PE/version/identity and PID/birth",
+      "private WebView2 policy + restore",
+      "owned command absolute deadline"
+    ],
+    "noImplicitResume": true,
+    "nvdaStart": false,
+    "actualSynth": false,
+    "audioReceiver": false,
+    "audioProof": false
+  },
+  "runnerInventory": {
+    "repositorySelfHosted": 0,
+    "doesNotCountGitHubHosted": true,
+    "hostAllocated": false,
+    "actualWindowsImage": null,
+    "interactiveSession": null,
+    "desktop": null,
+    "audioEndpoint": null,
+    "audioReceiverTool": null
+  },
+  "nvdaProposal": {
+    "version": "2026.3.2",
+    "releaseId": 465894290,
+    "tag": "release-2026.3.2",
+    "tagObject": "41a081d3b33c53ac4b3933d9a1ea36bd0ef799bb",
+    "sourceCommit": "4bdd1e4cacb85f9c9d04bcfd465341abaa53cd42",
+    "asset": {
+      "name": "nvda_2026.3.2.exe",
+      "bytes": 70215952,
+      "sha256": "daf2abfe6f94ba4cb842d39f1a65224a6c6954ad1cb965332d554b70169bd13e",
+      "url": "https://github.com/nvaccess/nvda/releases/download/release-2026.3.2/nvda_2026.3.2.exe",
+      "metadataOnly": true,
+      "downloaded": false,
+      "authenticodeVerified": false,
+      "payloadHashes": null
+    },
+    "licence": "GPL-2.0-or-later with the two exceptions and component licenses in pinned copying.txt",
+    "licenceSourceSHA256": "59380ebf6a0483ad98b1dcca4b4d236f1a6212dc42b9845faf0ff0627405c8c0",
+    "sourcesReadOnly": true
+  },
+  "speechEvidence": {
+    "SpeechViewerTextIsAudio": false,
+    "upstreamSpeechSpySynthIsAudio": false,
+    "UIAOrDOMNamesAreSpeech": false,
+    "realESpeakPCMPipelineSourceRead": true,
+    "actualSynthOrEndpointOrAudioTested": false,
+    "spokenNVDAAcceptance": false,
+    "oldOrcaEvidenceBorrowed": false,
+    "VoiceOverTested": false
+  },
+  "blockedOn": [
+    "Fresh coordinator allocation + exclusive disposable Windows session/desktop and ordinary integrity",
+    "Actual active render endpoint and source/binary-pinned working loopback receiver; none qualified",
+    "Authorised immutable NVDA bytes + actual eSpeak voice/talk mode/config and owned PID/profile; no startup on existing user NVDA",
+    "End-to-end normal-action spoken positive control, original WAV, time-linked action evidence and independent listening/content review",
+    "Fresh whole C2 archive/member/installer/installedPE verification before real app input",
+    "Normal own app+NVDA exit, audio/capture dispose, policy/profile cleanup and remaining-owned-resource receipt"
+  ],
+  "minimalNextStep": "Root-reviewed fresh bounded desktop/audio capability allocation only; stop on absent/foreign endpoint, no automatic driver/package install. No new app build justified for that capability question.",
+  "runtimeAcceptance": false,
+  "executionApproved": false,
+  "allowHost": false,
+  "allowNVDAStart": false,
+  "allowInput": false,
+  "allowBuild": false,
+  "allowMain": false,
+  "allowPublish": false,
+  "issue24Changed": false,
+  "productChanged": false,
+  "localGUIClipboardCaptureUsed": false,
+  "packageDownloadsOrInstalls": 0,
+  "localHostAudioEnumerated": false,
+  "sourceWitnesses": [
+    {
+      "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+      "path": "docs/tests/2026-10-28-toegankelijkheid.md",
+      "bytes": 5733,
+      "sha256": "889f90565474baecfa4a6cf29848c2d26d00dbb812caf9524d11dfd8777100ef"
+    },
+    {
+      "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+      "path": "docs/tests/2026-11-06-rekenblad-schermlezer.md",
+      "bytes": 8261,
+      "sha256": "62a3f5c45b8db5be88263468798ce5bee7dac92d18bb94e808493ae489961995"
+    },
+    {
+      "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+      "path": ".github/workflows/desktop.yml",
+      "bytes": 12395,
+      "sha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c"
+    },
+    {
+      "commit": "34b5ed11cdbfb9b673f5949be8730193de13738c",
+      "path": ".github/workflows/writer-thema-windows.yml",
+      "bytes": 7999,
+      "sha256": "227135c361d2b4c90f9cffe27d63322cfa6d18b36d60fbd39a769944aa1dd6a3"
+    },
+    {
+      "commit": "34b5ed11cdbfb9b673f5949be8730193de13738c",
+      "path": "qa/writer435-native-windows/README.md",
+      "bytes": 6547,
+      "sha256": "42ea2fba08a3bfaeda630fbbfa90fc09d9eb60aca9b1f28ecaf5a93529db339b"
+    },
+    {
+      "commit": "34b5ed11cdbfb9b673f5949be8730193de13738c",
+      "path": "qa/writer435-native-windows/contracts.mjs",
+      "bytes": 4702,
+      "sha256": "3d3ce6ecec503468a41ce45b772c55946b07ea68854d9678e07bfa7f7ab53435"
+    },
+    {
+      "commit": "34b5ed11cdbfb9b673f5949be8730193de13738c",
+      "path": "qa/writer435-native-windows/identity.ps1",
+      "bytes": 951,
+      "sha256": "af752f2c71649fd9b103aebf9fbe2d4e1ca36ce2b8cb7848291386ef578ff506"
+    },
+    {
+      "commit": "34b5ed11cdbfb9b673f5949be8730193de13738c",
+      "path": "qa/writer435-native-windows/main.mjs",
+      "bytes": 14958,
+      "sha256": "ed12d2e0558403835f0378eb6a0247c221780f84d24b942145a86e80ec4ca665"
+    }
+  ],
+  "primaryNVDAWitnessFile": "primary-source-hashes.json",
+  "limitations": [
+    "Repository-source and retained old QA-path inventory only, not a proof that no private NVDA work exists anywhere.",
+    "Repository runners endpoint does not enumerate GitHub-hosted desktop/audio capabilities.",
+    "C2 package availability/source metadata is not new native/a11y/audio or signing proof; fresh main and C2 codepoints stay separate.",
+    "No automatic executor, capture tool or broad harness was implemented. No real host/screen/audio/system volume or clipboard touched."
+  ]
+}

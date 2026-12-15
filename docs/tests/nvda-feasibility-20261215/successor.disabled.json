@@ -1,0 +1,73 @@
+{
+  "schema": "QA24_NVDA_SUCCESSOR_DISABLED_V1",
+  "executionApproved": false,
+  "ready": false,
+  "allowDispatch": false,
+  "allowHost": false,
+  "allowNVDAStart": false,
+  "allowInput": false,
+  "allowPackageDownload": false,
+  "allowInstall": false,
+  "allowBuild": false,
+  "allowMain": false,
+  "allowPublish": false,
+  "rootAllocation": null,
+  "hostIdentity": null,
+  "audioEndpointIdentity": null,
+  "receiverTool": null,
+  "nvdaInstalledPayload": null,
+  "deadlineUTC": null,
+  "appComparisonCandidate": {
+    "source": "55944b6442c90074f53e9c02659993582a575710",
+    "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+    "version": "2026.50.1",
+    "producerRun": 48761149346,
+    "attempt": 1,
+    "job": 149901111493,
+    "artifact": 16512045512,
+    "archiveBytes": 74181136,
+    "archiveSHA256": "70be23073bbc425fcaca10ff4ff058c10a74560d38a43441570fcc85420c4a1a",
+    "officialArtifactMetadataOnly": true,
+    "archiveBytesReadByReviewer": false,
+    "memberExpected": "nsis/Open Office Studio_2026.50.1_x64-setup.exe",
+    "expectedInstaller": {
+      "bytes": 74174849,
+      "sha256": "07829d75ea57100a50462211d2220f6fe62ea072e078b4786ae187996865f717"
+    },
+    "expectedPE": {
+      "bytes": 85124608,
+      "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428"
+    },
+    "expectedSignature": "NotSigned",
+    "innerPinsSource": "Historical frozen QA source; no new payload-byte audit in this task"
+  },
+  "nvdaProposal": {
+    "version": "2026.3.2",
+    "releaseId": 465894290,
+    "tag": "release-2026.3.2",
+    "tagObject": "41a081d3b33c53ac4b3933d9a1ea36bd0ef799bb",
+    "sourceCommit": "4bdd1e4cacb85f9c9d04bcfd465341abaa53cd42",
+    "asset": {
+      "name": "nvda_2026.3.2.exe",
+      "bytes": 70215952,
+      "sha256": "daf2abfe6f94ba4cb842d39f1a65224a6c6954ad1cb965332d554b70169bd13e",
+      "url": "https://github.com/nvaccess/nvda/releases/download/release-2026.3.2/nvda_2026.3.2.exe",
+      "metadataOnly": true,
+      "downloaded": false,
+      "authenticodeVerified": false,
+      "payloadHashes": null
+    },
+    "licence": "GPL-2.0-or-later with the two exceptions and component licenses in pinned copying.txt",
+    "licenceSourceSHA256": "59380ebf6a0483ad98b1dcca4b4d236f1a6212dc42b9845faf0ff0627405c8c0",
+    "sourcesReadOnly": true
+  },
+  "mandatoryBeforeAnyInput": [
+    "Fresh coordinator allocation + exclusive disposable Windows session/desktop and ordinary integrity",
+    "Actual active render endpoint and source/binary-pinned working loopback receiver; none qualified",
+    "Authorised immutable NVDA bytes + actual eSpeak voice/talk mode/config and owned PID/profile; no startup on existing user NVDA",
+    "End-to-end normal-action spoken positive control, original WAV, time-linked action evidence and independent listening/content review",
+    "Fresh whole C2 archive/member/installer/installedPE verification before real app input",
+    "Normal own app+NVDA exit, audio/capture dispose, policy/profile cleanup and remaining-owned-resource receipt"
+  ],
+  "note": "Reviewable disabled proposal outside trigger paths; no polling or automatic resumption. All null prerequisites are missing, never approval."
+}
