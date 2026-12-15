@@ -68,7 +68,7 @@ job+='''          FEATURE_AUTHORITY
         with:
           ref: ${{ github.sha }}
           path: .local/control
-          fetch-depth: 8
+          fetch-depth: 16
           persist-credentials: false
       - name: Qualify immutable APP and QA, full input trees and remaining reserve
         working-directory: .local/control

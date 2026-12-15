@@ -46,7 +46,7 @@ export function authorize({ raw, expectedHash, env, now = Date.now() }) {
   assert.equal(r.consumer448ReviewSha256, "c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352");
   assert.equal(r.consumer447ReviewSha256, "926905f2c66e9ec43342629abe444653fdbf7094e13cdab3c8726b5385c5b21c");
   assert.equal(r.appSource, APP_SOURCE); assert.equal(r.appTree, APP_TREE);
-  assert.equal(r.consumer447Sha256, "7a00ae5b4934807ba72251a264ffcb3b51c7f730ffc2af5f9c29f1169a6b20d3");
+  assert.equal(r.consumer447Sha256, "307e51608670650fa4aae35882441aaeb1ceca9140303bb7c9221891ae33e262");
   assert.equal(r.consumer448Sha256, "d0c05e3046659d08ea45a06ef26592413732c8e248dd2247c6d8014b6ee0718b");
   assert.equal(r.workMinutes, 35); assert.equal(r.cleanupMinutes, 5); assert.equal(r.uploadMinutes, 3);
   assert.equal(r.routeMinutes, 9.5);
