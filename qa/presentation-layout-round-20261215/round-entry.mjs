@@ -11,7 +11,7 @@ export function roundSpec(appRoot,qaRoot,plan,env=process.env){
  assert(path.isAbsolute(appRoot)&&path.isAbsolute(qaRoot));assert(Number.isFinite(plan.workEndMs));
  return{command:process.execPath,args:[path.join(qaRoot,'qa/presentation-layout-round-20261215/run.mjs'),'--run',appRoot],cwd:appRoot,
   env:{...env,LAYOUT_ROUND_ENTRY_PID:String(process.pid)},deadlineEpochMs:plan.workEndMs,
-  receiptPath:path.join(qaRoot,'.local/presentation-layout-round-parent/round-supervisor.json'),
+  receiptPath:path.join(qaRoot,'.local/presentation-layout-parent/round-supervisor.json'),
   metadata:{kind:'whole-layout-round',firstStepAtMs:plan.firstStepAtMs,workEndMs:plan.workEndMs,cleanupEndMs:plan.cleanupEndMs,uploadEndMs:plan.uploadEndMs,source:plan.request.appSource,qaSource:plan.request.qaSource,requestSha256:plan.requestSha256}};
 }
 export function validateRoundExit(result,plan){
