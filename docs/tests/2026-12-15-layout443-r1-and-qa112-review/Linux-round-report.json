@@ -1,0 +1,42 @@
+{
+  "status": "FAIL_OR_INCOMPLETE",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "qaSource": "8ba83dba7b31de47ac32391791af81046b96477f",
+  "qaTree": "279d2e127610838946068a752830ccfcc5f3fb98",
+  "requestSha256": "6c39a3494637101ede17bf379881f02c955d29adecebb6af131deffe35841dcf",
+  "firstStepAtMs": 1797327259210,
+  "workEndMs": 1797329359210,
+  "startedAtMs": 1797327401536,
+  "routes": [
+    {
+      "route": "/",
+      "output": "/home/runner/work/open-office-studio/open-office-studio/.local/app/.local/presentation-layout-round/root",
+      "supervisor": {
+        "route": "/",
+        "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+        "qaSource": "8ba83dba7b31de47ac32391791af81046b96477f",
+        "requestSha256": "6c39a3494637101ede17bf379881f02c955d29adecebb6af131deffe35841dcf",
+        "status": "FAIL",
+        "supervisorPid": 4600,
+        "deadlineEpochMs": 1797327761661,
+        "startedEpochMs": 1797327401823,
+        "ownedChildPid": 4705,
+        "timedOut": false,
+        "exitCode": 1,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1797327403283,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "error": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n\n'FAIL' !== 'PASS'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'FAIL' !== 'PASS'\n\n    at main (file:///home/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:77:57)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:89:149"
+  },
+  "finishedAtMs": 1797327403285
+}

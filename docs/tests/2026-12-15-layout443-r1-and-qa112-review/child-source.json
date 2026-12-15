@@ -1,0 +1,114 @@
+{
+  "status": "PASS_SOURCE_R1_BOUNDARY_CLOSURE_ONLY",
+  "QA": "11273533c38736b58830eb611ad85859009b409e",
+  "tree": "9e95b0b277a20c74a6b006d0ddc6bc0c9c67a5a6",
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "changed": [
+    {
+      "path": ".github/workflows/office-tab-focus.yml",
+      "sha256": "209310404f088597a49803db45e0e4691920b28353f14378c639a5b921f32ebf",
+      "bytes": 26801
+    },
+    {
+      "path": "qa/presentation-layout-history-20261215/case.mjs",
+      "sha256": "b9f531e0f66a81c50e61e7159e282d256e5e5ba3d9ed88bb18c9a5f238ed8fa5",
+      "bytes": 19911
+    },
+    {
+      "path": "qa/presentation-layout-history-20261215/contract.checks.mjs",
+      "sha256": "524cc1a4b8e652bb9ecc8b54dc05ca7df560a6ba07d8dd41c13aa49fc335cdbe",
+      "bytes": 11733
+    },
+    {
+      "path": "qa/presentation-layout-history-20261215/preparation.json",
+      "sha256": "f95c2f0a0d2a7f3ea53014a13cfe68d0990404b16f2d37f8d306f7c0357d5cc4",
+      "bytes": 5781
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/authority.mjs",
+      "sha256": "07275388c13b6046533a35c3cb8f5ed123db1cd04eb21977ee7c4299f1dba4d2",
+      "bytes": 7327
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/contract.checks.mjs",
+      "sha256": "d3f0e98c1f7a0286b1fa852b6ef851b40133d774d0e34b7bef6aaa6ec0ada297",
+      "bytes": 10574
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/controls.tap",
+      "sha256": "36c0d63cc38534ce157367e4e901c699369043df26c9516943d72ff2de01f148",
+      "bytes": 3119
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/make-workflow.py",
+      "sha256": "dd2120363beb78a8ab8d22ca770f6f4c557051dc370b3261cb8c6b1fde78f06c",
+      "bytes": 6133
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/manifest.json",
+      "sha256": "89deab296623d4180eab6697ad43bc41d46ab6870d4acb8207e3f6a26e4361e5",
+      "bytes": 4662
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/request.disabled.json",
+      "sha256": "c901f5e151cb756409f56189f63faaa4b8e420875a7e76d0d4eabd2fecfbf530",
+      "bytes": 1044
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/results.json",
+      "sha256": "05410c724c2a75a224bed086ad524edee22bd6f599de773458576cac89de230c",
+      "bytes": 6679
+    }
+  ],
+  "manifestSHA256": "89deab296623d4180eab6697ad43bc41d46ab6870d4acb8207e3f6a26e4361e5",
+  "manifestInputs": 24,
+  "consumerSHA256": "b9f531e0f66a81c50e61e7159e282d256e5e5ba3d9ed88bb18c9a5f238ed8fa5",
+  "ancestry": {
+    "APP": {
+      "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+      "distance": 4,
+      "nearest8": [
+        "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+        "f5bde5e25c467345fe7ab7eeb3bcb4867aade723",
+        "8f6632e0768b778eeb40e59e88f724445b03e695",
+        "ded1334ddfb73082377a57a23532a7a1f1e8e4b9",
+        "e482327ef97da7eded8a8ae98698a02f729b9abe",
+        "f8d273c3325d0d1fe860d8edb3619210f0463d92",
+        "e7ccd9ea21dd4e4a43e35531d716f39c9c4072a7",
+        "55944b6442c90074f53e9c02659993582a575710"
+      ]
+    },
+    "QA": {
+      "source": "11273533c38736b58830eb611ad85859009b409e",
+      "distance": 5,
+      "nearest8": [
+        "11273533c38736b58830eb611ad85859009b409e",
+        "00726ebb0d50ece3ffa588aaab5bf7bbc6bd2efb",
+        "58a075a830ca33add3c4ba47de08fde1f46af32b",
+        "8ba83dba7b31de47ac32391791af81046b96477f",
+        "d0caa2eaa518a7c6d95cdb6a350e06cda7f3007f",
+        "e482327ef97da7eded8a8ae98698a02f729b9abe",
+        "f8d273c3325d0d1fe860d8edb3619210f0463d92",
+        "e7ccd9ea21dd4e4a43e35531d716f39c9c4072a7"
+      ]
+    }
+  },
+  "workflowOnlyExpectedDelta": true,
+  "authorityOnlyConsumerPinDelta": true,
+  "unchanged": [
+    "fixture bytes/generator",
+    "APP source14",
+    "case history/oracles/input-clock guards",
+    "parent run/source/command/network/own-command",
+    "2minute checkout timeout",
+    "all original work/cleanup/upload clocks",
+    "normal workflow/default-off behavior"
+  ],
+  "notProven": [
+    "Actual new setInputFiles/browser success",
+    "Actual shallow-checkout timing on runner",
+    "Any document edit/history/save/reopen/platform functionality"
+  ],
+  "runtime": false
+}

@@ -1,0 +1,25 @@
+{
+  "status": "failed",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "receiptSha256": "1ff8561e00beb93689e30bee47d663fb84daae7d614fc55d257ba91ffecb622d",
+  "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+  "route": "/",
+  "nativeAcceptance": false,
+  "startedAtMs": 1797327697482,
+  "files": [],
+  "stages": [],
+  "events": [],
+  "errors": [],
+  "networkAttempts": [],
+  "cleanup": {
+    "contextsClosed": true,
+    "errors": []
+  },
+  "error": {
+    "name": "Error",
+    "message": "locator.setInputFiles: InvalidCharacterError: Failed to execute 'atob' on 'Window': The string to be decoded is not correctly encoded.\n    at <anonymous>:7477:37\n    at Array.map (<anonymous>)\n    at InjectedScript.setInputFiles (<anonymous>:7476:28)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\nCall log:\n\u001b[2m  - waiting for locator('.office input[type=file]').first()\u001b[22m\n\u001b[2m    - locator resolved to <input hidden=\"\" type=\"file\" accept=\".docx,.doc,.dot,.dotx,.docm,.dotm,.odt,.ott,.fodt,.rtf,.txt,.htm,.html,.xhtml,.md,.markdown,.abw,.zabw,.sxw,.stw,.wpd,.wps,.wri,.hwp,.lwp,.pages,.fb2,.epub,.psw,.sdw,.uot,.ifcx,.xlsx,.xls,.xlt,.xltx,.xlsm,.xltm,.xlsb,.ods,.ots,.fods,.csv,.tsv,.tab,.dif,.slk,.sylk,.sxc,.stc,.dbf,.gnumeric,.gnm,.numbers,.wk1,.wk3,.wk4,.wks,.123,.wb1,.wb2,.wq1,.wq2,.et,.ett,.uos,.pptx,.ppt,.pps,.pot,.pptm,.potm,.ppsx,.potx,.odp,.otp,.fodp,.sxi,.sti,.dps,.dpt,.key,.sdd,.uop,.ics\"/>\u001b[22m\n",
+    "stack": "locator.setInputFiles: InvalidCharacterError: Failed to execute 'atob' on 'Window': The string to be decoded is not correctly encoded.\n    at <anonymous>:7477:37\n    at Array.map (<anonymous>)\n    at InjectedScript.setInputFiles (<anonymous>:7476:28)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:39)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\nCall log:\n\u001b[2m  - waiting for locator('.office input[type=file]').first()\u001b[22m\n\u001b[2m    - locator resolved to <input hidden=\"\" type=\"file\" accept=\".docx,.doc,.dot,.dotx,.docm,.dotm,.odt,.ott,.fodt,.rtf,.txt,.htm,.html,.xhtml,.md,.markdown,.abw,.zabw,.sxw,.stw,.wpd,.wps,.wri,.hwp,.lwp,.pages,.fb2,.epub,.psw,.sdw,.uot,.ifcx,.xlsx,.xls,.xlt,.xltx,.xlsm,.xltm,.xlsb,.ods,.ots,.fods,.csv,.tsv,.tab,.dif,.slk,.sylk,.sxc,.stc,.dbf,.gnumeric,.gnm,.numbers,.wk1,.wk3,.wk4,.wks,.123,.wb1,.wb2,.wq1,.wq2,.et,.ett,.uos,.pptx,.ppt,.pps,.pot,.pptm,.potm,.ppsx,.potx,.odp,.otp,.fodp,.sxi,.sti,.dps,.dpt,.key,.sdd,.uop,.ics\"/>\u001b[22m\n\n    at async input (D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-history-20261215\\case.mjs:220:62)\n    at async open (D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-history-20261215\\case.mjs:312:5)\n    at async runPresentationLayoutHistory (D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-history-20261215\\case.mjs:403:16)\n    at async child (D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-round-20261215\\run.mjs:49:15)\n    at async file:///D:/a/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:89:70"
+  },
+  "finishedAtMs": 1797327698459
+}

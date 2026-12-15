@@ -1,0 +1,42 @@
+{
+  "status": "FAIL_OR_INCOMPLETE",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "qaSource": "8ba83dba7b31de47ac32391791af81046b96477f",
+  "qaTree": "279d2e127610838946068a752830ccfcc5f3fb98",
+  "requestSha256": "6c39a3494637101ede17bf379881f02c955d29adecebb6af131deffe35841dcf",
+  "firstStepAtMs": 1797327264298,
+  "workEndMs": 1797329364298,
+  "startedAtMs": 1797327692634,
+  "routes": [
+    {
+      "route": "/",
+      "output": "D:\\a\\open-office-studio\\open-office-studio\\.local\\app\\.local\\presentation-layout-round\\root",
+      "supervisor": {
+        "route": "/",
+        "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+        "qaSource": "8ba83dba7b31de47ac32391791af81046b96477f",
+        "requestSha256": "6c39a3494637101ede17bf379881f02c955d29adecebb6af131deffe35841dcf",
+        "status": "FAIL",
+        "supervisorPid": 4452,
+        "deadlineEpochMs": 1797328054090,
+        "startedEpochMs": 1797327694569,
+        "ownedChildPid": 8476,
+        "timedOut": false,
+        "exitCode": 1,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1797327700445,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "error": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n\n'FAIL' !== 'PASS'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'FAIL' !== 'PASS'\n\n    at main (file:///D:/a/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:77:57)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///D:/a/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:89:149"
+  },
+  "finishedAtMs": 1797327700446
+}
