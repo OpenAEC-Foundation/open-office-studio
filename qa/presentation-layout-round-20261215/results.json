@@ -4,14 +4,14 @@
   "appTree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
   "qaBase": "e482327ef97da7eded8a8ae98698a02f729b9abe",
   "tests": {
-    "node": 28,
+    "node": 31,
     "failed": 0,
     "skipped": 0,
     "syntax": "PASS",
     "workflowYAML": "PASS via actual locked Playwright-core YAML reader",
     "actualPublicBuildVerifier": "two temporary Git routes PASS; stale assets reject"
   },
-  "controlsSha256": "f09f71dceac1b858ed5095d9e21bd0851cd5962c48a136806e2711a3fd888a53",
+  "controlsSha256": "36c0d63cc38534ce157367e4e901c699369043df26c9516943d72ff2de01f148",
   "exactReused": {
     "own-command.mjs": {
       "source": "34710c76d42f59bb94fabb175cf99c4bc139a173",
@@ -110,7 +110,7 @@
     "actualNewBrowser": "NOT_RUN",
     "clockOrCheckoutDelta": false,
     "allParentAndConsumerChecks": {
-      "passed": 30,
+      "passed": 31,
       "failed": 0,
       "skipped": 0
     }
@@ -127,6 +127,36 @@
     "change": "Both private checkouts fetch-depth8; original two-minute timeout and absolute budgets unchanged",
     "requiredBase": "e482327ef97da7eded8a8ae98698a02f729b9abe",
     "missingBase": "STOP via existing full-tree sourcegate; no fetch fallback",
-    "normalWorkflowUnchanged": true
+    "normalWorkflowUnchanged": true,
+    "actualGitHistory": {
+      "app": {
+        "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+        "baseDistance": 4,
+        "nearest8": [
+          "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+          "f5bde5e25c467345fe7ab7eeb3bcb4867aade723",
+          "8f6632e0768b778eeb40e59e88f724445b03e695",
+          "ded1334ddfb73082377a57a23532a7a1f1e8e4b9",
+          "e482327ef97da7eded8a8ae98698a02f729b9abe",
+          "f8d273c3325d0d1fe860d8edb3619210f0463d92",
+          "e7ccd9ea21dd4e4a43e35531d716f39c9c4072a7",
+          "55944b6442c90074f53e9c02659993582a575710"
+        ]
+      },
+      "qaCode": {
+        "source": "00726ebb0d50ece3ffa588aaab5bf7bbc6bd2efb",
+        "baseDistance": 4,
+        "nearest8": [
+          "00726ebb0d50ece3ffa588aaab5bf7bbc6bd2efb",
+          "58a075a830ca33add3c4ba47de08fde1f46af32b",
+          "8ba83dba7b31de47ac32391791af81046b96477f",
+          "d0caa2eaa518a7c6d95cdb6a350e06cda7f3007f",
+          "e482327ef97da7eded8a8ae98698a02f729b9abe",
+          "f8d273c3325d0d1fe860d8edb3619210f0463d92",
+          "e7ccd9ea21dd4e4a43e35531d716f39c9c4072a7",
+          "55944b6442c90074f53e9c02659993582a575710"
+        ]
+      }
+    }
   }
 }
