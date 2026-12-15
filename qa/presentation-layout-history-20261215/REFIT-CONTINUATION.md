@@ -1,0 +1,12 @@
+# Disabled title-edit Normal-refit QA child of427
++
++APP remains b214cc9fb7554954a385b8e69cdcb694eea51b2a/treefa11de220d3207aaaaea4d999ade62932101f1d6. No app, workflow, authority, fixture, input, lifecycle, clock, layout/history oracle or package guard changes are included. Root alone assembles/reviews a later parent and issues any fresh allocation. #443 remains outside #450.
++
++`sameTitleEdit` now independently requires the exact hashed prepared fixture, an exact baseline package-part floor, the known title999/title/idx0, active blank layout7 and the actual relationship to master1's Normal title. Only the exact Q edit plus optional one new title bodyPr/normAutofit can differ. The exact13 source candidate pairs are qualified. The inherited-default pair100000/0 has no materialized node under the pinned save filter; the other12 pairs can be explicitly recorded. All unknown attributes/children, non-Normal modes, authored geometry, other shapes and47 other parts remain strict. XML declaration quote delimiters and attribute ordering are the only local title-edit serializer equivalences; general XML/layout projection is unchanged.
++
++The returned `report.titleEditOracle` records the actual pair and before/after hashes. Every later same-layout, layout, Undo/Redo and fresh-reopen comparison still uses the actual edited checkpoint, including its exact fit data. No numeric-fit/pixel-fidelity pass is inferred.
++
++`refit-evidence.json` retains the two identical actual R3 PPTX payloads once, with separate original official ZIP/member/size/hash joins for Linux, macOS and Windows. All three original runs remain consumed FAIL; the new positive controls are local package/oracle tests only. `refit-source.json` binds the prior independent source qualification and pinned13-step contract. The source writer filters an inherited-default result instead of materializing it.
++
++REMAINING GATES: private workflow/authority/request still pin the OLD427 case hash and ref. Their unchanged depth8 checkouts no longer contain BASE after this child commit. This branch is deliberately NOT_READY_FOR_DISPATCH. Root will make a separately reviewed bounded parent assembly with exact new case/manifest pins and depth16; mandatory budgets and timeouts must remain unchanged. Historical parent results/controls belong to427 and are not claimed as execution evidence for this child. No host/browser/SDK/WASM/build/CI/GUI/API/artifact download is run here.
++

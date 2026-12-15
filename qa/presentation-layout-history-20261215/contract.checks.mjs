@@ -20,6 +20,7 @@ import {
   runPresentationLayoutHistory,
 } from "./case.mjs";
 import { makeFixture, TITLE, FIXTURE_SHA256 } from "./fixture.mjs";
+import "./title-refit.checks.mjs";
 
 const now = Date.parse("2026-12-15T10:00:00Z"),
   budget = { expiresAt: now + 240000 };
@@ -217,9 +218,9 @@ test("layout mutation oracle rejects lost unknown relationships or changed relat
 test('new baseline sourcefloor rejects unknown loss; title edit allows only its text',()=>{
  const prepared=makeFixture(fixture),parts=packageParts(prepared),name='ppt/slides/slide1.xml';
  const lost={...parts};delete lost['customXml/layout-history.xml'];assert.throws(()=>sameParts(prepared,zipSync(lost)));
- const edit=zipSync({...parts,[name]:strToU8(Buffer.from(parts[name]).toString().replace(TITLE+'</a:t>','Q'+TITLE+'</a:t>'))});sameTitleEdit(prepared,edit,'Q'+TITLE);
- const mutated=packageParts(edit);mutated['customXml/layout-history.xml']=strToU8('<different/>');assert.throws(()=>sameTitleEdit(prepared,zipSync(mutated),'Q'+TITLE));
- mutated['customXml/layout-history.xml']=parts['customXml/layout-history.xml'];mutated[name]=strToU8(Buffer.from(mutated[name]).toString().replace('id="999"','id="998"'));assert.throws(()=>sameTitleEdit(prepared,zipSync(mutated),'Q'+TITLE));
+ const edit=zipSync({...parts,[name]:strToU8(Buffer.from(parts[name]).toString().replace(TITLE+'</a:t>','Q'+TITLE+'</a:t>'))});sameTitleEdit(prepared,edit,'Q'+TITLE,prepared);
+ const mutated=packageParts(edit);mutated['customXml/layout-history.xml']=strToU8('<different/>');assert.throws(()=>sameTitleEdit(prepared,zipSync(mutated),'Q'+TITLE,prepared));
+ mutated['customXml/layout-history.xml']=parts['customXml/layout-history.xml'];mutated[name]=strToU8(Buffer.from(mutated[name]).toString().replace('id="999"','id="998"'));assert.throws(()=>sameTitleEdit(prepared,zipSync(mutated),'Q'+TITLE,prepared));
 });
 test('selected Target is the sole relationship XML difference; invalid root/namespace/unknown nodes reject',()=>{
  const source=makeFixture(fixture),parts=packageParts(source),before=layoutTarget(source),xml=Buffer.from(parts[before.rels]).toString(),changed=xml.replace(/slideLayout7\.xml/g,'slideLayout1.xml'),next='ppt/slideLayouts/slideLayout1.xml';

@@ -129,17 +129,78 @@ export function xmlTree(node, maskedNode = null, maskedAttribute = null) {
       node === maskedNode && a.name === maskedAttribute ? "__ONLY_ALLOWED_TARGET__" : a.value]),
     children: [...(node.childNodes ?? [])].map(n => xmlTree(n, maskedNode, maskedAttribute)) };
 }
-export function sameTitleEdit(before, after, expectedText) {
+const NORMAL_REFIT_STEPS = [
+  [100000, 0], [100000, 10000], [100000, 20000], [92500, 20000],
+  [85000, 20000], [77500, 20000], [70000, 20000], [62500, 20000],
+  [55000, 20000], [47500, 20000], [40000, 20000], [32500, 20000], [25000, 20000],
+];
+/** Local to the preceding title edit: declaration quotes/attribute order only. */
+function titleEditTree(node) {
+  const tree = { type: node.nodeType, name: node.nodeName, namespace: node.namespaceURI ?? null,
+    value: node.nodeValue ?? null,
+    attributes: [...(node.attributes ?? [])].map(a => [a.name, a.namespaceURI ?? null, a.value])
+      .sort((a, b) => JSON.stringify(a) < JSON.stringify(b) ? -1 : JSON.stringify(a) > JSON.stringify(b) ? 1 : 0),
+    children: [...(node.childNodes ?? [])].map(titleEditTree) };
+  if (node.nodeType === 7 && node.nodeName === "xml") {
+    assert.match(node.nodeValue.trim(), /^version=(['"])1\.0\1 encoding=(['"])UTF-8\2 standalone=(['"])yes\3$/);
+    tree.value = "version=1.0 encoding=UTF-8 standalone=yes";
+  }
+  return tree;
+}
+export function sameTitleEdit(before, after, expectedText, preparedFixture) {
+  assert.equal(sha(preparedFixture), FIXTURE_SHA256, "Exact reviewed prepared fixture required");
+  sameParts(preparedFixture, before);
+  assert.equal(expectedText, "Q" + TITLE, "Only this genuine preceding title edit is qualified");
   const name = "ppt/slides/slide1.xml"; sameParts(before, after, [name]);
-  const a = packageParts(before)[name], b = packageParts(after)[name];
+  const parts = packageParts(before), a = parts[name], b = packageParts(after)[name];
   const parse = raw => new DOMParser().parseFromString(strFromU8(raw), "application/xml");
   const left = parse(a), right = parse(b), P = "http://schemas.openxmlformats.org/presentationml/2006/main", A = "http://schemas.openxmlformats.org/drawingml/2006/main";
+  const children = (node, ns, local) => [...node.childNodes].filter(n => n.nodeType === 1 && n.namespaceURI === ns && n.localName === local);
+  const one = (node, ns, local) => { const matches = children(node, ns, local); assert.equal(matches.length, 1, "One " + local); return matches[0]; };
   const shape = doc => [...doc.getElementsByTagNameNS(P, "sp")].filter(sp => sp.getElementsByTagNameNS(P, "cNvPr")[0]?.getAttribute("id") === "999");
   assert.equal(shape(left).length, 1); assert.equal(shape(right).length, 1);
+  assert.equal(titleText(before), TITLE);
+  // Exact fixture/source floor above, plus the actual relationship chain and singleton title match.
+  const layout = layoutTarget(before).target;
+  assert.equal(layout, "ppt/slideLayouts/slideLayout7.xml");
+  const layoutDoc = parse(parts[layout]);
+  assert.equal([...layoutDoc.getElementsByTagNameNS(P, "ph")].filter(ph => ["title", "ctrTitle"].includes(ph.getAttribute("type"))).length, 0);
+  const layoutRels = parse(parts[layout.replace(/\/([^/]+)$/, "/_rels/$1.rels")]);
+  assert.equal(layoutRels.documentElement.localName, "Relationships");
+  assert.equal(layoutRels.documentElement.namespaceURI, "http://schemas.openxmlformats.org/package/2006/relationships");
+  const masterRelations = [...layoutRels.documentElement.childNodes].filter(n => n.nodeType === 1 && n.getAttribute("Type").endsWith("/slideMaster"));
+  assert.equal(masterRelations.length, 1); assert.notEqual(masterRelations[0].getAttribute("TargetMode"), "External");
+  const master = path.posix.normalize(path.posix.join(path.posix.dirname(layout), masterRelations[0].getAttribute("Target")));
+  assert.equal(master, "ppt/slideMasters/slideMaster1.xml");
+  const masters = [...parse(parts[master]).getElementsByTagNameNS(P, "sp")].filter(sp => ["title", "ctrTitle"].includes(sp.getElementsByTagNameNS(P, "ph")[0]?.getAttribute("type")));
+  assert.equal(masters.length, 1);
+  const masterBody = one(one(masters[0], P, "txBody"), A, "bodyPr");
+  const inheritedNormal = one(masterBody, A, "normAutofit");
+  assert.equal(inheritedNormal.attributes.length, 0); assert.equal(inheritedNormal.childNodes.length, 0);
+  assert.equal(children(masterBody, A, "noAutofit").length + children(masterBody, A, "spAutoFit").length, 0);
+  const beforeBody = one(one(shape(left)[0], P, "txBody"), A, "bodyPr");
+  const afterBody = one(one(shape(right)[0], P, "txBody"), A, "bodyPr");
+  assert.equal(beforeBody.attributes.length, 0); assert.equal(beforeBody.childNodes.length, 0);
+  const refits = children(afterBody, A, "normAutofit"); assert(refits.length <= 1, "No duplicate refit");
+  let refit = null;
+  if (refits.length) {
+    const node = refits[0];
+    assert.deepEqual([...node.attributes].map(a => [a.name, a.namespaceURI ?? null]).sort(), [["fontScale", null], ["lnSpcReduction", null]]);
+    assert.equal(node.childNodes.length, 0);
+    const scale = node.getAttribute("fontScale"), reduction = node.getAttribute("lnSpcReduction");
+    assert.match(scale, /^(0|[1-9][0-9]*)$/); assert.match(reduction, /^(0|[1-9][0-9]*)$/);
+    const pair = [Number(scale), Number(reduction)];
+    assert(NORMAL_REFIT_STEPS.some(step => step[0] === pair[0] && step[1] === pair[1]), "Exact source refit pair");
+    assert(pair[0] !== 100000 || pair[1] !== 0, "Inherited-default pair is not materialized by this source save filter");
+    refit = { fontScale: pair[0], lnSpcReduction: pair[1], meaning: "source-qualified save-time Normal refit; numeric/pixel fit not independently verified" };
+    // Remove only this one newly materialized, separately recorded property for comparison.
+    afterBody.removeChild(node);
+  }
   const texts = shape(left)[0].getElementsByTagNameNS(A, "t"); assert.equal(texts.length, 1);
   assert.equal(texts[0].textContent, TITLE); texts[0].textContent = expectedText;
   assert.equal(titleText(after), expectedText);
-  assert.deepEqual(xmlTree(right), xmlTree(left), "Only the intended title text may change; all XML nodes/attributes remain");
+  assert.deepEqual(titleEditTree(right), titleEditTree(left), "Only the intended title text and the recorded source-qualified Normal refit may change");
+  return { fixtureSha256: FIXTURE_SHA256, beforeSha256: sha(before), afterSha256: sha(after), shapeId: "999", text: expectedText, layout, master, inheritedMode: "Normal", refit };
 }
 export function sameLayoutChange(before, after, selectedLayout) {
   const a = layoutTarget(before),
@@ -464,7 +525,7 @@ export async function runPresentationLayoutHistory({
       .getByRole("button", { name: "Normal view", exact: true })
       .click());
     const edited = await save("edited");
-    sameTitleEdit(baseline, edited, "Q" + TITLE);
+    report.titleEditOracle = sameTitleEdit(baseline, edited, "Q" + TITLE, fixture);
     await apply(originalLayout.target);
     const noop = await save("same-layout");
     sameParts(edited, noop);

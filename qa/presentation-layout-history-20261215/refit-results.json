@@ -1,0 +1,41 @@
+{
+  "status": "PASS_PURE_ORACLE_ONLY__PARENT_ASSEMBLY_NOT_READY",
+  "baseQA": "4272681c10a206030bfe8ef1abec5b807591efc1",
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "caseSHA256": "33fb9db74d5e881df3b647a8d365484c61ad1ac1a1b40c6dfe0cd0103023e331",
+  "tests": {
+    "command": "node --test qa/presentation-layout-history-20261215/contract.checks.mjs",
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "controlsSHA256": "09a2beb00547a9ee7a49386f83116586a3acdf727f2c17081749aa556a2ca510",
+    "scope": "19 existing leaf tests plus6 new package/oracle tests; no SDK/WASM/browser/host"
+  },
+  "sourceInverse": {
+    "onlyTitleEditOracleAndDiagnosticCall": true,
+    "allExistingInputClocksAndLaterLayoutHistoryCodeExact": true,
+    "workflowAuthorityParentFixtureAndDependencyBytesExact": true
+  },
+  "retainedActualR3": "Original3platform failures preserved, local actual2PPTX pair assertions pass under new source-qualified oracle only",
+  "remainingGates": [
+    "Root assembly must rebind new caseSHA in authority/workflow/request and fix bounded checkout BASE reachability; this branch cannot dispatch.",
+    "Independent peer source review",
+    "Fresh separate root allocation and actual2routes/3OSUI acceptance; none claimed here."
+  ],
+  "unchangedRuntimeScopes": [
+    "APP/product",
+    "fixtures",
+    "input sequences/guards",
+    "35+5+3clocks",
+    "later layout/UndoRedo/fresh-reopen exact package checks",
+    "normal cleanup/source/build/origin guards"
+  ],
+  "executionApproved": false,
+  "host": false,
+  "GUI": false,
+  "SDKinit": false,
+  "build": false,
+  "CI": false,
+  "main": false
+}
