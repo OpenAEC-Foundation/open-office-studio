@@ -3,9 +3,8 @@ import assert from "node:assert/strict";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { join, resolve, relative, isAbsolute } from "node:path";
-import { verifyBuildReceipt } from "../../scripts/writer-proefbuild.mjs";
 import { readDocx } from "./oracle.mjs";
 
 const fixtureSpec = JSON.parse(
@@ -16,6 +15,28 @@ const sourceSpec = JSON.parse(
 );
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const HARD_STOP = Date.parse("2026-12-15T14:00:00Z");
+export async function withinParentDeadline(operation, deadline) {
+  const ms = Math.floor(deadline - Date.now());
+  assert.ok(Number.isFinite(ms) && ms > 0, "Parent clock expired");
+  let timer;
+  try {
+    const work =
+      typeof operation === "function"
+        ? Promise.resolve().then(() => {
+            assert.ok(Date.now() < deadline, "Parent clock expired");
+            return operation();
+          })
+        : operation;
+    return await Promise.race([
+      work,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Parent clock expired")), ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 export function validateRequest(
   { url, fixture, output, budget, allocation },
   now = Date.now(),
@@ -73,7 +94,9 @@ export async function runNavigator447(options = {}) {
     return { status: "DISABLED", browserStarted: false };
   const target = validateRequest(options);
   const { browser, fixture, output, budget, allocation } = options;
-  await mkdir(output); // New leaf only: never replace an older proof directory.
+  const bounded = (operation, deadline = budget.workUntil) =>
+    withinParentDeadline(operation, deadline);
+  await bounded(() => mkdir(output)); // New leaf only; no replacement.
   const report = {
     issue: 447,
     status: "NOTRUN",
@@ -90,33 +113,20 @@ export async function runNavigator447(options = {}) {
       "Screenshots retained; automatic canvas-glyph pixel/OCR acceptance NOTQUALIFIED",
     ],
   };
-  const retain = () =>
-    writeFile(
-      join(output, "report.json"),
-      JSON.stringify(report, null, 2) + "\n",
+  const retain = (deadline = budget.workUntil) =>
+    bounded(
+      () =>
+        writeFile(
+          join(output, "report.json"),
+          JSON.stringify(report, null, 2) + "\n",
+        ),
+      deadline,
     );
   const timeout = () => {
     const ms = Math.floor(budget.workUntil - Date.now());
     assert.ok(ms > 0, "Parent work clock expired");
     return ms;
   };
-  async function bounded(promise, deadline = budget.workUntil) {
-    let timer;
-    try {
-      return await Promise.race([
-        promise,
-        new Promise((_, reject) => {
-          timer = setTimeout(
-            () => reject(new Error("Parent clock expired")),
-            Math.max(0, deadline - Date.now()),
-          );
-        }),
-      ]);
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-  await retain(); // Retain an initial result before source checks or browser calls.
   const contexts = [];
   let verifiedFiles;
   let cleanupStarted = false;
@@ -381,36 +391,124 @@ export async function runNavigator447(options = {}) {
     }
   }
   try {
-    const build = await verifyBuildReceipt({
-      ...allocation.build,
+    await retain(); // First result precedes dependency loading and browser calls.
+    const helperPin = sourceSpec.sourceFiles.find(
+      (f) => f.path === "scripts/writer-proefbuild.mjs",
+    );
+    assert.ok(helperPin, "Canonical validator pin missing");
+    const helperSourcePath = resolve(allocation.build.cwd, helperPin.path);
+    const helperBytes = await bounded(() => readFile(helperSourcePath));
+    const canonicalHelper = Buffer.from(
+      helperBytes.toString("utf8").replaceAll("\r\n", "\n"),
+    );
+    assert.equal(
+      sha(canonicalHelper),
+      helperPin.sha256,
+      "Actually loaded validator bytes differ",
+    );
+    const workerBytes = await bounded(() =>
+      readFile(new URL("qualification-worker.mjs", import.meta.url)),
+    );
+    assert.equal(
+      sha(workerBytes),
+      sourceSpec.qualificationWorkerSha256,
+      "Qualification worker bytes differ",
+    );
+    const helperPath = resolve(output, "qualified-validator.mjs");
+    const workerPath = resolve(output, "qualified-worker.mjs");
+    await bounded(() => writeFile(helperPath, helperBytes, { flag: "wx" }));
+    await bounded(() => writeFile(workerPath, workerBytes, { flag: "wx" }));
+    const job = {
+      kind: "NAVIGATOR447_READ_ONLY_QUALIFICATION",
+      workUntil: budget.workUntil,
+      build: allocation.build,
       route: target.pathname,
-    });
-    assert.equal(build.source, allocation.build.source);
-    assert.equal(build.tree, allocation.build.tree);
-    for (const source of sourceSpec.sourceFiles) {
-      const bytes = execFileSync(
-        "git",
-        [
-          "-c",
-          `safe.directory=${allocation.build.cwd}`,
-          "show",
-          `${build.source}:${source.path}`,
-        ],
-        { cwd: allocation.build.cwd },
+      sourceFiles: sourceSpec.sourceFiles,
+      helperPath,
+      helperSha256: sha(helperBytes),
+      canonicalHelperSha256: helperPin.sha256,
+      workerSha256: sourceSpec.qualificationWorkerSha256,
+    };
+    const jobPath = resolve(output, "qualification-job.json");
+    const jobBytes = Buffer.from(JSON.stringify(job));
+    await bounded(() => writeFile(jobPath, jobBytes, { flag: "wx" }));
+    report.qualification = {
+      helperSourcePath,
+      helperSha256: job.helperSha256,
+      canonicalHelperSha256: helperPin.sha256,
+      workerSha256: job.workerSha256,
+      workUntil: budget.workUntil,
+      syncCommandMarginMs: 100,
+      jobSha256: sha(jobBytes),
+      attempted: true,
+      closed: false,
+    };
+    await retain();
+    const remaining = timeout();
+    const qualified = await new Promise((resolveResult, reject) => {
+      const child = execFile(
+        process.execPath,
+        [workerPath, jobPath, sha(jobBytes)],
+        {
+          timeout: remaining,
+          killSignal: "SIGKILL",
+          windowsHide: true,
+          maxBuffer: 8 * 1024 * 1024,
+        },
+        (error, stdout, stderr) => {
+          report.qualification.closed = true;
+          report.qualification.exitCode = child.exitCode;
+          report.qualification.signal = child.signalCode;
+          report.qualification.stdout = stdout;
+          report.qualification.stderr = stderr;
+          if (error) {
+            report.qualification.originalError = {
+              message: String(error),
+              stack: error.stack,
+              code: error.code,
+              killed: error.killed,
+            };
+            try {
+              report.qualification.workerFailure = JSON.parse(stderr.trim());
+            } catch {
+              /* Raw streams remain retained. */
+            }
+            if (error.killed && Date.now() >= budget.workUntil) {
+              const expired = new Error(
+                "Parent work clock expired during read-only qualification",
+                { cause: error },
+              );
+              expired.code = "PARENT_CLOCK_EXPIRED";
+              reject(expired);
+            } else if (report.qualification.workerFailure) {
+              const failure = new Error(
+                report.qualification.workerFailure.message,
+                { cause: error },
+              );
+              failure.workerStack = report.qualification.workerFailure.stack;
+              reject(failure);
+            } else reject(error);
+            return;
+          }
+          try {
+            resolveResult(JSON.parse(stdout));
+          } catch (failure) {
+            reject(failure);
+          }
+        },
       );
-      assert.equal(sha(bytes), source.sha256, source.path);
-    }
-    const rawReceipt = await readFile(
-      resolve(allocation.build.cwd, allocation.build.receiptPath),
-    );
-    assert.deepEqual(
-      JSON.parse(rawReceipt),
-      build,
-      "Receipt changed after verification",
-    );
-    await writeFile(join(output, "build-receipt.json"), rawReceipt, {
-      flag: "wx",
+      report.qualification.pid = child.pid;
     });
+    timeout();
+    const build = qualified.build;
+    assert.equal(qualified.helperSha256, job.helperSha256);
+    assert.equal(qualified.workerSha256, job.workerSha256);
+    assert.equal(qualified.sourceFilesVerified, sourceSpec.sourceFiles.length);
+    const rawReceipt = Buffer.from(qualified.rawReceiptBase64, "base64");
+    assert.deepEqual(JSON.parse(rawReceipt), build);
+    await bounded(() =>
+      writeFile(join(output, "build-receipt.json"), rawReceipt, { flag: "wx" }),
+    );
     verifiedFiles = build.files;
     report.build = {
       source: build.source,
@@ -419,7 +517,7 @@ export async function runNavigator447(options = {}) {
       receiptSha256: sha(rawReceipt),
     };
     report.fixtureSha256 = fixtureSpec.sha256;
-    const bytes = await readFile(fixture.path);
+    const bytes = await bounded(() => readFile(fixture.path));
     assert.equal(sha(bytes), fixtureSpec.sha256);
     const initial = {
       paragraphs: fixtureSpec.paragraphs,
@@ -430,7 +528,9 @@ export async function runNavigator447(options = {}) {
       })),
     };
     assert.deepEqual(readDocx(bytes), initial);
-    await writeFile(join(output, "source.docx"), bytes, { flag: "wx" });
+    await bounded(() =>
+      writeFile(join(output, "source.docx"), bytes, { flag: "wx" }),
+    );
     await retain();
     await open(bytes, fixtureSpec.name, fixtureSpec.headings);
     await choose(fixtureSpec.headings[1], fixtureSpec.headings);
@@ -502,11 +602,20 @@ export async function runNavigator447(options = {}) {
           receipt.error = { message: String(error), stack: error.stack };
         }
       }
-    report.cleanup = report.contexts.every(
-      (c) => !c.pending && (!c.created || c.closed),
-    );
+    report.cleanup =
+      (!report.qualification?.attempted || report.qualification.closed) &&
+      report.contexts.every((c) => !c.pending && (!c.created || c.closed));
     if (!report.cleanup) report.status = "FAIL_CLEANUP";
-    await retain();
+    await bounded(
+      () =>
+        writeFile(
+          join(output, "final-report.json"),
+          JSON.stringify(report, null, 2) + "\n",
+          { flag: "wx" },
+        ),
+      budget.cleanupUntil,
+    );
+    await retain(budget.cleanupUntil);
   }
   return report;
 }

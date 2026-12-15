@@ -54,10 +54,13 @@ await runNavigator447({
 
 Only `/` or `/office/` on a loopback HTTP server is allowed. Use exactly the
 same fixed fixture and 1400x1000 viewport for both routes. The output must be
-a new leaf directory and must not overlap built output. The parent owns the
-browser, server and build. The consumer calls the existing `verifyBuildReceipt`,
+a new leaf directory and must not overlap built output. Put it outside or in
+an ignored directory of the allocated app checkout; source cleanliness is
+still required. The parent owns the
+browser, server and build. The consumer qualifies the actual allocation-app validator before loading it,
 checks the exact source blobs, and joins the served entry response to the
-frozen HTML hash. It creates no controller, browser process, build or nonce.
+frozen HTML hash. Read-only qualification runs in an owned, bounded Node child;
+it does not create a browser or frontend controller. It creates no controller, browser process, build or nonce.
 
 Work never receives a new clock; cleanup uses the parent's existing reserve.
 The current scope's cleanup deadline is capped at 15 December 15:00 CET.
@@ -87,3 +90,57 @@ default-disabled, OOXML and source guards. It invokes no enabled browser case.
 A PASS from either command is not browser/native acceptance.
 
 The updated user stop supersedes 15:20: wind down from 14:40 CET, retain/push/cleanup by 14:50, all own work stopped before 15:00; no automatic continuation.
+
+
+## Narrow review closure: R447-1 and R447-2
+
+Review `3e7bb5ba5659cedf941ac1b10f83828e3cf4cae7`, receipt SHA256
+`ff8c6306355fd70c5f2fae4f129d884e66d87814c76afbef5ae88a6e16d50eb9`,
+identified the unqualified static sibling import and unbounded pre-UI work.
+The original review and a063 consumer remain unchanged in Git history.
+
+The static validator import has been removed. The actual helper selected from
+`allocation.build.cwd/scripts/writer-proefbuild.mjs` is checked against the
+reviewed canonical Git source, then copied verbatim to a new, owned proof path.
+Only CRLF-to-LF is used for the canonical source comparison; the executed raw
+bytes and raw SHA are preserved, so the existing receipt-builder raw-byte
+check still applies on Windows. The separate worker source and its immutable
+job bytes are also hash-qualified before use. Unique snapshot paths avoid
+borrowing an unrelated sibling or an earlier ESM cache entry. The child checks
+those hashes again before importing the actual helper snapshot.
+
+Output preparation, source reads/snapshots and retention now use the original
+work deadline. The owned qualification Node process has a hard timeout from
+that same `workUntil`. Inside that child only, synchronous command calls get a
+remaining-deadline timeout with a 100 ms drain margin; canonical validator
+bytes and checks are not edited. All Git source reads run in that envelope.
+First failures, child stdout/stderr, PID, signal/exit and original deadline are
+retained. A timed-out verifier is a failure before any browser context. Final
+retention uses the existing cleanup reserve, not a reset work clock. A unique
+`final-report.json` retains the terminal/first-failure state separately from
+progress writes; preserve the whole output directory.
+
+Overall parent-process/host supervision remains required for inherently
+in-flight OS operations. These tests are not a hard-real-time OS guarantee.
+The async waiting control settled at about 1.25 s for a 1.2 s work budget,
+including process termination/drain, inside its original cleanup window.
+No actual filesystem stall is claimed.
+
+Additional preparation-only command:
+
+```powershell
+node qa/navigator447-20261215/check-closure.mjs
+```
+
+Eight controls cover the real canonical verifier rejecting missing output,
+unrelated fake sibling isolation, changed selected helper, changed worker,
+canonical async-FS wait termination, canonical synchronous-command timeout,
+expired-clock refusal, and byte preservation of all seven reviewed UI
+functions plus the main key/save sequence. FS/Git waits are controlled models
+inside owned Node children; no real browser is created and no process-wide
+hooks are installed in the caller. Original 22 guards remain green.
+`closure-result.json` retains the tested consumer/worker hashes and model
+limits; its referenced ignored directory retains the complete raw outputs.
+
+This closure is submitted for the same peer's delta review. It grants no
+browser/build/host execution authority and changes no product or main files.
