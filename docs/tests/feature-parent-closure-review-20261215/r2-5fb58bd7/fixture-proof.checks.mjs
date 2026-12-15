@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {retainEntryFixture} from './entry-fixture-proof.mjs';
+const parent=fs.realpathSync(os.tmpdir());
+function fixture(run){const temp=fs.realpathSync(fs.mkdtempSync(path.join(parent,'entry-proof-data-')));try{return run(temp);}finally{assert.equal(fs.realpathSync(path.dirname(temp)),parent);assert(path.basename(temp).startsWith('entry-proof-data-'));fs.rmSync(temp,{recursive:true,force:true});}}
+test('Fixture FAIL retains original supervisor/stdout/stderr and explicit missing phase before cleanup',()=>fixture(temp=>{const file=path.join(temp,'receipt.json'),originals={};for(const[suffix,raw]of[['',Buffer.from('{"status":"FAIL"}\r\n')],['.stdout',Buffer.from('original stdout\r\n')],['.stderr',Buffer.from('wrong fixed args\n')]]){originals[suffix]=raw;fs.writeFileSync(file+suffix,raw);}const error=Error('phase.json ENOENT'),out=retainEntryFixture(temp,'source-hypothesis',file,path.join(temp,'missing-phase.json'),error);for(const[name,suffix]of[['supervisor.json',''],['stdout.txt','.stdout'],['stderr.txt','.stderr']])assert.deepEqual(fs.readFileSync(path.join(out,name)),originals[suffix]);const receipt=JSON.parse(fs.readFileSync(path.join(out,'evidence.json')));assert.deepEqual(receipt.missing,['phase.json']);assert.equal(receipt.error.message,error.message);assert.equal(receipt.error.stack,error.stack);}));
+test('Fixture PASS keeps actual phase and no synthetic cause/cleanup verdict',()=>fixture(temp=>{const file=path.join(temp,'receipt.json'),phase=path.join(temp,'phase.json');for(const s of['','.stdout','.stderr'])fs.writeFileSync(file+s,'{}');fs.writeFileSync(phase,'{"pid":123}');const out=retainEntryFixture(temp,'pass',file,phase);assert.deepEqual(fs.readFileSync(path.join(out,'phase.json')),fs.readFileSync(phase));const receipt=JSON.parse(fs.readFileSync(path.join(out,'evidence.json')));assert.deepEqual(receipt.missing,[]);assert.equal(receipt.error,null);}));
