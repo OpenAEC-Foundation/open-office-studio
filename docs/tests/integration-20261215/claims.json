@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "CANDIDATE3_TARGETED_PASS_PLATFORM_AND_UI_PENDING",
+  "status": "CANDIDATE450_DRAFT_LINUX_NATIVE_A2_FAILURE",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
     "commit": "f7681531b1921820d84f06d5c2f50e32cb772f3f",
@@ -23,7 +23,7 @@
       "owner": "/root/odf434_subset_review",
       "child": 443,
       "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
-      "status": "HOLD_UNEXPLAINED_TITLE_EDIT_AUTOFIT_BEFORE_LAYOUT",
+      "status": "SOURCE_EXPLAINED_SAVE_TIME_REFIT_QA_CONTRACT_AND_CONTROLLER_REVIEW_PENDING",
       "branch": "codex/presentation-layout-history-20261215",
       "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained",
       "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
@@ -140,6 +140,15 @@
         "productCause": "NOT_PROVEN",
         "decision": "HOLD_443_NO_NEW_ALLOCATION",
         "oracleRelaxation": false
+      },
+      "sourceFollowup": {
+        "commit": "ddc252ec36e7e59ec98a752eed8b69d13a9d9470",
+        "receiptSHA256": "bae5ead5241372f7ba0958213d19e2b6325e2001f6b6b2dda3d98ff640b72afd",
+        "numericalFit": "NOT_INDEPENDENTLY_REPRODUCED",
+        "child": "14d38d3e396ca94553cd788b062386565ba53e5b",
+        "rootAssembly": "22676a4a4f9a3915dad43640ea7c1e1f4acc2f1e",
+        "runtime": "NOT_READY_GLOBAL_ENTRY_CLOSURE_AND_INDEPENDENT_REVIEW_PENDING",
+        "historicalFailuresRetained": true
       }
     },
     "400": {
@@ -310,7 +319,7 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T10:49:06.092Z",
+  "updatedAtUTC": "2026-12-15T11:24:34.935Z",
   "candidate": {
     "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
     "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
@@ -337,7 +346,55 @@
     },
     "platforms": "PENDING_ON_EXACT_POINT",
     "browserUI": "PARENT_PREPARATION_AND_447_CLOSURE_REVIEW",
-    "mergeAuthorized": false
+    "mergeAuthorized": false,
+    "projectChecks": {
+      "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+      "projectRun": 49522769341,
+      "projectStatus": "FAIL_LINUX_NATIVE_EDITORBATCH_A2_TIMEOUT",
+      "browserRun": 49522774098,
+      "browserStatus": "PASS_THREE_OS_EXISTING_REGRESSIONS",
+      "Windows": "PROJECT_PASS_STRUCTURAL_PACKAGE_ONLY",
+      "macOS": "PROJECT_PASS_BOUNDED_OPEN_RENDER_SIGNATURE_QUALIFICATION_PENDING",
+      "Linux": "Writer basis save/reopen PASS; batch A2 timeout at ordinary Enter before Spreadsheet CtrlS; MCP skipped",
+      "artifacts": [
+        {
+          "id": 16869834673,
+          "name": "pakketcontrole-Windows",
+          "bytes": 541,
+          "sha256": "722744e6d02e2aa39f4e687fc3ac4f125ad26dbeb517990d31a8273ce411c4aa",
+          "members": 1
+        },
+        {
+          "id": 16870763967,
+          "name": "pakketcontrole-macOS",
+          "bytes": 1208262,
+          "sha256": "46307585dd5df5d8a1ca76a2c9e62ad23ec8447f6d9c57fbbe88a3c028346534",
+          "members": 26
+        },
+        {
+          "id": 16871078235,
+          "name": "pakketcontrole-Linux",
+          "bytes": 694,
+          "sha256": "bcaba3788e693ae6305bb5c33aeec7c618ba6eac4355582ee3f2f80db1ad56d6",
+          "members": 1
+        },
+        {
+          "id": 16870294595,
+          "name": "native-linux-writer-roundtrip",
+          "bytes": 1256869,
+          "sha256": "a74e9d9aa0896983d35088a7e829c364172e8f5a18c336f12c3be16a2d5f2602",
+          "members": 30
+        }
+      ],
+      "largeOfficeGETs": 0,
+      "issue447448FeatureUI": "NOT_RUN_PARENT_CLOSURE_PENDING",
+      "cause": "UNPROVEN",
+      "automaticRetry": false,
+      "mainReady": false
+    },
+    "prDraft": true,
+    "mainReady": false
   },
   "mainAtIntake": {
     "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
