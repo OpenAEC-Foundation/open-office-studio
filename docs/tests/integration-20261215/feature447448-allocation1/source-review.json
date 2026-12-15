@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_PREFLIGHT_WIRING_PASS_WITH_ACTUAL_CI_CAPABILITY_OPEN",
+  "source": "bc14033e01283dcc94ad3c1e49ca6cf990e7e32c",
+  "tree": "5d8f55c2365a9b62ec283aeb027d517937cb9427",
+  "deltaFrom": "632ef946b311530d96b561747c7fc6e370634737",
+  "priorReview": {
+    "commit": "2ae9d8165c4c945d6d7b24687a79178d660d00c6",
+    "receiptSha256": "9b9dd2a494ec614550b22f217fc003365c495d3ce34fc38e057d025578e599e2",
+    "localWindows21of23NotPromoted": true
+  },
+  "actualIndependentTests": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test <canonical exported source>/qa/feature-round-20261215/preflight.checks.mjs",
+    "full23HangChecksRerun": false
+  },
+  "sourceQualified": [
+    "Fixed Node executable and exact --test --test-reporter=tap argv selects original3 test files/23 tests; no arbitrary command, no skip selector.",
+    "Same unchanged superviseOwnCommand, original plan.workEndMs and 21min remaining floor; source requalified before and after command. Nonzero/TIMEOUT/unobserved/signalled fails command.",
+    "Unconditional step after both APP and QA installs, before Chromium install, both source-bound builds and round-entry/browser input, on unchanged3OS matrix. No continue-on-error/retry/fallback.",
+    "Original stdout TAP/stderr and supervisor JSON remain in existing proof directory selected by always-upload step when original upload-clock gate succeeds; upload success itself remains actual CI evidence, not guaranteed by source review.",
+    "Exact69 Git input size/SHA manifest; original consumer/Q4/application bindings unchanged. Whole-main envelope and deadlines from previous reviewed632 unchanged."
+  ],
+  "runtimeGatesOpen": [
+    "Actual full23 checks must PASS on each isolated CI runner before that runner may reach UI. This source review does not satisfy those checks.",
+    "Windows local original21/23 and taskkill quota/timeout/cancel/unconfirmed/EPERM remain negative. No service/quota changes, fallback or increased deadline.",
+    "POSIX independently detached nested process groups remain inherited cleanup limitation; outer root exit alone is not universal cleanup proof.",
+    "No browser, host, CI dispatch, build, GUI, app, network GET or native functional acceptance performed."
+  ],
+  "runtimeGo": false
+}

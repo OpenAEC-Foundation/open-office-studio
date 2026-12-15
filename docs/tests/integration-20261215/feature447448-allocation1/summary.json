@@ -1,0 +1,49 @@
+{
+  "status": "FAIL_PREFLIGHT_BEFORE_CHROMIUM_BUILD_UI",
+  "run": 49534406186,
+  "qa": "bc14033e01283dcc94ad3c1e49ca6cf990e7e32c",
+  "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "artifacts": [
+    {
+      "id": 16877752466,
+      "name": "feature-private-20261215-Linux",
+      "bytes": 227841,
+      "sha256": "372924c8e13ea42c090e6d239f3b87b5e789de6c0eee58af61ea5669013ac9cc",
+      "members": 12
+    },
+    {
+      "id": 16877377527,
+      "name": "feature-private-20261215-Windows",
+      "bytes": 227837,
+      "sha256": "82bdd7cb3a0dfb31be16a6ff4a02de1bb26c6c1321dea6b941ee928827b141fe",
+      "members": 12
+    },
+    {
+      "id": 16877091987,
+      "name": "feature-private-20261215-macOS",
+      "bytes": 228270,
+      "sha256": "bae141a2d55a142a858b094c5829e267ad16878a4fcafebf1a91449794c560d7",
+      "members": 12
+    }
+  ],
+  "Linux": {
+    "pass": 18,
+    "fail": 5,
+    "entryChecks": "6_PASS"
+  },
+  "Windows": {
+    "pass": 18,
+    "fail": 5,
+    "entryChecks": "6_PASS"
+  },
+  "macOS": {
+    "pass": 14,
+    "fail": 9,
+    "entryChecks": "4_fixture_failure_2_PASS"
+  },
+  "commonActualBoundary": "Separate shallow QA stores lack historical APP/consumer/Q4 test objects; inherited Git LF environment changes deliberate CRLF model. Mac fixture failures retain no individual child stderr, alias interpretation remains source-conditioned.",
+  "builds": 0,
+  "browserInput": 0,
+  "functionalFeatureAcceptance": "NOT_RUN",
+  "automaticRetry": false
+}

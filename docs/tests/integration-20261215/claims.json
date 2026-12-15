@@ -1,10 +1,12 @@
 {
   "date": "2026-12-15",
-  "status": "CANDIDATE450_DRAFT_LINUX_NATIVE_A2_FAILURE",
+  "status": "450_SOURCE_AND_BROWSER_BASELINE_PASS_LINUX_NATIVE_FAIL_FEATURE_R1_PREFLIGHT_FAIL_R2_REVIEW",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
-    "commit": "f7681531b1921820d84f06d5c2f50e32cb772f3f",
-    "tree": "71f4c55f51ab42dbb0580f903322db681eee3830"
+    "commit": "5ba360f9e5b6c9a91933a769cd8a72254cc125a0",
+    "tree": "bf336467e99de8ba75d5d477c84532dead59edfd",
+    "observation": "External release-preparation PR451; not merged by this integration task",
+    "appRoundNotRetargeted": true
   },
   "controlBranch": "codex/integration-control-20261215",
   "controlPath": "C:/Users/alper/.codex/worktrees/integration-control-20261215/open-office-studio",
@@ -147,9 +149,14 @@
         "numericalFit": "NOT_INDEPENDENTLY_REPRODUCED",
         "child": "14d38d3e396ca94553cd788b062386565ba53e5b",
         "rootAssembly": "22676a4a4f9a3915dad43640ea7c1e1f4acc2f1e",
-        "runtime": "NOT_READY_GLOBAL_ENTRY_CLOSURE_AND_INDEPENDENT_REVIEW_PENDING",
-        "historicalFailuresRetained": true
-      }
+        "runtime": "FINAL_SOURCE_PARENT_REVIEW_PASS_WITH_ACTUAL46_CI_GATE_OPEN",
+        "historicalFailuresRetained": true,
+        "parentReview": {
+          "commit": "dea391e06620b9d71aecf347d0194ffebf8533e4",
+          "sha256": "2e1112b56a2449d6add317368ef0d7ff44defa367f626bbbf968147a3604f449"
+        }
+      },
+      "rootAssembly": "6c6310682d296b8232e2f8c12858993a165a47b2"
     },
     "400": {
       "owner": "/root/counter366_followup_20261130",
@@ -319,7 +326,7 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T11:24:34.935Z",
+  "updatedAtUTC": "2026-12-15T12:14:35.409Z",
   "candidate": {
     "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
     "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
@@ -394,7 +401,59 @@
       "mainReady": false
     },
     "prDraft": true,
-    "mainReady": false
+    "mainReady": false,
+    "featureAllocation1": {
+      "status": "FAIL_PREFLIGHT_BEFORE_CHROMIUM_BUILD_UI",
+      "run": 49534406186,
+      "qa": "bc14033e01283dcc94ad3c1e49ca6cf990e7e32c",
+      "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "artifacts": [
+        {
+          "id": 16877752466,
+          "name": "feature-private-20261215-Linux",
+          "bytes": 227841,
+          "sha256": "372924c8e13ea42c090e6d239f3b87b5e789de6c0eee58af61ea5669013ac9cc",
+          "members": 12
+        },
+        {
+          "id": 16877377527,
+          "name": "feature-private-20261215-Windows",
+          "bytes": 227837,
+          "sha256": "82bdd7cb3a0dfb31be16a6ff4a02de1bb26c6c1321dea6b941ee928827b141fe",
+          "members": 12
+        },
+        {
+          "id": 16877091987,
+          "name": "feature-private-20261215-macOS",
+          "bytes": 228270,
+          "sha256": "bae141a2d55a142a858b094c5829e267ad16878a4fcafebf1a91449794c560d7",
+          "members": 12
+        }
+      ],
+      "Linux": {
+        "pass": 18,
+        "fail": 5,
+        "entryChecks": "6_PASS"
+      },
+      "Windows": {
+        "pass": 18,
+        "fail": 5,
+        "entryChecks": "6_PASS"
+      },
+      "macOS": {
+        "pass": 14,
+        "fail": 9,
+        "entryChecks": "4_fixture_failure_2_PASS"
+      },
+      "commonActualBoundary": "Separate shallow QA stores lack historical APP/consumer/Q4 test objects; inherited Git LF environment changes deliberate CRLF model. Mac fixture failures retain no individual child stderr, alias interpretation remains source-conditioned.",
+      "builds": 0,
+      "browserInput": 0,
+      "functionalFeatureAcceptance": "NOT_RUN",
+      "automaticRetry": false
+    },
+    "activeUIAllocation": null,
+    "nextQa": "5fb58bd72a4b9de0c991de4a8379e7fed64e6241",
+    "nextQaStatus": "SOURCE_R2_REVIEW_PENDING_NO_DISPATCH"
   },
   "mainAtIntake": {
     "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
@@ -425,5 +484,26 @@
     "uiRun": 49517132712,
     "activeUIAllocation": null
   },
-  "automaticResume": false
+  "automaticResume": false,
+  "cleanupLimit": {
+    "localGUI": false,
+    "localCapture": false,
+    "localModelTimeouts": "Windows taskkill quota; original unconfirmed exits stay failed; own PIDs later absent",
+    "rootModelPidsAbsent": [
+      34264,
+      31940
+    ],
+    "reviewerModelPidsReportedAbsent": [
+      34916,
+      14204
+    ],
+    "modelTemporaryDirectoriesRetained": 4,
+    "automaticApprovalRejectedReviewerRecursiveDelete": {
+      "message": "Rejected: blocked by policy",
+      "furtherReasonProvided": false,
+      "attempts": 2,
+      "bypass": false
+    },
+    "automaticResume": false
+  }
 }
