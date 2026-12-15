@@ -27,3 +27,7 @@ node --test qa/presentation-layout-round-20261215/contract.checks.mjs qa/present
 ```
 
 `make-workflow.py` regenerates the normal workflow bytes from the frozen main and appends only the private lane. `make-manifest.mjs` inventories all parent and consumer files plus the workflow, excluding only its own manifest/results. The source pin is always distinct from the QA commit; build success alone is never functional acceptance.
+
+## Reviewed refit assembly
+
+This separate private branch binds the exact title-refit QA child14d38d3e and new caseSHA33fb9db7. APPb214/treefa11 and all input/history/lifecycle/budget criteria remain fixed. Only the private ref, case pin and bounded fetchdepth16 replace the earlier controller values; both canonical authority embeddings remain byte-identical to their module. The exact APP/QA BASE distances are qualified before dispatch. Original failures and all older receipts remain historical. The new child and controller still require independent review and a fresh root allocation; no automatic execution or main/release authority.
