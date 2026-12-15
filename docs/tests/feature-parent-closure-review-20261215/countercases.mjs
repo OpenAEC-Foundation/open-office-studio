@@ -1,0 +1,40 @@
+import { strict as assert } from 'node:assert';
+import fsp from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath,pathToFileURL } from 'node:url';
+import ts from 'typescript';
+import { authorize,checkClock,APP_SOURCE,APP_TREE,PRIVATE_REF } from '../../../qa/feature-round-20261215/authority.mjs';
+import { routePlan,buildReceiptOptions,ROUTE_MS,routeDeadline,remainingRouteFloor } from '../../../qa/feature-round-20261215/run.mjs';
+const root=process.cwd(),parent='632ef946b311530d96b561747c7fc6e370634737';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const template=JSON.parse(readFileSync('qa/feature-round-20261215/request.disabled.json'));
+const now=Date.parse('2026-12-15T10:00:00Z');
+const request={...template,executionApproved:true,qaSource:parent,qaTree:execFileSync('git',['rev-parse',parent+'^{tree}'],{encoding:'utf8'}).trim(),nonce:'c'.repeat(32),manifestSha256:sha(readFileSync('qa/feature-round-20261215/manifest.json')),consumer447ReviewSha256:'059ea0a202fa088fbc03044f4dbed5ef11cd0cbbf3602fc229d74e39473b6119',consumer448ReviewSha256:'c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352',issuedAtUTC:'2026-12-15T09:59:59Z',startNotAfterUTC:'2026-12-15T10:04:59Z',stopAtUTC:'2026-12-15T11:00:00Z',inputStopAtUTC:'2026-12-15T10:50:00Z'};
+const env={CI:'true',GITHUB_ACTIONS:'true',GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_RUN_ATTEMPT:'1',GITHUB_JOB:'feature-private',GITHUB_RUN_ID:'123',GITHUB_ACTOR:'jungle-diff',GITHUB_TRIGGERING_ACTOR:'jungle-diff',GITHUB_REPOSITORY:'OpenAEC-Foundation/open-office-studio',RUNNER_OS:'Linux',GITHUB_REF:PRIVATE_REF,GITHUB_SHA:parent,GITHUB_WORKFLOW_SHA:parent,GITHUB_WORKFLOW_REF:`OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@${PRIVATE_REF}`,FEATURE_PURPOSE:'feature447448'};
+const auth=r=>{const raw=Buffer.from(JSON.stringify(r));return authorize({raw,expectedHash:sha(raw),env,now});};
+assert.equal(auth(request).request.consumer448ReviewSha256,request.consumer448ReviewSha256);
+
+const wrong={...request,consumer448ReviewSha256:'e'.repeat(64)};
+assert.throws(()=>auth(wrong));
+const {roundSpec,validateRoundExit}=await import('../../../qa/feature-round-20261215/round-entry.mjs');
+const plan=auth(request),spec=roundSpec(root,root,plan,{SENTINEL:'retained',FEATURE_ROUND_ENTRY_PID:'foreign'});
+assert.equal(spec.deadlineEpochMs,plan.workEndMs);
+assert.equal(spec.env.FEATURE_ROUND_ENTRY_PID,String(process.pid));assert.equal(spec.env.SENTINEL,'retained');
+assert.deepEqual(spec.args,[path.join(root,'qa/feature-round-20261215/run.mjs'),'--run',root]);
+assert.equal(spec.metadata.firstStepAtMs,plan.firstStepAtMs);
+assert.equal(spec.metadata.cleanupEndMs,plan.cleanupEndMs);assert.equal(spec.metadata.uploadEndMs,plan.uploadEndMs);
+for(const idx of[0,1]){
+ const floor=remainingRouteFloor(idx),start=plan.workEndMs-floor-1;
+ assert.equal(routeDeadline(idx,plan,start),start+ROUTE_MS);
+ for(const extra of[0,1,10000])assert.throws(()=>routeDeadline(idx,plan,plan.workEndMs-floor+extra));
+}
+const good={deadlineEpochMs:plan.workEndMs,status:'PASS',ownedRootExitObserved:true,timedOut:false,signal:null,finishedEpochMs:plan.workEndMs-1};
+validateRoundExit(good,plan);
+const mutants=[{deadlineEpochMs:plan.workEndMs+1},{ownedRootExitObserved:false},{timedOut:true},{signal:'SIGKILL'},{finishedEpochMs:plan.workEndMs},{cleanupUnconfirmed:true},{status:'TIMEOUT'},{status:'FAIL'}];
+for(const mutant of mutants)assert.throws(()=>validateRoundExit({...good,...mutant},plan));
+const direct=execFileSync;
+console.log(JSON.stringify({status:'PURE_CLOSURE_COUNTERCASES_PASS',source:parent,wrong448ReviewRejected:true,positiveExact448Review:true,originalFixedEnvelope:true,deadlineReservesUnchanged:true,routeBoundaryNegatives:6,exitMutantsRejected:mutants.length,hostOrBrowserOrNetworkStarted:0},null,2));

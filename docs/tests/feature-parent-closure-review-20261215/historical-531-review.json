@@ -1,0 +1,58 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "parentCommit": "531a8f0a099f0354d9ef9a545e4423487cfd8089",
+  "parentTree": "b289f137a73f4e8063030b7217702eb1b96be0e1",
+  "appSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "materialFindings": [
+    {
+      "id": "P447448-1",
+      "path": "qa/feature-round-20261215/run.mjs main() / workflow direct run entry",
+      "problem": "Whole main entry lacks original-clock own supervision: direct await verifyBuildReceipt before routechild start and after routechild completion can stall beyond35minwork/5mincleanup/3minupload. Only routechildren are supervised;45minjob timeout is not original work/cleanup proof.",
+      "actualFunctionModel": "Exact main() isolated with only import.meta URL projected and source-qualifier dependency adapted (source qualifier separately tested). Canonical473a validator actually imported; its realpath uses a waiting builtin model. Virtualclock advanced beyond cleanupEnd, checkClock rejects, main remains unsettled and finally not reached. No route/server/browser/CI execution.",
+      "requiredClosure": "Supervise whole fixed run entry within original plan.workEndMs while retaining cleanup/upload reserve and first error; no renewed clock or shortened case slots."
+    },
+    {
+      "id": "P447448-2",
+      "path": "qa/feature-round-20261215/authority.mjs review binding",
+      "problem": "consumer448ReviewSha256 is only required to be nonzero64hex. Wrong e*64 actually passes authorize, unlike exact447review hash.",
+      "requiredClosure": "Bind exact reviewed448receipt c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352 and reject changed value, with embedded authority/workflow regenerated consistently."
+    }
+  ],
+  "checks": {
+    "canonicalPreparationControls": {
+      "pass": 16,
+      "fail": 0,
+      "raw": "controls-canonical.tap"
+    },
+    "actualOwnCountercases": {
+      "raw": "countercases.json",
+      "script": "countercases.mjs",
+      "sourceModelOnly": true,
+      "realBrowserOrHost": false
+    },
+    "sourceCopiesAndManifest": "source-bindings.json",
+    "consumerReviewReuse": "Only after exact Git and actual canonical-byte equality for41files; Q4four and prior427three modules independently equal. No older runtime/authority borrowed.",
+    "normalWorkflow": "Provided actual test confirms original normaljob verbatim except explicit manual-purpose condition; authority embedded twice; defaultfeature_private_qa false."
+  },
+  "clockReviewWithoutAdditionalFinding": [
+    "Authority requires fixed day/ref/workflow actor+triggeractor/attempt1/purpose/APPsource+tree and exact request keys/hash/canonical-base64 bootstrap. Root remains responsible for fresh nonce issuance; no allocation created here.",
+    "First35+5+3 floors inclsetup,25minbeforequalification/setup,21mininstalls,19.5minbuild floor and19mintwo-route floor are explicit. Source check clocks are monotone and cannot reset; root cap13:40input/13:50upload imply work before14UTC.",
+    "Each570s route budgets3min447+20sowncleanup+5min448+20sowncleanup+30sparent+20sslack; caseClocks refuses incomplete reserve; first failed/incomplete consumer blocks second.",
+    "Routechild is supervised and has own context/browser/server ledgers. Pending/late contexts are tracked, SWblocked, own-origin HTTP and allWS gate installed before pages, exact asset hashes served. Forced/unknown root exit cannot PASS. Whole mainentry gap remains P447448-1.",
+    "Private scoped GitLF env and strict actual rawLF APPbuilder join toQ4 avoid previous CRLF builder mismatch without modifying application source."
+  ],
+  "representationDiagnostics": {
+    "raw": "representation-diagnostic.json",
+    "first": "15PASS1FAIL from ordinary WindowsCRLF metadata in copied448folder",
+    "second": "14PASS2FAIL: existing-index checkout retained CRLF and inheritedGitprivatefalse overrides intended localtruefixture setup",
+    "correction": "Own four metadata/proof files materialized from exact Git blobs only after CRLF-only equivalence assertion. Then controls in original environment16PASS. No source/expectation change, oldFAILsretained.",
+    "runtimePrivateCheckoutNotCertified": true
+  },
+  "runtime": "NOTRUN across3OS/browserroutes; no build/server/browser/SDKinit/packageGET/CI/GUI/clipboard/main/tag/publication. APP fixed747 remains unchanged.",
+  "limits": [
+    "Source controls do not establish host runner timing, actual package/export availability, selectors or native/whole-app acceptance.",
+    "Root owns one later explicit allocation after closure; no nonce consumed here. No old427/Q4runtime result reused.",
+    "Only bounded own local Git fixtures and pure Node models executed. Canonical verifier wait is modeled, not a real filesystem hang. No parentpipeline authority/source success inferred from adapted source qualifier in model."
+  ]
+}

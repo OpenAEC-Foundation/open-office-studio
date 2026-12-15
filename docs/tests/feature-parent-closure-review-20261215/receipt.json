@@ -1,0 +1,52 @@
+{
+  "status": "SOURCE_REVIEW_PASS_WITH_RUNTIME_LIMITS",
+  "source": "632ef946b311530d96b561747c7fc6e370634737",
+  "tree": "93623a36bea0c88ee7b3f3574e10d03844bb73e5",
+  "reviewedDeltaFrom": "531a8f0a099f0354d9ef9a545e4423487cfd8089",
+  "oldFindingsClosed": {
+    "wholeMain": "The complete run.mjs main including all pre/post verifier awaits is now an owned child supervised at the original workEndMs. Route child deadlines precede the outer stop reserve. No clock renewal.",
+    "exact448Review": "authorize and both workflow copies now require exact c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352; independent actual authorize wrong-hash countercase rejects."
+  },
+  "tests": {
+    "platform": "Windows, Node v24.24.0",
+    "exactAuthorTests": {
+      "passed": 21,
+      "failed": 2,
+      "skipped": 0,
+      "raw": "controls.tap"
+    },
+    "independentPureCountercases": "PASS; exact authorize/spec/route boundaries/8 exit mutants",
+    "timeoutReceipts": "Both original TIMEOUT receipts are preserved; never promoted to PASS."
+  },
+  "observedWindowsLimit": {
+    "firstOwnPid": 34916,
+    "secondOwnPid": 14204,
+    "taskkill": [
+      "ETIMEDOUT at 3000ms",
+      "exit1 Call cancelled"
+    ],
+    "result": "ownedRootExitObserved=false; cleanupUnconfirmed=true; superviseRound correctly rejects. Test-finally rmSync EPERM masks the earlier rejection, so local full23PASS is not claimed.",
+    "afterTest": "Both exact spawned test PIDs absent on independent post-test Get-Process check. Original temporary directories remain: automatic approval review rejected both guarded computed-path and literal-path recursive removal, so no alternate deletion method was attempted."
+  },
+  "limits": [
+    "POSIX outer detached process group does not universally own separately detached route descendant groups. Earlier route deadline, retained receipts and 10s scheduling gap do not prove escaped-descendant closure.",
+    "Observed root exit is not universal process-tree cleanup proof. Unknown/unconfirmed/timeout receipts fail acceptance.",
+    "No browser, server, frontend build, CI host or allocation started. No native functional, package, screenshot, save/reopen or platform runtime acceptance.",
+    "Original 531 CHANGES_REQUIRED receipt and failed local tests retained. No author or app files modified."
+  ],
+  "sourceReuse": {
+    "copiedConsumers": "all41 original Git files exact",
+    "q4": "all copied Q4 files unchanged",
+    "ownCommandNetworkTools": "unchanged; prior source review reused only after equality"
+  },
+  "runtimeGo": false,
+  "ownResources": {
+    "runningTestPids": false,
+    "screenCaptureOrGui": false,
+    "retainedTempDirectories": [
+      "C:/Users/alper/AppData/Local/Temp/feature-round-envelope-R039uV",
+      "C:/Users/alper/AppData/Local/Temp/feature-round-envelope-EWFzSn"
+    ],
+    "removal": "Blocked by automatic approval review; no bypass."
+  }
+}
