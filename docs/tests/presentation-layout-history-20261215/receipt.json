@@ -1,0 +1,120 @@
+{
+  "issue": 443,
+  "kind": "enhancement of documented reload behavior; no claimed new regression",
+  "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
+  "tree": "2cf2beb00a27d71ac4e14ad43f4ed216429744ee",
+  "base": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+  "criticalProductInputs": [
+    {
+      "path": "src/i18n/locales/de/presentation.json",
+      "bytes": 25945,
+      "sha256": "ff1383ea905ab6bf395b8bd7c68735518e028f84621b73dd250923267ae4a667",
+      "gitBlob": "200ed0bfbc8b31ea42437f01f4f98d652e7694dc"
+    },
+    {
+      "path": "src/i18n/locales/en/presentation.json",
+      "bytes": 23185,
+      "sha256": "fec5e7a64987436e3f318065a7680b38bb901c41ca66a37a105a24f8c0337cbd",
+      "gitBlob": "ab6c8f917c0809bad66876467206895ad38fda7e"
+    },
+    {
+      "path": "src/i18n/locales/es/presentation.json",
+      "bytes": 25690,
+      "sha256": "f00a3e37b3d4eb19618708d1b622d56f2d8e586c0d9798d17b2c021de5af3c45",
+      "gitBlob": "117c86618bf98d881e983b6fa211151983bc5df4"
+    },
+    {
+      "path": "src/i18n/locales/fr/presentation.json",
+      "bytes": 26642,
+      "sha256": "2c9c04bf274b620ddb42ded551d8681e22ff3ceda99269de2eeb00877aec203c",
+      "gitBlob": "a1b6e373a9dfeb8313d16030687c924dd022e86f"
+    },
+    {
+      "path": "src/i18n/locales/it/presentation.json",
+      "bytes": 25710,
+      "sha256": "e85809e0c2f921c5a979d5b7670fd7725c4425e3a2f0280ef81272b9e4c5c756",
+      "gitBlob": "c154f6070a74925221b8bee34f0081d679d93eb1"
+    },
+    {
+      "path": "src/i18n/locales/lo/presentation.json",
+      "bytes": 40877,
+      "sha256": "effa497119e59472fb3685effd5ec7f62e8eb56bb75e699a264f34de21772213",
+      "gitBlob": "1264ffe5ce82c689e391b63e400fe49fe051a6a6"
+    },
+    {
+      "path": "src/i18n/locales/nl/presentation.json",
+      "bytes": 25166,
+      "sha256": "0c5b3042efda4bf4473f42f2b7cdde56b7c2ce7b6580ffe1ec0c6944a51ddcc8",
+      "gitBlob": "111edd01b64f1c7595504f15bbdd2ca03c8c682c"
+    },
+    {
+      "path": "src/i18n/locales/pt-BR/presentation.json",
+      "bytes": 25176,
+      "sha256": "1ba6fe8faee9e1d162a6b89f66c792957ac7c5f825c90e0de33d850d625d91e6",
+      "gitBlob": "6b1e9bfdeb92951cf7d5ebf2d555b0d8c0093abc"
+    },
+    {
+      "path": "src/i18n/locales/zh-CN/presentation.json",
+      "bytes": 23006,
+      "sha256": "8f49ba8ca82e11b514d5787ff6d5ce78f65de81f569007bd29ad7a08ff06b5f6",
+      "gitBlob": "f83e915aef79596337b3e79788947960037f2bad"
+    },
+    {
+      "path": "src/presentatie/DiaOntwerp.tsx",
+      "bytes": 32969,
+      "sha256": "3883cebf83c28624996c598e1aeb3760d399fb5e244f679e3af37487925c6ce3",
+      "gitBlob": "eddcdcab719f82c244193f2b43838d064e2eed28"
+    },
+    {
+      "path": "src/presentatie/layoutGeschiedenis.test.ts",
+      "bytes": 9848,
+      "sha256": "99a05a17bcaf8ee4f67039fbe61a73b7f0cccbaf0f1d3612fcaf4e13ae26eccf",
+      "gitBlob": "b0ffd8d12be98c7f1324123d570a504e5216f089"
+    },
+    {
+      "path": "src/presentatie/ontwerp.ts",
+      "bytes": 32338,
+      "sha256": "e88ef9868dd86a01b785f984a8a0c517868e09793ec1d2abd1c0ede6aad27b86",
+      "gitBlob": "3e8a66ae58f9602b9d2a99918c1d71e7ee913ccd"
+    }
+  ],
+  "tests": {
+    "command": "pnpm exec vitest run src/presentatie/layoutGeschiedenis.test.ts src/presentatie/ontwerp.test.ts --reporter=json --outputFile=.local/layout-history/targeted-2787abdd.json",
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "rawSha256": "0a23b980f7cbbef1863bf1eac98b0bc675f8db47ee4d0e799277718a5f78f57d",
+    "execution": "Windows Node/public0.5.1WASM, no browser/nativeapp"
+  },
+  "typecheck": {
+    "command": "pnpm exec tsc --noEmit",
+    "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
+    "exitCode": 0,
+    "observedToolSession": 9130,
+    "output": "empty",
+    "historical": "ca1170d8 test adapter cast TS2352; narrowed required command-admission type in2787, then actual final33tests rerunPASS"
+  },
+  "i18n": {
+    "exitCode": 0,
+    "languages": 9,
+    "namespaces": 23,
+    "sourceKeys": 8898,
+    "existingWarnings": 23,
+    "rawSha256": "ec9bc7ed22aa81488de71295b913dd2ede60ab837a08edd621683d72e134c573"
+  },
+  "preparationSha256": "b0a339e721c1d2b1031da4afd69ef23f14d0259a11f3ce5b4330e65f780cbdd2",
+  "limits": {
+    "WindowsNative": "NOT_RUN",
+    "LinuxNative": "NOT_RUN",
+    "MacNative": "NOT_RUN",
+    "productionBrowser": "NOT_RUN"
+  },
+  "resources": "No browser, server, GUI, recording, CI or native test host started. All own command sessions complete.",
+  "publication": "No PR/main/tag/release/publication by this agent",
+  "consumerPureChecks": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "actualBrowser": "NOT_RUN"
+  }
+}
