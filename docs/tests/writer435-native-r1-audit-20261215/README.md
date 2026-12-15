@@ -1,0 +1,15 @@
+# Independent actual Windows #435 R1 audit
+
+Run [49493713109](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49493713109), attempt 1, job `152366384163` failed on frozen QA `b701c126`. The application was historical unsigned C2 `55944b64`, tree `daa88666`, version 2026.50.1. This is not a newer release acceptance.
+
+**AUDITED_REAL_FAILURE_DELIVERY_NOT_QUALIFIED.** The original proof ZIP is preserved byte-for-byte: artifact `16857315893`, 355476 bytes, SHA256 `d229bba353a6048a6a7dfa029293d53de065ff9121629debf5588da762fd07e1`. All 16 central-directory names, sizes, CRCs and member hashes independently matched the extracted originals and the member manifest. Duplicate, unsafe and symbolic-link names were rejected. Run/job/attempt/nonce/source/package identities and recorded QA Git-byte hashes were checked. No second download occurred.
+
+The saved preflight DOCX contains exactly `PREFLIGHT 435`. Its original saved and reopened screenshots show that text. Processes 2616 and 5268 exited normally with code 0; the second process was born after the first exited. This supports the bounded native input/save/normal-close/new-process-reopen preflight.
+
+The first untouched main DOCX contains exactly **`CONTROL: ` (9 characters)** in one ordinary run, with unchanged blank-template styles. It contains none of the 16-character rich clipboard contribution. Both `immediate.png` and `failure.png` visibly show only the prefix. The clipboard receipt separately records UnicodeText and HTML Format, the expected text and CF_HTML. The formal stop was the zero-versus-one recorded paste-event assertion, before the style oracle, Undo/Redo or the main-case reopen. The missing event and absent pasted text do not independently establish a driver or product root cause. The retained file was not replaced or retested until green.
+
+Main process 9820 was forcibly stopped, with exit code 1. Both supervisors recorded FAIL without timeout and observed their owned root exit. Browser disconnect, successful policy-restore/readback return and parent cleanup are recorded. Parent `forcedPids=[]` does **not** override the child's forced cleanup. There is no global descendant-cleanup or temporary installation-deletion claim.
+
+All four original PNGs were visually inspected without opening the app. A font-substitution notice is visible; it is recorded without creating a separate product finding. The proof ZIP contains the original PNGs, DOCX files and raw receipts. `audit-result.json` retains the independent XML projection, process observations and exact hashes. Raw metadata is under `evidence/`. The pure local `audit.mjs` accepts that evidence directory and a checkout with the existing fflate/xmldom dependencies; it never imports the native driver or performs UI/clipboard actions.
+
+No driver/product edit, new host, GUI, clipboard, capture, app build, package download, issue or main change was made by this reviewer. #435 native immediate-prefix acceptance remains OPEN; the sole driver author and integration coordinator own the next decision.
