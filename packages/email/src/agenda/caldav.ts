@@ -245,8 +245,9 @@ export function kalendersUit(antwoorden: DavAntwoord[], basis: string): Gevonden
     const onderdelen = a.componenten.filter((c): c is CaldavOnderdeel => c === "VEVENT" || c === "VTODO");
     if (a.componenten.length && !onderdelen.length) continue;
     const adres = volledigAdres(basis, a.href);
-    if (!adres || uit.some((k) => k.href === adres)) continue;
+    if (!adres) continue;
     const href = adres.endsWith("/") ? adres : `${adres}/`;
+    if (uit.some((k) => k.href === href)) continue;
     let naam = a.eigenschappen.displayname ?? "";
     if (!naam) {
       const stuk = href.split("/").filter(Boolean).pop() ?? href;
