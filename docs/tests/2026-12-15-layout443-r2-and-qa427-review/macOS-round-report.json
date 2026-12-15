@@ -1,0 +1,42 @@
+{
+  "status": "FAIL_OR_INCOMPLETE",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "qaSource": "11273533c38736b58830eb611ad85859009b409e",
+  "qaTree": "9e95b0b277a20c74a6b006d0ddc6bc0c9c67a5a6",
+  "requestSha256": "d5fda07602a3f6b9cc1f7061dd3421b14829c8ceed0d6652931ef72f9dbbc1e2",
+  "firstStepAtMs": 1797328536786,
+  "workEndMs": 1797330636786,
+  "startedAtMs": 1797328721465,
+  "routes": [
+    {
+      "route": "/",
+      "output": "/Users/runner/work/open-office-studio/open-office-studio/.local/app/.local/presentation-layout-round/root",
+      "supervisor": {
+        "route": "/",
+        "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+        "qaSource": "11273533c38736b58830eb611ad85859009b409e",
+        "requestSha256": "d5fda07602a3f6b9cc1f7061dd3421b14829c8ceed0d6652931ef72f9dbbc1e2",
+        "status": "FAIL",
+        "supervisorPid": 9267,
+        "deadlineEpochMs": 1797329082523,
+        "startedEpochMs": 1797328723244,
+        "ownedChildPid": 9834,
+        "timedOut": false,
+        "exitCode": 1,
+        "signal": null,
+        "error": null,
+        "ownedRootExitObserved": true,
+        "finishedEpochMs": 1797328739842,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "error": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n\n'FAIL' !== 'PASS'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'FAIL' !== 'PASS'\n\n    at main (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:77:57)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:89:149"
+  },
+  "finishedAtMs": 1797328739849
+}

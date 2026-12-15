@@ -1,0 +1,50 @@
+{
+  "appSource": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "sources": [
+    {
+      "path": "src/OpslaanAlsDialoog.tsx",
+      "gitBlob": "d4f48fb0699e29ec092fcd5f8a62947af8f75ae9",
+      "bytes": 21214,
+      "sha256": "64673350de62c548ab1ab1df7069147e4e8e3a3314d2a5f05e0476b80886bbc9"
+    },
+    {
+      "path": "src/presentatie/DiaOntwerp.tsx",
+      "gitBlob": "eddcdcab719f82c244193f2b43838d064e2eed28",
+      "bytes": 32969,
+      "sha256": "3883cebf83c28624996c598e1aeb3760d399fb5e244f679e3af37487925c6ce3"
+    },
+    {
+      "path": "src/i18n/locales/en/backstage.json",
+      "gitBlob": "dfb2680623a79221f3dd9f117fdbc3d99bc60362",
+      "bytes": 20942,
+      "sha256": "919dd85b31396cf7817f2962bb9e2d75630df15640f272ad80ab720311318086"
+    },
+    {
+      "path": "src/i18n/locales/en/presentation.json",
+      "gitBlob": "ab6c8f917c0809bad66876467206895ad38fda7e",
+      "bytes": 23185,
+      "sha256": "fec5e7a64987436e3f318065a7680b38bb901c41ca66a37a105a24f8c0337cbd"
+    }
+  ],
+  "filename": {
+    "selector": ".opslaanals-naam input[type=text]",
+    "labelDirectText": "File name",
+    "extension": ".pptx",
+    "dialog": "Save as",
+    "jsx": "label.opslaanals-naam contains direct t(saveAs.fileName) and span with INPUT plus EM.extension; full accessible label includes extension"
+  },
+  "otherLabels": [
+    {
+      "name": "Apply to",
+      "jsx": "SELECT has explicit aria-label=t(design.scope); options do not define its accessible name"
+    },
+    {
+      "name": "Master or layout",
+      "jsx": "SELECT has explicit aria-label=t(design.choose); optgroups/options do not define its accessible name"
+    },
+    {
+      "name": "Reset placeholder positions",
+      "jsx": "implicit LABEL contains only checkbox plus t(design.reset); help is a separate following P"
+    }
+  ]
+}

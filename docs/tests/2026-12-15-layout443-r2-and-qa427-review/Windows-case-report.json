@@ -1,0 +1,34 @@
+{
+  "status": "failed",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "receiptSha256": "7cae8bfd3814cbb4db070aee640926285b160d1f7264da51e5b9bad56a725ee3",
+  "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+  "route": "/",
+  "nativeAcceptance": false,
+  "startedAtMs": 1797328943411,
+  "files": [],
+  "stages": [
+    {
+      "name": "opened:Layout443.pptx",
+      "wallMs": 1797328945180
+    },
+    {
+      "name": "save:baseline:start",
+      "wallMs": 1797328945181
+    }
+  ],
+  "events": [],
+  "errors": [],
+  "networkAttempts": [],
+  "cleanup": {
+    "contextsClosed": true,
+    "errors": []
+  },
+  "error": {
+    "name": "TimeoutError",
+    "message": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Save as', exact: true }).getByLabel('File name', { exact: true })\u001b[22m\n",
+    "stack": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Save as', exact: true }).getByLabel('File name', { exact: true })\u001b[22m\n\n    at D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-history-20261215\\case.mjs:339:73\n    at input (D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-history-20261215\\case.mjs:226:68)\n    at save (D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-history-20261215\\case.mjs:339:13)\n    at async runPresentationLayoutHistory (D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-history-20261215\\case.mjs:405:22)\n    at async child (D:\\a\\open-office-studio\\open-office-studio\\.local\\control\\qa\\presentation-layout-round-20261215\\run.mjs:49:15)\n    at async file:///D:/a/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:89:70"
+  },
+  "finishedAtMs": 1797328953433
+}

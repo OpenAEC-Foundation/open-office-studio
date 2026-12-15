@@ -1,0 +1,269 @@
+{
+  "actualStatus": "FAIL_ALL_THREE_PLATFORMS",
+  "run": 49512883393,
+  "attempt": 1,
+  "QA": "11273533c38736b58830eb611ad85859009b409e",
+  "QAtree": "9e95b0b277a20c74a6b006d0ddc6bc0c9c67a5a6",
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "requestSHA256": "d5fda07602a3f6b9cc1f7061dd3421b14829c8ceed0d6652931ef72f9dbbc1e2",
+  "nonceConsumed": true,
+  "platforms": [
+    {
+      "platform": "Linux",
+      "jobId": 152431928476,
+      "artifactId": 16864438851,
+      "zipBytes": 745953,
+      "zipSHA256": "1621b235ca97eaed7a392ba5a4dc99fc049db0de37ecba17878bcf2ce3c8af0d",
+      "members": 29,
+      "status": "FAIL_BASELINE_SAVE_LABEL_LOOKUP",
+      "firstStepAtMs": 1797328534305,
+      "workEndMs": 1797330634305,
+      "cleanupEndMs": 1797330934305,
+      "uploadEndMs": 1797331114305,
+      "requestSHA256": "d5fda07602a3f6b9cc1f7061dd3421b14829c8ceed0d6652931ef72f9dbbc1e2",
+      "checkouts": [
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T09:55:34Z",
+          "completed_at": "2026-12-15T09:55:42Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T09:55:42Z",
+          "completed_at": "2026-12-15T09:55:47Z"
+        }
+      ],
+      "sourceInputs": 6919,
+      "buildReceipts": {
+        "/": {
+          "member": "open-office-studio/open-office-studio/.local/app/.local/presentation-layout-dist.build.json",
+          "bytes": 76537,
+          "sha256": "0569c17b4673fed2b62e95083e6d6ee4131d59363e4ba61c9e4f4f6f3f461333",
+          "files": 717,
+          "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+          "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+          "sourceTextStyles": {
+            "lockSha256": "Git-LF",
+            "builder": "Git-LF"
+          }
+        },
+        "/office/": {
+          "member": "open-office-studio/open-office-studio/.local/app/.local/presentation-layout-dist-hosted.build.json",
+          "bytes": 67179,
+          "sha256": "3a25faf12a692cf8d3a28894eab697286a79242a008712dc7e863b84d2ed7338",
+          "files": 625,
+          "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+          "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+          "sourceTextStyles": {
+            "lockSha256": "Git-LF",
+            "builder": "Git-LF"
+          }
+        }
+      },
+      "servedLedgerJoins": 77,
+      "fullDistBytesIndependentlyRehashed": false,
+      "firstError": "locator.fill: Timeout 8000ms exceeded.",
+      "files": 0,
+      "stages": [
+        {
+          "name": "opened:Layout443.pptx",
+          "wallMs": 1797328667757
+        },
+        {
+          "name": "save:baseline:start",
+          "wallMs": 1797328667757
+        }
+      ],
+      "contextsClosed": true,
+      "browserClosed": true,
+      "serverClosed": true,
+      "finalPostVerified": true,
+      "childExit": 1,
+      "childSignal": null,
+      "childTimedOut": false,
+      "hostedCase": "NOT_RUN",
+      "documentOpened": "visible-canvas wait completed before opened stage",
+      "documentEditLayoutHistorySaveReopen": "NOT_QUALIFIED; no retained checkpoint"
+    },
+    {
+      "platform": "Windows",
+      "jobId": 152431929007,
+      "artifactId": 16865117640,
+      "zipBytes": 766306,
+      "zipSHA256": "ea3889581fd1d1179608f5d7b00a0473b058932b36eb083e014a206e954d775e",
+      "members": 29,
+      "status": "FAIL_BASELINE_SAVE_LABEL_LOOKUP",
+      "firstStepAtMs": 1797328538705,
+      "workEndMs": 1797330638705,
+      "cleanupEndMs": 1797330938705,
+      "uploadEndMs": 1797331118705,
+      "requestSHA256": "d5fda07602a3f6b9cc1f7061dd3421b14829c8ceed0d6652931ef72f9dbbc1e2",
+      "checkouts": [
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T09:55:38Z",
+          "completed_at": "2026-12-15T09:55:54Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T09:55:54Z",
+          "completed_at": "2026-12-15T09:56:07Z"
+        }
+      ],
+      "sourceInputs": 6919,
+      "buildReceipts": {
+        "/": {
+          "member": "open-office-studio/open-office-studio/.local/app/.local/presentation-layout-dist.build.json",
+          "bytes": 76537,
+          "sha256": "7cae8bfd3814cbb4db070aee640926285b160d1f7264da51e5b9bad56a725ee3",
+          "files": 717,
+          "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+          "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+          "sourceTextStyles": {
+            "lockSha256": "exact-CRLF-checkout",
+            "builder": "exact-CRLF-checkout"
+          }
+        },
+        "/office/": {
+          "member": "open-office-studio/open-office-studio/.local/app/.local/presentation-layout-dist-hosted.build.json",
+          "bytes": 67179,
+          "sha256": "060d2fdd877a04f2144e0417d1946f1bd59a3de33aac76caafeeb595fc3d4eaf",
+          "files": 625,
+          "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+          "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+          "sourceTextStyles": {
+            "lockSha256": "exact-CRLF-checkout",
+            "builder": "exact-CRLF-checkout"
+          }
+        }
+      },
+      "servedLedgerJoins": 77,
+      "fullDistBytesIndependentlyRehashed": false,
+      "firstError": "locator.fill: Timeout 8000ms exceeded.",
+      "files": 0,
+      "stages": [
+        {
+          "name": "opened:Layout443.pptx",
+          "wallMs": 1797328945180
+        },
+        {
+          "name": "save:baseline:start",
+          "wallMs": 1797328945181
+        }
+      ],
+      "contextsClosed": true,
+      "browserClosed": true,
+      "serverClosed": true,
+      "finalPostVerified": true,
+      "childExit": 1,
+      "childSignal": null,
+      "childTimedOut": false,
+      "hostedCase": "NOT_RUN",
+      "documentOpened": "visible-canvas wait completed before opened stage",
+      "documentEditLayoutHistorySaveReopen": "NOT_QUALIFIED; no retained checkpoint"
+    },
+    {
+      "platform": "macOS",
+      "jobId": 152431929152,
+      "artifactId": 16865193453,
+      "zipBytes": 766554,
+      "zipSHA256": "2f03dcaf67ddb6d26dfdda13a352f4da543b9a2da11c85a2fc922d72dd34121a",
+      "members": 29,
+      "status": "FAIL_BASELINE_SAVE_LABEL_LOOKUP",
+      "firstStepAtMs": 1797328536786,
+      "workEndMs": 1797330636786,
+      "cleanupEndMs": 1797330936786,
+      "uploadEndMs": 1797331116786,
+      "requestSHA256": "d5fda07602a3f6b9cc1f7061dd3421b14829c8ceed0d6652931ef72f9dbbc1e2",
+      "checkouts": [
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T09:55:36Z",
+          "completed_at": "2026-12-15T09:55:47Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T09:55:47Z",
+          "completed_at": "2026-12-15T09:55:58Z"
+        }
+      ],
+      "sourceInputs": 6919,
+      "buildReceipts": {
+        "/": {
+          "member": "open-office-studio/open-office-studio/.local/app/.local/presentation-layout-dist.build.json",
+          "bytes": 76537,
+          "sha256": "bb61262c9b2e77ba2217653f1795380bb1bbadabf6d0c567437da45f61f01a19",
+          "files": 717,
+          "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+          "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+          "sourceTextStyles": {
+            "lockSha256": "Git-LF",
+            "builder": "Git-LF"
+          }
+        },
+        "/office/": {
+          "member": "open-office-studio/open-office-studio/.local/app/.local/presentation-layout-dist-hosted.build.json",
+          "bytes": 67179,
+          "sha256": "7c052dfd988a42cc22723b7078404b74e1db70e4dc36b675c8875d8afd00d4b5",
+          "files": 625,
+          "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+          "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+          "sourceTextStyles": {
+            "lockSha256": "Git-LF",
+            "builder": "Git-LF"
+          }
+        }
+      },
+      "servedLedgerJoins": 77,
+      "fullDistBytesIndependentlyRehashed": false,
+      "firstError": "locator.fill: Timeout 8000ms exceeded.",
+      "files": 0,
+      "stages": [
+        {
+          "name": "opened:Layout443.pptx",
+          "wallMs": 1797328729172
+        },
+        {
+          "name": "save:baseline:start",
+          "wallMs": 1797328729172
+        }
+      ],
+      "contextsClosed": true,
+      "browserClosed": true,
+      "serverClosed": true,
+      "finalPostVerified": true,
+      "childExit": 1,
+      "childSignal": null,
+      "childTimedOut": false,
+      "hostedCase": "NOT_RUN",
+      "documentOpened": "visible-canvas wait completed before opened stage",
+      "documentEditLayoutHistorySaveReopen": "NOT_QUALIFIED; no retained checkpoint"
+    }
+  ],
+  "limits": [
+    "Cached official metadata only; no new API/download.",
+    "Actual transfer/document-open and shortcut-to-SaveAs branch now reached on all3; no baseline saved-file acceptance.",
+    "No first title/layout/history/fresh-reopen action was reached by this sequential case.",
+    "ZIP SHA/CRC/members independently checked; actual dist asset bytes absent, served hashes joined to retained receipt only.",
+    "No native application/package/signature/OS-process closure approval."
+  ]
+}

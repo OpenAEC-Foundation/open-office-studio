@@ -1,0 +1,34 @@
+{
+  "status": "failed",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "receiptSha256": "bb61262c9b2e77ba2217653f1795380bb1bbadabf6d0c567437da45f61f01a19",
+  "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+  "route": "/",
+  "nativeAcceptance": false,
+  "startedAtMs": 1797328726432,
+  "files": [],
+  "stages": [
+    {
+      "name": "opened:Layout443.pptx",
+      "wallMs": 1797328729172
+    },
+    {
+      "name": "save:baseline:start",
+      "wallMs": 1797328729172
+    }
+  ],
+  "events": [],
+  "errors": [],
+  "networkAttempts": [],
+  "cleanup": {
+    "contextsClosed": true,
+    "errors": []
+  },
+  "error": {
+    "name": "TimeoutError",
+    "message": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Save as', exact: true }).getByLabel('File name', { exact: true })\n",
+    "stack": "locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Save as', exact: true }).getByLabel('File name', { exact: true })\n\n    at /Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-history-20261215/case.mjs:339:73\n    at input (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-history-20261215/case.mjs:226:68)\n    at save (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-history-20261215/case.mjs:339:13)\n    at async runPresentationLayoutHistory (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-history-20261215/case.mjs:405:22)\n    at async child (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:49:15)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/presentation-layout-round-20261215/run.mjs:89:70"
+  },
+  "finishedAtMs": 1797328737763
+}

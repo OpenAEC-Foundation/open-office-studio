@@ -1,0 +1,31 @@
+{
+  "status": "PASS_PURE_ONLY",
+  "checks": [
+    "actual helper/probe + exact production input wrapper positive",
+    "expired:zero-fills",
+    "extra-modal:zero-fills",
+    "foreign-label:zero-fills",
+    "two-labels:zero-fills",
+    "extra-extension:zero-fills",
+    "covered:zero-fills",
+    "foreign-owner:zero-fills",
+    "disconnected:zero-fills",
+    "readonly:zero-fills",
+    "disabled:zero-fills",
+    "zero-dialog:zero-fills",
+    "zero-field:zero-fills",
+    "wrong-value:terminal-after-one-fill",
+    "wrong-focus:terminal-after-one-fill",
+    "post-foreign:terminal-after-one-fill",
+    "post-expiry:terminal-after-one-fill",
+    "actual locked YAML defaultOFF/depth8/2minute checkouts/45minutejob"
+  ],
+  "actualBrowser": false,
+  "GUI": false,
+  "host": false,
+  "GET": false,
+  "limits": [
+    "Models execute actual helper and passive observe callback, not browser accessibility/hit-testing.",
+    "Actual wrapper injected with synthetic monotonic clock only; no native input."
+  ]
+}
