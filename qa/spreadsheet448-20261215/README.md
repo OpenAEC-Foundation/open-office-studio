@@ -1,0 +1,121 @@
+# Disabled production-browser consumer for Spreadsheet #448
+
+Import `runSpreadsheet448({browser,url,fixture,output,budget,allocation})` from
+`consumer.mjs`. Importing it performs no browser/server/build/GUI work. There is
+no standalone browser-launch CLI. `request.disabled.json` is intentionally false
+with no source, route, runtime path or authority filled in. It stays immutable;
+the integrator supplies any later explicit allocation separately in `.local`.
+No old Q4 request, date, nonce, CLI or `run()` authority is reused.
+
+## Ownership and dependencies
+
+This QA-only child retains product commit
+`49c2b35559e1ea9d21d1bfa2cb0d54dfad34cc7d` byte-for-byte. The future integrator
+candidate must contain the same pinned Ctrl+Enter adapter, localized-input helper
+and WASM; its actual full source/tree must match its own build receipt. Parent #59
+stays open. No new issue, source fix, vendor/Rust rebuild or release action is part
+of this consumer. The #443/#444 candidate is not changed or executed here.
+
+The parent owns one verified production build per route, its loopback static
+server, the already-created browser and the absolute work/cleanup clock. It must
+serve exactly that verified output at `url`; this consumer does not start another
+server/build/browser or independently certify a different server implementation.
+It calls the existing `verifyBuildReceipt` before and after the case, rather than
+implementing another build validator.
+
+`allocation.q4Root` must provide canonical Git bytes from Q4
+`f311b7e5daefca656895304732749cd45d55a25e`, at the four paths in
+`source-pins.json`. Do not copy a differently normalized or newer file silently.
+Only existing helper exports are imported: platform commands, guarded pointer,
+committed-selection navigation, abort-only clipboard/WS guards and the one-save
+race between direct download and Save As. The original Q4 oracle is independently
+imported by Python after its exact SHA check. Neither the old Q4 runner nor its
+obsolete execution gate is called. No helper/controller fork or selector fallback
+is introduced. The consumer's passive selection and Enter observations use the
+same source-qualified mirror and intended input selectors.
+
+## Parent interface
+
+- `browser`: parent-owned Playwright Browser; the consumer creates/closes only its
+  own fresh contexts, including a late context returned after a timeout.
+- `url`: exact loopback HTTP `/` or `/office/` URL. The parent invokes once per route
+  on the same frozen application point. A route is never inferred as a pass from
+  the other route.
+- `fixture`: absolute path to this directory's `fixtures/`; both file hashes are
+  fixed in `fixture.json`. Only the Q4 source workbook's hidden locale name differs
+  between the two fixtures. Values, formulas and all style bytes remain the Q4
+  originals.
+- `output`: fresh, nonexistent directory. Downloads and their SHA/byte ledger are
+  written before content assertions. First failure stops all later cases.
+- `budget`: parent's `{check(),workDeadlineMs,cleanupDeadlineMs,signal?}`. Deadlines
+  are epoch milliseconds fixed before this call, work precedes cleanup, and total
+  remaining time is at most ten minutes. Every helper/transport is clipped to the
+  original work deadline; no case/preflight resets it. Cleanup gets only the
+  parent's original reserve. Parent supervision remains required for process-wide
+  interruption; this consumer does not invent a new job timer/manager.
+- `allocation`: explicit authorized scope `spreadsheet448-browser-ctrlenter-locale`,
+  exact url/route/output/source/tree/platform, `stopAtUTC` equal to the cleanup
+  deadline, `qaManifestSha256`, `appRoot`, `dist`, `receipt`,
+  `buildReceiptSha256`, `q4Root` and absolute `python` executable. Placeholder fields
+  in the disabled JSON are not execution permission. Runtime-code/fixture hashes
+  in `files.json`, Q4 bytes, and source/build receipt must qualify before UI.
+
+The parent must keep its own route server/browser alive until the consumer's
+cleanup receipt is written. The consumer never closes the shared Browser. HTTP
+is restricted to the parent's origin, all WebSockets are denied before page load,
+service workers are blocked and clipboard access is abort-only. No system
+clipboard input/output or SDK/model/DOM focus setter is used for acceptance.
+
+## Bounded actual UI plan — NOT RUN
+
+1. Existing Q4 preflight: pointer Open/file chooser, select N1 through the name box
+   and committed mirror, pointer formula field, real keys and sentinel, one save,
+   fresh context, visible field readback and independent saved XML.
+2. Each original en-US and nl-NL fixture opens in a fresh context. Select A1:A2
+   through Q4's name-box route and assert committed selection. Pointer the actual
+   formula field, use platform Select All, type raw `1.234`, require exact field
+   value/focus, then exactly one Control+Enter or Meta+Enter. A passive earliest
+   window listener records trusted Enter, modifier, intended field, focus and raw
+   value before the app handler runs. No retry after unknown input.
+3. Require the committed A1:A2 selection, save actual XLSX, Undo/save baseline,
+   Redo/save correct final values. Reopen that last file in a new context, select
+   C1 and read its unchanged formula, then save/recheck actual XML again.
+4. Independent oracle requires A1=A2=1.234 (en-US) or 1234 (nl-NL). Dependent C1 is
+   4.234/1237; C2 and L1 are 2.468/2468. It checks every populated cell and formula,
+   exact formula attributes, no extra/duplicate cells, unchanged style bytes and
+   cell style indices, hidden region name and preserved source cells. The source
+   baseline and preflight sentinel are separately enumerated. Unknown saved bytes
+   are retained before any FAIL; no extra save, fallback or expectation adaptation.
+
+These are browser checks only. A successful browser context close is not native
+normal-exit/wait0/newPID evidence. Both browser routes and Windows/Linux/macOS
+native shortcut/focus/input/save/reopen remain NOT RUN in this authoring task.
+
+## Pure/source checks and CLI
+
+With canonical Q4 bytes already available, set `OOS448_Q4_ROOT` to that checkout:
+
+```sh
+node --test qa/spreadsheet448-20261215/review.checks.mjs
+python qa/spreadsheet448-20261215/review_oracle.py
+node --check qa/spreadsheet448-20261215/consumer.mjs
+```
+
+The read-only independent saved-file CLI is:
+
+```text
+python qa/spreadsheet448-20261215/oracle.py Q4_ORACLE.py SAVED.xlsx ORIGINAL_FIXTURE.xlsx en-US final
+```
+
+Stages are `baseline`, `final` or `preflight`; locale is en-US or nl-NL. The CLI
+prints actual+expected snapshots and FAIL rather than turning a parser error into
+PASS. It performs no UI or formula calculation.
+
+Actual authoring results: 22 Node controls pass; Python's two test methods cover
+six fixed positives and nine concrete value/cache/formula/style/extra/duplicate/
+locale mutants. Six actual public-engine fixture save/Undo/Redo outputs match the
+strict independent oracle. These are compatibility/source checks, not browser
+acceptance or a physical shortcut run. Syntax checks pass. Original outputs and
+control logs are in `review-proof/`. The parent #448 repair's 26 tests/TSC evidence
+remains separate and is not relabelled as browser proof. No browser, app, server,
+clipboard, screen capture, build, host, CI or download was started here.
