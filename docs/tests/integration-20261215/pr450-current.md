@@ -1,0 +1,17 @@
+Writer Navigator reads fresh paragraph spans without fetching full paragraph text, and Spreadsheet Ctrl+Enter uses the workbook's regional input rules. For example, entering `1.234` into an en-US selection keeps `1.234` instead of converting it to `1234`. The candidate also contains the reviewed CalDAV deduplication change, since merged separately by PR445.
+
+Refs #444, #447, #448. Presentation #443 remains excluded and is tested separately in #446.
+
+Frozen application: `747f0bc7244a5d56bdaceaa6374f2b4d4df74eea`, tree `c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb`, based on `f7681531b1921820d84f06d5c2f50e32cb772f3f`. All seven source/test files match their independently reviewed inputs. Later main version51.1 metadata and the identical CalDAV merge do not retarget this version50.2 test point.
+
+Validation: 90 targeted tests and full non-incremental TypeScript pass. Existing browser regressions pass on Windows, Linux and macOS in [49522774098](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49522774098). Windows and macOS project jobs pass in [49522769341](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49522769341).
+
+**Draft / blocked:** that run's Linux native editor batch times out at `proef-native-editorbatch.py:423`, waiting for A2 after intended ordinary Enter on `Rasterproef`, before Spreadsheet Ctrl+S or saved XLSX/reopen. Actual failed-event modifiers/focus/committed selection were not retained, so the cause and any relationship to this change remain unproven. The native Writer saved DOCX was independently checked; earlier Presentation/Writer subsets are retained separately. Original complete artifacts and job log remain available. No identical retry or native #448 acceptance is claimed.
+
+The dedicated three-OS run [49538193780](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49538193780), QA `5fb58bd7`, retained a body-focus guard failure. Source review proved that the SDK portals its textarea to document.body, making the test's required Writer ancestor impossible. The independently reviewed observer correction keeps actual focus/document ownership strict.
+
+Latest [49543474231](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49543474231), QA `3e2d00a3`, passed all 24 preflight checks on each runner. All three actual cases then navigated to BRAVO with verified portal focus and typed Q, updating the current heading correctly. The next guard rejected the still-focused input because the selected dirty tab's full text includes a hidden `, unsaved changes` accessibility label and no longer equals the bare filename. The case stopped before Undo, save, reopen, Spreadsheet448 or the hosted route. Independent actual audit `d2d21a99`, receipt SHA256 `4c7dfdf3212b586696104e68df4b3ac67f5695ab30e36ab1524defb24e2a0b9d`, retains all three failures and source/clock/cleanup joins. No product focus-loss claim is made.
+
+Separate consumer `c65e47c7` reads the exact direct filename span and retains raw tab text separately. Source review `e787e610` passed 38 observer/source and 22 existing pure checks. It is next-run preparation only: not integrated or executed today, with no automatic resume. All earlier raw failures remain preserved.
+
+Feature-specific native Windows/Linux/macOS acceptance remains incomplete. Function benchmarks, WASM tests and successful builds are not substitutes. No main merge or release is authorized by this PR.

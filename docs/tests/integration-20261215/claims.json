@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "443_SIX_BROWSER_ROUTES_RECORDED_PASS_450_DIRTY_TAB_QA_FAIL_452_PR_CHECKS_RUNNING",
+  "status": "443_BOUNDED_BROWSER_ACCEPTANCE_PASS_450_BLOCKED_452_NORMAL_CI_PENDING",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
     "commit": "e71cd7735ae57de7689b5a0b8f43849358be7996",
@@ -24,7 +24,7 @@
       "owner": "/root/odf434_subset_review",
       "child": 443,
       "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
-      "status": "R5_ALL3_BOTH_ROUTES_RECORDED_PASS_FINAL_AUDIT_PENDING",
+      "status": "PASS_BOUNDED_BROWSER_3OS_2ROUTES_NO_NATIVE_LAYOUT_UI_CLAIM",
       "branch": "codex/presentation-layout-history-20261215",
       "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained",
       "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
@@ -222,10 +222,20 @@
         "application": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
         "preflight": "56_PASS_EACH_PLATFORM",
         "acceptance": "RECORDED_PASS_BOUNDED_BROWSER_LAYOUT_HISTORY_SAVE_FRESH_CONTEXT_REOPEN_6_ROUTES",
-        "independentAudit": "Linux+Mac complete; Windows final audit pending",
+        "independentAudit": {
+          "commit": "3447f28c2677e3be9af29fdbb55689f7c14f8e35",
+          "sha256": "dd06aa5c841bf65409abd60c1bfac844e1380ca4f95eb5a0dbc0adf123d27d66",
+          "preflight": 56,
+          "platforms": 3,
+          "routes": 2,
+          "savedCheckpoints": 54,
+          "originalPNGsViewed": 12,
+          "status": "PASS_BOUNDED_PRODUCTION_BROWSER_THREE_OS_TWO_ROUTES"
+        },
         "nativeFeatureUI": "NOT_RUN",
         "automaticRetry": false
-      }
+      },
+      "mergePermission": "NO_SPECIFIC_PR446_PERMISSION"
     },
     "400": {
       "owner": "/root/counter366_followup_20261130",
@@ -395,7 +405,7 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T12:58:33.599Z",
+  "updatedAtUTC": "2026-12-15T13:02:05.590Z",
   "candidate": {
     "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
     "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
@@ -591,6 +601,15 @@
       "receiptSHA256": "4c7dfdf3212b586696104e68df4b3ac67f5695ab30e36ab1524defb24e2a0b9d",
       "productFinding": false,
       "automaticRetry": false
+    },
+    "nextRunOnly447": {
+      "consumer": "c65e47c73aa5660ae33649b58501325ca34e4e41",
+      "review": "e787e610e6acc270b4feaeb69978be213515244e",
+      "reviewSha256": "9937b2feded742dcc2cce3a337a5d04248390bd841e25f9a0ec8d15bbfa0e9b1",
+      "checks": "38 observer/source +22 existing pure PASS",
+      "runtime": "NOT_RUN",
+      "integrated": false,
+      "automaticResume": false
     }
   },
   "mainAtIntake": {

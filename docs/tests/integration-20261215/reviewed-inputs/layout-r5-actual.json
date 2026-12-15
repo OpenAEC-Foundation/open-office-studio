@@ -1,0 +1,195 @@
+{
+  "status": "PASS_BOUNDED_PRODUCTION_BROWSER_THREE_OS_TWO_ROUTES",
+  "run": 49543482075,
+  "attempt": 1,
+  "QA": "bf68c681c4c4b3bad43cc38e6c40a583be0d3067",
+  "QAtree": "8d6d113671dc6aba4ffd76b0a6ee53835c1afec3",
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "requestSHA256": "7d948b7d3ea15f27bf76dc0067ef2452a0acf2472fde4ce8966a72ea8d222aad",
+  "nonceConsumed": true,
+  "officialArtifacts": [
+    {
+      "platform": "Linux",
+      "jobId": 152538548217,
+      "artifactId": 16882070741,
+      "zipBytes": 1642417,
+      "zipSHA256": "1bba9958d65eb5ec1edccab3f73fb4d428416ab33641a4f895d1f9c1104ab490",
+      "members": 65,
+      "jobConclusion": "success"
+    },
+    {
+      "platform": "Windows",
+      "jobId": 152538548576,
+      "artifactId": 16881512300,
+      "zipBytes": 1663317,
+      "zipSHA256": "09a2d90a548ae29d0986fd926c09f211735c1c725cd1e30e213b7d9b5bfbdb14",
+      "members": 65,
+      "jobConclusion": "success"
+    },
+    {
+      "platform": "macOS",
+      "jobId": 152538548638,
+      "artifactId": 16881461993,
+      "zipBytes": 1698209,
+      "zipSHA256": "f671d3d5bb8a0f9d90c411206fbbea82516d6dcc8a43765c4a3aad331983a3b0",
+      "members": 65,
+      "jobConclusion": "success"
+    }
+  ],
+  "actualPreflight": "All three hosted runners complete actual56/56 PASS,0FAIL,0SKIP before UI. Captured raw TAP SHA and supervisor exit0/noSignal/noTimeout/owned-root-exit are independently joined.",
+  "functionalScope": "Linux/Windows/macOS on / and /office/: real title prefix edit -> same-layout no-op -> different one-slide layout with resetOFF -> Undo/Undo/Redo/Redo -> close original context and fresh-context reopen/save; nine actual saved checkpoints per route.",
+  "savedOutputs": {
+    "total": 54,
+    "routes": 6,
+    "perRoute": 9,
+    "partsPerPPTX": 48,
+    "checks": "Each actual saved PPTX complete SHA/bytes/CRC equals the independently audited R4 baseline/edited/layout reference appropriate to its checkpoint. Original raw bytes reused only after whole-file equality.",
+    "references": {
+      "baseline.pptx": {
+        "file": "reference-baseline.pptx",
+        "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+        "bytes": 37962
+      },
+      "edited.pptx": {
+        "file": "reference-edited.pptx",
+        "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+        "bytes": 37971
+      },
+      "layout.pptx": {
+        "file": "reference-layout.pptx",
+        "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+        "bytes": 37969
+      }
+    },
+    "baseline": "Exact prepared-source part floor; Undo title returns whole baseline bytes.",
+    "edited": "Exact source-qualified Q title/optional Normal-refit reference; same-layout/Undo layout/Redo title return whole edited bytes.",
+    "layout": "Only raw relationship Target slideLayout7.xml -> slideLayout1.xml differs from edited; authored geometry, fit, unknown XML, all other attributes/relationships and47 other parts remain byte-identical. Redo layout and fresh reopen reproduce whole layout bytes."
+  },
+  "MacSelector": {
+    "actualMode": "mac-native-typeahead",
+    "confirmed": "Both target7 and target1 recorded per route, darwin. Source-bound actual Name-click/ShiftTab/per-character typeahead/Tab path and strict focus/value assertions reach success before Apply.",
+    "proofLimit": "No separately retained raw per-key DOM isTrusted or focus snapshot series; guard completion/source-bound genuine Playwright keyboard calls and confirmed state are the evidence. No physical HID/native-app claim."
+  },
+  "sourceClockCleanup": "All3 complete6919APP Git input maps, immutableAPP/QA/source-tree/buildreceipt/served-hash ledgers and raw request hash joined. Original35work/5cleanup/3upload clocks and route/child/input limits hold. All6 contexts/browser/server and final source/build verifier receipts true; each route and whole round exit0/noSignal/noTimeout with observed owned root exit.",
+  "independentOraclePeers": [
+    {
+      "commit": "00aa6b77482885775f0a4adbce0528ae0fea39ec",
+      "path": "docs/tests/layout443-refit-review-20261215/receipt.json",
+      "sha256": "5a64bc280e2daa35c6a887786cf9bc90e384b5275e3a76456d650ad1e5c59d32",
+      "scope": "Independent title-refit oracle/source review reused unchanged; no self-review or relaxed criteria."
+    },
+    {
+      "commit": "bd9ff063ef87c8e36e60cde5586898911621ca14",
+      "path": "docs/tests/review-layout443-assembly-20261215/review-544.json",
+      "sha256": "dc7fc7586d8be913126b979d4744929d9bd1d57745a5039447651fad4fa0d455",
+      "scope": "Independent title-refit oracle/source review reused unchanged; no self-review or relaxed criteria."
+    }
+  ],
+  "PNGReview": [
+    {
+      "file": "Linux-hosted-after-redo.png",
+      "bytes": 121631,
+      "sha256": "9961e26e6ace85062a5d9843b4024d3392e6b4ae4ed814e2388c1d1e3e4c9b73",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "Linux-hosted-reopened.png",
+      "bytes": 119786,
+      "sha256": "d7268b4838b5704d8606c2a7a725f98b875d1bffccb45a6cfd2abac9d0457176",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "Linux-root-after-redo.png",
+      "bytes": 121803,
+      "sha256": "e17f446b713e77b4c5a4f5e80f0624bae4656c25b2ff10dc7cce410ef6485161",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "Linux-root-reopened.png",
+      "bytes": 119786,
+      "sha256": "d7268b4838b5704d8606c2a7a725f98b875d1bffccb45a6cfd2abac9d0457176",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "Windows-hosted-after-redo.png",
+      "bytes": 128093,
+      "sha256": "a65ed61020aa082b4e0327d5a364306c8f322112685fe1ca1a3f3ba4be961da1",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "Windows-hosted-reopened.png",
+      "bytes": 124412,
+      "sha256": "6af7f9ad50eea7eb78e58871b7fc7a81b33b80e3382344fd072c7e86c6c114f0",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "Windows-root-after-redo.png",
+      "bytes": 127996,
+      "sha256": "a5497225e82b01619cec2d16bc696c9c711de5f1903f5e6b9d6be14d644ce4d9",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "Windows-root-reopened.png",
+      "bytes": 124503,
+      "sha256": "663af8864e7f142ac763821ec4d3ef78eef6bc2e42d9662f3984599d0b1526a1",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "macOS-hosted-after-redo.png",
+      "bytes": 137516,
+      "sha256": "32ef61904688f34771653f7cbea9bcf4e188b5fa99ebff1b117e06ac8fec1877",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "macOS-hosted-reopened.png",
+      "bytes": 133249,
+      "sha256": "12e6634d1ceb99af2a5486b74439f948f0831f616b8ddbe7217b0c21fd2c1f60",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "macOS-root-after-redo.png",
+      "bytes": 137262,
+      "sha256": "633f8693a4f1ed594b58e50e8baa3c5c647f32bad6d8308d80943ed02d82ad35",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    },
+    {
+      "file": "macOS-root-reopened.png",
+      "bytes": 131944,
+      "sha256": "2f59fdb266df15ae4c395d22ca8abf21bec132bb6fe740f7dc7fc6570f22e084",
+      "viewedDirectly": true,
+      "observation": "Actual original first-slide QLayout history/title visible after redo or in freshly reopened document; surrounding original slide visible. CustomXML warning seen; source customXML bytes independently preserved.",
+      "limits": "No numeric/pixel-fit, complete-document or native-app claim."
+    }
+  ],
+  "oldFailures": "R1/R2/R3 and R4Mac failures remain preserved/consumed. R5 gives fresh observed acceptance for this bounded browser case, not retroactive PASS.",
+  "limits": [
+    "This is supported production-built Chromium browser routing; no Windows/Linux/macOS Tauri/native application/package/signature/physical HID acceptance.",
+    "No complete-document rendering/fidelity, numeric-fit, cross-OS font/pixel identity or universal browser-descendant closure claim.",
+    "Actual dist asset bodies absent from proof; served hashes join retained source-bound receipt inventory only, not a complete independent asset rehash.",
+    "No product/oracle/consumer/fixture edits, new host/browser/GUI/input/SDK/build/CI/API/artifact download or main action by reviewer.",
+    "This evidence does not authorize main/release publication or issue status changes. Root remains sole coordinator."
+  ]
+}

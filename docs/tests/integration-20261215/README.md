@@ -78,3 +78,10 @@ Presentation run49543482075 is SUCCESS on all three runners and both routes, wit
 Feature run49543474231 is FAILURE on all three runners after24 preflight passes each. Actual portal focus, BRAVO navigation and Q edit succeeded. The observer then used whole dirty-tab text (including the hidden unsaved-changes label) as a bare filename and rejected the still-focused input before Undo. No save/reopen, Spreadsheet448 case or hosted run was reached. Independent actual audit d2d21a99/4c7dfdf3 preserves all failures and cleanup limitations. The separate corrected consumer c65e47c7 is source-only next-run preparation, not taken into the frozen QA or executed today. Full allocation intake closed12:52UTC.
 
 PR452 is the only new specifically authorized merge scope: README nine-language count and one separated CalDAV duplicate regression test, sourcea3867f3a. Source review passes; regular three-platform PR run49543987863 is still running. No application code changes, new native feature acceptance or publication is claimed. Incomplete owned CI must be cancelled by13:35UTC for safe wind-down.
+
+
+## Independent final targeted audits
+
+Presentation audit3447f28c/dd06aa5c independently closes all54 PPTX checkpoints and twelve original images across three OSes/two routes. Actual56-check preflight, source/served build receipt, strict XML preservation, history, fresh-context save/reopen, own exit and browser/server/context cleanup joins pass. Physical HID, native app layout UI, full-document fidelity and signing remain outside this bounded result. PR446 stays draft without specific merge permission.
+
+Feature auditd2d21a99 preserves all three real R3 failures; there is no saved/history/reopen/Spreadsheet448 acceptance. Consumer c65 has independent next-run-only reviewe787e610/9937b2fe (38+22 pure checks), but is not integrated into QA3e or executed today. No automatic resume. PR450 remains draft and additionally blocked by the separate native Linux A2 failure.
