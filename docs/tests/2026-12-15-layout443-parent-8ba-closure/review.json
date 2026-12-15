@@ -1,0 +1,86 @@
+{
+  "status": "PASS_SOURCE_TEST_CLOSURE_ONLY",
+  "source": "8ba83dba7b31de47ac32391791af81046b96477f",
+  "tree": "279d2e127610838946068a752830ccfcc5f3fb98",
+  "oldReview": "28683f70f56dd8376d61dc8358c0e7c16f8a15a1",
+  "changed": [
+    {
+      "path": "qa/presentation-layout-round-20261215/contract.checks.mjs",
+      "bytes": 9911,
+      "sha256": "3f132ad1bc7825cc4114e69163ad7d491492f1e0f7e1df6f6a579d4821c8b18f"
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/controls.tap",
+      "bytes": 5542,
+      "sha256": "f09f71dceac1b858ed5095d9e21bd0851cd5962c48a136806e2711a3fd888a53"
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/manifest.json",
+      "bytes": 4660,
+      "sha256": "c9d6a9579f371d20cda71b797dc91028a4695926643a0b95b319213d785e3eb6"
+    },
+    {
+      "path": "qa/presentation-layout-round-20261215/results.json",
+      "bytes": 3965,
+      "sha256": "f511fd3f5eb29716e474a7e771ae2dedd35abaf39ef87acc447ea8dbe972f6e0"
+    }
+  ],
+  "manifestSHA256": "c9d6a9579f371d20cda71b797dc91028a4695926643a0b95b319213d785e3eb6",
+  "manifestInputs": 24,
+  "preservedManifestInputs": [
+    ".github/workflows/office-tab-focus.yml",
+    "qa/presentation-layout-history-20261215/README.md",
+    "qa/presentation-layout-history-20261215/case.mjs",
+    "qa/presentation-layout-history-20261215/contract.checks.mjs",
+    "qa/presentation-layout-history-20261215/fixture.mjs",
+    "qa/presentation-layout-history-20261215/preparation.json",
+    "qa/presentation-layout-round-20261215/.gitattributes",
+    "qa/presentation-layout-round-20261215/README.md",
+    "qa/presentation-layout-round-20261215/app-inputs.json",
+    "qa/presentation-layout-round-20261215/authority.mjs",
+    "qa/presentation-layout-round-20261215/build-options.checks.mjs",
+    "qa/presentation-layout-round-20261215/checkpoint.mjs",
+    "qa/presentation-layout-round-20261215/command.mjs",
+    "qa/presentation-layout-round-20261215/make-manifest.mjs",
+    "qa/presentation-layout-round-20261215/make-workflow.py",
+    "qa/presentation-layout-round-20261215/network.mjs",
+    "qa/presentation-layout-round-20261215/own-command.mjs",
+    "qa/presentation-layout-round-20261215/plan.mjs",
+    "qa/presentation-layout-round-20261215/qualify.mjs",
+    "qa/presentation-layout-round-20261215/request.disabled.json",
+    "qa/presentation-layout-round-20261215/run.mjs",
+    "qa/presentation-layout-round-20261215/runtime-tools.mjs",
+    "qa/presentation-layout-round-20261215/source.mjs"
+  ],
+  "targeted": {
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern",
+      "Workflow normal job and authority",
+      "qa/presentation-layout-round-20261215/contract.checks.mjs"
+    ],
+    "exit": 0,
+    "output": "targeted.txt",
+    "sha256": "cd0628b5b56a6109963461bffdda091692d7f0a638b1a5bca0bbcf346902a81a",
+    "exactNewTestSHA256": "3f132ad1bc7825cc4114e69163ad7d491492f1e0f7e1df6f6a579d4821c8b18f",
+    "assembly": "New test copied verbatim from8ba into own review checkout; all imported runtime/workflow/authority inputs byte-identical to8ba; own HEAD canonical workflow/authority identical; original test bytes restored afterward.",
+    "actualPhysicalCRLF": [
+      ".github/workflows/office-tab-focus.yml",
+      "qa/presentation-layout-round-20261215/authority.mjs"
+    ]
+  },
+  "runtimeWorkflowConsumerUnchanged": true,
+  "consumerSHA256": "639306d7e819895de040bccf38f43c599aca9ec973526a5fdfde871bf302813a",
+  "clean": true,
+  "build": false,
+  "browser": false,
+  "CI": false,
+  "host": false,
+  "main": false,
+  "combinedVerdict": "PASS_SOURCE_WITH_RUNTIME_LIMITS",
+  "inheritedReview": "28683f70f56dd8376d61dc8358c0e7c16f8a15a1",
+  "closureFinding": "PARENT-CHECKOUT-EOL CLOSED",
+  "reused": "Other27 formerly passing pure methods and19 independent helper/source controls retained by exact runtime/workflow/consumer byte equality; no broad retest.",
+  "remaining": "Actual build, production UI routes, real platform/browser behavior, timings and execution allocation remain NOT_RUN; root alone may allocate."
+}
