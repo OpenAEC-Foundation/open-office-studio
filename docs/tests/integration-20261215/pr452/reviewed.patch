@@ -1,0 +1,36 @@
+diff --git a/README.md b/README.md
+index c7cbfe5f..8f0391d4 100644
+--- a/README.md
++++ b/README.md
+@@ -18,7 +18,7 @@
+ 
+ Open Office Studio is a local office environment for Windows, macOS and Linux. It opens and saves Word, Excel and PowerPoint files directly, opens old Microsoft Access databases as an editable copy, and includes a notes module and an email client. Everything runs on your own computer; there is no account and no cloud service.
+ 
+-> **Status:** Open Office Studio is under active development. The latest stable release includes signed desktop installers. Test it with copies of your files before relying on it. Eight interface languages are available. See the [release audit and known limitations](docs/tests/2026-10-30-vrijgavecontrole.md), including a confirmed spreadsheet engine crash with `=ISOWEEKNUM()` without an argument.
++> **Status:** Open Office Studio is under active development. The latest stable release includes signed desktop installers. Test it with copies of your files before relying on it. Nine interface languages are available. See the [release audit and known limitations](docs/tests/2026-10-30-vrijgavecontrole.md), including a confirmed spreadsheet engine crash with `=ISOWEEKNUM()` without an argument.
+ 
+ ## Suite or a separate app
+ 
+diff --git a/packages/email/src/agenda/caldav.test.ts b/packages/email/src/agenda/caldav.test.ts
+index fe9b2715..e36908d4 100644
+--- a/packages/email/src/agenda/caldav.test.ts
++++ b/packages/email/src/agenda/caldav.test.ts
+@@ -148,6 +148,18 @@ describe("CalDAV: antwoorden lezen (#103)", () => {
+       expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([{ href: `${basis}werk/`, naam: "Eerste", kleur: "crimson", onderdelen: ["VEVENT"] }]);
+     });
+ 
++    it("behoudt de volgorde en eerste gegevens als een agenda na een andere opnieuw voorkomt", () => {
++      const xml = multistatus(
++        verzameling("werk/", "Werk", "#FF0000"),
++        verzameling("privé", "Privé", "#2e8b57"),
++        verzameling("werk", "Latere", "#2e8b57").replace("VEVENT", "VTODO"),
++      );
++      expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([
++        { href: `${basis}werk/`, naam: "Werk", kleur: "crimson", onderdelen: ["VEVENT"] },
++        { href: `${basis}priv%C3%A9/`, naam: "Privé", kleur: "seagreen", onderdelen: ["VEVENT"] },
++      ]);
++    });
++
+     it("houdt twee verschillende agendapaden afzonderlijk", () => {
+       const xml = multistatus(verzameling("werk", "Werk", "#FF0000"), verzameling("privé", "Privé", "#2e8b57"));
+       expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([

@@ -69,3 +69,12 @@ Latest observed main e71 is an external PR445 merge after external version prepa
 ## Final reviewed targeted allocations
 
 At12:47UTC the coordinator dispatched exactly one fresh allocation per reviewed correction: feature run49543474231 (QA3e2d00a3/APP747f) and layout run49543482075 (QAbf68c681/APPb214). Absolute end13:35:24/13:35UTC is before14:40CET wind-down. Fresh actor/ref/main/queue/source/review/hash checks passed. Mandatory CI preflight is24/56 checks respectively; no result is assumed. The independent R2/R4 content audits and new source-review receipts are retained in reviewed-inputs. No change to app points, product scope, old failures, native Linux A2 blocker or merge permission.
+
+
+## Targeted runs completed
+
+Presentation run49543482075 is SUCCESS on all three runners and both routes, with56 preflight checks per OS and54 saved PPTX checkpoints. Independent final Windows content audit is pending; Linux/macOS exact XML/history/reopen checks pass. This remains browser-only acceptance and does not imply native layout UI or release signing.
+
+Feature run49543474231 is FAILURE on all three runners after24 preflight passes each. Actual portal focus, BRAVO navigation and Q edit succeeded. The observer then used whole dirty-tab text (including the hidden unsaved-changes label) as a bare filename and rejected the still-focused input before Undo. No save/reopen, Spreadsheet448 case or hosted run was reached. Independent actual audit d2d21a99/4c7dfdf3 preserves all failures and cleanup limitations. The separate corrected consumer c65e47c7 is source-only next-run preparation, not taken into the frozen QA or executed today. Full allocation intake closed12:52UTC.
+
+PR452 is the only new specifically authorized merge scope: README nine-language count and one separated CalDAV duplicate regression test, sourcea3867f3a. Source review passes; regular three-platform PR run49543987863 is still running. No application code changes, new native feature acceptance or publication is claimed. Incomplete owned CI must be cancelled by13:35UTC for safe wind-down.

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "REVIEWED_TARGETED_RETESTS_STARTED_NO_MAIN_READY_CLAIM",
+  "status": "443_SIX_BROWSER_ROUTES_RECORDED_PASS_450_DIRTY_TAB_QA_FAIL_452_PR_CHECKS_RUNNING",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
     "commit": "e71cd7735ae57de7689b5a0b8f43849358be7996",
@@ -24,7 +24,7 @@
       "owner": "/root/odf434_subset_review",
       "child": 443,
       "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
-      "status": "R5_REVIEWED_MAC_SELECT_RETEST_STARTED",
+      "status": "R5_ALL3_BOTH_ROUTES_RECORDED_PASS_FINAL_AUDIT_PENDING",
       "branch": "codex/presentation-layout-history-20261215",
       "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained",
       "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
@@ -190,13 +190,40 @@
         "independentAudit": "da0fa090/67408dbc: LINUX_WINDOWS_BOTH_ROUTES_36PPTX_PASS; MAC_FAIL_BEFORE_APPLY",
         "automaticRetry": false
       },
-      "activeUIAllocation": {
+      "activeUIAllocation": null,
+      "uiAllocation5": {
         "run": 49543482075,
-        "status": "queued",
+        "status": "completed",
+        "conclusion": "success",
         "qa": "bf68c681c4c4b3bad43cc38e6c40a583be0d3067",
+        "artifacts": [
+          {
+            "id": 16882070741,
+            "name": "layout-private-20261215-Linux",
+            "bytes": 1642417,
+            "sha256": "1bba9958d65eb5ec1edccab3f73fb4d428416ab33641a4f895d1f9c1104ab490",
+            "members": 65
+          },
+          {
+            "id": 16881512300,
+            "name": "layout-private-20261215-Windows",
+            "bytes": 1663317,
+            "sha256": "09a2d90a548ae29d0986fd926c09f211735c1c725cd1e30e213b7d9b5bfbdb14",
+            "members": 65
+          },
+          {
+            "id": 16881461993,
+            "name": "layout-private-20261215-macOS",
+            "bytes": 1698209,
+            "sha256": "f671d3d5bb8a0f9d90c411206fbbea82516d6dcc8a43765c4a3aad331983a3b0",
+            "members": 65
+          }
+        ],
         "application": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
-        "nonce": "73138febc971bff7235b7beefcdc0bb9",
-        "deadline": "2026-12-15T13:35:00Z",
+        "preflight": "56_PASS_EACH_PLATFORM",
+        "acceptance": "RECORDED_PASS_BOUNDED_BROWSER_LAYOUT_HISTORY_SAVE_FRESH_CONTEXT_REOPEN_6_ROUTES",
+        "independentAudit": "Linux+Mac complete; Windows final audit pending",
+        "nativeFeatureUI": "NOT_RUN",
         "automaticRetry": false
       }
     },
@@ -368,7 +395,7 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T12:48:40.326Z",
+  "updatedAtUTC": "2026-12-15T12:58:33.599Z",
   "candidate": {
     "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
     "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
@@ -493,15 +520,7 @@
       "functionalFeatureAcceptance": "NOT_RUN",
       "automaticRetry": false
     },
-    "activeUIAllocation": {
-      "run": 49543474231,
-      "status": "queued",
-      "qa": "3e2d00a33ee6e11346f57cd13f26dac1cf16c649",
-      "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
-      "nonce": "b10b195bff1ae8a6c2eb5b37c2075ca0",
-      "deadline": "2026-12-15T13:35:24Z",
-      "automaticRetry": false
-    },
+    "activeUIAllocation": null,
     "nextQa": "5fb58bd72a4b9de0c991de4a8379e7fed64e6241",
     "nextQaStatus": "FROZEN_3e_NO_MORE_SOURCE_CHANGE",
     "featureAllocation2": {
@@ -535,6 +554,42 @@
         }
       ],
       "independentAudit": "9389f946/998d0adc: ACTUAL23_PASS_EACH; FAIL_FIRST_BODY_FOCUS_WAIT; NO_EDIT_SAVE_448_HOSTED",
+      "automaticRetry": false
+    },
+    "featureAllocation3": {
+      "run": 49543474231,
+      "status": "completed",
+      "conclusion": "failure",
+      "qa": "3e2d00a33ee6e11346f57cd13f26dac1cf16c649",
+      "artifacts": [
+        {
+          "id": 16882250262,
+          "name": "feature-private-20261215-Linux",
+          "bytes": 1131832,
+          "sha256": "96ffc32e2c7b4fbf55e838daac76c85918349517cc83fd4a4a759f6f78132cc5",
+          "members": 64
+        },
+        {
+          "id": 16882315984,
+          "name": "feature-private-20261215-Windows",
+          "bytes": 1183010,
+          "sha256": "89af80130ad0dd206be2048d041bb9e897e71f6d213f90461f039ce6175607ff",
+          "members": 64
+        },
+        {
+          "id": 16880803448,
+          "name": "feature-private-20261215-macOS",
+          "bytes": 1182976,
+          "sha256": "3839b9b7de5d5506346ce2cdce440469eadebb350cb5047e1eb1cc8728eebb6a",
+          "members": 64
+        }
+      ],
+      "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "preflight": "24_PASS_EACH_PLATFORM",
+      "boundary": "Actual portal focus, BRAVO navigation and Q edit succeeded; hidden unsaved label changes full tab text, so bare filename equality incorrectly rejects still-focused input before Undo. No save/reopen/448/hosted run.",
+      "audit": "d2d21a999fbd456dbe6a89205333966b3a05abd4",
+      "receiptSHA256": "4c7dfdf3212b586696104e68df4b3ac67f5695ab30e36ab1524defb24e2a0b9d",
+      "productFinding": false,
       "automaticRetry": false
     }
   },
@@ -603,5 +658,20 @@
     "featureFinal3e": "20 local contract/build/wiring PASS; consumer30+22 and independent4 binding checks; actual CI24 required",
     "layoutBf68": "10 helper +11 independent models; prior oracle unchanged; actual CI56 required",
     "executionPointsChanged": false
-  }
+  },
+  "approved452": {
+    "source": "a3867f3a05d0e01477e7374605fd6e2f131dcc07",
+    "paths": [
+      "README.md",
+      "packages/email/src/agenda/caldav.test.ts"
+    ],
+    "explicitMergePermission": true,
+    "review": "SOURCE_REVIEW_PASS",
+    "run": 49543987863,
+    "status": "NORMAL_PR_CHECKS_RUNNING",
+    "merge": false,
+    "publication": false,
+    "cancelIfIncompleteAtUTC": "2026-12-15T13:35:00Z"
+  },
+  "newFullAllocationsClosedAtUTC": "2026-12-15T12:52:00Z"
 }
