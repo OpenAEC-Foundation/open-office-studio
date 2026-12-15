@@ -1,0 +1,63 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "consumerCommit": "a063aecf74998be88bd2d744c30b923f648ff1a7",
+  "consumerTree": "0af8df28f7e9e204dfc73bcc5454b33988a5abe6",
+  "scope": "QA Navigator consumer only. Product/performance review bd7b00ad retained without repeating product or benchmark checks.",
+  "materialFindings": [
+    {
+      "id": "R447-1",
+      "path": "qa/navigator447-20261215/consumer.mjs:8,353-389",
+      "problem": "Actual loaded static sibling verifyBuildReceipt is not the Git blob checked under allocation.build.cwd. Consumer/preparation may remain exact while a different local helper executes.",
+      "actualCountercase": "Original canonical verifier rejects missing dist. Isolated assembly with same consumer/fixture/preparation and only sibling replacement passes all19Git source pins, calls fakevalidator and reaches one mocknewContext. That stub rejects; no real browser/host/UI.",
+      "requiredClosure": "Bind the actually loaded validator/dependency paths and bytes to the reviewed source/runtime before use. Do not equate unrelated allocation Gitblob with loaded module or borrow old helper authority."
+    },
+    {
+      "id": "R447-2",
+      "path": "qa/navigator447-20261215/consumer.mjs:353-377",
+      "problem": "Pre-UI verifyBuildReceipt is awaited directly outside bounded(), and source Gitreads have no clipped timeout. Parent work/cleanup deadlines do not bound this phase.",
+      "actualCountercase": "Actual consumer with a waiting verifier remains unsettled after40ms work and100ms cleanup; at166ms initialreport stillNOTRUN, no cleanup/final error. Model uses zero real browser or active process/network resources.",
+      "requiredClosure": "Apply the original work clock to pre-UI qualification, including clipped/bounded source subprocesses, retain first clock failure and enter own cleanup. Parent process supervision remains required for inherently in-flight synchronous/OS calls."
+    }
+  ],
+  "checks": {
+    "pure22": {
+      "pass": 22,
+      "raw": "pure-checks.json",
+      "enabledBrowserRuns": 0
+    },
+    "ownActualFunctionCountercases": {
+      "raw": "countercases.json",
+      "script": "countercases.mjs",
+      "actualConsumerUnchanged": true,
+      "sourcePins19Passed": true,
+      "realContexts": 0
+    },
+    "source19AndFixture": {
+      "pass": true,
+      "raw": "source-bindings.json"
+    },
+    "nativeFixture": "Author current-WASM27paragraph/3heading qualification retained and Git/hash joined; not rerun by reviewer."
+  },
+  "otherSourceReview": [
+    "Fixture and independent OOXML oracle cover all27paragraph texts and three actual native headings, inherited outline resolution, unknown block/deleted text/plain-field guards. Synthetic limited scope only; no style/package fidelity claim.",
+    "Actual View/Navigator/heading label selectors agree with current pinned source. Unique label, active button, Enter bodyfocus, bodyKey inputfocus/modal guards and current-state is-huidig are required. No SDK/model/DOM focus setter.",
+    "Undo/Redo requires visible heading rollback/forward; saved final DOCX exact paragraph/heading oracle and fresh own-context reopen/resave required. Intermediate history-body saved snapshots are not claimed.",
+    "Save persists download before OOXML comparison; failure can leave raw savedfile without successful saved-phase SHA/ledger. Collector must preserve whole outputdirectory, not only passed phases.",
+    "Wheel/pixel/OCR remainsNOTQUALIFIED. No automatic canvas glyph or whole-app performance result.",
+    "Source binds served HTML response hash; parent still owns verified runtime assets/server/browser. Default-disabled call returns before touching browser or output; late contexts are attempted in owncleanup and unresolved creation fails closed, not native lifecycle evidence."
+  ],
+  "runtime": {
+    "bothBrowserRoutes": "NOTRUN",
+    "nativeWindowsLinuxMac": "NOTRUN",
+    "performanceOrProductReviewRepeated": false,
+    "newBuildHostGUIOfficeGETClipboard": false
+  },
+  "sourcePrecisions": [
+    "The sibling validator is correct/byte-equal at this exact Gitpoint. Finding is loaded runtime dependency qualification, not a claim of malicious current source.",
+    "Slow verifier case is a controlled async model demonstrating absent consumer deadline enforcement; no actual filesystem hang or host timed out.",
+    "MacCommandArrow route is genuinely patched by current pinned adapter. No Macnavigation blocker reported.",
+    "The already green22pure checks do not cover the demonstrated loaded-validator/deadline paths."
+  ],
+  "cleanup": "All own Node commands completed. The intentionally unresolved model promise owns no process/GUI/socket and does not keep Node alive. Own ignored proof assemblies remain retained. No capture/runtime session started.",
+  "mainRelease": "No product, author files, main, CI, issues, tag or publication modified. Independent next intake only."
+}

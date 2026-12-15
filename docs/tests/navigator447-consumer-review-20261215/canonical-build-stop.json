@@ -1,0 +1,24 @@
+{
+  "issue": 447,
+  "status": "FAIL_OR_DRIVER_BLOCKED",
+  "route": "/",
+  "viewport": {
+    "width": 1400,
+    "height": 1000
+  },
+  "phases": [],
+  "networkAttempts": [],
+  "webSocketAttempts": [],
+  "errors": [],
+  "contexts": [],
+  "limits": [
+    "Browser-only functional case; no native or whole-app performance acceptance",
+    "Arbitrary Wheel/viewport-point acceptance NOTQUALIFIED",
+    "Screenshots retained; automatic canvas-glyph pixel/OCR acceptance NOTQUALIFIED"
+  ],
+  "failure": {
+    "message": "Error: ENOENT: no such file or directory, realpath 'C:\\Users\\alper\\.codex\\worktrees\\review-navigator447-20261215\\open-office-studio\\.local\\review447-peer-XXmB75\\DIST_DOES_NOT_EXIST'",
+    "stack": "Error: ENOENT: no such file or directory, realpath 'C:\\Users\\alper\\.codex\\worktrees\\review-navigator447-20261215\\open-office-studio\\.local\\review447-peer-XXmB75\\DIST_DOES_NOT_EXIST'\n    at async realpath (node:internal/fs/promises:1896:10)\n    at async verifyBuildReceipt (file:///C:/Users/alper/.codex/worktrees/review-navigator447-20261215/open-office-studio/.local/review447-consumer/scripts/writer-proefbuild.mjs:79:18)\n    at async Module.runNavigator447 (file:///C:/Users/alper/.codex/worktrees/review-navigator447-20261215/open-office-studio/.local/review447-consumer/qa/navigator447-20261215/consumer.mjs:384:19)\n    at async file:///C:/Users/alper/.codex/worktrees/review-navigator447-20261215/open-office-studio/docs/tests/navigator447-consumer-review-20261215/countercases.mjs:29:18"
+  },
+  "cleanup": true
+}
