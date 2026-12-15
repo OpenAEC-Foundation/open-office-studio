@@ -1,11 +1,11 @@
 {
   "status": "PASS_PURE_PORTAL_OBSERVER_AND_REAL_ADAPTER_SOURCE",
-  "checks": 30,
+  "checks": 38,
   "negativeCases": [
     "button retains focus",
     "duplicate input including hidden stale portal",
     "no input",
-    "wrong document",
+    "wrong document despite matching raw tabtext",
     "duplicate active tab",
     "hidden active tab",
     "wrong owner document",
@@ -26,7 +26,12 @@
     "no visible canvas",
     "no Navigator",
     "two Navigators",
-    "modal"
+    "modal",
+    "missing direct filename",
+    "duplicate direct filename",
+    "hidden filename",
+    "non-span filename",
+    "suffix lookalike is not exact filename"
   ],
   "sdk": {
     "version": "0.5.1",
@@ -35,8 +40,19 @@
     "textarea": "jsx(\"textarea\",{ref:j,className:\"paged-editor__yrs-input paged-editor__hidden-pm ProseMirror\",\"data-testid\":\"yrs-input\",\"data-yrs-story\":d,\"aria-label\":\"Document input\"",
     "portal": "return typeof document<\"u\"&&document.body?createPortal(Nr,document.body):Nr"
   },
-  "consumerSha256": "307e51608670650fa4aae35882441aaeb1ceca9140303bb7c9221891ae33e262",
+  "consumerSha256": "3a564cafac06779e4da71f3ad53e18d608e0b38cec21235455c092660cea93e9",
   "enabledBrowserRuns": 0,
+  "unchangedFunctions": [
+    "bodyKey",
+    "open",
+    "choose",
+    "save",
+    "waitCurrent",
+    "passive",
+    "milestone",
+    "validateRequest",
+    "withinParentDeadline"
+  ],
   "limits": [
     "Synthetic DOM records test the exact serialized observer; no live focus receiver or Enter success established",
     "Ownership only qualified for one visible Writer and one active document in a fresh context",

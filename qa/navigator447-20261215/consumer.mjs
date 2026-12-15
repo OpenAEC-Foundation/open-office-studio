@@ -101,17 +101,23 @@ export function observeNavigator447({ documentName, waitForFocus = false } = {})
   const navs = Array.from(document.querySelectorAll(".tw-navigator")).filter(visible);
   const writers = Array.from(document.querySelectorAll(".office-tekst")).filter(visible);
   const tabs = Array.from(document.querySelectorAll('.office-tab[aria-selected="true"]'));
+  const tabNames = tabs.length === 1 ? Array.from(tabs[0].querySelectorAll(":scope > .office-tabnaam")) : [];
+  const tabName = tabNames.length === 1 ? tabNames[0] : null;
   const inputs = Array.from(document.querySelectorAll('.paged-editor__yrs-input'));
   const input = inputs.length === 1 ? inputs[0] : null;
   const nav = navs.length === 1 ? navs[0] : null;
   const canvases = writers.length === 1 ? Array.from(writers[0].querySelectorAll(".canvas-page canvas")).filter(visible) : [];
   const modal = Array.from(document.querySelectorAll('[role="dialog"]')).some(visible);
   const focus = {
-    contract: "SINGLE_WRITER_BODY_PORTAL_V1",
+    contract: "SINGLE_WRITER_BODY_PORTAL_FILENAME_V2",
     inputCount: inputs.length, writerCount: writers.length, navigatorCount: navs.length,
     canvasCount: canvases.length, activeTabCount: tabs.length,
     expectedDocument: documentName,
-    activeDocument: tabs.length === 1 ? tabs[0].textContent : null,
+    activeDocument: tabName?.textContent ?? null,
+    activeTabRawText: tabs.length === 1 ? tabs[0].textContent : null,
+    filenameCount: tabNames.length,
+    filenameVisible: visible(tabName),
+    filenameSpan: tabName?.tagName === "SPAN",
     actualActiveInput: a === input && input !== null,
     bodyPortal: !!input && input.parentElement === document.body,
     textarea: input?.tagName === "TEXTAREA",
@@ -125,6 +131,7 @@ export function observeNavigator447({ documentName, waitForFocus = false } = {})
     focus.testId === "yrs-input" && focus.story === "body" && focus.ariaLabel === "Document input" &&
     focus.writable && focus.visible && focus.writerCount === 1 && focus.navigatorCount === 1 &&
     focus.canvasCount > 0 && focus.activeTabCount === 1 && visible(tabs[0]) &&
+    focus.filenameCount === 1 && focus.filenameVisible && focus.filenameSpan &&
     typeof documentName === "string" && documentName.length > 0 && focus.activeDocument === documentName && !modal;
   const state = {
     time: Date.now(), inputFocused, focus,

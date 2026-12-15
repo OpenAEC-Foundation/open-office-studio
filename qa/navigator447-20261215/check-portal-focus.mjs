@@ -4,6 +4,7 @@ import vm from "node:vm";
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import ts from "typescript";
+import { execFileSync } from "node:child_process";
 import { observeNavigator447, runNavigator447 } from "./consumer.mjs";
 
 const sha = b => createHash("sha256").update(b).digest("hex");
@@ -21,7 +22,11 @@ const dom = () => {
     readOnly: false, disabled: false, attrs: {
       "data-testid": "yrs-input", "data-yrs-story": "body", "aria-label": "Document input",
     } });
-  const canvas = node(), tab = node({ textContent: "fixture.docx" });
+  const canvas = node(), filename = node({ tagName: "SPAN", textContent: "fixture.docx" });
+  const tab = node({ textContent: "fixture.docx", names: [filename],
+    querySelectorAll(selector) { assert.equal(selector, ":scope > .office-tabnaam"); return this.names; },
+    classList: { contains(name) { return name === "is-gewijzigd" && tab.dirty === true; } },
+  });
   const label = node({ textContent: "NAV447 BRAVO" });
   const nav = node({ querySelectorAll: () => [label] });
   const writer = node({ querySelectorAll: () => [canvas] });
@@ -32,7 +37,7 @@ const dom = () => {
   ]);
   document.querySelectorAll = selector => { assert.ok(lists.has(selector), selector); return lists.get(selector); };
   document.activeElement = input;
-  return { document, input, canvas, tab, nav, writer, lists, node };
+  return { document, input, canvas, tab, filename, nav, writer, lists, node };
 };
 const observe = (d, waitForFocus = false, documentName = "fixture.docx") => vm.runInNewContext(
   `(${observeNavigator447.toString()})(${JSON.stringify({ documentName, waitForFocus })})`,
@@ -49,7 +54,7 @@ const negatives = [
   ["button retains focus", d => d.document.activeElement = d.nav],
   ["duplicate input including hidden stale portal", d => d.lists.get(".paged-editor__yrs-input").push(d.node({ hidden: true }))],
   ["no input", d => d.lists.set(".paged-editor__yrs-input", [])],
-  ["wrong document", d => d.tab.textContent = "other.docx"],
+  ["wrong document despite matching raw tabtext", d => d.filename.textContent = "other.docx"],
   ["duplicate active tab", d => d.lists.get('.office-tab[aria-selected="true"]').push(d.tab)],
   ["hidden active tab", d => d.tab.hidden = true],
   ["wrong owner document", d => d.input.ownerDocument = {}],
@@ -71,6 +76,11 @@ const negatives = [
   ["no Navigator", d => d.lists.set(".tw-navigator", [])],
   ["two Navigators", d => d.lists.get(".tw-navigator").push(d.nav)],
   ["modal", d => d.lists.get('[role="dialog"]').push(d.node())],
+  ["missing direct filename", d => d.tab.names = []],
+  ["duplicate direct filename", d => d.tab.names.push(d.filename)],
+  ["hidden filename", d => d.filename.hidden = true],
+  ["non-span filename", d => d.filename.tagName = "DIV"],
+  ["suffix lookalike is not exact filename", d => d.filename.textContent = "fixture.docx, unsaved changes"],
 ];
 for (const [name, mutate] of negatives) {
   const d = dom(); mutate(d);
@@ -78,6 +88,13 @@ for (const [name, mutate] of negatives) {
   assert.equal(observe(d, true), false, name);
   checks++;
 }
+const dirty = dom(); dirty.tab.dirty = true;
+dirty.tab.textContent = "fixture.docx, unsaved changes";
+assert.equal(observe(dirty).inputFocused, true);
+assert.equal(observe(dirty).focus.activeDocument, "fixture.docx");
+assert.equal(observe(dirty).focus.activeTabRawText, "fixture.docx, unsaved changes");
+assert.equal(observe(dirty).activeTabs[0].dirty, true);
+assert.equal(observe(dirty, true), true); checks++;
 assert.equal(observe(dom(), true, "").valueOf(), false); checks++;
 assert.equal((await runNavigator447()).status, "DISABLED"); checks++;
 
@@ -105,11 +122,28 @@ assert.ok(consumer.includes('observeNavigator447,\n      { documentName, waitFor
 assert.ok(!consumer.includes('a.closest(".office-tekst")'));
 assert.ok(!/\.focus\(|\.setSelection\(|\.insertText\(|\.launch\(|createServer/.test(consumer));
 checks++;
+const tabSource = await readFile("src/TabBalk.tsx", "utf8");
+assert.ok(tabSource.includes('const naam = titel(tabblad);'));
+assert.ok(tabSource.includes('<span className="office-tabnaam">{naam}</span>'));
+assert.ok(tabSource.includes('{tabblad.gewijzigd && ('));
+assert.ok(tabSource.includes('{t("tabBar.unsavedA11y")}')); checks++;
+const previous = execFileSync("git", ["show", "d711e0ad364a7e4d57687c6b4bf403d09f337f2a:qa/navigator447-20261215/consumer.mjs"], { encoding: "utf8", timeout: 5000 }).replaceAll("\r\n", "\n");
+const functions = source => {
+  const tree = ts.createSourceFile("consumer.mjs", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  const found = new Map();
+  const visit = node => { if (ts.isFunctionDeclaration(node) && node.name) found.set(node.name.text, node.getText(tree)); ts.forEachChild(node, visit); };
+  visit(tree); return found;
+};
+const before = functions(previous), after = functions(consumer);
+const unchangedFunctions = ["bodyKey", "open", "choose", "save", "waitCurrent", "passive", "milestone", "validateRequest", "withinParentDeadline"];
+for (const name of unchangedFunctions) assert.equal(after.get(name), before.get(name), name);
+assert.ok(consumer.includes('baseline.activeTabs[0].dirty,\n      false,')); checks++;
 const result = {
   status: "PASS_PURE_PORTAL_OBSERVER_AND_REAL_ADAPTER_SOURCE", checks,
   negativeCases: negatives.map(([name]) => name),
   sdk: { version: "0.5.1", indexSha256: sha(sdkBytes), transformedSha256: sha(transformed), textarea, portal },
   consumerSha256: sha(consumer), enabledBrowserRuns: 0,
+  unchangedFunctions,
   limits: ["Synthetic DOM records test the exact serialized observer; no live focus receiver or Enter success established", "Ownership only qualified for one visible Writer and one active document in a fresh context", "No old run result relabeled; old phase snapshot precedes Enter"],
 };
 await writeFile(new URL("portal-focus-result.json", import.meta.url), JSON.stringify(result, null, 2) + "\n");
