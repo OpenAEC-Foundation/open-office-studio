@@ -1,0 +1,56 @@
+{
+  "issue": 447,
+  "status": "PREPARATION_ONLY_PUBLIC_ORACLE_NOT_YET_QUALIFIED",
+  "consumerImplemented": false,
+  "executionEnabled": false,
+  "requestedInterface": "runNavigator447({browser,url,fixture,output,budget,allocation})",
+  "productCommit": "f8687bf94a09c60413b452e642af52d51a36728a",
+  "basis": "90a4be4bc2dd8c58cb066f2ac27b70d7f8dbfd9e",
+  "sourceFiles": [
+    {
+      "path": "src/tekst/navigator/engine.ts",
+      "sha256": "201309d4fff0e5d424dccba43f45670db23b9d76e05bd2bf9d12a66778fc9229"
+    },
+    {
+      "path": "src/tekst/navigator/Navigator.tsx",
+      "sha256": "a76a9ee4b2683a786b5f64880796db9969832403263fe72863a1bcb2dbe4e497"
+    },
+    {
+      "path": "src/tekst/navigator/navigator.css",
+      "sha256": "553e0840ebd7439bfab7f737e70fe540f7c5358c048571e642001472b4ad84f5"
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "sha256": "db51ffefdd413cdb29535a4f21d9575102a80ae0ca510988e0c6dd9425896db0"
+    },
+    {
+      "path": "src/lint/tekst-opdrachten.tsx",
+      "sha256": "7888ea362fc3d81bff0a7fcf52be0a2715755026759c4340400ce0be75ab0425"
+    }
+  ],
+  "existingFixtures": [
+    {
+      "path": "docs/tests/performance-audit-20261215/fixtures/synthetic-600.docx",
+      "paragraphs": 600,
+      "sha256": "002a5c93cdf1c3d71cb34fa3e82b2ea582c208014e0490201c3f922e2927a972"
+    },
+    {
+      "path": "docs/tests/performance-audit-20261215/fixtures/synthetic-3000.docx",
+      "paragraphs": 3000,
+      "sha256": "90f2cc52b22ea5c38244a0d64adb4117238fd9408942af5b30ad81910ba49f2a"
+    }
+  ],
+  "editWasmSha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+  "routes": [
+    "/",
+    "/office/"
+  ],
+  "workClock": "Parent work and cleanup clock; no new clock or allocation created",
+  "UIAndPlatformStatus": "NOTRUN",
+  "newBuildBrowserHostDownloadOrMainWrite": false,
+  "limits": [
+    "Source-qualified preparation; no live scroll/caret/body acceptance",
+    "Benchmark injected heading IDs are not actual document headings",
+    "No independent public expected paragraph/heading at viewport scroll point qualified yet"
+  ]
+}
