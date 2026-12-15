@@ -1,0 +1,34 @@
+{
+  "file": "node_modules/@betteroffice/pptx-react/dist/chunk-MCMFIO5A.js",
+  "imports": [
+    {
+      "local": "ba$1",
+      "imported": "ba",
+      "module": "./chunk-WACLVTOY.js"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Yc",
+      "source": "function Yc({i18n:e,...n}){let r=n[ba$1]===true;return jsx(a$1,{i18n:e,children:r?jsx(Rl,{...n,i18n:e}):jsx(El,{...n,i18n:e})})}"
+    },
+    {
+      "name": "Rl",
+      "source": "function Rl(e){useEffect(()=>{Pn(\"legacy-sync-api\");},[]);let n=d(e.fonts),r=e.experimentalWorkerOpen,i=useMemo(()=>({}),[e.file,n,e.clientId,e.collaboration,r]),s=useMemo(()=>({}),[e.file,e.collaboration,r]),f=()=>({identity:s,reason:Tl(r,e.collaboration,typeof Worker==\"function\")}),[h,p]=useState(f),g=h.identity===s?h:f();h!==g&&p(g);let u=!e.readOnly||(e.plugins?.length??0)>0||e.onChange!==void 0,d$1=()=>({identity:i,editable:u}),[x,b]=useState(d$1),w=x.identity===i?x:d$1(),M=w.editable||u;(x!==w||x.editable!==M)&&b({...w,editable:M}),useEffect(()=>{g.reason&&g.reason!==\"in-thread\"&&Pn(g.reason);},[g.reason]);let P=Xi;return g.reason?jsx(Sr,{...e}):M?jsx(P,{...e}):jsx(Ki,{...e})}"
+    },
+    {
+      "name": "Tl",
+      "source": "function Tl(e,n,r){if(e===false)return \"deprecated\";if(e!==true)return \"in-thread\";if(n!=null)return \"collaboration\";if(!r)return \"no-worker\"}"
+    }
+  ],
+  "legacyAlias": {
+    "file": "node_modules/@betteroffice/pptx-react/dist/chunk-WACLVTOY.js",
+    "exports": [
+      {
+        "local": "Lu",
+        "exported": "ba"
+      }
+    ],
+    "literal": "Lu=\"legacySyncApi\""
+  }
+}

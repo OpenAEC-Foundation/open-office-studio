@@ -1,0 +1,11 @@
+# Independent review of #443
+
+Verdict: **PASS_SOURCE_AND_DIRECT_WASM_ONLY** on product `2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e` (tree `2cf2beb00a27d71ac4e14ad43f4ed216429744ee`), based on `e482327e`. No material source finding. This review adds only proof and independent controls; it does not change the author's product files.
+
+All 33 focused production tests and six independent controls passed against actual public PPTX WASM 0.5.1. The independent controls cover the real rich-notes facade's handle identity, a same-layout no-op after a prior text edit, after-flush admission changes and terminal flush failure. The original cases exercise prior-title history, exact package Undo/Redo, save/fresh-engine reopen, authored geometry/placeholders/source IDs, unknown parts and legacy reset/multi-slide controls. TypeScript passes; i18n passes with 23 pre-existing extra-directory warnings.
+
+The app explicitly selects the legacy synchronous PPTX API. Its actual SDK source stores `handle:v` and binds flush to the same `v`; the application rich-notes facade creates one fixed proxy per editor incarnation. The identity guard is justified by this source and the actual facade test. No inference from DOCX or the separate worker-session API is used. This does not claim that a real mounted editor has been exercised through keyboard flush/render events.
+
+Canonical Git function bodies for `pasLayoutToe` and `selectieGeldig` match the base exactly. The new one-slide/no-reset dispatch is separate; multiple slides and reset-on retain the existing reload path and warning. Caller busy/visibility/dialog identity guards and no-fallback wiring were reviewed in source, with predicate changes independently tested at the real async function boundary.
+
+`review.json` records exact source/vendor hashes, results and limits; `inventory.json` hashes every other retained proof file. Raw JSON test reports and text outputs are original bytes. `review-controls.test.ts` is independently rerunnable. No browser, native UI, CI, application build, package, screenshot, live server or collaboration acceptance is claimed. The separate disabled browser consumer is not included in this verdict and needs its own immutable delta review.

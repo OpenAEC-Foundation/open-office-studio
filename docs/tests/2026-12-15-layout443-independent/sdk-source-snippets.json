@@ -1,0 +1,30 @@
+[
+  {
+    "file": "node_modules/@betteroffice/pptx-react/dist/chunk-MCMFIO5A.js",
+    "sha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+    "term": "handle:v,refresh:oo",
+    "offset": 67166,
+    "text": ".onUpdate((C,R)=>{R===\"remote\"&&$$1(void 0,!0,!0);});let y=Br.current;$$1(c$1?c$1.active:typeof y==\"number\"&&Number.isInteger(y)?y-1:0,!1,!0),Lt(!1),c$1||eo(o),Vn(o);let v=o,F={clearSelection:en,commands:En,goToSlide:Yn,handle:v,refresh:oo,refreshProposals:Pt,flushPendingInput:()=>Dr(v),getPositionAtPoint:(C,R)=>k$2.current===v?Tn.current(C,R):null,save:()=>{if(k$2.current!==v)throw new Error(\"Presentation is no longer open\");if(J$1.busy()||U.current||Z.current)throw new Error(\"Await flushPendingInput before saving pending input\");return v.save()},selectText:io,focus:()=>Oe.current?.focus(),version:()=>$e(v,()=>v.version()),readContent:C=>$e(v,()=>v.readContent(C)),findText:C=>$e(v,()=>v.findText(C)),validateEdits:C=>$e(v,()=>rt(v)??v.validateEdits(C)),applyEdits:async C=>{let R=rt(v);return R||$e(v,()=>Qt(v,C))}};if(c$1){let C=c$1,R=Yi(C.owner,F,()=>C.acces"
+  },
+  {
+    "file": "node_modules/@betteroffice/pptx-react/dist/chunk-MCMFIO5A.js",
+    "sha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+    "term": "flushPendingInput:()=>Dr(v)",
+    "offset": 67206,
+    "text": " 0,!0,!0);});let y=Br.current;$$1(c$1?c$1.active:typeof y==\"number\"&&Number.isInteger(y)?y-1:0,!1,!0),Lt(!1),c$1||eo(o),Vn(o);let v=o,F={clearSelection:en,commands:En,goToSlide:Yn,handle:v,refresh:oo,refreshProposals:Pt,flushPendingInput:()=>Dr(v),getPositionAtPoint:(C,R)=>k$2.current===v?Tn.current(C,R):null,save:()=>{if(k$2.current!==v)throw new Error(\"Presentation is no longer open\");if(J$1.busy()||U.current||Z.current)throw new Error(\"Await flushPendingInput before saving pending input\");return v.save()},selectText:io,focus:()=>Oe.current?.focus(),version:()=>$e(v,()=>v.version()),readContent:C=>$e(v,()=>v.readContent(C)),findText:C=>$e(v,()=>v.findText(C)),validateEdits:C=>$e(v,()=>rt(v)??v.validateEdits(C)),applyEdits:async C=>{let R=rt(v);return R||$e(v,()=>Qt(v,C))}};if(c$1){let C=c$1,R=Yi(C.owner,F,()=>C.access,async B=>C.show(B)?(Ze(B-1,!1),C.showA"
+  },
+  {
+    "file": "node_modules/@betteroffice/pptx-react/dist/chunk-MCMFIO5A.js",
+    "sha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d",
+    "term": "Dr=",
+    "offset": 57430,
+    "text": "{ok:false,code:\"input-failed\",error:l.cause};if(l instanceof In)return {ok:false,code:\"input-failed\",error:l};throw l}},[J$1]),$e=useCallback(async(t,o)=>{let a=await qt(t,o);if(!a.ok)throw a.error;return a.value},[qt]),Dr=useCallback(t=>E?J$1.flush():$e(t,()=>{}),[$e,E,J$1]),rt=useCallback(t=>Me.current?{ok:false,version:t.version(),failure:{code:\"read-only\",message:\"The editor is read-only\"}}:null,[]),Br=useRef(b$1),zr=useRef(w$1),Hr=useRef(M$1),Nr=useRef(g$1);Nr.current=g$1;let Rn=useRef(null),An=useRef(h$1);An.current=h$1;let jr=useRef(P$1),Kr=useRef(null),Oe=useRef(null),qr=useRef(null),Ut=useRef(null),Ur=useRef(null),[hs,gs]=P((Y?.length??0)>0),[xs,_r]=useState(false),Ke=useRef(null),Z=useRef(null),[Ln,Ae]=useState(null),U=useRef(null),he=useRef(null),Mn=useRef(dt()),_t=d(n$1),ft=useMemo(()=>({}),[e$1,_t,E,H,s$1,re]),Xr=a$2(ft),On=useRef(ft);On.current"
+  },
+  {
+    "file": "node_modules/@betteroffice/pptx-react/dist/chunk-WACLVTOY.js",
+    "sha256": "42552a049aacc9bef6e7ddbdfd1fc8abd27ab50b325f92d989be3e721a6308da",
+    "term": "legacySyncApi",
+    "offset": 84755,
+    "text": "eId))continue;let c=r.get(a.shapeId);c?(c.count+=1,u.cursorMovedAt>c.peer.cursorMovedAt&&(c.peer=u)):r.size<o?r.set(a.shapeId,{shapeId:a.shapeId,peer:u,count:1}):i+=1;}return {visible:[...r.values()],overflow:i}}var Lu=\"legacySyncApi\";var Du={panel:{flex:\"0 0 auto\",display:\"flex\",flexDirection:\"column\",gap:4,padding:\"8px 14px 10px\",background:\"#ffffff\",borderTop:\"1px solid #e2e8f0\"},label:{fontSize:11,fontWeight:650,color:\"#647087\",textTransform:\"uppercase\",letterSpacing:\"0.02em\"},textarea:{width:\"100%\",height:64,resize:\"vertical\",border:\"1px solid #d8dee9\",borderRadius:6,padding:\"6px 8px\",font:\"13px ui-sans-serif, system-ui, sans-serif\",color:\"#172033\",boxSizing:\"border-box\",outline:\"none\"}},zu={row:{display:\"flex\",flexWrap:\"wrap\",gap:6,paddingTop:8},button:{flex:\"1 1 auto\",height:26,whiteSpace:\"nowrap\",padding:\"0 8px\",border:\"1px solid #cbd5e1\",borderRadiu"
+  }
+]

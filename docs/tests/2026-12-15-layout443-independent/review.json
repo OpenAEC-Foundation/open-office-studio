@@ -1,0 +1,139 @@
+{
+  "status": "PASS_SOURCE_AND_DIRECT_WASM_ONLY",
+  "materialFindings": [],
+  "issue": 443,
+  "productCommit": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
+  "productTree": "2cf2beb00a27d71ac4e14ad43f4ed216429744ee",
+  "base": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+  "reviewBranch": "codex/review-presentation-layout-history-20261215",
+  "reviewerProductChanges": false,
+  "sourceFiles": {
+    "src/i18n/locales/de/presentation.json": {
+      "bytes": 25945,
+      "sha256": "ff1383ea905ab6bf395b8bd7c68735518e028f84621b73dd250923267ae4a667"
+    },
+    "src/i18n/locales/en/presentation.json": {
+      "bytes": 23185,
+      "sha256": "fec5e7a64987436e3f318065a7680b38bb901c41ca66a37a105a24f8c0337cbd"
+    },
+    "src/i18n/locales/es/presentation.json": {
+      "bytes": 25690,
+      "sha256": "f00a3e37b3d4eb19618708d1b622d56f2d8e586c0d9798d17b2c021de5af3c45"
+    },
+    "src/i18n/locales/fr/presentation.json": {
+      "bytes": 26642,
+      "sha256": "2c9c04bf274b620ddb42ded551d8681e22ff3ceda99269de2eeb00877aec203c"
+    },
+    "src/i18n/locales/it/presentation.json": {
+      "bytes": 25710,
+      "sha256": "e85809e0c2f921c5a979d5b7670fd7725c4425e3a2f0280ef81272b9e4c5c756"
+    },
+    "src/i18n/locales/lo/presentation.json": {
+      "bytes": 40877,
+      "sha256": "effa497119e59472fb3685effd5ec7f62e8eb56bb75e699a264f34de21772213"
+    },
+    "src/i18n/locales/nl/presentation.json": {
+      "bytes": 25166,
+      "sha256": "0c5b3042efda4bf4473f42f2b7cdde56b7c2ce7b6580ffe1ec0c6944a51ddcc8"
+    },
+    "src/i18n/locales/pt-BR/presentation.json": {
+      "bytes": 25176,
+      "sha256": "1ba6fe8faee9e1d162a6b89f66c792957ac7c5f825c90e0de33d850d625d91e6"
+    },
+    "src/i18n/locales/zh-CN/presentation.json": {
+      "bytes": 23006,
+      "sha256": "8f49ba8ca82e11b514d5787ff6d5ce78f65de81f569007bd29ad7a08ff06b5f6"
+    },
+    "src/presentatie/DiaOntwerp.tsx": {
+      "bytes": 32969,
+      "sha256": "3883cebf83c28624996c598e1aeb3760d399fb5e244f679e3af37487925c6ce3"
+    },
+    "src/presentatie/layoutGeschiedenis.test.ts": {
+      "bytes": 9848,
+      "sha256": "99a05a17bcaf8ee4f67039fbe61a73b7f0cccbaf0f1d3612fcaf4e13ae26eccf"
+    },
+    "src/presentatie/ontwerp.ts": {
+      "bytes": 32338,
+      "sha256": "e88ef9868dd86a01b785f984a8a0c517868e09793ec1d2abd1c0ede6aad27b86"
+    }
+  },
+  "dependencies": {
+    "install": "pnpm install --offline --frozen-lockfile --ignore-scripts",
+    "packageAndLockUnchanged": true,
+    "lockSHA256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "Node": "24.24.0",
+    "pnpm": "11.25.0",
+    "sdk": "0.5.1",
+    "vendorFiles": {
+      "node_modules/@betteroffice/pptx/package.json": {
+        "bytes": 1720,
+        "sha256": "9ea37b6e865dc7680519dcfcae966a79afcf4e32c90fb78c270cced36b4f85aa"
+      },
+      "node_modules/@betteroffice/pptx-react/package.json": {
+        "bytes": 1691,
+        "sha256": "be7a059966f8d6b77f2bac7c4cc7c0eff3bd775042536f4522323f97c500ac4f"
+      },
+      "node_modules/@betteroffice/pptx/dist/generated/pptx_wasm_bg.wasm": {
+        "bytes": 6302176,
+        "sha256": "3a4be9329de1bca77437137ce6417c7910e35c1c7c0e78571bb81f9fe16e5563"
+      },
+      "node_modules/@betteroffice/pptx-react/dist/chunk-MCMFIO5A.js": {
+        "bytes": 108523,
+        "sha256": "e3c0950a4c3b1f03dcf8b67fa0cff523c24ce8722812251c97788e842fcbb85d"
+      },
+      "node_modules/@betteroffice/pptx-react/dist/chunk-WACLVTOY.js": {
+        "bytes": 86016,
+        "sha256": "42552a049aacc9bef6e7ddbdfd1fc8abd27ab50b325f92d989be3e721a6308da"
+      },
+      "node_modules/@betteroffice/pptx-react/dist/index.js": {
+        "bytes": 725,
+        "sha256": "71db371f8ddcf1178f81b4fd9ccce198585852c5ce30466bde930b99f462f48d"
+      }
+    }
+  },
+  "unchangedFramework": {
+    "src/editors.tsx": "2c2371643e04fe5525e3d7bb58743ec8c2d445b92131766632231c7475490caa",
+    "src/presentatie/notitiesSessie.ts": "11efffdb091903e04e175ab1f712727863234a4497789b527faea3ce89a8c516",
+    "src/lint/editorApi.ts": "a3b43831017b3a6aa01797de048d8f83c454a73d8b5ec6d92eff8507595db429",
+    "src/werkruimte/Dialoog.tsx": "c16cff7036dbe18254eca77468f67466ab69898ead995ac82e79d1b58c3c5ace"
+  },
+  "tests": {
+    "authorFocusedRealWasm": 33,
+    "independentActualFunctionAndWasm": 6,
+    "skipped": 0,
+    "TSC": "exit0; source/tests under src",
+    "i18n": "exit0;9languages/23namespaces,23 existing extra-directory warnings",
+    "commands": [
+      "pnpm exec vitest run src/presentatie/layoutGeschiedenis.test.ts src/presentatie/ontwerp.test.ts",
+      "pnpm exec vitest run docs/tests/2026-12-15-layout443-independent/review-controls.test.ts",
+      "pnpm exec tsc --noEmit",
+      "node scripts/controleer-i18n.mjs"
+    ]
+  },
+  "qualifiedCriteria": [
+    "Prior title edit, one setSlideLayout, Undo/Undo/Redo/Redo, save/fresh engine and all preserved package parts are exercised by the actual public WASM API.",
+    "Independent no-op after a prior real text edit preserves its original sole Undo/Redo step.",
+    "Actual rich-notes facade keeps one stable handle proxy across settled flush/refresh and mutation; direct WASM layout call succeeds.",
+    "After-flush readOnly, closed context and version changes stop before layout mutation; first flush failure is terminal without boundary or replay.",
+    "Existing focused cases refuse invalid/missing/stale targets, changed handle and SDK error without reload fallback.",
+    "Canonical legacy pasLayoutToe/selectieGeldig are byte-identical to base; multi/reset retain legacy branch and warning.",
+    "New9locale warnings describe Undo behavior without SDK details."
+  ],
+  "handleQualification": {
+    "app": "legacySyncApi=true in src/editors.tsx; wrapper uses one native/proxy per onReady incarnation",
+    "SDK": "Yc legacySyncApi alias selects Rl; unspecified experimentalWorkerOpen=>in-thread Sr; API literal handle:v and flush=>Dr(v); no new handle on property read",
+    "scope": "Source and actual rich-notes facade proof, not a mounted React/render/real pending keyboard-input test. Legitimate editor replacement must refuse stale operation, not borrow DOCX identity behavior."
+  },
+  "limitations": [
+    "No actual browser/native UI, Windows/Linux/macOS package or live collaboration acceptance.",
+    "Busy/hidden/dialog caller wiring source-qualified; active predicate guards exercised, not mounted React events.",
+    "SDK flush in direct-function controls is an explicit test transport stub; actual UI consumer remains required.",
+    "No PNG, screenshot/focus or platform acceptance inferred from these tests.",
+    "Initial source AST comparison used LF Git bytes versus CRLF checkout text and rejected equal legacy functions; corrected to compare both canonical Git sources and explicitly qualify checkout EOL. This was a review-tool issue, not product change."
+  ],
+  "consumer": "NOT_YET_REVIEWED_SEPARATE_IMMUTABLE_PIN_REQUIRED",
+  "CI": false,
+  "GUI": false,
+  "host": false,
+  "mainMerge": false
+}
