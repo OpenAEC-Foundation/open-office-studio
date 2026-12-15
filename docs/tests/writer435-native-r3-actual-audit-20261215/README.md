@@ -1,0 +1,15 @@
+# Independent actual #435 R3 audit
+
+**AUDITED_REAL_FAILURE_REOPEN_FOREGROUND_ACTIVATION_DENIED.** Run [49501069321](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49501069321), attempt 1, job `152391389996`, executed QA `92546f2e`, not the later 846e child. Application identity remains historical unsigned C2 `55944b64` / tree `daa88666` / version 2026.50.1.
+
+Original artifact `16860345593` is retained: 181312 bytes, SHA256 `36d597ea89069ab1e4b418edad1a3374ae814aff154f51d68dbf379cfdf1e334`. All 15 central-directory members, CRC/size/SHA, extracted originals and manifest matched independently. Run/job/attempt/nonce/source/package and 25 recorded QA Git-byte hashes were checked. No new download occurred.
+
+The first native prepare qualified the real document root and foreground. The fixed preflight submitted all 26 events; its trusted body-textarea input sequence is exactly `PREFLIGHT 435`. Both beforeinput and input events for the final `5` were recorded. The independently parsed DOCX has those exact 13 characters in one ordinary run and unchanged template styles. The original preflight PNG visibly agrees. PID 1896 then exited normally with code 0.
+
+New PID 8708, born after that exit, loaded the persisted document: `failure.png` visibly shows `PREFLIGHT 435`. Its native observation contains exactly one document candidate, HWND `524630`, caption `writer435.docx — Open Office Studio (Text)`, class `Tauri Window`, owner zero, root self, positive 1044×788 bounds. Its GUI-thread focused root is the document root, but actual foreground is HWND `197076` / PID `8144`. Prepare reports **Windows denied foreground activation; no fallback**. No after-action preparation receipt exists. PID 8144 is not otherwise identified, so it is not attributed to a shell/helper or a policy/timing cause.
+
+The preflight's old input-only delivery predicate succeeded. Therefore the reviewed 846e beforeinput allowance is **not a correction for this actual failure** and does not justify an identical retry. Canonical clipboard preparation, rich paste, untouched 25-character DOCX, Undo/Redo and main-case normal-close/new-PID acceptance were not reached. The rendered reopened content is a bounded observation, not a fully qualified reopened native interaction or whole-test PASS.
+
+The second app required forced cleanup and exited with code 1. Both supervisors recorded FAIL without timeout and observed their owned root exit. Browser disconnect, policy restore/readback return zero and parent cleanup are recorded. No global process inventory, temporary installation deletion or normal second-exit claim is made. Original R1/R2 failures remain separate.
+
+The complete original proof ZIP retains the two original PNGs, DOCX and native/process receipts. Raw metadata and the independent XML/source/timestamp observations are preserved. No reviewer local GUI/clipboard/capture, desktop API, driver edit, app build, package download, host/dispatch, issue or main write occurred. Only integration may decide a later allocation after a source-qualified correction.

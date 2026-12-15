@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-15T09:02:41.672Z",
+  "status": "AUDITED_REAL_FAILURE_REOPEN_FOREGROUND_ACTIVATION_DENIED",
+  "source": "55944b6442c90074f53e9c02659993582a575710",
+  "qa": "92546f2e801ddfd95c5eb4af7c61d50a9cb7e9b5",
+  "run": 49501069321,
+  "attempt": 1,
+  "job": 152391389996,
+  "artifact": 16860345593,
+  "archiveSha256": "36d597ea89069ab1e4b418edad1a3374ae814aff154f51d68dbf379cfdf1e334",
+  "members": [
+    {
+      "name": "failure.png",
+      "bytes": 66802,
+      "sha256": "16829d99c97e5a91197e5be020cf5329cca9305474771b9510051a2c9c0d649e"
+    },
+    {
+      "name": "native-0-0-prepare.json",
+      "bytes": 8686,
+      "sha256": "f463ff948712e824a73cb7413138fd820f2f786af0d4f307cbd6b617b585616b"
+    },
+    {
+      "name": "native-0-1-preflight.json",
+      "bytes": 8926,
+      "sha256": "56bd00cb6b5ded91541ef6df1c25d4342a06853a6bc94e45b28c2c2278b85197"
+    },
+    {
+      "name": "native-1-0-prepare.json",
+      "bytes": 3157,
+      "sha256": "d8a89e8f1d7539072adeb50ec718a6b790ef1a9decfa3151d390fc73d5e2d957"
+    },
+    {
+      "name": "outer-supervisor.json",
+      "bytes": 579,
+      "sha256": "3ad31b5b0d60906109ac73f6e4687a5611a30eb445704fec79e8adff03b952ce"
+    },
+    {
+      "name": "outer-supervisor.json.stderr",
+      "bytes": 887,
+      "sha256": "6f1cd59f9fc9eac853030448792bfffd495ca1851b30c1aa640ba4e6dce32867"
+    },
+    {
+      "name": "outer-supervisor.json.stdout",
+      "bytes": 5377,
+      "sha256": "9a734b63512c1a1058e000ed4f8f136a7cf2168371e81b109eb4af9a951e57e2"
+    },
+    {
+      "name": "parent-cleanup.json",
+      "bytes": 127,
+      "sha256": "2a92251f43b0f98ef67e85124833b9ec4b020dba114292002b5c9f816a7c07a6"
+    },
+    {
+      "name": "preflight.docx",
+      "bytes": 36626,
+      "sha256": "4870a19bc62540119c17dedcc25eb708d405aee98d1e8f039b01ebb4aa25386f"
+    },
+    {
+      "name": "preflight.png",
+      "bytes": 74178,
+      "sha256": "6876bdc027395746faf2c83a15e1c2ac7dca8c498cc56555bce3a58911d0ec7a"
+    },
+    {
+      "name": "qa-inputs.json",
+      "bytes": 6636,
+      "sha256": "765840ef8e8fbeec9a516aef2d219a2cc9956cf4a3668298f31cbd48ca9f6d0c"
+    },
+    {
+      "name": "report.json",
+      "bytes": 24902,
+      "sha256": "d80c200cf4e4ecbc90d710d22997c3763a8127a57564c84e46ee7a356b3adb9e"
+    },
+    {
+      "name": "supervisor.json",
+      "bytes": 699,
+      "sha256": "aed63c8dde2ee1f7d148cf0206c33111d89532503cf7f78981d4fb1dab13db31"
+    },
+    {
+      "name": "supervisor.json.stderr",
+      "bytes": 1353,
+      "sha256": "8250db05af9a72933bd9c9c66438bb2ad4741707475d665cda225336f6adbbc6"
+    },
+    {
+      "name": "supervisor.json.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "qaInputCount": 25,
+  "preflight": {
+    "text": "PREFLIGHT 435",
+    "characters": 13,
+    "docxSha256": "4870a19bc62540119c17dedcc25eb708d405aee98d1e8f039b01ebb4aa25386f",
+    "xml": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>\n<w:document xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:mo=\"http://schemas.microsoft.com/office/mac/office/2008/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:mv=\"urn:schemas-microsoft-com:mac:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" mc:Ignorable=\"w14 wp14\"><w:body><w:p><w:r><w:t>PREFLIGHT 435</w:t></w:r></w:p><w:sectPr w:rsidR=\"00FC693F\" w:rsidRPr=\"0006063C\" w:rsidSect=\"00034616\"><w:pgSz w:w=\"12240\" w:h=\"15840\"/><w:pgMar w:top=\"1440\" w:right=\"1800\" w:bottom=\"1440\" w:left=\"1800\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/><w:cols w:space=\"720\"/><w:docGrid w:linePitch=\"360\"/></w:sectPr></w:body></w:document>",
+    "trustedInputCharacters": "PREFLIGHT 435",
+    "beforeinputAndInputForLast5": true,
+    "nativeInputCount": 26,
+    "processNormalExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "processes": [
+    {
+      "pid": 1896,
+      "exe": "D:\\a\\_temp\\writer435-49501069321\\installed\\open-office-studio.exe",
+      "hash": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+      "startedAt": 1797324585150,
+      "windowsHide": false,
+      "stdout": "",
+      "stderr": "",
+      "identity": {
+        "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+        "path": "D:\\a\\_temp\\writer435-49501069321\\installed\\open-office-studio.exe",
+        "birth": "2026-12-15T08:49:45.0512278Z",
+        "signature": "NotSigned",
+        "version": "2026.50.1",
+        "pid": 1896,
+        "bytes": 85124608
+      },
+      "nativeReceipts": [
+        "native-0-0-prepare.json",
+        "native-0-1-preflight.json"
+      ],
+      "nativeHwnd": 327708,
+      "focus": {
+        "tag": "TEXTAREA",
+        "body": true,
+        "story": "body",
+        "readOnly": false,
+        "documentHasFocus": true
+      },
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1797324594408
+      },
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "pid": 8708,
+      "exe": "D:\\a\\_temp\\writer435-49501069321\\installed\\open-office-studio.exe",
+      "hash": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+      "startedAt": 1797324595489,
+      "windowsHide": false,
+      "stdout": "",
+      "stderr": "",
+      "identity": {
+        "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+        "bytes": 85124608,
+        "path": "D:\\a\\_temp\\writer435-49501069321\\installed\\open-office-studio.exe",
+        "version": "2026.50.1",
+        "signature": "NotSigned",
+        "birth": "2026-12-15T08:49:55.3998132Z",
+        "pid": 8708
+      },
+      "nativeReceipts": [
+        "native-1-0-prepare.json"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1797324601442
+      }
+    }
+  ],
+  "failedPreparation": {
+    "pressedKeysBefore": [],
+    "softwareGenerated": true,
+    "physicalHID": false,
+    "status": "failed",
+    "startedAt": 1797324599716,
+    "error": "Exception calling \"Prepare\" with \"1\" argument(s): \"Windows denied foreground activation; no fallback\"",
+    "beforeIdentity": {
+      "path": "D:\\a\\_temp\\writer435-49501069321\\installed\\open-office-studio.exe",
+      "birth": "2026-12-15T08:49:55.3998132Z",
+      "pid": 8708
+    },
+    "finishedAt": 1797324600770,
+    "observationBefore": {
+      "pid": 8708,
+      "visibleOwned": [
+        524630,
+        262262,
+        328236
+      ],
+      "qualifiedTargets": [
+        524630
+      ],
+      "windows": [
+        {
+          "hwnd": 524630,
+          "owner": 0,
+          "root": 524630,
+          "pid": 8708,
+          "thread": 3920,
+          "visible": true,
+          "enabled": true,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 1044,
+          "bottom": 788,
+          "caption": "writer435.docx — Open Office Studio (Text)",
+          "className": "Tauri Window"
+        },
+        {
+          "hwnd": 262262,
+          "owner": 0,
+          "root": 262262,
+          "pid": 8708,
+          "thread": 3920,
+          "visible": true,
+          "enabled": true,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 16,
+          "bottom": 16,
+          "caption": "org.openaec.office-studio-siw",
+          "className": "org.openaec.office-studio-sic"
+        },
+        {
+          "hwnd": 328236,
+          "owner": 0,
+          "root": 328236,
+          "pid": 8708,
+          "thread": 3920,
+          "visible": true,
+          "enabled": true,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 16,
+          "bottom": 16,
+          "caption": "",
+          "className": "Tao Thread Event Target"
+        },
+        {
+          "hwnd": 328066,
+          "owner": 524630,
+          "root": 328066,
+          "pid": 8708,
+          "thread": 3920,
+          "visible": false,
+          "enabled": false,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "caption": "Default IME",
+          "className": "IME"
+        },
+        {
+          "hwnd": 197134,
+          "owner": 328066,
+          "root": 197134,
+          "pid": 8708,
+          "thread": 3920,
+          "visible": false,
+          "enabled": false,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "caption": "MSCTFIME UI",
+          "className": "MSCTFIME UI"
+        }
+      ],
+      "hwnd": 524630,
+      "foreground": 197076,
+      "focusedRoot": 524630,
+      "foregroundPid": 8144,
+      "visible": true,
+      "enabled": true,
+      "minimized": false,
+      "guiInfoRead": true
+    },
+    "beforeActionIdentity": {
+      "path": "D:\\a\\_temp\\writer435-49501069321\\installed\\open-office-studio.exe",
+      "birth": "2026-12-15T08:49:55.3998132Z",
+      "pid": 8708
+    },
+    "phase": "prepare"
+  },
+  "supervisors": [
+    {
+      "name": "supervisor.json",
+      "source": "55944b6442c90074f53e9c02659993582a575710",
+      "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+      "qa": "92546f2e801ddfd95c5eb4af7c61d50a9cb7e9b5",
+      "nonce": "f40e2b45851e5e1ffdc88b38408ef6dead08d1a0ea376ef38c00e446762ce07c",
+      "status": "FAIL",
+      "supervisorPid": 6064,
+      "deadlineEpochMs": 1797326439662,
+      "startedEpochMs": 1797324571106,
+      "ownedChildPid": 8032,
+      "timedOut": false,
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "ownedRootExitObserved": true,
+      "finishedEpochMs": 1797324604459,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "8250db05af9a72933bd9c9c66438bb2ad4741707475d665cda225336f6adbbc6"
+    },
+    {
+      "name": "outer-supervisor.json",
+      "scope": "pnpm + public contracts + native in one absolute clock",
+      "qa": "92546f2e801ddfd95c5eb4af7c61d50a9cb7e9b5",
+      "status": "FAIL",
+      "supervisorPid": 1184,
+      "deadlineEpochMs": 1797326319662,
+      "startedEpochMs": 1797324556039,
+      "ownedChildPid": 8632,
+      "timedOut": false,
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "ownedRootExitObserved": true,
+      "finishedEpochMs": 1797324604622,
+      "stdoutSha256": "9a734b63512c1a1058e000ed4f8f136a7cf2168371e81b109eb4af9a951e57e2",
+      "stderrSha256": "6f1cd59f9fc9eac853030448792bfffd495ca1851b30c1aa640ba4e6dce32867"
+    }
+  ],
+  "parentCleanup": {
+    "finishedAt": "2026-12-15T08:50:05.2749672Z",
+    "policyRestoreCompleted": true,
+    "forcedPids": [],
+    "errors": []
+  },
+  "observations": [
+    "First actual preflight native26-event input, owned window/focus,13-char DOCX and normal close passed",
+    "A distinct newPID rendered the persisted text in failurePNG, but its native prepare was not qualified",
+    "Second process has one qualified document root; foreground is another PID8144 before action",
+    "Prepare reports foreground activation denied; no after-action preparation receipt exists",
+    "Earlier input-only predicate succeeded here:846 beforeinput-only readiness delta is not a fix for this actual failure",
+    "Canonical clipboard/paste/first25DOCX/history/mainreopen NOTRUN"
+  ],
+  "limits": [
+    "Identity of foregroundPID8144 is not recorded; no causal process attribution",
+    "Foreground cause/policy/UIPI/timing hypotheses not proven",
+    "OriginalR1/R2 failures remain separate; no nativePASS/criteria relaxation",
+    "Host executable hashes/nativewindows/input observations are run-bound receipts; no new binary probe",
+    "Browser/policy/parent cleanup receipts verified, not global descendant inventory or temporaryinstall deletion proof"
+  ],
+  "cleanup": {
+    "reviewerLocalGUI": false,
+    "reviewerClipboard": false,
+    "reviewerCapture": false,
+    "reviewerHost": false,
+    "reviewerDownloads": 0,
+    "reviewerDriverEdits": 0
+  }
+}
