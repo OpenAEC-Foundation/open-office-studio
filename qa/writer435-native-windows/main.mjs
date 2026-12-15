@@ -18,6 +18,7 @@ export async function main(){
 export async function child(){
  gate(process.env);const root=within(process.env.RUNNER_TEMP,process.env.OOS435_ROOT),out=path.resolve(process.env.OOS435_OUT),stop=Number(process.env.OOS435_DEADLINE);
  const report={application:{source:APP,tree:TREE,producer:48761149346,attempt:1,windowsJob:149901111493},qa:process.env.QA_COMMIT,nonce:process.env.REQUEST_NONCE,transport:'Actual installed WebView2; owned native foreground and one fixed software-generated OS SendInput prefix+CtrlV batch; actual Windows CF_HTML clipboard; not physical HID. CDP used for observation and existing save/history controls, not canonical paste.',stages:[],starts:[],errors:[],cleanup:{},status:'running'};
+ report.runtime={node:process.version,versions:process.versions,arch:process.arch,platform:process.platform};
  let app,browser,page,exitPromise,policy=false;const policyFile=path.join(root,'policy.json'),installed=path.join(root,'installed'),fixture=path.join(root,'writer435.docx');
  const check=()=>assert(Date.now()<stop,'Absolute work deadline');
  const mark=name=>{check();report.stages.push({name,at:Date.now()});};
@@ -38,8 +39,8 @@ export async function child(){
   check();const srv=createServer();await new Promise(r=>srv.listen(0,'127.0.0.1',r));const port=srv.address().port;await new Promise(r=>srv.close(r));
   if(policy)ps('qa/writer435-native-windows/restore-policy.ps1',['-StateFile',policyFile]);if(fs.existsSync(policyFile))fs.unlinkSync(policyFile);
   ps('scripts/runtime-webview2-ci.ps1',['-Phase','Enable','-StateFile',policyFile,'-Port',String(port)]);policy=true;
-  const exe=path.join(installed,'open-office-studio.exe'),profile=path.join(root,'profile-'+report.starts.length);app=spawn(exe,[input],{cwd:installed,env:{...process.env,WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:`--remote-debugging-port=${port} --remote-debugging-address=127.0.0.1`,WEBVIEW2_USER_DATA_FOLDER:profile},windowsHide:true,stdio:['ignore','pipe','pipe']});
-  const start={pid:app.pid,exe,hash:hash(fs.readFileSync(exe)),startedAt:Date.now(),stdout:'',stderr:''};report.starts.push(start);saveReport();
+  const exe=path.join(installed,'open-office-studio.exe'),profile=path.join(root,'profile-'+report.starts.length);app=spawn(exe,[input],{cwd:installed,env:{...process.env,WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:`--remote-debugging-port=${port} --remote-debugging-address=127.0.0.1`,WEBVIEW2_USER_DATA_FOLDER:profile},windowsHide:false,stdio:['ignore','pipe','pipe']});
+  const start={pid:app.pid,exe,hash:hash(fs.readFileSync(exe)),startedAt:Date.now(),windowsHide:false,stdout:'',stderr:''};report.starts.push(start);saveReport();
   for(const s of ['stdout','stderr'])app[s].on('data',b=>{start[s]=(start[s]+b).slice(-64000);});exitPromise=new Promise((resolve,reject)=>{app.once('error',reject);app.once('exit',(code,signal)=>{start.exit={code,signal,at:Date.now()};resolve({code,signal});});});exitPromise.catch(()=>{});
   start.identity=JSON.parse(ps('qa/writer435-native-windows/identity.ps1',['-File',exe,'-AppPid',String(app.pid)]));assert.equal(start.identity.pid,app.pid);assert.equal(start.identity.sha256,PE.sha);saveReport();
   await wait(async()=>{assert.equal(app.exitCode,null);try{browser=await chromium.connectOverCDP(`http://127.0.0.1:${port}`,{timeout:1000});return browser;}catch{return null;}},90000);
