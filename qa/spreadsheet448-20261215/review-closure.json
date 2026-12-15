@@ -1,0 +1,40 @@
+{
+  "status": "AUTHOR_CLOSURE_PASS_AWAITING_SAME_PEER",
+  "createdUTC": "2026-12-15T10:00:53.786437+00:00",
+  "priorConsumer": "63c48e01f81bc0dcebe4f7487f26d8eb5fee57f0",
+  "priorPeer": {
+    "commit": "c987bedcfb83520058f774d835b58be5fd69bda2",
+    "path": "docs/tests/review448-consumer-20261215/receipt.json",
+    "sha256": "9ae3d89406d68509f9a322fd1172bf2de0df10818363431de578921bda3ca7ed",
+    "status": "CHANGES_REQUIRED_PRESERVED"
+  },
+  "productCommitUnchanged": "49c2b35559e1ea9d21d1bfa2cb0d54dfad34cc7d",
+  "findings": {
+    "R448-1": {
+      "closure": "Exact shared productGitHash uses explicit 16MiB maxBuffer and original clipped 5s/parent deadline",
+      "actualObjectBytes": 7797977,
+      "actualObjectSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "negative": "Actual helper source mutant restores1MiB and rejects ENOBUFS; expired deadline rejects before transport"
+    },
+    "R448-2": {
+      "closure": "No static sibling validator import. loadQualifiedQ4 checks all4canonical byte sizes/SHA before dynamic importing actual used verifier/driver at qualifiedQ4paths",
+      "actualNegative": "Unqualified sibling import/call traps both remain0; actual canonical verifier rejects nonexistent dist, zero contexts",
+      "tamperedQualifiedNegative": "Tampered selected verifier rejected by actual qualification before module evaluation; no success mock"
+    }
+  },
+  "checks": {
+    "node": {
+      "pass": 25,
+      "fail": 0,
+      "skipped": 0,
+      "raw": "review-proof/closure-node-controls.tap"
+    },
+    "unchangedOracleAndSixCoreOutputs": "Reused exact prior byte-identical Python/oracle/core files; no repeat needed",
+    "allBrowserNative": "NOTRUN"
+  },
+  "authority": {
+    "defaultAuthorized": false,
+    "allocationIssued": false,
+    "buildBrowserHostGUIClipboardCI": false
+  }
+}

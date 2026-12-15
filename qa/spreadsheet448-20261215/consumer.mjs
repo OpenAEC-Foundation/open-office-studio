@@ -5,11 +5,39 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { verifyBuildReceipt } from '../../scripts/writer-proefbuild.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const hash = b => createHash('sha256').update(b).digest('hex');
 const SCOPE = 'spreadsheet448-browser-ctrlenter-locale';
+
+/** Hash the complete pinned Git object, including the 7.8 MB production WASM. */
+export function productGitHash(source, file, cwd, deadlineMs) {
+  assert.match(source, /^[a-f0-9]{40}$/);
+  const left = deadlineMs - Date.now();
+  assert.ok(left > 0, 'Original deadline');
+  const bytes = execFileSync('git', ['show', `${source}:${file}`], {
+    cwd, timeout: Math.min(5000, left), maxBuffer: 16 * 1024 * 1024,
+  });
+  return { bytes: bytes.length, sha256: hash(bytes) };
+}
+
+/** Qualify the exact dependency closure before importing either used module. */
+export async function loadQualifiedQ4(q4Root, pins) {
+  for (const [file, pin] of Object.entries(pins.q4)) {
+    const bytes = await readFile(join(q4Root, file));
+    assert.equal(bytes.length, pin.bytes, file);
+    assert.equal(hash(bytes), pin.sha256, file);
+  }
+  function qualifiedUrl(file) {
+    const url = pathToFileURL(join(q4Root, file));
+    url.searchParams.set('sha256', pins.q4[file].sha256);
+    return url.href;
+  }
+  const driver = await import(qualifiedUrl('qa/paste-special-20261210/browser.mjs'));
+  const validator = await import(qualifiedUrl('scripts/writer-proefbuild.mjs'));
+  assert.equal(typeof validator.verifyBuildReceipt, 'function');
+  return { driver, verifyBuildReceipt: validator.verifyBuildReceipt };
+}
 
 export function qualify({ url, output, budget, allocation }, now = Date.now()) {
   assert.equal(allocation?.authorized, true, 'DISABLED: explicit parent allocation required');
@@ -116,20 +144,19 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
     for (const [file, digest] of Object.entries(JSON.parse(manifestBytes)))
       assert.equal(hash(await readFile(join(HERE, file))), digest, file);
     const pins = JSON.parse(await readFile(join(HERE, 'source-pins.json'), 'utf8'));
-    for (const [file, pin] of Object.entries(pins.q4))
-      assert.equal(hash(await readFile(join(allocation.q4Root, file))), pin.sha256, file);
-    const driverUrl = pathToFileURL(join(allocation.q4Root, 'qa/paste-special-20261210/browser.mjs'));
-    driverUrl.searchParams.set('sha256', pins.q4['qa/paste-special-20261210/browser.mjs'].sha256);
-    const driver = await import(driverUrl.href);
+    const { driver, verifyBuildReceipt } = await call(() => loadQualifiedQ4(allocation.q4Root, pins));
     const keys = commands448(driver, process.platform); report.commands = keys;
     const buildOptions = { cwd: allocation.appRoot, outDir: allocation.dist,
       receiptPath: allocation.receipt, route: location.pathname };
     const build = await call(() => verifyBuildReceipt(buildOptions));
     assert.equal(build.source, allocation.source); assert.equal(build.tree, allocation.tree);
     assert.equal(hash(await readFile(resolve(allocation.appRoot, allocation.receipt))), allocation.buildReceiptSha256);
-    for (const [file, digest] of Object.entries(pins.product))
-      assert.equal(hash(execFileSync('git', ['show', `${allocation.source}:${file}`],
-        { cwd: allocation.appRoot, timeout: Math.min(5000, budget.workDeadlineMs - Date.now()) })), digest, file);
+    report.productHashes = {};
+    for (const [file, digest] of Object.entries(pins.product)) {
+      const actual = await call(() => productGitHash(allocation.source, file, allocation.appRoot, budget.workDeadlineMs));
+      report.productHashes[file] = actual;
+      assert.equal(actual.sha256, digest, file);
+    }
     const fixtures = JSON.parse(await readFile(join(HERE, 'fixture.json'), 'utf8'));
     const fixtureBytes = {};
     for (const region of ['en-US', 'nl-NL']) {

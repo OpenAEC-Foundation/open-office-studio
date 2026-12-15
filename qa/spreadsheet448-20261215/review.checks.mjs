@@ -1,14 +1,18 @@
 /** Pure controls only: no Playwright import, browser, server, build or app. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { pathToFileURL } from 'node:url';
-import { qualify, bounded, commands448, retainDownload, runSpreadsheet448 } from './consumer.mjs';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { qualify, bounded, commands448, retainDownload, runSpreadsheet448, productGitHash, loadQualifiedQ4 } from './consumer.mjs';
 
 assert.ok(process.env.OOS448_Q4_ROOT, 'Set the pinned Q4 dependency root for pure driver controls');
 const q4 = await import(pathToFileURL(resolve(process.env.OOS448_Q4_ROOT, 'qa/paste-special-20261210/browser.mjs')).href);
+const HERE = dirname(fileURLToPath(import.meta.url));
+const pins = JSON.parse(await readFile(join(HERE, 'source-pins.json'), 'utf8'));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 function request(route = '/') {
   const now = Date.now(), output = resolve('.local/qa448-never-started');
   return { url: 'http://127.0.0.1:12345' + route, output,
@@ -74,4 +78,70 @@ test('reused Q4 WebSocket deny guard never connects', async () => {
     close: async () => {}, connectToServer() { connected = true; } });
   assert.equal(connected, false); assert.equal(attempts[0].closed, true);
   await assert.rejects(q4.blockWebSockets({}, []));
+});
+
+async function temporary(t) {
+  const dir = await mkdtemp(join(tmpdir(), 'qa448-closure-'));
+  t.after(async () => {
+    assert.equal(dirname(resolve(dir)), resolve(tmpdir()));
+    assert.ok(basename(dir).startsWith('qa448-closure-'));
+    await rm(dir, { recursive: true, force: true });
+  });
+  return dir;
+}
+async function canonicalQ4(dir) {
+  const root = join(dir, 'q4');
+  for (const file of Object.keys(pins.q4)) {
+    await mkdir(dirname(join(root, file)), { recursive: true });
+    await cp(resolve(process.env.OOS448_Q4_ROOT, file), join(root, file));
+  }
+  return root;
+}
+test('complete actual 7.8MB Git object hashes; old 1MiB-cap mutant is rejected', async t => {
+  const file = 'vendor/rekenbladengine/xlsx_wasm_bg.wasm';
+  const actual = productGitHash(pins.productCommit, file, process.cwd(), Date.now() + 5000);
+  assert.equal(actual.bytes, 7797977); assert.equal(actual.sha256, pins.product[file]);
+  assert.throws(() => productGitHash(pins.productCommit, file, process.cwd(), Date.now() - 1));
+  const dir = await temporary(t), moduleFile = join(dir, 'old-cap.mjs');
+  const source = await readFile(join(HERE, 'consumer.mjs'), 'utf8');
+  assert.equal(source.split('maxBuffer: 16 * 1024 * 1024').length, 2);
+  await writeFile(moduleFile, source.replace('maxBuffer: 16 * 1024 * 1024', 'maxBuffer: 1024 * 1024'));
+  const mutant = await import(pathToFileURL(moduleFile).href);
+  assert.throws(() => mutant.productGitHash(pins.productCommit, file, process.cwd(), Date.now() + 5000),
+    error => error.code === 'ENOBUFS');
+});
+test('qualified actual validator rejects missing dist; unqualified sibling is never imported/called', async t => {
+  const dir = await temporary(t), assembly = join(dir, 'assembly'), qa = join(assembly, 'qa/spreadsheet448-20261215');
+  await cp(HERE, qa, { recursive: true });
+  await mkdir(join(assembly, 'scripts'));
+  globalThis.__qa448UnusedVerifierLoaded = 0; globalThis.__qa448UnusedVerifierCalled = 0;
+  await writeFile(join(assembly, 'scripts/writer-proefbuild.mjs'), `
+    globalThis.__qa448UnusedVerifierLoaded++;
+    export function verifyBuildReceipt() {
+      globalThis.__qa448UnusedVerifierCalled++; throw Error('UNQUALIFIED_VERIFIER_MUST_NOT_RUN');
+    }
+  `);
+  const r = request(), now = Date.now(); let contexts = 0;
+  r.output = r.allocation.output = join(dir, 'output');
+  r.budget.workDeadlineMs = now + 10000; r.budget.cleanupDeadlineMs = now + 15000;
+  Object.assign(r.allocation, { stopAtUTC: new Date(now + 15000).toISOString(),
+    appRoot: process.cwd(), dist: join(dir, 'DIST_DOES_NOT_EXIST'), receipt: join(dir, 'NO_RECEIPT'),
+    q4Root: await canonicalQ4(dir), qaManifestSha256: sha(await readFile(join(qa, 'files.json'))) });
+  const consumer = await import(pathToFileURL(join(qa, 'consumer.mjs')).href);
+  await assert.rejects(consumer.runSpreadsheet448({ ...r, fixture: join(qa, 'fixtures'),
+    browser: { newContext() { contexts++; throw Error('NO_BROWSER_ALLOWED'); } } }), /ENOENT/);
+  assert.equal(contexts, 0); assert.equal(globalThis.__qa448UnusedVerifierLoaded, 0);
+  assert.equal(globalThis.__qa448UnusedVerifierCalled, 0);
+  const report = JSON.parse(await readFile(join(r.output, 'report.json'), 'utf8'));
+  assert.equal(report.status, 'FAIL_OR_NOT_COMPLETED'); assert.equal(report.resourcesClosed, true);
+  delete globalThis.__qa448UnusedVerifierLoaded; delete globalThis.__qa448UnusedVerifierCalled;
+});
+test('tampering the actually selected validator rejects before any module code is imported', async t => {
+  const dir = await temporary(t), root = await canonicalQ4(dir);
+  globalThis.__qa448TamperedVerifierLoaded = 0;
+  await writeFile(join(root, 'scripts/writer-proefbuild.mjs'),
+    'globalThis.__qa448TamperedVerifierLoaded++; throw Error("TAMPERED_VERIFIER_MUST_NOT_LOAD");');
+  await assert.rejects(loadQualifiedQ4(root, pins), /writer-proefbuild/);
+  assert.equal(globalThis.__qa448TamperedVerifierLoaded, 0);
+  delete globalThis.__qa448TamperedVerifierLoaded;
 });

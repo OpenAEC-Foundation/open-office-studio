@@ -66,7 +66,7 @@ is restricted to the parent's origin, all WebSockets are denied before page load
 service workers are blocked and clipboard access is abort-only. No system
 clipboard input/output or SDK/model/DOM focus setter is used for acceptance.
 
-## Bounded actual UI plan — NOT RUN
+## Bounded actual UI plan â€” NOT RUN
 
 1. Existing Q4 preflight: pointer Open/file chooser, select N1 through the name box
    and committed mirror, pointer formula field, real keys and sentinel, one save,
@@ -111,7 +111,7 @@ Stages are `baseline`, `final` or `preflight`; locale is en-US or nl-NL. The CLI
 prints actual+expected snapshots and FAIL rather than turning a parser error into
 PASS. It performs no UI or formula calculation.
 
-Actual authoring results: 22 Node controls pass; Python's two test methods cover
+Initial authoring results: 22 Node controls passed; Python's two test methods cover
 six fixed positives and nine concrete value/cache/formula/style/extra/duplicate/
 locale mutants. Six actual public-engine fixture save/Undo/Redo outputs match the
 strict independent oracle. These are compatibility/source checks, not browser
@@ -119,3 +119,28 @@ acceptance or a physical shortcut run. Syntax checks pass. Original outputs and
 control logs are in `review-proof/`. The parent #448 repair's 26 tests/TSC evidence
 remains separate and is not relabelled as browser proof. No browser, app, server,
 clipboard, screen capture, build, host, CI or download was started here.
+
+## Narrow review closure (no execution permission)
+
+Peer `c987bedcfb83520058f774d835b58be5fd69bda2` found exactly two blockers on
+63c48e01. Its original CHANGES_REQUIRED receipt remains preserved there; source
+#448 was not rejected by this QA review. This delta changes no application code,
+fixture, oracle, UI step, source pin, scope, clock or disabled allocation.
+
+- R448-1: the shared actual Git-object hashing function now has an explicit 16 MiB
+  output cap and retains the original clipped 5-second/parent timeout. Actual
+  7,797,977-byte WASM hashing succeeds with the pinned SHA. A source mutant of this
+  same helper restoring 1 MiB fails with ENOBUFS; no hashing criterion is skipped.
+- R448-2: the static local sibling verifier import is removed. After all four Q4
+  size/SHA checks, the actually used build verifier is dynamically imported from
+  that qualified Q4 path, alongside its qualified driver. Both used modules are
+  loaded only after qualification. The existing built-in-only transitive closure
+  remains. Replacing an unqualified sibling triggers zero imports/calls. The real
+  canonical verifier rejects a nonexistent dist; corrupting the selected verifier
+  rejects before module code executes. No successful verifier mock is used.
+
+All 25 focused Node controls pass, including the three actual closure controls.
+Unchanged Python/oracle/core output evidence is reused, not rerun or relabelled.
+`review-closure.json` records the finding/closure mapping; the old logs remain
+alongside `review-proof/closure-node-controls.tap`. Same-peer review is pending.
+Default authority stays false/null and no browser/build/host/GUI/CI is started.
