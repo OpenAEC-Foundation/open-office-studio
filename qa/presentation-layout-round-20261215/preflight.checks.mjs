@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {commandSpec} from './command.mjs';
 import {APP_SOURCE} from './authority.mjs';
 const require=createRequire(import.meta.url);
-test('Separate shallow QA store receives only the exact fixed APP object before tests',()=>{const spec=commandSpec('test-inputs','/a','/q');assert.equal(spec.command,'git');assert.deepEqual(spec.args,['fetch','--no-tags','--depth=1','origin',APP_SOURCE]);assert.equal(spec.cwd,'/q');assert.equal(spec.minimumMs,16*60000);});
+test('Separate shallow QA store receives the exact fixed APP with bounded BASE ancestry before tests',()=>{const spec=commandSpec('test-inputs','/a','/q');assert.equal(spec.command,'git');assert.deepEqual(spec.args,['fetch','--no-tags','--depth=16','origin',APP_SOURCE]);assert.equal(spec.cwd,'/q');assert.equal(spec.minimumMs,16*60000);});
 test('CI preflight fixes the complete46-test command within original16min floor and QA cwd',()=>{
  const spec=commandSpec('parent-checks','/fixed-app','/fixed-qa');assert.equal(spec.command,process.execPath);assert.equal(spec.cwd,'/fixed-qa');assert.equal(spec.minimumMs,16*60000);
  assert.deepEqual(spec.args,['--test','--test-reporter=tap','qa/presentation-layout-round-20261215/contract.checks.mjs','qa/presentation-layout-round-20261215/entry.checks.mjs','qa/presentation-layout-history-20261215/contract.checks.mjs']);
