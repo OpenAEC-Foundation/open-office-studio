@@ -1,0 +1,658 @@
+{
+  "platform": "Windows",
+  "status": "PASS_TWO_ROUTE_BOUNDED_BROWSER",
+  "run": 49543482075,
+  "attempt": 1,
+  "QA": "bf68c681c4c4b3bad43cc38e6c40a583be0d3067",
+  "QAtree": "8d6d113671dc6aba4ffd76b0a6ee53835c1afec3",
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "requestSHA256": "7d948b7d3ea15f27bf76dc0067ef2452a0acf2472fde4ce8966a72ea8d222aad",
+  "nonceConsumed": true,
+  "jobId": 152538548576,
+  "jobConclusion": "success",
+  "artifactId": 16881512300,
+  "zipBytes": 1663317,
+  "zipSHA256": "09a2d90a548ae29d0986fd926c09f211735c1c725cd1e30e213b7d9b5bfbdb14",
+  "memberCount": 65,
+  "sourceInputs": 6919,
+  "preflight": {
+    "tests": 56,
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0,
+    "stdoutSHA256": "9c5991a6b0dd13c2684ab133defba1b6e1f0aa9fc54d60823cdbef04aa89714c"
+  },
+  "routes": [
+    {
+      "route": "/",
+      "status": "PASS_BOUNDED_BROWSER_CASE",
+      "outputs": [
+        {
+          "name": "baseline.pptx",
+          "bytes": 37962,
+          "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "edited.pptx",
+          "bytes": 37971,
+          "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "same-layout.pptx",
+          "bytes": 37971,
+          "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "layout.pptx",
+          "bytes": 37969,
+          "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "undo-layout.pptx",
+          "bytes": 37971,
+          "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "undo-title.pptx",
+          "bytes": 37962,
+          "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "redo-title.pptx",
+          "bytes": 37971,
+          "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "redo-layout.pptx",
+          "bytes": 37969,
+          "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "reopened.pptx",
+          "bytes": 37969,
+          "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+          "wholeBytesEqualIndependentR4Reference": true
+        }
+      ],
+      "stages": [
+        {
+          "name": "opened:Layout443.pptx",
+          "wallMs": 1797339311372
+        },
+        {
+          "name": "save:baseline:start",
+          "wallMs": 1797339311373
+        },
+        {
+          "name": "save:baseline:filename",
+          "wallMs": 1797339311461,
+          "field": {
+            "selector": ".opslaanals-naam input[type=text]",
+            "before": {
+              "connected": true,
+              "owned": true,
+              "onlyModal": true,
+              "ownLabel": true,
+              "labelCount": 1,
+              "spanWrapper": true,
+              "tag": "INPUT",
+              "type": "text",
+              "labelText": "File name",
+              "extensionCount": 1,
+              "extension": ".pptx",
+              "title": "Save as",
+              "visible": true,
+              "enabled": true,
+              "writable": true,
+              "focused": true,
+              "value": "Layout443"
+            },
+            "after": {
+              "connected": true,
+              "owned": true,
+              "onlyModal": true,
+              "ownLabel": true,
+              "labelCount": 1,
+              "spanWrapper": true,
+              "tag": "INPUT",
+              "type": "text",
+              "labelText": "File name",
+              "extensionCount": 1,
+              "extension": ".pptx",
+              "title": "Save as",
+              "visible": true,
+              "enabled": true,
+              "writable": true,
+              "focused": true,
+              "value": "baseline"
+            }
+          }
+        },
+        {
+          "name": "save:baseline:retained",
+          "wallMs": 1797339311819
+        },
+        {
+          "name": "save:edited:start",
+          "wallMs": 1797339313240
+        },
+        {
+          "name": "save:edited:retained",
+          "wallMs": 1797339313485
+        },
+        {
+          "name": "choose:confirmed",
+          "wallMs": 1797339314078,
+          "platform": "win32",
+          "value": "ppt/slideLayouts/slideLayout7.xml",
+          "route": "native-home-arrows-enter"
+        },
+        {
+          "name": "layout:applied:ppt/slideLayouts/slideLayout7.xml",
+          "wallMs": 1797339314161
+        },
+        {
+          "name": "save:same-layout:start",
+          "wallMs": 1797339314161
+        },
+        {
+          "name": "save:same-layout:retained",
+          "wallMs": 1797339314299
+        },
+        {
+          "name": "choose:confirmed",
+          "wallMs": 1797339315039,
+          "platform": "win32",
+          "value": "ppt/slideLayouts/slideLayout1.xml",
+          "route": "native-home-arrows-enter"
+        },
+        {
+          "name": "layout:applied:ppt/slideLayouts/slideLayout1.xml",
+          "wallMs": 1797339315167
+        },
+        {
+          "name": "save:layout:start",
+          "wallMs": 1797339315167
+        },
+        {
+          "name": "save:layout:retained",
+          "wallMs": 1797339315311
+        },
+        {
+          "name": "undo",
+          "wallMs": 1797339315498
+        },
+        {
+          "name": "save:undo-layout:start",
+          "wallMs": 1797339315498
+        },
+        {
+          "name": "save:undo-layout:retained",
+          "wallMs": 1797339315624
+        },
+        {
+          "name": "undo",
+          "wallMs": 1797339315752
+        },
+        {
+          "name": "save:undo-title:start",
+          "wallMs": 1797339315752
+        },
+        {
+          "name": "save:undo-title:retained",
+          "wallMs": 1797339315853
+        },
+        {
+          "name": "redo",
+          "wallMs": 1797339315999
+        },
+        {
+          "name": "save:redo-title:start",
+          "wallMs": 1797339315999
+        },
+        {
+          "name": "save:redo-title:retained",
+          "wallMs": 1797339316107
+        },
+        {
+          "name": "redo",
+          "wallMs": 1797339316247
+        },
+        {
+          "name": "save:redo-layout:start",
+          "wallMs": 1797339316247
+        },
+        {
+          "name": "save:redo-layout:retained",
+          "wallMs": 1797339316370
+        },
+        {
+          "name": "opened:Layout443-reopened.pptx",
+          "wallMs": 1797339318230
+        },
+        {
+          "name": "save:reopened:start",
+          "wallMs": 1797339318230
+        },
+        {
+          "name": "save:reopened:filename",
+          "wallMs": 1797339318291,
+          "field": {
+            "selector": ".opslaanals-naam input[type=text]",
+            "before": {
+              "connected": true,
+              "owned": true,
+              "onlyModal": true,
+              "ownLabel": true,
+              "labelCount": 1,
+              "spanWrapper": true,
+              "tag": "INPUT",
+              "type": "text",
+              "labelText": "File name",
+              "extensionCount": 1,
+              "extension": ".pptx",
+              "title": "Save as",
+              "visible": true,
+              "enabled": true,
+              "writable": true,
+              "focused": true,
+              "value": "Layout443-reopened"
+            },
+            "after": {
+              "connected": true,
+              "owned": true,
+              "onlyModal": true,
+              "ownLabel": true,
+              "labelCount": 1,
+              "spanWrapper": true,
+              "tag": "INPUT",
+              "type": "text",
+              "labelText": "File name",
+              "extensionCount": 1,
+              "extension": ".pptx",
+              "title": "Save as",
+              "visible": true,
+              "enabled": true,
+              "writable": true,
+              "focused": true,
+              "value": "reopened"
+            }
+          }
+        },
+        {
+          "name": "save:reopened:retained",
+          "wallMs": 1797339318520
+        }
+      ],
+      "error": null,
+      "cleanup": {
+        "contexts": true,
+        "browser": true,
+        "server": true
+      },
+      "sourcePostVerified": true,
+      "servedLedgerJoins": 156,
+      "receiptSHA256": "73e7da9f466bc8c6544a0d75337f682827061ee4012a262bb3f3d242dcf58f3f",
+      "chooseMode": "native-home-arrows-enter"
+    },
+    {
+      "route": "/office/",
+      "status": "PASS_BOUNDED_BROWSER_CASE",
+      "outputs": [
+        {
+          "name": "baseline.pptx",
+          "bytes": 37962,
+          "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "edited.pptx",
+          "bytes": 37971,
+          "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "same-layout.pptx",
+          "bytes": 37971,
+          "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "layout.pptx",
+          "bytes": 37969,
+          "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "undo-layout.pptx",
+          "bytes": 37971,
+          "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "undo-title.pptx",
+          "bytes": 37962,
+          "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "redo-title.pptx",
+          "bytes": 37971,
+          "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "redo-layout.pptx",
+          "bytes": 37969,
+          "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+          "wholeBytesEqualIndependentR4Reference": true
+        },
+        {
+          "name": "reopened.pptx",
+          "bytes": 37969,
+          "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+          "wholeBytesEqualIndependentR4Reference": true
+        }
+      ],
+      "stages": [
+        {
+          "name": "opened:Layout443.pptx",
+          "wallMs": 1797339331162
+        },
+        {
+          "name": "save:baseline:start",
+          "wallMs": 1797339331162
+        },
+        {
+          "name": "save:baseline:filename",
+          "wallMs": 1797339331236,
+          "field": {
+            "selector": ".opslaanals-naam input[type=text]",
+            "before": {
+              "connected": true,
+              "owned": true,
+              "onlyModal": true,
+              "ownLabel": true,
+              "labelCount": 1,
+              "spanWrapper": true,
+              "tag": "INPUT",
+              "type": "text",
+              "labelText": "File name",
+              "extensionCount": 1,
+              "extension": ".pptx",
+              "title": "Save as",
+              "visible": true,
+              "enabled": true,
+              "writable": true,
+              "focused": true,
+              "value": "Layout443"
+            },
+            "after": {
+              "connected": true,
+              "owned": true,
+              "onlyModal": true,
+              "ownLabel": true,
+              "labelCount": 1,
+              "spanWrapper": true,
+              "tag": "INPUT",
+              "type": "text",
+              "labelText": "File name",
+              "extensionCount": 1,
+              "extension": ".pptx",
+              "title": "Save as",
+              "visible": true,
+              "enabled": true,
+              "writable": true,
+              "focused": true,
+              "value": "baseline"
+            }
+          }
+        },
+        {
+          "name": "save:baseline:retained",
+          "wallMs": 1797339331580
+        },
+        {
+          "name": "save:edited:start",
+          "wallMs": 1797339332506
+        },
+        {
+          "name": "save:edited:retained",
+          "wallMs": 1797339332631
+        },
+        {
+          "name": "choose:confirmed",
+          "wallMs": 1797339333264,
+          "platform": "win32",
+          "value": "ppt/slideLayouts/slideLayout7.xml",
+          "route": "native-home-arrows-enter"
+        },
+        {
+          "name": "layout:applied:ppt/slideLayouts/slideLayout7.xml",
+          "wallMs": 1797339333365
+        },
+        {
+          "name": "save:same-layout:start",
+          "wallMs": 1797339333365
+        },
+        {
+          "name": "save:same-layout:retained",
+          "wallMs": 1797339333462
+        },
+        {
+          "name": "choose:confirmed",
+          "wallMs": 1797339334206,
+          "platform": "win32",
+          "value": "ppt/slideLayouts/slideLayout1.xml",
+          "route": "native-home-arrows-enter"
+        },
+        {
+          "name": "layout:applied:ppt/slideLayouts/slideLayout1.xml",
+          "wallMs": 1797339334329
+        },
+        {
+          "name": "save:layout:start",
+          "wallMs": 1797339334329
+        },
+        {
+          "name": "save:layout:retained",
+          "wallMs": 1797339334445
+        },
+        {
+          "name": "undo",
+          "wallMs": 1797339334651
+        },
+        {
+          "name": "save:undo-layout:start",
+          "wallMs": 1797339334651
+        },
+        {
+          "name": "save:undo-layout:retained",
+          "wallMs": 1797339334754
+        },
+        {
+          "name": "undo",
+          "wallMs": 1797339334893
+        },
+        {
+          "name": "save:undo-title:start",
+          "wallMs": 1797339334893
+        },
+        {
+          "name": "save:undo-title:retained",
+          "wallMs": 1797339334994
+        },
+        {
+          "name": "redo",
+          "wallMs": 1797339335138
+        },
+        {
+          "name": "save:redo-title:start",
+          "wallMs": 1797339335138
+        },
+        {
+          "name": "save:redo-title:retained",
+          "wallMs": 1797339335242
+        },
+        {
+          "name": "redo",
+          "wallMs": 1797339335377
+        },
+        {
+          "name": "save:redo-layout:start",
+          "wallMs": 1797339335377
+        },
+        {
+          "name": "save:redo-layout:retained",
+          "wallMs": 1797339335480
+        },
+        {
+          "name": "opened:Layout443-reopened.pptx",
+          "wallMs": 1797339337245
+        },
+        {
+          "name": "save:reopened:start",
+          "wallMs": 1797339337245
+        },
+        {
+          "name": "save:reopened:filename",
+          "wallMs": 1797339337323,
+          "field": {
+            "selector": ".opslaanals-naam input[type=text]",
+            "before": {
+              "connected": true,
+              "owned": true,
+              "onlyModal": true,
+              "ownLabel": true,
+              "labelCount": 1,
+              "spanWrapper": true,
+              "tag": "INPUT",
+              "type": "text",
+              "labelText": "File name",
+              "extensionCount": 1,
+              "extension": ".pptx",
+              "title": "Save as",
+              "visible": true,
+              "enabled": true,
+              "writable": true,
+              "focused": true,
+              "value": "Layout443-reopened"
+            },
+            "after": {
+              "connected": true,
+              "owned": true,
+              "onlyModal": true,
+              "ownLabel": true,
+              "labelCount": 1,
+              "spanWrapper": true,
+              "tag": "INPUT",
+              "type": "text",
+              "labelText": "File name",
+              "extensionCount": 1,
+              "extension": ".pptx",
+              "title": "Save as",
+              "visible": true,
+              "enabled": true,
+              "writable": true,
+              "focused": true,
+              "value": "reopened"
+            }
+          }
+        },
+        {
+          "name": "save:reopened:retained",
+          "wallMs": 1797339337589
+        }
+      ],
+      "error": null,
+      "cleanup": {
+        "contexts": true,
+        "browser": true,
+        "server": true
+      },
+      "sourcePostVerified": true,
+      "servedLedgerJoins": 148,
+      "receiptSHA256": "bd8c3511c98d56e0f56f8719f0bdbc163e8b80ffeef8b6d99b19bb386de7994d",
+      "chooseMode": "native-home-arrows-enter"
+    }
+  ],
+  "wholeRound": {
+    "exitCode": 0,
+    "status": "PASS",
+    "signal": null,
+    "timedOut": false,
+    "ownedRootExitObserved": true
+  },
+  "pngs": [
+    {
+      "file": "hosted-after-redo.png",
+      "bytes": 128093,
+      "sha256": "a65ed61020aa082b4e0327d5a364306c8f322112685fe1ca1a3f3ba4be961da1"
+    },
+    {
+      "file": "hosted-reopened.png",
+      "bytes": 124412,
+      "sha256": "6af7f9ad50eea7eb78e58871b7fc7a81b33b80e3382344fd072c7e86c6c114f0"
+    },
+    {
+      "file": "root-after-redo.png",
+      "bytes": 127996,
+      "sha256": "a5497225e82b01619cec2d16bc696c9c711de5f1903f5e6b9d6be14d644ce4d9"
+    },
+    {
+      "file": "root-reopened.png",
+      "bytes": 124503,
+      "sha256": "663af8864e7f142ac763821ec4d3ef78eef6bc2e42d9662f3984599d0b1526a1"
+    }
+  ],
+  "clock": {
+    "schema": "presentation-layout-clock-v1",
+    "requestSha256": "7d948b7d3ea15f27bf76dc0067ef2452a0acf2472fde4ce8966a72ea8d222aad",
+    "request": {
+      "schema": "presentation-layout-round-20261215-v1",
+      "purpose": "presentation443",
+      "executionApproved": true,
+      "native": false,
+      "buildByConsumer": false,
+      "main": false,
+      "publication": false,
+      "qaRef": "refs/heads/codex/layout443-reviewed-assembly-20261215",
+      "appSource": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+      "appTree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+      "qaSource": "bf68c681c4c4b3bad43cc38e6c40a583be0d3067",
+      "qaTree": "8d6d113671dc6aba4ffd76b0a6ee53835c1afec3",
+      "nonce": "73138febc971bff7235b7beefcdc0bb9",
+      "manifestSha256": "2ce41b470672b727ba23ba524a0baabbbb5611e3fdc6ab8fd4104df900c12476",
+      "consumerPath": "qa/presentation-layout-history-20261215/case.mjs",
+      "consumerSha256": "58603d74559d4b96fffad8f831397ddbc302201e99ab5c1d2e90935efcb5bf89",
+      "fixtureModuleSha256": "a614cdafeb2699e20bcdb530b0eb397e4a39100a6c8976fe4f5160ab6c50957b",
+      "fixturePath": "docs/voorbeelden/Ontwerpvisie.pptx",
+      "fixtureSha256": "08e6720f7820dae375fe7b39f26bd66698fdc8e0b4edee88ae28e561ccb8fca4",
+      "issuedAtUTC": "2026-12-15T12:47:00Z",
+      "startNotAfterUTC": "2026-12-15T12:52:00Z",
+      "stopAtUTC": "2026-12-15T13:35:00Z",
+      "inputStopAtUTC": "2026-12-15T13:27:00Z",
+      "workMinutes": 35,
+      "cleanupMinutes": 5,
+      "uploadMinutes": 3,
+      "routeMinutes": 6
+    },
+    "firstStepAtMs": 1797338869384,
+    "workEndMs": 1797340969384,
+    "cleanupEndMs": 1797341269384,
+    "uploadEndMs": 1797341449384,
+    "absoluteEndMs": 1797341700000,
+    "run": "49543482075",
+    "attempt": 1,
+    "qaSource": "bf68c681c4c4b3bad43cc38e6c40a583be0d3067"
+  }
+}

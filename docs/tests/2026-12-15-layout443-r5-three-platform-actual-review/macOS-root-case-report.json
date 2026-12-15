@@ -1,0 +1,1536 @@
+{
+  "status": "passed",
+  "source": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "receiptSha256": "b4cdf1f242c533100db06ad06d619dc4e58c1f18b92d4e03e0912e87e1547d04",
+  "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+  "route": "/",
+  "nativeAcceptance": false,
+  "startedAtMs": 1797339214535,
+  "files": [
+    {
+      "name": "baseline.pptx",
+      "bytes": 37962,
+      "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+      "route": "dialog"
+    },
+    {
+      "name": "edited.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "same-layout.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "layout.pptx",
+      "bytes": 37969,
+      "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+      "route": "download"
+    },
+    {
+      "name": "undo-layout.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "undo-title.pptx",
+      "bytes": 37962,
+      "sha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+      "route": "download"
+    },
+    {
+      "name": "redo-title.pptx",
+      "bytes": 37971,
+      "sha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+      "route": "download"
+    },
+    {
+      "name": "redo-layout.pptx",
+      "bytes": 37969,
+      "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+      "route": "download"
+    },
+    {
+      "name": "reopened.pptx",
+      "bytes": 37969,
+      "sha256": "707898d5d43a43b6108fbb98f2d50785dfe5f4cec6c31961ff1a6833b55c12b0",
+      "route": "dialog"
+    }
+  ],
+  "stages": [
+    {
+      "name": "opened:Layout443.pptx",
+      "wallMs": 1797339218625
+    },
+    {
+      "name": "save:baseline:start",
+      "wallMs": 1797339218626
+    },
+    {
+      "name": "save:baseline:filename",
+      "wallMs": 1797339218872,
+      "field": {
+        "selector": ".opslaanals-naam input[type=text]",
+        "before": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "Layout443"
+        },
+        "after": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "baseline"
+        }
+      }
+    },
+    {
+      "name": "save:baseline:retained",
+      "wallMs": 1797339219273
+    },
+    {
+      "name": "save:edited:start",
+      "wallMs": 1797339220943
+    },
+    {
+      "name": "save:edited:retained",
+      "wallMs": 1797339221039
+    },
+    {
+      "name": "choose:confirmed",
+      "wallMs": 1797339221824,
+      "platform": "darwin",
+      "value": "ppt/slideLayouts/slideLayout7.xml",
+      "route": "mac-native-typeahead"
+    },
+    {
+      "name": "layout:applied:ppt/slideLayouts/slideLayout7.xml",
+      "wallMs": 1797339221891
+    },
+    {
+      "name": "save:same-layout:start",
+      "wallMs": 1797339221891
+    },
+    {
+      "name": "save:same-layout:retained",
+      "wallMs": 1797339221958
+    },
+    {
+      "name": "choose:confirmed",
+      "wallMs": 1797339222890,
+      "platform": "darwin",
+      "value": "ppt/slideLayouts/slideLayout1.xml",
+      "route": "mac-native-typeahead"
+    },
+    {
+      "name": "layout:applied:ppt/slideLayouts/slideLayout1.xml",
+      "wallMs": 1797339223109
+    },
+    {
+      "name": "save:layout:start",
+      "wallMs": 1797339223109
+    },
+    {
+      "name": "save:layout:retained",
+      "wallMs": 1797339223186
+    },
+    {
+      "name": "undo",
+      "wallMs": 1797339223492
+    },
+    {
+      "name": "save:undo-layout:start",
+      "wallMs": 1797339223492
+    },
+    {
+      "name": "save:undo-layout:retained",
+      "wallMs": 1797339223551
+    },
+    {
+      "name": "undo",
+      "wallMs": 1797339223739
+    },
+    {
+      "name": "save:undo-title:start",
+      "wallMs": 1797339223739
+    },
+    {
+      "name": "save:undo-title:retained",
+      "wallMs": 1797339223824
+    },
+    {
+      "name": "redo",
+      "wallMs": 1797339224024
+    },
+    {
+      "name": "save:redo-title:start",
+      "wallMs": 1797339224024
+    },
+    {
+      "name": "save:redo-title:retained",
+      "wallMs": 1797339224101
+    },
+    {
+      "name": "redo",
+      "wallMs": 1797339224269
+    },
+    {
+      "name": "save:redo-layout:start",
+      "wallMs": 1797339224269
+    },
+    {
+      "name": "save:redo-layout:retained",
+      "wallMs": 1797339224350
+    },
+    {
+      "name": "opened:Layout443-reopened.pptx",
+      "wallMs": 1797339226709
+    },
+    {
+      "name": "save:reopened:start",
+      "wallMs": 1797339226709
+    },
+    {
+      "name": "save:reopened:filename",
+      "wallMs": 1797339226852,
+      "field": {
+        "selector": ".opslaanals-naam input[type=text]",
+        "before": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "Layout443-reopened"
+        },
+        "after": {
+          "connected": true,
+          "owned": true,
+          "onlyModal": true,
+          "ownLabel": true,
+          "labelCount": 1,
+          "spanWrapper": true,
+          "tag": "INPUT",
+          "type": "text",
+          "labelText": "File name",
+          "extensionCount": 1,
+          "extension": ".pptx",
+          "title": "Save as",
+          "visible": true,
+          "enabled": true,
+          "writable": true,
+          "focused": true,
+          "value": "reopened"
+        }
+      }
+    },
+    {
+      "name": "save:reopened:retained",
+      "wallMs": 1797339227148
+    }
+  ],
+  "events": [
+    {
+      "kind": "input",
+      "trusted": false,
+      "at": 1439.0999999999767,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": false,
+      "at": 1439.4000000000233,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 3469.7000000000116,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 3688.7999999999884,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 3692.5,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 3779.4000000000233,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 3927.5999999999767,
+      "target": "BUTTON",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 3928,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 4426.400000000023,
+      "target": "path",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 5356.400000000023,
+      "target": "TEXTAREA",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 5360.5,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "ArrowUp",
+      "at": 5362.799999999988,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "ArrowUp",
+      "at": 5364,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 5375.099999999977,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Q",
+      "at": 5389.299999999988,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 5390.799999999988,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Q",
+      "at": 5596.5,
+      "target": "TEXTAREA",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 5686.799999999988,
+      "target": "BUTTON",
+      "focus": "TEXTAREA",
+      "outline": true
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 5687.099999999977,
+      "target": "TEXTAREA",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 5771,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 5849.5,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 5853.299999999988,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 6136.700000000012,
+      "target": "BUTTON",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 6185.400000000023,
+      "target": "SPAN",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 6438.900000000023,
+      "target": "INPUT",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Shift",
+      "at": 6457,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Tab",
+      "at": 6459.200000000012,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Tab",
+      "at": 6462.200000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Shift",
+      "at": 6463.900000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "B",
+      "at": 6490.400000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "B",
+      "at": 6496.200000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "l",
+      "at": 6508.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "l",
+      "at": 6509.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "a",
+      "at": 6520.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "a",
+      "at": 6521,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "n",
+      "at": 6537.700000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "n",
+      "at": 6539.5,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "k",
+      "at": 6549.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "k",
+      "at": 6550.700000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": " ",
+      "at": 6566.5,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": " ",
+      "at": 6570.299999999988,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "(",
+      "at": 6589.900000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "(",
+      "at": 6593.400000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "3",
+      "at": 6614.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "3",
+      "at": 6615.599999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": ")",
+      "at": 6625,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": ")",
+      "at": 6625.700000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Tab",
+      "at": 6630.400000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Tab",
+      "at": 6632.099999999977,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 6664.099999999977,
+      "target": "BUTTON",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 6717.400000000023,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 6775.900000000023,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 6776.799999999988,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 6908.299999999988,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 6953,
+      "target": "SPAN",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 7173.799999999988,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 7236.5,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 7272.200000000012,
+      "target": "SPAN",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 7471.5,
+      "target": "INPUT",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Shift",
+      "at": 7490.099999999977,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Tab",
+      "at": 7490.599999999977,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Tab",
+      "at": 7491.200000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Shift",
+      "at": 7491.599999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "T",
+      "at": 7509.700000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 7510.299999999988,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 7511.299999999988,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "T",
+      "at": 7513.900000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "i",
+      "at": 7525.5,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "i",
+      "at": 7525.900000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "t",
+      "at": 7533.599999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "t",
+      "at": 7534.400000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "l",
+      "at": 7542.400000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "l",
+      "at": 7543.200000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "e",
+      "at": 7552,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "e",
+      "at": 7552.400000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": " ",
+      "at": 7559.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": " ",
+      "at": 7559.599999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "S",
+      "at": 7571,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 7571.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 7571.700000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "S",
+      "at": 7574.200000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "l",
+      "at": 7585.700000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "l",
+      "at": 7586.599999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "i",
+      "at": 7598.299999999988,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "i",
+      "at": 7599.400000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "d",
+      "at": 7614.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "d",
+      "at": 7616.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "e",
+      "at": 7630.799999999988,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "e",
+      "at": 7631.299999999988,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": " ",
+      "at": 7655.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": " ",
+      "at": 7657.200000000012,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "(",
+      "at": 7670.099999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "(",
+      "at": 7671.599999999977,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "0",
+      "at": 7684.799999999988,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "0",
+      "at": 7685.900000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": ")",
+      "at": 7693,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": ")",
+      "at": 7694.400000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Tab",
+      "at": 7697.900000000023,
+      "target": "SELECT",
+      "focus": "SELECT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Tab",
+      "at": 7699.400000000023,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 7770.900000000023,
+      "target": "BUTTON",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 7934.700000000012,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 7992.799999999988,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 7999,
+      "target": "BUTTON",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 8197.5,
+      "target": "CANVAS",
+      "focus": "BUTTON",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8215,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "z",
+      "at": 8217.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "z",
+      "at": 8300.900000000023,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8310.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8320.799999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 8366.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8369.599999999977,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 8469.799999999988,
+      "target": "CANVAS",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8473,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "z",
+      "at": 8475.099999999977,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "z",
+      "at": 8556.599999999977,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8560.900000000023,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8565.200000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 8618.200000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8622.5,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 8771.900000000023,
+      "target": "CANVAS",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8778.799999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "y",
+      "at": 8838.700000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8841.299999999988,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8853.400000000023,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 8917,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 8920.099999999977,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 9010.799999999988,
+      "target": "CANVAS",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 9016,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "y",
+      "at": 9080.700000000012,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 9089.099999999977,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 9093.5,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 9157.900000000023,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 9164.400000000023,
+      "target": "DIV",
+      "focus": "DIV",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": false,
+      "at": 656.2999999999884,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": false,
+      "at": 656.5,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keydown",
+      "trusted": true,
+      "key": "Meta",
+      "at": 2006.7000000000116,
+      "target": "BODY",
+      "focus": "BODY",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "s",
+      "at": 2081.9000000000233,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "keyup",
+      "trusted": true,
+      "key": "Meta",
+      "at": 2094.2000000000116,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "input",
+      "trusted": true,
+      "at": 2236.7000000000116,
+      "target": "INPUT",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "pointerdown",
+      "trusted": true,
+      "at": 2356.5,
+      "target": "BUTTON",
+      "focus": "INPUT",
+      "outline": false
+    },
+    {
+      "kind": "change",
+      "trusted": true,
+      "at": 2356.7999999999884,
+      "target": "INPUT",
+      "focus": "BODY",
+      "outline": false
+    }
+  ],
+  "errors": [],
+  "networkAttempts": [],
+  "cleanup": {
+    "contextsClosed": true,
+    "errors": []
+  },
+  "originalTitle": "Layout history title",
+  "titleEditOracle": {
+    "fixtureSha256": "9c9b2aae6e2a51d6781f772886a3a745a794b6196232ac6846c601e0edd21091",
+    "beforeSha256": "37261e8227bf8a3e20668e521f8b6a7f78a7dd383da803e3344f30297c12c334",
+    "afterSha256": "4b9bfff250b51da24a8c24432012fb614364a855d3febf7b63c2ba369477615a",
+    "shapeId": "999",
+    "text": "QLayout history title",
+    "layout": "ppt/slideLayouts/slideLayout7.xml",
+    "master": "ppt/slideMasters/slideMaster1.xml",
+    "inheritedMode": "Normal",
+    "refit": {
+      "fontScale": 85000,
+      "lnSpcReduction": 20000,
+      "meaning": "source-qualified save-time Normal refit; numeric/pixel fit not independently verified"
+    }
+  },
+  "finishedAtMs": 1797339227522
+}
