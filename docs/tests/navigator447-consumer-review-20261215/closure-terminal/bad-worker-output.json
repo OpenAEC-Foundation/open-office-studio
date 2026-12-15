@@ -1,0 +1,24 @@
+{
+  "issue": 447,
+  "status": "FAIL_OR_DRIVER_BLOCKED",
+  "route": "/",
+  "viewport": {
+    "width": 1400,
+    "height": 1000
+  },
+  "phases": [],
+  "networkAttempts": [],
+  "webSocketAttempts": [],
+  "errors": [],
+  "contexts": [],
+  "limits": [
+    "Browser-only functional case; no native or whole-app performance acceptance",
+    "Arbitrary Wheel/viewport-point acceptance NOTQUALIFIED",
+    "Screenshots retained; automatic canvas-glyph pixel/OCR acceptance NOTQUALIFIED"
+  ],
+  "failure": {
+    "message": "AssertionError [ERR_ASSERTION]: Qualification worker bytes differ\n+ actual - expected\n\n+ '19de72dc7262128804f55e3aecb098a4d8113b4f99e5ff7280819df2ed1ce748'\n- '1bf82406f7121e20d7b5fcd39b8a53cd24cbe8ae307c38cfff3f0d99f401848d'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Qualification worker bytes differ\n+ actual - expected\n\n+ '19de72dc7262128804f55e3aecb098a4d8113b4f99e5ff7280819df2ed1ce748'\n- '1bf82406f7121e20d7b5fcd39b8a53cd24cbe8ae307c38cfff3f0d99f401848d'\n\n    at Module.runNavigator447 (file:///C:/Users/alper/.codex/worktrees/review-navigator447-20261215/open-office-studio/.local/review447-closure/.local/navigator447-closure/case-GLujPf/bad-worker/qa/navigator447-20261215/consumer.mjs:412:12)\n    at async file:///C:/Users/alper/.codex/worktrees/review-navigator447-20261215/open-office-studio/.local/review447-closure/qa/navigator447-20261215/check-closure.mjs:132:25"
+  },
+  "cleanup": true
+}

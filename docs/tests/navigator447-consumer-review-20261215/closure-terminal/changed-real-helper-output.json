@@ -1,0 +1,24 @@
+{
+  "issue": 447,
+  "status": "FAIL_OR_DRIVER_BLOCKED",
+  "route": "/",
+  "viewport": {
+    "width": 1400,
+    "height": 1000
+  },
+  "phases": [],
+  "networkAttempts": [],
+  "webSocketAttempts": [],
+  "errors": [],
+  "contexts": [],
+  "limits": [
+    "Browser-only functional case; no native or whole-app performance acceptance",
+    "Arbitrary Wheel/viewport-point acceptance NOTQUALIFIED",
+    "Screenshots retained; automatic canvas-glyph pixel/OCR acceptance NOTQUALIFIED"
+  ],
+  "failure": {
+    "message": "AssertionError [ERR_ASSERTION]: Actually loaded validator bytes differ\n+ actual - expected\n\n+ 'a1ff9ce77c566f3cd1f76c0ba6f1575719858a7ac9333563a4ed7ab207d8e846'\n- '473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Actually loaded validator bytes differ\n+ actual - expected\n\n+ 'a1ff9ce77c566f3cd1f76c0ba6f1575719858a7ac9333563a4ed7ab207d8e846'\n- '473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4'\n\n    at Module.runNavigator447 (file:///C:/Users/alper/.codex/worktrees/review-navigator447-20261215/open-office-studio/.local/review447-closure/.local/navigator447-closure/case-GLujPf/fake-helper/qa/navigator447-20261215/consumer.mjs:404:12)\n    at async file:///C:/Users/alper/.codex/worktrees/review-navigator447-20261215/open-office-studio/.local/review447-closure/qa/navigator447-20261215/check-closure.mjs:115:20"
+  },
+  "cleanup": true
+}

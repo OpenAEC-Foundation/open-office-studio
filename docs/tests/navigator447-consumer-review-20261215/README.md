@@ -1,3 +1,8 @@
+# Current closure status
+
+**SOURCE_REVIEW_PASS_WITH_RUNTIME_LIMITS** on `3831849177162f8042b3aa3409a764c6135790fc`.
+The two historical findings below are closed. `closure-38318491.json` binds eightQA-file delta,8 actual closure controls,22 pure controls and terminal owned-Node receipts. All real browser/native acceptance remains NOTRUN. No product/performance replay or host/build/GUI/GET. The historical CHANGES_REQUIRED receipt and countercases below remain unchanged.
+
 # Onafhankelijke #447-consumerreview
 
 **CHANGES_REQUIRED** op `a063aecf74998be88bd2d744c30b923f648ff1a7`.
