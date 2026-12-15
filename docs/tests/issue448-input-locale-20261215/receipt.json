@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "createdAtUTC": "2026-12-15T09:20:34.556868+00:00",
+  "issue": 448,
+  "parent": 59,
+  "baseline": {
+    "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+    "tree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
+    "version": "2026.50.2"
+  },
+  "platform": "Windows x64 Node/Vitest, real checked-in Spreadsheet WASM; no GUI",
+  "sourceInventory": [
+    {
+      "path": "src/lint/rekenblad-toetsen.ts",
+      "currentBytes": 11435,
+      "currentSha256": "a26b660436286b7f528c8f2b99b67eccca1832a2a379a9ab64e36762eaf28dbd",
+      "baseGitSha256": "6a642eecf6070121e82be6f004f2c7efbfb218554f51dfe1027894376181ef60",
+      "stagedGitSha256": "d7a922f8894dab574f5576b7490f0328f7843e1193cc5796665d1e78ff3d8d71"
+    },
+    {
+      "path": "src/lint/rekenblad-toetsen.test.ts",
+      "currentBytes": 2704,
+      "currentSha256": "1df761302eedea51849f74f8da59cbc0fecc84653e2955d3a4840761d28bc9d2",
+      "baseGitSha256": "3928f72301ec5e3c27edefc1d7d67a29a2390d2f8529b3e9e60abb74e3002cb8",
+      "stagedGitSha256": "77b5adfd9b033f830c3d1813f5e4c5e79bf533398aec394f2b26a95a8708fe4a"
+    },
+    {
+      "path": "src/lint/rekenblad-invoerregio.test.ts",
+      "currentBytes": 4268,
+      "currentSha256": "1c9dd652673e1297978a1026426d415fe0c69b92750a4e3d75dca0f1bbfd3d0c",
+      "stagedGitSha256": "1c9dd652673e1297978a1026426d415fe0c69b92750a4e3d75dca0f1bbfd3d0c"
+    },
+    {
+      "path": "src/rekenblad/regionaleInvoer.ts",
+      "currentBytes": 441,
+      "currentSha256": "c3350a357ad91c70cc33e389fadc7e78e4a4d4a6c1f8fc10890974dce1706f24",
+      "baseGitSha256": "475486f9c2a9b5e38b47343d9925dcdd6f1ade150963c022ac6f5f7687747270",
+      "stagedGitSha256": "475486f9c2a9b5e38b47343d9925dcdd6f1ade150963c022ac6f5f7687747270"
+    },
+    {
+      "path": "vendor/rekenbladengine/xlsx_wasm_bg.wasm",
+      "currentBytes": 7797977,
+      "currentSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "baseGitSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "stagedGitSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "currentBytes": 127213,
+      "currentSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "baseGitSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "stagedGitSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    }
+  ],
+  "checks": [
+    {
+      "report": "raw/baseline.json",
+      "passed": 19,
+      "failed": 0,
+      "pending": 0,
+      "success": true
+    },
+    {
+      "report": "raw/before-fix.json",
+      "passed": 1,
+      "failed": 1,
+      "pending": 0,
+      "success": false
+    },
+    {
+      "report": "raw/first-fix.json",
+      "passed": 8,
+      "failed": 0,
+      "pending": 0,
+      "success": true
+    },
+    {
+      "report": "raw/focused.json",
+      "passed": 26,
+      "failed": 0,
+      "pending": 0,
+      "success": true
+    }
+  ],
+  "tsc": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exit": 0
+  },
+  "dependencyReuse": {
+    "lockSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+    "xlsx": "0.5.1",
+    "sameLockAsExistingInstall": true
+  },
+  "scope": "Ctrl+Enter raw input follows workbook region; one edit transaction and canonical XLSX persistence",
+  "notRun": [
+    "production build",
+    "browser /",
+    "browser /office/",
+    "native Windows keyboard/focus/save/reopen",
+    "native Linux",
+    "native macOS",
+    "CI",
+    "Rust/SDK/vendor rebuild"
+  ],
+  "parent59StillOpen": true,
+  "owner": "codex/issue59-formula-nl-20261215",
+  "rawHashes": {
+    "baseline.json": "448ba9259fd41d2eb322aa3857fa9e7370017431dd74d283339a2acfa60162e3",
+    "before-fix.json": "134cbeb653ff3c4f1efd4b40d20206086545a28c1296f5c9264b4a04593de7dd",
+    "duplicates-ctrlenter.json": "219a5ac34a6dd80ff8a46f8f1218b76f600c0bd1a7a54df30b74c3fa071595a8",
+    "duplicates-locale.json": "7edee2d90259f21ec6ad00dfac643d3d4a75cc1763da590e1b9e45c708528919",
+    "first-fix.json": "177d28489d70cf1d96f9bda6b867ce3f093ccfb0da93a8e8229ad279d2a4b5bf",
+    "focused.json": "2cbec74595355472b7e828c714a1e660115f19c25424310fbd16e876b460ae46",
+    "issue-body.md": "4b99930241387b1e0ff766b175096865904e37b6a696f8fd0b69bb3a10472641"
+  }
+}
