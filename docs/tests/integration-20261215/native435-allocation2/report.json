@@ -1,0 +1,143 @@
+{
+  "application": {
+    "source": "55944b6442c90074f53e9c02659993582a575710",
+    "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+    "producer": 48761149346,
+    "attempt": 1,
+    "windowsJob": 149901111493
+  },
+  "qa": "d90ec8dc234f45eecec41c8695bcef1f9d7aa449",
+  "nonce": "3c5d5fe69200c17cd5aa2e16719118a4a9163a876880881c56122a96567a3151",
+  "transport": "Actual installed WebView2; owned native foreground and one fixed software-generated OS SendInput prefix+CtrlV batch; actual Windows CF_HTML clipboard; not physical HID. CDP used for observation and existing save/history controls, not canonical paste.",
+  "stages": [
+    {
+      "name": "before-download",
+      "at": 1797323803050
+    },
+    {
+      "name": "whole-archive-member-qualified",
+      "at": 1797323806369
+    },
+    {
+      "name": "installed-PE-qualified",
+      "at": 1797323815075
+    }
+  ],
+  "starts": [
+    {
+      "pid": 9220,
+      "exe": "D:\\a\\_temp\\writer435-49498928796\\installed\\open-office-studio.exe",
+      "hash": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+      "startedAt": 1797323815522,
+      "windowsHide": false,
+      "stdout": "",
+      "stderr": "",
+      "identity": {
+        "version": "2026.50.1",
+        "pid": 9220,
+        "path": "D:\\a\\_temp\\writer435-49498928796\\installed\\open-office-studio.exe",
+        "signature": "NotSigned",
+        "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+        "bytes": 85124608,
+        "birth": "2026-12-15T08:36:55.4389475Z"
+      },
+      "nativeReceipts": [
+        "native-0-0-prepare.json"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1797323821430
+      }
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "forcedOwnApp": true,
+    "forceResult": {
+      "status": 0,
+      "stderr": ""
+    },
+    "browserDisconnected": true,
+    "policyRestore": {
+      "status": 0,
+      "error": null,
+      "stderr": ""
+    },
+    "errors": []
+  },
+  "status": "failed",
+  "runtime": {
+    "node": "v24.23.0",
+    "versions": {
+      "node": "24.23.0",
+      "acorn": "8.19.0",
+      "ada": "4.0.0",
+      "amaro": "1.1.11",
+      "ares": "1.34.9",
+      "brotli": "1.2.1",
+      "cldr": "48.0",
+      "icu": "78.3",
+      "llhttp": "9.4.4",
+      "merve": "1.2.2",
+      "modules": "137",
+      "napi": "10",
+      "nbytes": "0.1.4",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.71.0",
+      "nghttp3": "",
+      "ngtcp2": "",
+      "openssl": "3.5.9",
+      "simdjson": "5.1.1",
+      "simdutf": "6.4.0",
+      "sqlite": "3.54.1",
+      "tz": "2026e",
+      "undici": "7.30.2",
+      "unicode": "17.0",
+      "uv": "1.52.1",
+      "uvwasi": "0.0.23",
+      "v8": "13.6.233.17-node.66",
+      "zlib": "1.3.2.1-motley-9f9f52c",
+      "zstd": "1.5.7"
+    },
+    "arch": "x64",
+    "platform": "win32"
+  },
+  "artifact": {
+    "id": 16512045512,
+    "node_id": "MDg6QXJ0aWZhY3QxNjUxMjA0NTUxMg==",
+    "name": "open-office-studio-Windows",
+    "size_in_bytes": 74181136,
+    "url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16512045512",
+    "archive_download_url": "https://api.github.com/repos/OpenAEC-Foundation/open-office-studio/actions/artifacts/16512045512/zip",
+    "expired": false,
+    "digest": "sha256:70be23073bbc425fcaca10ff4ff058c10a74560d38a43441570fcc85420c4a1a",
+    "created_at": "2026-12-11T10:27:41Z",
+    "updated_at": "2026-12-11T10:27:41Z",
+    "expires_at": "2027-03-11T10:10:45Z",
+    "workflow_run": {
+      "id": 48761149346,
+      "repository_id": 1427673882,
+      "head_repository_id": 1427673882,
+      "head_branch": "codex/writer-433435-candidate-20261211",
+      "head_sha": "55944b6442c90074f53e9c02659993582a575710"
+    }
+  },
+  "installer": {
+    "signature": "NotSigned",
+    "bytes": 74174849,
+    "sha256": "07829d75ea57100a50462211d2220f6fe62ea072e078b4786ae187996865f717",
+    "version": "2026.50.1",
+    "path": "D:\\a\\_temp\\writer435-49498928796\\setup.exe"
+  },
+  "installed": {
+    "bytes": 85124608,
+    "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+    "version": "2026.50.1",
+    "path": "D:\\a\\_temp\\writer435-49498928796\\installed\\open-office-studio.exe",
+    "signature": "NotSigned"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: \u001b[31;1mParentContainsErrorRecordException: \u001b[0mD:\\a\\open-office-studio\\open-office-studio\\qa\\writer435-native-windows\\native-input.ps1:27\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1mLine |\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m  27 | \u001b[0m . e -eq 'prepare'){\u001b[36;1m$r.preparation=[Native435.Driver]::Prepare($AppPid)\u001b[0m}\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m     | \u001b[31;1m                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\u001b[0m\r\n\u001b[31;1m\u001b[0m\u001b[36;1m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[0m\u001b[36;1m\u001b[31;1m\u001b[31;1m\u001b[36;1m     | \u001b[31;1mException calling \"Prepare\" with \"1\" argument(s): \"Unique enabled owned window required before activation\"\u001b[0m\r\n\n\n1 !== 0\n\n    at command (file:///D:/a/open-office-studio/open-office-studio/qa/writer435-native-windows/main.mjs:25:189)\n    at ps (file:///D:/a/open-office-studio/open-office-studio/qa/writer435-native-windows/main.mjs:26:24)\n    at nativeInput (file:///D:/a/open-office-studio/open-office-studio/qa/writer435-native-windows/main.mjs:30:3)\n    at launch (file:///D:/a/open-office-studio/open-office-studio/qa/writer435-native-windows/main.mjs:49:3)\n    at async child (file:///D:/a/open-office-studio/open-office-studio/qa/writer435-native-windows/main.mjs:62:3)",
+  "failureInputTrace": [],
+  "finishedAt": 1797323821905
+}

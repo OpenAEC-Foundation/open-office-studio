@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "NATIVE435_R1_FAILED_SOURCE_TRIAGE",
+  "status": "COMBINED_443_444_PLATFORM_CHECKS_RUNNING_435_FOREGROUND_TRIAGE",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
     "commit": "e482327ef97da7eded8a8ae98698a02f729b9abe",
@@ -23,12 +23,13 @@
       "owner": "/root/odf434_subset_review",
       "child": 443,
       "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
-      "status": "PRODUCT_LEAF_REVIEW_AND_UI_CONSUMER_PREPARATION",
+      "status": "SOURCE_REVIEW_PASS_COMBINED_PLATFORM_RUNNING_UI_PARENT_IN_PREPARATION",
       "branch": "codex/presentation-layout-history-20261215",
       "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained",
       "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
       "reviewer": "/root/browser_evidence_audit",
-      "author": "/root/odf434_subset_review"
+      "author": "/root/odf434_subset_review",
+      "sourceReview": "c442f04a601834f999d6826cf3e3984240ef1058"
     },
     "403": {
       "status": "PARKED_BY_EXPLICIT_USER_DECISION",
@@ -44,14 +45,14 @@
       "qaAuthor": "Advice chat01a1bfcf",
       "reviewer": "Existing validator01a1a170",
       "scope": "One automatic isolated Windows no-build immediate-prefix native qualification",
-      "status": "FAIL_PASTE_DELIVERY_NOT_QUALIFIED",
+      "status": "FAIL_SECOND_LIFETIME_FOREGROUND",
       "application": "55944b6442c90074f53e9c02659993582a575710",
       "applicationTree": "daa88666552ce6194da294643d77d0e9c0b1616a",
       "packageArtifact": 16512045512,
       "packageSHA256": "70be23073bbc425fcaca10ff4ff058c10a74560d38a43441570fcc85420c4a1a",
       "priorQa": "9201fc46514d0fb3a34739174c12465032baf52b",
       "currentAllocation": null,
-      "dispatchCount": 1,
+      "dispatchCount": 3,
       "nativeCase": "FAILED_PASTE_EVENT_NOT_OBSERVED",
       "qa": "b701c126cc7e9c8b3c54e3777f66137afac3ce3b",
       "qaTree": "b7faf6ce1e8c7632c4b12c6fb7281119f62074cc",
@@ -82,12 +83,38 @@
         "commit": "ba2077484233195ee74799dc70141659cd1467f6",
         "sha256": "548a89df07ba22f64467564c5027e6440642d4e558f6042cd74647de8763a15e",
         "status": "AUDITED_REAL_FAILURE_DELIVERY_NOT_QUALIFIED"
-      }
+      },
+      "actualFailures": [
+        {
+          "run": 49498928796,
+          "qa": "d90ec8dc234f45eecec41c8695bcef1f9d7aa449",
+          "status": "FAIL_BEFORE_INPUT_WINDOW_UNIQUENESS",
+          "artifact": {
+            "id": 16858592433,
+            "bytes": 69953,
+            "sha256": "7c5b9b1b742d47c48e422a5e022676be376823f70ec3d022be3313855cd742f1",
+            "wholeDownloads": 1
+          }
+        },
+        {
+          "run": 49501069321,
+          "qa": "92546f2e801ddfd95c5eb4af7c61d50a9cb7e9b5",
+          "status": "FAIL_SECOND_LIFETIME_FOREGROUND",
+          "artifact": {
+            "id": 16860345593,
+            "bytes": 181312,
+            "sha256": "36d597ea89069ab1e4b418edad1a3374ae814aff154f51d68dbf379cfdf1e334",
+            "wholeDownloads": 1
+          }
+        }
+      ],
+      "pendingReviewedChild": "846e7f10fd1db210c7ff90119cbeddf259d01526",
+      "pendingChildFixesActualR3Failure": false
     },
     "caldav": {
       "owner": "/root/browser_evidence_audit",
       "scope": "Reproduce and minimally fix calendar href dedup after normalization",
-      "status": "SOURCE_REVIEW_PASS_PLATFORM_CI_RUNNING",
+      "status": "SOURCE_AND_THREE_OS_CI_PASS_BOUNDED",
       "productPaths": [
         "packages/email/src/agenda/caldav.ts",
         "packages/email/src/agenda/caldav.test.ts"
@@ -107,7 +134,8 @@
         "Windows": 152376208095
       },
       "mainMerge": false,
-      "publication": false
+      "publication": false,
+      "ciConclusion": "success"
     }
   },
   "authority": {
@@ -125,5 +153,28 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T08:28:01.168Z"
+  "updatedAtUTC": "2026-12-15T09:02:13.484Z",
+  "candidate": {
+    "application": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+    "tree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+    "base": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+    "pr": 446,
+    "issues": [
+      443,
+      444
+    ],
+    "targetedTests": 84,
+    "targetedStatus": "PASS",
+    "typeScript": "PASS",
+    "sourceBlobs": 14,
+    "desktopRun": 49503134467,
+    "desktopStatus": "IN_PROGRESS_AT_SNAPSHOT",
+    "browserRun": 49501214504,
+    "browserThreeOS": "SUCCESS_RECORDED",
+    "presentationOdfRun": 49501214612,
+    "presentationOdf": "SUCCESS_RECORDED",
+    "production443UI": "NOT_RUN",
+    "mainMerge": false,
+    "publication": false
+  }
 }
