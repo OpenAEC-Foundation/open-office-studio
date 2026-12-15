@@ -1,0 +1,3 @@
+# Mac selector delta review
+
+Source/pure PASS on immutablebf68. Ten supplied targeted helper checks and eleven independent models executing the actual passive callbacks and guarded input function passed. No browser/native behavior is claimed. Actual APP source, exact37canonical inputs and unchanged L/W/oracle/clock source are bound here. The author DiaOntwerp source-witness hash is corrected independently to the actualAPP3883cebf LF/423449e7 CRLF; it did not alter the runtime source gate. Mandatory CI now contains56checks after ten newly imported Mac controls; all must pass before UI. Root alone may allocate.
