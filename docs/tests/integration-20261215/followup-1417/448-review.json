@@ -1,0 +1,37 @@
+{
+  "status": "PERSISTED_12_XLSX_XML_AUDIT_PASS_WITH_HANDLER_EXECUTION_REPORTED_AND_UI_OPEN",
+  "source": "c08699d6ffe2d6c2de8922dd7689158650f9600e",
+  "tree": "5abfdd49ca94c34c20833737bff311f7a258b524",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "authorReceiptSha256": "49f68d1c48d852314f24bbee747219599fae507e3baa43551366f3cb2d747dc3",
+  "independentActualChecks": {
+    "savedXlsx": 12,
+    "zipCRCAndXML": true,
+    "numericDecimalAndFormulaCache": true,
+    "realFileMutantsRejected": 5,
+    "mutants": [
+      "numeric",
+      "cache",
+      "formula",
+      "locale",
+      "type"
+    ],
+    "oracleJsonEqualsAuthor": true,
+    "wasmUiOrOld26Rerun": false
+  },
+  "sourceQualified": [
+    "APP production inputs unchanged; source747/product49c core/WASM5ec2 identity and transitive local helpers bytequalified. Only newtest/QA/docs paths added.",
+    "Test calls actual production vulSelectie/bewaarWerkmapregio with real WorkbookHandle methods. Only UI-notification module mocked; no core edit/save/history mock. Author records2newtestsPASS/TSC0; these executions are reported evidence, not independently rerun.",
+    "save() serializes and optionally retains exclusive rawfile BEFORE XML checks and in-memory handle assertions. Separate stdlibPython uses noSDK and exactDecimal arithmetic; locale/name/formula/types/cache/sentinel/CRC checks are independent of core.",
+    "Both enUS\u2192nlNL and reverse preserve old numeric values on locale-only save; same input1.234 then yields1.234 or1234, SUMcache2.968 or2468.5, differencecache0; untouchedtext preserved. Undo/redo persisted states and finalreopened bytes match."
+  ],
+  "preciseCoverageLimit": [
+    "Initial saved bytes are reopened before locale switch; locale-onlybytes are saved/XMLchecked but NOT fresh-reopened before following vulSelectie. Subsequent edit uses that same handle. Final redo is fresh-reopened and saved. Therefore no claim of reopen-locale-only\u2192subsequentinput coverage.",
+    "SingleUndoDepth increment and actual WASM/JS persisted execution are source-qualified author results, not independently rerun here.",
+    "Python checks bounded worksheet content and wellformedness, not fullOOXML schema/style/rendering preservation.",
+    "No keyboard/modifier delivery, browser/native/host/CI/build/GUIs orcomplete#448acceptance; earlier450FAILs unchanged."
+  ],
+  "runtimeGo": false,
+  "newAllocationAuthorized": false
+}

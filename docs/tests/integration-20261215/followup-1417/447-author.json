@@ -1,0 +1,91 @@
+{
+  "status": "PASS_ACTUAL_TABBALK_REDUCER_I18N_SSR_C65_OBSERVER_CONTRACT",
+  "appCommit": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "qaBaseline": "c65e47c73aa5660ae33649b58501325ca34e4e41",
+  "consumerUnchangedSha256": "3a564cafac06779e4da71f3ad53e18d608e0b38cec21235455c092660cea93e9",
+  "coordinatorProvidedPriorReview": {
+    "commit": "e787e610e6acc270b4feaeb69978be213515244e",
+    "receiptSha256": "9937b2feded742dcc2cce3a337a5d04248390bd841e25f9a0ec8d15bbfa0e9b1",
+    "notReauditedHere": true
+  },
+  "testSource": "qa/navigator447-20261215/tabname-render.test.tsx",
+  "testSourceSha256": "1119bc3aa91f6c5299148940660c679e3e341b6c1f8593446576debcc66f5467",
+  "command": "node node_modules/vitest/vitest.mjs run qa/navigator447-20261215/tabname-render.test.tsx --reporter=json --outputFile=.local/navigator447-tab-render-20261215/vitest.json",
+  "result": {
+    "passed": 6,
+    "failed": 0,
+    "fixtureSha256": "278ace9f78143dc951dc3b8b247549be8635b8c7af1c6731cace0e23db5f1eab",
+    "cases": [
+      "actual clean render",
+      "actual dirty accessibility sibling preserving exact filename and dirtyflag",
+      "actual reducer restored-clean render",
+      "actual different document refused",
+      "real filename containing unsaved-words refused without normalization",
+      "missing actual filename span mutant refused"
+    ]
+  },
+  "productionSourceByteBinding": [
+    {
+      "path": "src/TabBalk.tsx",
+      "candidateAndActualSha256": "48199321beaecb1a26f6c89990d4224f4d48bf9e73d6433c8ac782838313f45c"
+    },
+    {
+      "path": "src/tabbladen.ts",
+      "candidateAndActualSha256": "235cbc2c735bcc3ce33bda9db463039bec5dceb8c3ac7ede31040d95ba226f49"
+    },
+    {
+      "path": "src/StartScherm.tsx",
+      "candidateAndActualSha256": "784fccb76ae09a85da94be25c01cd0a581a2ec742d81fc0035cefe09e6eaaa0a"
+    },
+    {
+      "path": "src/studios/gekozen.ts",
+      "candidateAndActualSha256": "90f5a4fb39b0d31ad4935b7fd7b9f2a502a9e5f1ffe7713818031e028e9e98ef"
+    },
+    {
+      "path": "src/studios/model.ts",
+      "candidateAndActualSha256": "ad9c18f74caf3a44bebfced53ef0b2c98d2f0a575cc337c6a4b1ea49e7f3e15a"
+    },
+    {
+      "path": "src/i18n/config.ts",
+      "candidateAndActualSha256": "2c5e1be3bd064137ee16ccf575641182e0a49842225f18a703be8e5ba2b642d1"
+    },
+    {
+      "path": "src/i18n/locales/en/shell.json",
+      "candidateAndActualSha256": "fa2d8f26d8405f2aac439acebf9e86eb363be980090eb0ae02a8f92e332cd7df"
+    },
+    {
+      "path": "src/i18n/testopzet.ts",
+      "candidateAndActualSha256": "e55e995e172acc227f9e115e7ebd20701b97ec91b106b5d9f5cabfbea5767749"
+    },
+    {
+      "path": "vite.config.ts",
+      "candidateAndActualSha256": "bb610fb8bd547c8e76690ec5c6c8d6efe39c6a701d66211a88f7fbb1463663b3"
+    },
+    {
+      "path": "package.json",
+      "candidateAndActualSha256": "cacff156d5c394f9040c1954451b4801277f4137c74792d326cbb50a59b80cb5"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "candidateAndActualSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    }
+  ],
+  "execution": {
+    "actualProductionTabBalkRendered": true,
+    "actualProductionReducerUsed": true,
+    "actualProductionI18nUsed": true,
+    "actualC65SerializedObserverExecuted": true,
+    "reactEffectsMounted": false,
+    "layoutAndFocus": "Explicit synthetic records, not live OS/browser evidence",
+    "newBrowserHostDownloadBuildGUIClipboardCaptureMain": false,
+    "defaultRuntimeAuthorityChanged": false
+  },
+  "limits": [
+    "No new user-input event/body edit/UndoRedo/save or saved-output/newPID loop executed",
+    "SSR markup is real production output; unrelated Writer/portal/focus/layout are modeled",
+    "Original R3 FAILs and real Q evidence preserved separately",
+    "No full447/platform/performance/release acceptance",
+    "Hardstop15Dec15CET; winddown14:40/evidence14:50; no autoresume"
+  ]
+}

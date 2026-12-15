@@ -1,0 +1,42 @@
+{
+  "status": "BOUNDED_SOURCE_DIAGNOSIS__LINUX_A2_CAUSE_UNPROVEN",
+  "scope": "Linux A2/450 ordinary Enter only",
+  "app450": {
+    "head": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+    "version": "2026.50.2"
+  },
+  "app452": {
+    "head": "a3867f3a05d0e01477e7374605fd6e2f131dcc07",
+    "tree": "e0a95820030b3187374f77d8e128c10fe394c32d",
+    "version": "2026.51.1",
+    "sourceBase": "e71cd7735ae57de7689b5a0b8f43849358be7996",
+    "twoPathDiff": [
+      "README.md",
+      "packages/email/src/agenda/caldav.test.ts"
+    ]
+  },
+  "observed": {
+    "450": "run49522769341/a1 Linuxjob152466369121 FAIL: after source-verified formula field focus/value Rasterproef, one ordinary Enter; A2 namebox predicate not positive within original45s. CtrlS and spreadsheet fresh reopen not reached. Original artifact result geslaagd=false preserved.",
+    "452": "run49543987863/a1 Linuxjob152540309810 SUCCESS, source a386/e0a. Identical native batch returns geslaagd=true and xlsx lastCellH20/rasterHeropendtrue. It is a distinct source/version baseline, not a #448 fix or equivalent event trace."
+  },
+  "sourceAndPureEvidence": [
+    "Native batch, wait45/driver actions (including modifier keyUp and DELETE /actions) and related SDK/input adapter sources are byte-identical across450 and452. That is source intent, not proof of actual released modifiers or key delivery.",
+    "Exact useExcelInvoertoetsen hook is byte-identical despite other CtrlEnter helper changes. Actual pure callback24 tests prove ordinary Enter with ctrl/meta/altfalse returns before target read/prevent/stop; Ctrl/Alt eligibility is distinct. No real DOM/SDK/engine/host initialized.",
+    "Raw localSDK0.5.1 formula-bar source conditionally calls onCommit(down) on ordinary Enter unless input hook/readOnly/composition excludes it. This is a declared source contract, not evidence that the actual failed event invoked it.",
+    "The #448 direct-engine tests cover region-aware vulSelectie/shifted formulas/Undo/save/reopen via API; they do not prove native ordinary Enter target/focus/selection delivery."
+  ],
+  "decisiveLimits": [
+    "Failure text does NOT prove in-memory A1 input uncommitted: only the A2 DOM predicate is failed. No last-polled value, post-Enter cell read, key target/flags/defaultPrevented/SDK onCommit result or committed model selection retained.",
+    "452PASS plus same guarded hook does not prove a #448 causal regression or fix. No product bug/focus/driver cause asserted.",
+    "No new product edit, issue, host, CI, app/package download, GUI, browser or WASM/engine execution. Source-only hook callback probe is the only new test."
+  ],
+  "smallestNextDiagnosis": {
+    "reuse": "Existing reviewed passive patch15ca/rootreview3298; no second broad harness.",
+    "invariants": "One ordinary Enter; original45s A2 predicate, transport/exception/cleanup semantics; no retry/ControlEnter fallback or model/focus setters.",
+    "facts": "Retain bounded DOM active target/name/value/selection checkpoints and captured actual Enter key/code/modifier/defaultPrevented receiver evidence already provided by the passive patch. If late or absent, classify NOT_OBSERVED, never non-delivery.",
+    "authority": "Patch has no live authority. Future exact candidate/package/controller/loaded frontend and owned-process/deadline qualification required before a root-authorized fresh allocation. No host today."
+  },
+  "runtimeGo": false,
+  "original450FailureRetained": true
+}

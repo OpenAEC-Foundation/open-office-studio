@@ -1,0 +1,124 @@
+{
+  "schema": "independent-navigator447-tab-render-review-v1",
+  "status": "PASS_SSR_SOURCE_WITH_LIMITS",
+  "reviewedHead": "9b5f288e3d452a53739413570dbdf2f2b7975707",
+  "reviewedTree": "b1c6366c0a6d35c70a077628ca06270fe5dad200",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "qaBaseline": "c65e47c73aa5660ae33649b58501325ca34e4e41",
+  "authorReceiptSha256": "db7e948a394ba2747a082522adddb0a41d42ad9b62698d5d77c9a74ed815a32c",
+  "testSourceSha256": "1119bc3aa91f6c5299148940660c679e3e341b6c1f8593446576debcc66f5467",
+  "observerSha256": "3a564cafac06779e4da71f3ad53e18d608e0b38cec21235455c092660cea93e9",
+  "productionInputs": [
+    {
+      "path": "src/TabBalk.tsx",
+      "sha256": "48199321beaecb1a26f6c89990d4224f4d48bf9e73d6433c8ac782838313f45c",
+      "bytes": 17731
+    },
+    {
+      "path": "src/tabbladen.ts",
+      "sha256": "235cbc2c735bcc3ce33bda9db463039bec5dceb8c3ac7ede31040d95ba226f49",
+      "bytes": 10523
+    },
+    {
+      "path": "src/StartScherm.tsx",
+      "sha256": "784fccb76ae09a85da94be25c01cd0a581a2ec742d81fc0035cefe09e6eaaa0a",
+      "bytes": 14781
+    },
+    {
+      "path": "src/studios/gekozen.ts",
+      "sha256": "90f5a4fb39b0d31ad4935b7fd7b9f2a502a9e5f1ffe7713818031e028e9e98ef",
+      "bytes": 216
+    },
+    {
+      "path": "src/studios/model.ts",
+      "sha256": "ad9c18f74caf3a44bebfced53ef0b2c98d2f0a575cc337c6a4b1ea49e7f3e15a",
+      "bytes": 1206
+    },
+    {
+      "path": "src/i18n/config.ts",
+      "sha256": "2c5e1be3bd064137ee16ccf575641182e0a49842225f18a703be8e5ba2b642d1",
+      "bytes": 6223
+    },
+    {
+      "path": "src/i18n/locales/en/shell.json",
+      "sha256": "fa2d8f26d8405f2aac439acebf9e86eb363be980090eb0ae02a8f92e332cd7df",
+      "bytes": 7012
+    },
+    {
+      "path": "src/i18n/testopzet.ts",
+      "sha256": "e55e995e172acc227f9e115e7ebd20701b97ec91b106b5d9f5cabfbea5767749",
+      "bytes": 316
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "bb610fb8bd547c8e76690ec5c6c8d6efe39c6a701d66211a88f7fbb1463663b3",
+      "bytes": 4255
+    },
+    {
+      "path": "package.json",
+      "sha256": "cacff156d5c394f9040c1954451b4801277f4137c74792d326cbb50a59b80cb5",
+      "bytes": 3108
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "bytes": 123574
+    }
+  ],
+  "originalProofFilesHashChecked": 8,
+  "originalDeltaPaths": [
+    "docs/tests/navigator447-tab-render-20261215/.gitattributes",
+    "docs/tests/navigator447-tab-render-20261215/README.md",
+    "docs/tests/navigator447-tab-render-20261215/index.json",
+    "docs/tests/navigator447-tab-render-20261215/raw/clean.html",
+    "docs/tests/navigator447-tab-render-20261215/raw/dirty.html",
+    "docs/tests/navigator447-tab-render-20261215/raw/restored.html",
+    "docs/tests/navigator447-tab-render-20261215/raw/result.json",
+    "docs/tests/navigator447-tab-render-20261215/raw/vitest.json",
+    "docs/tests/navigator447-tab-render-20261215/receipt.json",
+    "qa/navigator447-20261215/index.json",
+    "qa/navigator447-20261215/tabname-render.test.tsx"
+  ],
+  "independent": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "reportSha256": "fc2353224c64d1c7aedaac0610ce41bd83d37051a93573de7420b9ec3b91633f",
+    "html": [
+      {
+        "name": "clean",
+        "bytes": 2393,
+        "sha256": "b598c2606c30ad8e75181121a32aa5faa770fa5f76c3ff06be8d2f166d8e4f14",
+        "matchesOriginal": true
+      },
+      {
+        "name": "dirty",
+        "bytes": 2481,
+        "sha256": "b03b43be520c48ff8c352760b3788d2116c8cde52b3a37aa811a32fca5b3d279",
+        "matchesOriginal": true
+      },
+      {
+        "name": "restored",
+        "bytes": 2393,
+        "sha256": "b598c2606c30ad8e75181121a32aa5faa770fa5f76c3ff06be8d2f166d8e4f14",
+        "matchesOriginal": true
+      }
+    ],
+    "command": "node node_modules/vitest/vitest.mjs run qa/navigator447-20261215/tabname-render.test.tsx --reporter=json --outputFile=.local/navigator447-tab-render-20261215/independent-vitest.json",
+    "execution": "isolated .local export of exact Git QA/config/package files; read-only junctions to existing pinned author src/scripts/assets/public/vendor/node_modules; no install"
+  },
+  "findings": [],
+  "limits": [
+    "Real TabBalk/reducer/i18n SSR, not mocked component or hand-written tab markup",
+    "Real reducer toggles gewijzigd; no actual user input, save, UndoRedo, fresh reopen or old R3 pass",
+    "React effects not mounted; unrelated Writer/portal/focus/layout modeled explicitly",
+    "Two initial isolated-export setup attempts stopped before assertions on missing expected cwd-dependent module/vendor links; links to existing dependencies corrected without source/config or test changes; final six checks pass",
+    "No browser, native host, app build, GUI, download, CI, main or publication action"
+  ],
+  "cleanup": {
+    "allOwnCommandsFinished": true,
+    "browserOrCaptureStarted": false,
+    "authorWorktreeEdited": false
+  }
+}
