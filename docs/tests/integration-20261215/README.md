@@ -21,3 +21,7 @@ Provisional conservative round limits: wind-down15:00CET, evidence/cleanup15:10C
 ## Parallel product scopes
 
 Child#443 improves history preservation only when applying an existing layout to one slide with resetOFF. The original layout-placeholder geometry proposal is DEPENDENCY_NOT_READY because public SDK layout targets are rejected. Child#444 addresses independently reproduced CalDAV href deduplication after normalization, preserving the first calendar metadata and existing protocol filters. Each has one separate author/branch; no new candidate or merge is implied by these scopes. #24 NVDA is NOT_READY because no actual audio/receiver lane is qualified; its source-only feasibility proof is `0011f488`. No NVDA host or local desktop/audio operation is approved by that report.
+
+## CalDAV candidate1
+
+PR445/source8f6632e0 is frozen independently of the Presentation work. Independent reviewe568bae4 reports59 targeted tests and SOURCE_REVIEW_PASS_WITH_PLATFORM_LIMITS; author51 tests/TypeScript pass separately. Run49496635775 now performs the normal project workflow on Windows/Linux/macOS with the same explicit PR-head checkout. Build success will not be promoted to native CalDAV/server UI acceptance. No main merge or publication has occurred. New Presentation changes cannot be added to this source without a new candidate and required checks.

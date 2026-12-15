@@ -23,9 +23,12 @@
       "owner": "/root/odf434_subset_review",
       "child": 443,
       "scope": "Enhancement single-slide existing layout Apply/resetOFF preserves Undo; public handle.setSlideLayout, no whole geometry editor",
-      "status": "IMPLEMENTATION",
+      "status": "PRODUCT_LEAF_REVIEW_AND_UI_CONSUMER_PREPARATION",
       "branch": "codex/presentation-layout-history-20261215",
-      "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained"
+      "geometryProposal": "DEPENDENCY_NOT_READY; proof1adb8d9b retained",
+      "source": "2787abdddb65a0c76579dbbb1f0b0d77a2f40a0e",
+      "reviewer": "/root/browser_evidence_audit",
+      "author": "/root/odf434_subset_review"
     },
     "403": {
       "status": "PARKED_BY_EXPLICIT_USER_DECISION",
@@ -84,12 +87,27 @@
     "caldav": {
       "owner": "/root/browser_evidence_audit",
       "scope": "Reproduce and minimally fix calendar href dedup after normalization",
-      "status": "BASELINE_REPRODUCED_4_RED_MINIMAL_FIX",
+      "status": "SOURCE_REVIEW_PASS_PLATFORM_CI_RUNNING",
       "productPaths": [
         "packages/email/src/agenda/caldav.ts",
         "packages/email/src/agenda/caldav.test.ts"
       ],
-      "child": 444
+      "child": 444,
+      "pr": 445,
+      "app": "8f6632e0768b778eeb40e59e88f724445b03e695",
+      "tree": "3b5ebca63406e4df431eaa6c90906a6b6636b92d",
+      "sourceReview": "e568bae4cd7fc591cbe1cb226b719c39c827af0a",
+      "sourceReviewSHA256": "12e543b5889a3ac5f7e93c0198837c8bd22c3ab942d38dabd69d5566b24ee5e9",
+      "authorTargetedTests": 51,
+      "independentTargetedTests": 59,
+      "run": 49496635775,
+      "jobs": {
+        "macOS": 152376207702,
+        "Linux": 152376208089,
+        "Windows": 152376208095
+      },
+      "mainMerge": false,
+      "publication": false
     }
   },
   "authority": {
@@ -107,5 +125,5 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T08:15:11.599Z"
+  "updatedAtUTC": "2026-12-15T08:28:01.168Z"
 }

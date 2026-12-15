@@ -1,0 +1,84 @@
+{
+  "status": "SOURCE_REVIEW_PASS_WITH_PLATFORM_LIMITS",
+  "issue": 444,
+  "PR": {
+    "baseRefName": "main",
+    "headRefOid": "8f6632e0768b778eeb40e59e88f724445b03e695",
+    "isDraft": false,
+    "number": 445,
+    "title": "Calendar: deduplicate normalized CalDAV collection hrefs"
+  },
+  "observedAtUTC": "2026-12-15T08:24:07.093942+00:00",
+  "candidate": {
+    "commit": "8f6632e0768b778eeb40e59e88f724445b03e695",
+    "tree": "3b5ebca63406e4df431eaa6c90906a6b6636b92d",
+    "base": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+    "changedFiles": [
+      "packages/email/src/agenda/caldav.test.ts",
+      "packages/email/src/agenda/caldav.ts"
+    ]
+  },
+  "sourceSHA256": {
+    "packages/email/src/agenda/caldav.test.ts": "bfb8b4bac06373bd753d4c1b975aeea5b1c062cb4e956273b72c6be79b9de0eb",
+    "packages/email/src/agenda/caldav.ts": "ef8a72a218a425ce50f98a3873c8f728cd887dcb32f1473ce229d7dfefc767e9"
+  },
+  "sourceBoundary": "Entire product file equals base after exactly one normalize-before-duplicate-compare replacement. No changes to parser, HTTPS/same-host resolver, component eligibility, request redirects or public discovery control flow.",
+  "semantics": [
+    "Resolve relative/absolute/default-port/dot-segment references before comparison using unchanged volledigAdres; compare the same trailing-slash string emitted into results.",
+    "Keep the first eligible calendar metadata (name/colour/component list), without late overwrite/enrichment; unsupported or noncalendar rows do not consume a key.",
+    "Keep real distinct path/case/parent collections separate; reject foreign host, HTTP and other port through existing filters.",
+    "Public Stuur\u2192PROPFIND principal/home\u2192leesMultistatus\u2192kalendersUit\u2192ontdek tested with synthetic callback responses only; exact method/URL/depth/account/user sequence checked.",
+    "Inputs remain unchanged; foreign redirect does not generate another request in unchanged adapter."
+  ],
+  "independentTests": {
+    "runner": "Windows Node/Vitest, no app or CalDAV server",
+    "node": "v24.24.0",
+    "vitest": "3.2.7",
+    "typescript": "5.9.3",
+    "total": 59,
+    "passed": 59,
+    "failed": 0,
+    "skips": 0,
+    "existingCaldav": 43,
+    "existingKalenders": 8,
+    "independentSemanticCases": 8,
+    "files": 3,
+    "configuration": "review.vitest.config.mjs, isolated Node tests only; no global editor/WASM setup",
+    "dependencies": "Existing author dependency tree through own ignored node_modules junction; no dependency installation; own Vite cache under .local/caldav444-review"
+  },
+  "baseline": {
+    "commit": "ded1334ddfb73082377a57a23532a7a1f1e8e4b9",
+    "productBytesEqualBase": true,
+    "testsEqualCandidate": false,
+    "testDifference": "Candidate strengthens later-duplicate metadata from VEVENT to VTODO and adds one ineligible-first collection test. Original duplicate expectation retained; no expectation weakened.",
+    "reportedByAuthor": "38PASS/4FAIL on red;51fixed/TSC0",
+    "independentlyReranRed": false
+  },
+  "typecheck": "Author TSC0 reused as reported; independent review adds no product typing changes and does not claim another TSC run.",
+  "findings": [],
+  "limits": [
+    "This is bounded source/semantic review, not live CalDAV interoperability or real credentials/server evidence.",
+    "Independent tests ran locally on Windows only. Linux/macOS/browser platform pipeline and native UI/IPC are NOT_RUN by reviewer; root owns those gates.",
+    "Existing broader URL canonicalization, DAV server peculiarities or unrelated preexisting behavior are outside the three-line comparator fix; no universal CalDAV acceptance.",
+    "No product edits, credentials, server, GUI, clipboard/capture, app install/build, issue write, PR review comment, main/tag/publication.",
+    "Root alone decides subsequent CI/integration; review does not grant main merge permission."
+  ],
+  "proof": {
+    "independent-vitest-result.json": {
+      "bytes": 21920,
+      "sha256": "45d10d1c7affb219b143a8a9b04055c23289af80fdb63d5612ece9698203fc52"
+    },
+    "independent.test.ts": {
+      "bytes": 6083,
+      "sha256": "72da7fe87bf7f6dc0f2cd7a1feb34cf21e15271c274995c401bcfd9a7e0f0234"
+    },
+    "review.vitest.config.mjs": {
+      "bytes": 314,
+      "sha256": "487c61bf604d703ac264b59f208299444310520e330076712101648e3c897774"
+    },
+    "README.md": {
+      "bytes": 2617,
+      "sha256": "3f0dca9479f973c2f5d589f92af2514d18b00e76331d761eaf987d53308e65d1"
+    }
+  }
+}
