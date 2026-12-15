@@ -1,11 +1,12 @@
 {
   "date": "2026-12-15",
-  "status": "443_BOUNDED_BROWSER_ACCEPTANCE_PASS_450_BLOCKED_452_NORMAL_CI_PENDING",
+  "status": "SAFE_STOP_COMPLETED_PR452_MERGED_443_TESTED_450_BLOCKED",
   "createdAtUTC": "2026-12-15T07:57:34.093Z",
   "main": {
-    "commit": "e71cd7735ae57de7689b5a0b8f43849358be7996",
-    "observation": "External PR445 merge after external version-only PR451; not merged by this integration task. Exact CalDAV product blobs already included in both frozen candidates.",
-    "appRoundNotRetargeted": true
+    "commit": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+    "tree": "e0a95820030b3187374f77d8e128c10fe394c32d",
+    "observation": "PR452 normal merge after explicit limited approval; tree exactly equals three-platform tested head a3867f3a",
+    "applicationCodeChangedBy452": false
   },
   "controlBranch": "codex/integration-control-20261215",
   "controlPath": "C:/Users/alper/.codex/worktrees/integration-control-20261215/open-office-studio",
@@ -405,7 +406,7 @@
   "noAutomaticRetry": true,
   "noAutomaticResume": true,
   "priorRound": ".local/history/integration-pointer-before-20261215.json",
-  "updatedAtUTC": "2026-12-15T13:02:05.590Z",
+  "updatedAtUTC": "2026-12-15T13:12:07.410Z",
   "candidate": {
     "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
     "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
@@ -687,10 +688,68 @@
     "explicitMergePermission": true,
     "review": "SOURCE_REVIEW_PASS",
     "run": 49543987863,
-    "status": "NORMAL_PR_CHECKS_RUNNING",
-    "merge": false,
+    "status": "VERIFIED_MERGED_TO_MAIN",
+    "merge": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
     "publication": false,
-    "cancelIfIncompleteAtUTC": "2026-12-15T13:35:00Z"
+    "cancelIfIncompleteAtUTC": null,
+    "mergedAtUTC": "2026-12-15T13:10:04Z",
+    "testedTree": "e0a95820030b3187374f77d8e128c10fe394c32d",
+    "normalCI": "49543987863_ALL3_SUCCESS"
   },
-  "newFullAllocationsClosedAtUTC": "2026-12-15T12:52:00Z"
+  "newFullAllocationsClosedAtUTC": "2026-12-15T12:52:00Z",
+  "closedAtUTC": "2026-12-15T13:12:07.410Z",
+  "allOwnJobs": [
+    {
+      "run": 49543474231,
+      "status": "completed",
+      "conclusion": "failure",
+      "scope": "447448 targeted QA, actual dirty-tab observer failure retained"
+    },
+    {
+      "run": 49543482075,
+      "status": "completed",
+      "conclusion": "success",
+      "scope": "443 bounded production-browser all3OS bothroutes"
+    },
+    {
+      "run": 49543987863,
+      "status": "completed",
+      "conclusion": "success",
+      "scope": "452 regular three-platform PR checks"
+    }
+  ],
+  "safeStop": {
+    "localGUI": false,
+    "localClipboard": false,
+    "localCapture": false,
+    "localBrowserOrServer": false,
+    "knownOwnCommandSessions": "ALL_EXITED",
+    "activeReviewAgents": 0,
+    "ownCI": "ALL_COMPLETED",
+    "automaticResume": false,
+    "newAllocation": false,
+    "release": false,
+    "sharedProcessesTouched": false,
+    "cleanupLimit": {
+      "localGUI": false,
+      "localCapture": false,
+      "localModelTimeouts": "Windows taskkill quota; original unconfirmed exits stay failed; own PIDs later absent",
+      "rootModelPidsAbsent": [
+        34264,
+        31940
+      ],
+      "reviewerModelPidsReportedAbsent": [
+        34916,
+        14204
+      ],
+      "modelTemporaryDirectoriesRetained": 4,
+      "automaticApprovalRejectedReviewerRecursiveDelete": {
+        "message": "Rejected: blocked by policy",
+        "furtherReasonProvided": false,
+        "attempts": 2,
+        "bypass": false
+      },
+      "automaticResume": false
+    }
+  }
 }

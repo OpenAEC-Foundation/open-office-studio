@@ -85,3 +85,8 @@ PR452 is the only new specifically authorized merge scope: README nine-language 
 Presentation audit3447f28c/dd06aa5c independently closes all54 PPTX checkpoints and twelve original images across three OSes/two routes. Actual56-check preflight, source/served build receipt, strict XML preservation, history, fresh-context save/reopen, own exit and browser/server/context cleanup joins pass. Physical HID, native app layout UI, full-document fidelity and signing remain outside this bounded result. PR446 stays draft without specific merge permission.
 
 Feature auditd2d21a99 preserves all three real R3 failures; there is no saved/history/reopen/Spreadsheet448 acceptance. Consumer c65 has independent next-run-only reviewe787e610/9937b2fe (38+22 pure checks), but is not integrated into QA3e or executed today. No automatic resume. PR450 remains draft and additionally blocked by the separate native Linux A2 failure.
+
+
+## Safe final handoff
+
+See [FINAL-HANDOFF.md](FINAL-HANDOFF.md). PR452 merged as75cf4eaf after all three regular jobs passed; merge tree equals the tested tree. All owned jobs and reviewers completed. PR446 remains separately unmerged despite bounded browser acceptance; PR450 remains blocked. No automatic resume or release. Local model temporary-directory policy restrictions remain explicitly retained.
