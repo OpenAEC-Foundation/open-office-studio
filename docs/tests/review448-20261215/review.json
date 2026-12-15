@@ -1,0 +1,66 @@
+{
+  "status": "SOURCE_REVIEW_PASS_WITH_PLATFORM_LIMITS",
+  "issue": 448,
+  "parent": 59,
+  "application": "49c2b35559e1ea9d21d1bfa2cb0d54dfad34cc7d",
+  "tree": "fcef60646eca2bd6f7f3ac2ca5974c4032834b86",
+  "materialFindings": [],
+  "independentChecks": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "additional": 7,
+    "details": [
+      "Actual public vulSelectie and the current XLSX WASM, no mocked parser/kernel",
+      "Percent/currency/date/en-US date/French grouping/apostrophe-text values match ordinary localized input",
+      "Same actual resolved formats and display text before and after fresh-handle save/reopen",
+      "Mixed text-formatted and automatic targets retain individual semantics",
+      "One Undo transaction, Undo/Redo and relative formula assertions retained"
+    ]
+  },
+  "authorTypeScript": {
+    "status": "PASS_REUSED_AT_IDENTICAL_SOURCE",
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exit": 0,
+    "receiptSHA256": "0b9984f88f6d30202fa033dbb2a296720961b92f0211751b42203806a161c102"
+  },
+  "sourcePins": [
+    {
+      "path": "src/lint/rekenblad-toetsen.ts",
+      "canonicalSHA256": "d7a922f8894dab574f5576b7490f0328f7843e1193cc5796665d1e78ff3d8d71"
+    },
+    {
+      "path": "src/lint/rekenblad-toetsen.test.ts",
+      "canonicalSHA256": "77b5adfd9b033f830c3d1813f5e4c5e79bf533398aec394f2b26a95a8708fe4a"
+    },
+    {
+      "path": "src/lint/rekenblad-invoerregio.test.ts",
+      "canonicalSHA256": "1c9dd652673e1297978a1026426d415fe0c69b92750a4e3d75dca0f1bbfd3d0c"
+    },
+    {
+      "path": "src/rekenblad/regionaleInvoer.ts",
+      "canonicalSHA256": "475486f9c2a9b5e38b47343d9925dcdd6f1ade150963c022ac6f5f7687747270"
+    },
+    {
+      "path": "vendor/rekenbladengine/xlsx_wasm_bg.wasm",
+      "canonicalSHA256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "canonicalSHA256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    }
+  ],
+  "initialReviewControl": {
+    "status": "OVERSTRICT_PROVENANCE_COMPARISON_RETAINED",
+    "failed": 4,
+    "reason": "captureFormat.sourceFormats uses in-memory derived_from and serialized source_xf; all resolved format properties and public effective formatting are unchanged. Final oracle compares the complete resolved formats array plus public selectionFormatting and cells. No application change or product failure is inferred."
+  },
+  "notRun": [
+    "Browser real focus/CtrlEnter on / and /office/",
+    "Native Windows/Linux/macOS application controls",
+    "Whole integration candidate checks"
+  ],
+  "main": false,
+  "publication": false
+}
