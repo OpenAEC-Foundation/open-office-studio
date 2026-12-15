@@ -1,0 +1,192 @@
+{
+  "source": "d0caa2eaa518a7c6d95cdb6a350e06cda7f3007f",
+  "checks": [
+    {
+      "name": "original R1 unknown-source-loss refuses",
+      "PASS": true
+    },
+    {
+      "name": "only expected title delta positive",
+      "PASS": true
+    },
+    {
+      "name": "title-only rejects geometry",
+      "PASS": true
+    },
+    {
+      "name": "title-only rejects placeholder",
+      "PASS": true
+    },
+    {
+      "name": "title-only rejects id",
+      "PASS": true
+    },
+    {
+      "name": "selected Target positive",
+      "PASS": true
+    },
+    {
+      "name": "original R2 rejects root",
+      "PASS": true
+    },
+    {
+      "name": "original R2 rejects comment",
+      "PASS": true
+    },
+    {
+      "name": "original R2 rejects unknown-node",
+      "PASS": true
+    },
+    {
+      "name": "original R2 rejects root-attribute",
+      "PASS": true
+    },
+    {
+      "name": "all21 actual input calls inside input wrapper",
+      "PASS": true
+    },
+    {
+      "name": "actual choose and actual guard stop after crossed click",
+      "PASS": true
+    },
+    {
+      "name": "actual choose same-clock positive",
+      "PASS": true
+    },
+    {
+      "name": "expired actual guard starts no input",
+      "PASS": true
+    },
+    {
+      "name": "actual history stops before key after crossed canvas",
+      "PASS": true
+    },
+    {
+      "name": "actual save fill crossing prevents Save click",
+      "PASS": true
+    },
+    {
+      "name": "actual apply passive-read crossing prevents Apply click",
+      "PASS": true
+    },
+    {
+      "name": "canonical normal workflow body unchanged",
+      "PASS": true
+    },
+    {
+      "name": "actual locked YAML parse default-off/3OS/45min",
+      "PASS": true
+    }
+  ],
+  "actualInputCallSites": [
+    {
+      "line": 174,
+      "source": "select.click()",
+      "guarded": true
+    },
+    {
+      "line": 175,
+      "source": "page.keyboard.press(\"Home\")",
+      "guarded": true
+    },
+    {
+      "line": 176,
+      "source": "page.keyboard.press(\"ArrowDown\")",
+      "guarded": true
+    },
+    {
+      "line": 177,
+      "source": "page.keyboard.press(\"Enter\")",
+      "guarded": true
+    },
+    {
+      "line": 300,
+      "source": "page.goto(url)",
+      "guarded": true
+    },
+    {
+      "line": 301,
+      "source": "page.bringToFront()",
+      "guarded": true
+    },
+    {
+      "line": 312,
+      "source": "page.locator(\".office input[type=file]\").first().setInputFiles({\r\n      name,\r\n      mimeType:\r\n        \"application/vnd.openxmlformats-officedocument.presentationml.presentation\",\r\n      buffer: bytes,\r\n    })",
+      "guarded": true
+    },
+    {
+      "line": 335,
+      "source": "page.keyboard.press(mod + \"+s\")",
+      "guarded": true
+    },
+    {
+      "line": 338,
+      "source": "dialog.getByLabel(\"File name\", { exact: true }).fill(label)",
+      "guarded": true
+    },
+    {
+      "line": 339,
+      "source": "dialog.getByRole(\"button\", { name: \"Save\", exact: true }).click()",
+      "guarded": true
+    },
+    {
+      "line": 358,
+      "source": "p.getByRole(\"tab\", { name: \"Slide\", exact: true }).click()",
+      "guarded": true
+    },
+    {
+      "line": 359,
+      "source": "p\r\n      .getByRole(\"button\", { name: \"Masters and layouts\", exact: true })\r\n      .click()",
+      "guarded": true
+    },
+    {
+      "line": 390,
+      "source": "d.getByRole(\"button\", { name: \"Apply\", exact: true }).click()",
+      "guarded": true
+    },
+    {
+      "line": 395,
+      "source": "current.page\r\n      .locator('[data-testid=\"pptx-slide-canvas\"]')\r\n      .click({ position: { x: 5, y: 5 } })",
+      "guarded": true
+    },
+    {
+      "line": 398,
+      "source": "current.page.keyboard.press(mod + \"+\" + (op === \"undo\" ? \"z\" : \"y\"))",
+      "guarded": true
+    },
+    {
+      "line": 408,
+      "source": "page.getByRole(\"button\", { name: \"Outline\", exact: true }).click()",
+      "guarded": true
+    },
+    {
+      "line": 425,
+      "source": "target.click()",
+      "guarded": true
+    },
+    {
+      "line": 426,
+      "source": "page.keyboard.press(titleStartShortcut(process.platform))",
+      "guarded": true
+    },
+    {
+      "line": 433,
+      "source": "page.keyboard.type(\"Q\")",
+      "guarded": true
+    },
+    {
+      "line": 435,
+      "source": "page\r\n      .getByRole(\"button\", { name: \"Normal view\", exact: true })\r\n      .click()",
+      "guarded": true
+    },
+    {
+      "line": 452,
+      "source": "d.getByRole(\"button\", { name: \"Cancel\", exact: true }).click()",
+      "guarded": true
+    }
+  ],
+  "browser": false,
+  "build": false,
+  "SDK": false,
+  "CI": false
+}

@@ -1,0 +1,11 @@
+# Independent parent and consumer-closure review
+
+**CHANGES_REQUIRED_TEST_PORTABILITY_ONLY** on QA `d0caa2eaa518a7c6d95cdb6a350e06cda7f3007f`, fixed APP `b214cc9fb7554954a385b8e69cdcb694eea51b2a`.
+
+The three consumer findings from ef9 are closed in pure source/helper controls. The original sourcefloor and relationship counterexamples now refuse. Nineteen independent checks cover exact title-only XML, authored geometry/placeholder/IDs, strict relationship XML and the actual extracted original-clock input wrapper with choose/history/save/apply expiry controls. All 21 input callsites are wrapped. Positive controls still succeed; no browser, SDK or input operation is performed.
+
+One fresh-checkout QA test fails: `contract.checks.mjs:27` treats a uniform Windows CRLF checkout as if it were LF Git text. It finds no normal-job delimiter and compares an empty string with the original workflow. The supplied run is 27 passed / 1 failed. Independently comparing canonical Git bodies succeeds, and the actual locked YAML parser confirms the default-off three-OS 45-minute job. This is a test portability finding, not a product or workflow-runtime finding. The narrow correction must qualify canonical LF / exact uniform CRLF before canonical comparisons, retaining rejection of mixed EOL and real code mutation.
+
+The new parent was reviewed for fixed APP/QA separation, full source trees and canonical inputs, first-step authority before checkout, immutable persisted clocks, setup/install/build/case admission, both route receipts, own-origin HTTP/WS denial, first-error outputs, owned cleanup and upload reserve. The 24 manifest inputs match actual checkout and canonical Git bytes. The reused own-command and network modules exactly match reviewed source347. No broader or stronger process-closure guarantee is inferred from that reuse.
+
+`review.json` contains exact pins, the open finding, the closed criteria and runtime limitations. Original supplied-test output, independent controls and source/syntax receipts are retained unchanged. These checks do not prove actual production UI/platform behavior, serialization timing or build duration. No execution allocation, host/CI, app build, browser/server, GUI, capture, clipboard, download, main or release action occurred. A small immutable QA test closure still needs review before root may decide any allocation.

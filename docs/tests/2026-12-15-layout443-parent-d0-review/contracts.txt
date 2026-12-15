@@ -1,0 +1,149 @@
+✔ import is passive and unapproved entry refuses before using browser/output (5.7774ms)
+✔ explicit approved fixed-day root and hosted contract (2.5709ms)
+✔ wrong purpose/hash/route/day/absolute deadline or lost reserve refuse (12.6268ms)
+✔ real PPTX all-part control and layout target relationship (205.7685ms)
+✔ fixed fixture adds an actual title placeholder and preserves every other original part (175.6188ms)
+✔ the actual fixed ZIP bytes/hash are independent of runner timezone (786.932ms)
+✔ the actual title oracle requires the intended ID/type/index and exact saved text (242.0107ms)
+✔ independent part oracle rejects content, unknown-part loss and additions (638.2867ms)
+✔ only explicitly selected relationship part may differ (202.6867ms)
+✔ external or ambiguous layout relations never qualify (122.56ms)
+✔ layout mutation oracle rejects lost unknown relationships or changed relationship IDs (445.515ms)
+✔ new baseline sourcefloor rejects unknown loss; title edit allows only its text (476.4019ms)
+✔ selected Target is the sole relationship XML difference; invalid root/namespace/unknown nodes reject (466.2005ms)
+✔ actual choose emits no key after its click crosses workEnd (2.5431ms)
+✔ explicit Chromium native textarea document-start follows each platform (0.1721ms)
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pnpm-lock.yaml', LF will be replaced by CRLF the next time Git touches it
+✔ actual production verifier receives outDir for both parent routes and child; stale assets still reject (3312.7329ms)
+✔ all actual parent and child verification calls use the reviewed adapter (1.8929ms)
+✔ Actual authority: three platforms; 31 mutated requests/env/time reject (31.0522ms)
+✔ Clock persists original budgets and cannot extend/tamper/reset (3.6003ms)
+✔ Actual fixed APP14 vs QA-only trees; every changed and ordinary product mutation rejects (603.3567ms)
+✔ Checkout exact LF/CRLF only, no mixed or mutation (0.9662ms)
+✔ Fixed commands cannot inject argv or build another route/source (1.316ms)
+✔ Actual buildReceiptOptions uses outDir on both routes (18.4995ms)
+✔ Budget/result reject late/failed/cleanup, preserve errors (1.6407ms)
+✔ Named/default exports passive and ambiguous/missing refuse (1.1356ms)
+✔ HTTP own origin only; WS closes without server connect before pages (1.5928ms)
+✖ Workflow normal job bytes unchanged except purpose if; bootstrap byte-exact twice (190.2875ms)
+✔ Import/default CLI cannot launch round (225.6644ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4155.4608
+
+✖ failing tests:
+
+test at qa\presentation-layout-round-20261215\contract.checks.mjs:27:1
+✖ Workflow normal job bytes unchanged except purpose if; bootstrap byte-exact twice (190.2875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - '  browser:\n' +
+  -   '    strategy:\n' +
+  -   '      fail-fast: false\n' +
+  -   '      matrix:\n' +
+  -   '        os: [ubuntu-22.04, windows-latest, macos-latest]\n' +
+  -   '    runs-on: ${{ matrix.os }}\n' +
+  -   '    timeout-minutes: 35\n' +
+  -   '    steps:\n' +
+  -   '      - uses: actions/checkout@v4\n' +
+  -   '        with:\n' +
+  -   '          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n' +
+  -   '      - uses: actions/setup-node@v4\n' +
+  -   '        with:\n' +
+  -   '          node-version: 22\n' +
+  -   '      - uses: pnpm/action-setup@v4\n' +
+  -   '        with:\n' +
+  -   '          version: 11.25.0\n' +
+  -   '      - uses: dtolnay/rust-toolchain@stable\n' +
+  -   '        with:\n' +
+  -   '          targets: wasm32-unknown-unknown\n' +
+  -   '      - run: pnpm install --frozen-lockfile --ignore-scripts\n' +
+  -   '      - run: pnpm exec playwright install --with-deps chromium\n' +
+  -   '      - run: pnpm exec tsc --noEmit\n' +
+  -   '      - run: pnpm exec vitest run src/useTabSneltoetsen.test.ts src/tabbladen.test.ts src/lint/sneltoetsen.test.ts\n' +
+  -   '      - run: pnpm exec vitest run scripts/writer-proefbuild.test.mjs scripts/writer-363-resources.test.mjs scripts/proef-writer-363-labels.test.mjs scripts/tekstnavigatie-macos.test.ts src/lint/tekst-kolomfocus.test.ts src/tekst/stijlen/StijlBeheerGroep.test.tsx src/import/epubbestand.test.ts\n' +
+  -   '      - run: node --test scripts/proef-epub356-hosted-startup.node-test.mjs\n' +
+  -   '      - name: Build source-bound production frontend\n' +
+  -   '        run: node scripts/writer-proefbuild.mjs build .local/dist-focus /\n' +
+  -   '        env:\n' +
+  -   '          OFFICE_TEST_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}\n' +
+  -   '      - name: Production frontend and document-tab regression\n' +
+  -   '        run: |\n' +
+  -   '          node scripts/test-office-tab-undo.mjs\n' +
+  -   '        env:\n' +
+  -   '          OOS_TEST_DIST: .local/dist-focus\n' +
+  -   '          OOS_TEST_UIT: .local/tab-focus\n' +
+  -   '      - name: Edit and reopen a real Y-app private attachment on a disposable Frappe site\n' +
+  -   "        if: runner.os == 'Linux'\n" +
+  -   '        run: scripts/yapp-testsite/start.sh .local/dist-focus\n' +
+  -   '      - name: Verify collaborative editing and read-only room permissions\n' +
+  -   "        if: runner.os == 'Linux'\n" +
+  -   '        run: |\n' +
+  -   '          node scripts/proef-supercloud-samen.mjs .local/dist-focus\n' +
+  -   '          node scripts/proef-hostagenda.mjs .local/dist-focus\n' +
+  -   '      - name: Combined Writer issues 356, 361, 362 and 363\n' +
+  -   '        run: node scripts/writer-combinatie-proef.mjs .local/dist-focus /\n' +
+  -   '        env:\n' +
+  -   '          OFFICE_TEST_BUILD_RECEIPT: .local/dist-focus.build.json\n' +
+  -   '      - name: Presentation and Writer production regressions\n' +
+  -   "        if: runner.os == 'Linux'\n" +
+  -   '        run: |\n' +
+  -   '          node scripts/test-presentatie-odf-volume.mjs prepare\n' +
+  -   '          node scripts/proef-presentatie-media-pauze.mjs .local/dist-focus\n' +
+  -   '          node scripts/proef-presentatie-poster-capture.mjs .local/dist-focus\n' +
+  -   '          node scripts/test-presentatie-zoeklimiet.mjs\n' +
+  -   '          node scripts/test-writer-pdf-interne-links.mjs\n' +
+  -   '        env:\n' +
+  -   '          OFFICE_TEST_DIST: .local/dist-focus\n' +
+  -   '      - name: Build source-bound hosted frontend\n' +
+  -   '        run: node scripts/writer-proefbuild.mjs build .local/dist-focus-hosted /office/\n' +
+  -   '        env:\n' +
+  -   '          OFFICE_TEST_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}\n' +
+  -   '      - name: Standalone hosted browser route\n' +
+  -   '        run: node scripts/test-office-tab-undo.mjs\n' +
+  -   '        env:\n' +
+  -   '          OOS_TEST_DIST: .local/dist-focus-hosted\n' +
+  -   '          OOS_TEST_ROUTE: /office/\n' +
+  -   '          OOS_TEST_UIT: .local/tab-focus-hosted\n' +
+  -   '      - name: Combined Writer issues on the supported hosted route\n' +
+  -   '        run: node scripts/writer-combinatie-proef.mjs .local/dist-focus-hosted /office/\n' +
+  -   '        env:\n' +
+  -   '          OFFICE_TEST_BUILD_RECEIPT: .local/dist-focus-hosted.build.json\n' +
+  -   '      - uses: actions/upload-artifact@v4\n' +
+  -   '        if: always()\n' +
+  -   '        with:\n' +
+  -   '          name: office-tab-focus-${{ runner.os }}\n' +
+  -   '          path: |\n' +
+  -   '            .local/tab-focus/\n' +
+  -   '            .local/tab-focus-hosted/\n' +
+  -   '            .local/presentatie-media-pauze/\n' +
+  -   '            .local/presentatie-poster-capture/\n' +
+  -   '            .local/presentation-truncation-fixed/\n' +
+  -   '            .local/writer-pdf-interne-links/\n' +
+  -   '            .local/dist-focus.build.json\n' +
+  -   '            .local/dist-focus-hosted.build.json\n' +
+  -   '            .local/writer-combination-*/\n' +
+  -   '          include-hidden-files: true\n'
+  
+      at TestContext.<anonymous> (file:///C:/Users/alper/.codex/worktrees/review-presentation-layout-ci-20261215/open-office-studio/qa/presentation-layout-round-20261215/contract.checks.mjs:27:476)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: "  browser:\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-22.04, windows-latest, macos-latest]\n    runs-on: ${{ matrix.os }}\n    timeout-minutes: 35\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - uses: pnpm/action-setup@v4\n        with:\n          version: 11.25.0\n      - uses: dtolnay/rust-toolchain@stable\n        with:\n          targets: wasm32-unknown-unknown\n      - run: pnpm install --frozen-lockfile --ignore-scripts\n      - run: pnpm exec playwright install --with-deps chromium\n      - run: pnpm exec tsc --noEmit\n      - run: pnpm exec vitest run src/useTabSneltoetsen.test.ts src/tabbladen.test.ts src/lint/sneltoetsen.test.ts\n      - run: pnpm exec vitest run scripts/writer-proefbuild.test.mjs scripts/writer-363-resources.test.mjs scripts/proef-writer-363-labels.test.mjs scripts/tekstnavigatie-macos.test.ts src/lint/tekst-kolomfocus.test.ts src/tekst/stijlen/StijlBeheerGroep.test.tsx src/import/epubbestand.test.ts\n      - run: node --test scripts/proef-epub356-hosted-startup.node-test.mjs\n      - name: Build source-bound production frontend\n        run: node scripts/writer-proefbuild.mjs build .local/dist-focus /\n        env:\n          OFFICE_TEST_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}\n      - name: Production frontend and document-tab regression\n        run: |\n          node scripts/test-office-tab-undo.mjs\n        env:\n          OOS_TEST_DIST: .local/dist-focus\n          OOS_TEST_UIT: .local/tab-focus\n      - name: Edit and reopen a real Y-app private attachment on a disposable Frappe site\n        if: runner.os == 'Linux'\n        run: scripts/yapp-testsite/start.sh .local/dist-focus\n      - name: Verify collaborative editing and read-only room permissions\n        if: runner.os == 'Linux'\n        run: |\n          node scripts/proef-supercloud-samen.mjs .local/dist-focus\n          node scripts/proef-hostagenda.mjs .local/dist-focus\n      - name: Combined Writer issues 356, 361, 362 and 363\n        run: node scripts/writer-combinatie-proef.mjs .local/dist-focus /\n        env:\n          OFFICE_TEST_BUILD_RECEIPT: .local/dist-focus.build.json\n      - name: Presentation and Writer production regressions\n        if: runner.os == 'Linux'\n        run: |\n          node scripts/test-presentatie-odf-volume.mjs prepare\n          node scripts/proef-presentatie-media-pauze.mjs .local/dist-focus\n          node scripts/proef-presentatie-poster-capture.mjs .local/dist-focus\n          node scripts/test-presentatie-zoeklimiet.mjs\n          node scripts/test-writer-pdf-interne-links.mjs\n        env:\n          OFFICE_TEST_DIST: .local/dist-focus\n      - name: Build source-bound hosted frontend\n        run: node scripts/writer-proefbuild.mjs build .local/dist-focus-hosted /office/\n        env:\n          OFFICE_TEST_SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}\n      - name: Standalone hosted browser route\n        run: node scripts/test-office-tab-undo.mjs\n        env:\n          OOS_TEST_DIST: .local/dist-focus-hosted\n          OOS_TEST_ROUTE: /office/\n          OOS_TEST_UIT: .local/tab-focus-hosted\n      - name: Combined Writer issues on the supported hosted route\n        run: node scripts/writer-combinatie-proef.mjs .local/dist-focus-hosted /office/\n        env:\n          OFFICE_TEST_BUILD_RECEIPT: .local/dist-focus-hosted.build.json\n      - uses: actions/upload-artifact@v4\n        if: always()\n        with:\n          name: office-tab-focus-${{ runner.os }}\n          path: |\n            .local/tab-focus/\n            .local/tab-focus-hosted/\n            .local/presentatie-media-pauze/\n            .local/presentatie-poster-capture/\n            .local/presentation-truncation-fixed/\n            .local/writer-pdf-interne-links/\n            .local/dist-focus.build.json\n            .local/dist-focus-hosted.build.json\n            .local/writer-combination-*/\n          include-hidden-files: true\n",
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
