@@ -1,0 +1,27 @@
+import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import ts from 'typescript';
+import vm from 'node:vm';
+import {DOMParser} from '@xmldom/xmldom';
+import {strFromU8,strToU8,zipSync} from 'fflate';
+import {sameTitleEdit,packageParts,sameParts,sameLayoutChange,titleText,xmlTree} from '../../../qa/presentation-layout-history-20261215/case.mjs';
+import {makeFixture,TITLE} from '../../../qa/presentation-layout-history-20261215/fixture.mjs';
+const old='4272681c10a206030bfe8ef1abec5b807591efc1',file='qa/presentation-layout-history-20261215/case.mjs';
+const text=execFileSync('git',['show',old+':'+file],{encoding:'utf8'});
+const ast=ts.createSourceFile(file,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
+const decl=ast.statements.find(n=>ts.isFunctionDeclaration(n)&&n.name?.text==='sameTitleEdit');assert.ok(decl);
+const js=ts.transpileModule(decl.getText(ast),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+const context={exports:{},assert,TITLE,sameParts,packageParts,DOMParser,strFromU8,titleText,xmlTree};vm.runInNewContext(js,context,{timeout:1000});
+const evidence=JSON.parse(readFileSync('qa/presentation-layout-history-20261215/refit-evidence.json'));
+const before=Buffer.from(evidence.payloads.baseline.base64,'base64'),after=Buffer.from(evidence.payloads.edited.base64,'base64');
+const prepared=makeFixture(readFileSync('docs/voorbeelden/Ontwerpvisie.pptx'));
+let rejected;try{context.exports.sameTitleEdit(before,after,'Q'+TITLE);}catch(e){rejected=String(e);}
+assert.ok(rejected);const result=sameTitleEdit(before,after,'Q'+TITLE,prepared);
+assert.equal(result.refit.fontScale,85000);assert.equal(result.refit.lnSpcReduction,20000);
+const parts=packageParts(after),name='ppt/slides/slide1.xml';
+const original=strFromU8(parts[name]);assert.equal(original.split('fontScale="85000"').length,2);
+parts[name]=strToU8(original.replace('fontScale="85000"','fontScale="77500"'));const changed=zipSync(parts);
+assert.throws(()=>sameParts(after,changed));assert.throws(()=>sameLayoutChange(after,changed,'ppt/slideLayouts/slideLayout1.xml'));
+console.log(JSON.stringify({status:'PASS_BOUNDED_TITLE_EXCEPTION_WITH_LATER_HISTORY_STRICT',oldSource:old,oldTitleOnlyRejectsActualR3:rejected,newOracleActualPair:result,changedLaterFitRejectedByParts:true,changedLaterFitRejectedByLayout:true,baselineSHA256:createHash('sha256').update(before).digest('hex'),editedSHA256:createHash('sha256').update(after).digest('hex'),oldSourceFunctionSHA256:createHash('sha256').update(decl.getText(ast)).digest('hex'),browserSDKWasmHostNetwork:0},null,2));

@@ -1,0 +1,110 @@
+{
+  "status": "SOURCE_EXPLAINED_SAVE_TIME_NORMAL_AUTOFIT_REFIT__NUMERICAL_FIT_NOT_REPRODUCED",
+  "issue": 443,
+  "APP": "b214cc9fb7554954a385b8e69cdcb694eea51b2a",
+  "APPtree": "fa11de220d3207aaaaea4d999ade62932101f1d6",
+  "upstream": "4e982c3aea0065578604c3fe7727938533888f66",
+  "package": "@betteroffice/pptx@0.5.1",
+  "sourceAuthority": "Registry-declared source Githead, independently pinned public source Gitblobs and exact lock integrity/WASM identity; no reproducible source-to-WASM rebuild performed.",
+  "priorProofs": [
+    {
+      "commit": "9a3d817901efaa24cfa6218ef62737fbeab5b427",
+      "receipt": "docs/tests/2026-12-15-layout443-r3-xml-boundary-review/review.json",
+      "sha256": "89e5e3ace36595dca69c934ee861228e236e8f34bbebd4b36d261c9073dd8ca5"
+    },
+    {
+      "commit": "dc58eea3b183106e67387460cedf1c1a1de1a1e3",
+      "receipt": "docs/tests/2026-12-15-layout443-r3-windows-delta-review/review.json",
+      "sha256": "807a154b0e1d57bd652886b0e2e518c22ce75106af4ac9ca4d7c75b644429762"
+    }
+  ],
+  "observed": "All3 identical baseline/edited PPTX: sole intended title Q and one explicit normAutofit85000/20000 content delta; earlier failure remains consumed FAIL.",
+  "operationChain": [
+    "APP Outline onChange -> wijzigOverzichtAlinea -> one version-bound separate-history applyEdits replaceText Q -> refresh",
+    "Installed canonical JS handle.save calls renderer.saveBytes(document); wasm PptxRenderer.save_bytes calls SlideRenderer.save",
+    "SlideRenderer.save with registered fallback font resolves autofit for edited stories having Normal mode in original/layout/master cascade",
+    "Title placeholders match by normalized type even when idx differs. Active blank layout7 has no title, master1 title supplies Normal{}",
+    "BodyCascade.primary exists for title999. story_edited sees changed story; inherited Normal enables refit_autofit",
+    "Renderer searches fixed ordered fit steps by text total height and horizontal visible-right limits in available content box; selected pair is stored by story ID",
+    "Save text patch is emitted because story changed. Owned Normal or differing resolved-vs-inherited values authorize explicit fit data; inherited empty Normal defaults to1.0/0.0",
+    "patch_text creates bodyPr/normAutofit when absent and writes selected scale/reduction \u00d7100000; observed85000/20000 is one exact source candidate"
+  ],
+  "fitSteps": [
+    [
+      100000,
+      0
+    ],
+    [
+      100000,
+      10000
+    ],
+    [
+      100000,
+      20000
+    ],
+    [
+      92500,
+      20000
+    ],
+    [
+      85000,
+      20000
+    ],
+    [
+      77500,
+      20000
+    ],
+    [
+      70000,
+      20000
+    ],
+    [
+      62500,
+      20000
+    ],
+    [
+      55000,
+      20000
+    ],
+    [
+      47500,
+      20000
+    ],
+    [
+      40000,
+      20000
+    ],
+    [
+      32500,
+      20000
+    ],
+    [
+      25000,
+      20000
+    ]
+  ],
+  "conclusion": "The extra node has a concrete source-qualified save-time refit explanation. It is not mere XML serialization and not a byte-copy of inherited percentages. The ordinary text-edit/save path precedes443layout and explains why a text-only XML oracle was too narrow for this fixture.",
+  "notProven": [
+    "Exact numeric choice85000/20000 independently recomputed with actual browser registered fonts/metrics; no renderer/WASM run performed in this review.",
+    "Pixel-fit/font/substitution/fidelity equivalence or suitability of the computed result.",
+    "Bit-reproducible source-to-shipped-WASM provenance beyond registry source declaration+exact package identity.",
+    "443layout/UndoRedo/fresh-reopen acceptance: R3 stopped before those actions."
+  ],
+  "decisions": {
+    "oracleModified": false,
+    "fixtureModified": false,
+    "productModified": false,
+    "actualR3ReclassifiedPass": false,
+    "newAllocationAuthorized": false
+  },
+  "reviewActions": {
+    "publicSourceMetadataReads": "Only official fixed-version npm metadata plus six pinned public GitHub source-metadata reads; no app/CI artifact GET",
+    "sourceByteControls": "6API Gitblob/whole local archive member equality +APP lock integrity +existing WASM hash; read-only literal chain qualification, not Rust tests",
+    "browser": false,
+    "GUI": false,
+    "host": false,
+    "SDKinit": false,
+    "build": false,
+    "CI": false
+  }
+}
