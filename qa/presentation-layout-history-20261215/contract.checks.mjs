@@ -21,6 +21,7 @@ import {
 } from "./case.mjs";
 import { makeFixture, TITLE, FIXTURE_SHA256 } from "./fixture.mjs";
 import "./title-refit.checks.mjs";
+import "./mac-select.checks.mjs";
 
 const now = Date.parse("2026-12-15T10:00:00Z"),
   budget = { expiresAt: now + 240000 };

@@ -210,7 +210,7 @@ jobs:
             assert(hex64(r.manifestSha256) && hex64(r.consumerSha256) && hex64(r.fixtureSha256));
             assert.equal(r.appSource, APP_SOURCE); assert.equal(r.appTree, APP_TREE);
             assert.equal(r.consumerPath, "qa/presentation-layout-history-20261215/case.mjs");
-            assert.equal(r.consumerSha256, "33fb9db74d5e881df3b647a8d365484c61ad1ac1a1b40c6dfe0cd0103023e331");
+            assert.equal(r.consumerSha256, "58603d74559d4b96fffad8f831397ddbc302201e99ab5c1d2e90935efcb5bf89");
             assert.equal(r.fixtureModuleSha256, "a614cdafeb2699e20bcdb530b0eb397e4a39100a6c8976fe4f5160ab6c50957b");
             assert.equal(r.fixturePath, "docs/voorbeelden/Ontwerpvisie.pptx");
             assert.equal(r.fixtureSha256, "08e6720f7820dae375fe7b39f26bd66698fdc8e0b4edee88ae28e561ccb8fca4");
@@ -272,7 +272,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: .local/control
-          fetch-depth: 16
+          fetch-depth: 20
           persist-credentials: false
       - name: Qualify immutable APP and QA, full input trees and remaining reserve
         working-directory: .local/control
@@ -363,7 +363,7 @@ jobs:
             assert(hex64(r.manifestSha256) && hex64(r.consumerSha256) && hex64(r.fixtureSha256));
             assert.equal(r.appSource, APP_SOURCE); assert.equal(r.appTree, APP_TREE);
             assert.equal(r.consumerPath, "qa/presentation-layout-history-20261215/case.mjs");
-            assert.equal(r.consumerSha256, "33fb9db74d5e881df3b647a8d365484c61ad1ac1a1b40c6dfe0cd0103023e331");
+            assert.equal(r.consumerSha256, "58603d74559d4b96fffad8f831397ddbc302201e99ab5c1d2e90935efcb5bf89");
             assert.equal(r.fixtureModuleSha256, "a614cdafeb2699e20bcdb530b0eb397e4a39100a6c8976fe4f5160ab6c50957b");
             assert.equal(r.fixturePath, "docs/voorbeelden/Ontwerpvisie.pptx");
             assert.equal(r.fixtureSha256, "08e6720f7820dae375fe7b39f26bd66698fdc8e0b4edee88ae28e561ccb8fca4");

@@ -229,9 +229,35 @@ export function sameLayoutChange(before, after, selectedLayout) {
 
 /** Every subsequent input rechecks the SAME work clock after the previous await. */
 export const titleStartShortcut = platform => platform === "darwin" ? "Meta+ArrowUp" : "Control+Home";
-export async function guardedChoose(select, value, page, input) {
+export async function guardedChoose(select, value, page, input, platform = process.platform) {
  const options = await select.locator("option").evaluateAll(nodes => nodes.map(n => n.value));
  const index = options.indexOf(value); assert(index >= 0 && options.length <= 128);
+ if (platform === "darwin") {
+  const details = await select.locator("option").evaluateAll(nodes => nodes.map(n => ({value:n.value,label:n.label,disabled:n.disabled})));
+  const target = details[index];
+  assert.equal(details.filter(n => n.value === value).length, 1, "Ambiguous native option value");
+  assert(!target.disabled && /^[A-Za-z0-9 ()-]{1,100}$/.test(target.label), "Unqualified native type-ahead label");
+  assert.equal(details.filter(n => n.label.toLowerCase() === target.label.toLowerCase()).length, 1, "Ambiguous native option label");
+  // DiaOntwerp renders Name immediately after this select. Actual Tab input
+  // focuses the closed native select; no popup click or script focus is used.
+  const name = select.locator("xpath=../following-sibling::label[1]/input[@type='text']");
+  assert.equal(await name.count(), 1);
+  assert(await select.evaluate(n => n.tagName === "SELECT" && n.getAttribute("aria-label") === "Master or layout" && n.closest('[role="dialog"]')?.classList.contains("presentatie-ontwerp") && n.parentElement.nextElementSibling?.textContent.trim() === "Name"), "Unexpected layout select/Name source route");
+  assert(await name.isVisible() && await name.isEnabled() && await name.isEditable());
+  await input(() => name.click());
+  assert(await name.evaluate(n => n.ownerDocument.activeElement === n), "Name pointer did not acquire focus");
+  await input(() => page.keyboard.press("Shift+Tab"));
+  assert(await select.evaluate(n => n.ownerDocument.activeElement === n), "Native select not reached by Shift+Tab");
+  for (const character of target.label) {
+   assert(await select.evaluate(n => n.ownerDocument.activeElement === n), "Native select lost focus");
+   await input(() => page.keyboard.type(character));
+  }
+  assert.equal(await select.inputValue(), value, "Native type-ahead did not select intended layout");
+  await input(() => page.keyboard.press("Tab"));
+  assert(await name.evaluate(n => n.ownerDocument.activeElement === n), "Tab did not return to Name");
+  assert.equal(await select.inputValue(), value);
+  return {route:"mac-native-typeahead",label:target.label,value};
+ }
  await input(() => select.click());
  await input(() => page.keyboard.press("Home"));
  for (let i=0;i<index;i++) await input(() => page.keyboard.press("ArrowDown"));
@@ -441,7 +467,11 @@ export async function runPresentationLayoutHistory({
     mark("save:" + label + ":retained");
     return bytes;
   }
-  async function choose(select,value) { return guardedChoose(select,value,current.page,input); }
+  async function choose(select,value) {
+    const result = await guardedChoose(select,value,current.page,input);
+    report.stages.push({name:"choose:confirmed",wallMs:Date.now(),platform:process.platform,value,route:result?.route ?? "native-home-arrows-enter"});
+    return result;
+  }
   async function layoutDialog() {
     const p = current.page;
     await input(() => p.getByRole("tab", { name: "Slide", exact: true }).click());
