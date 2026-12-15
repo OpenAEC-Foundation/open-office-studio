@@ -1,0 +1,1195 @@
+﻿2026-12-15T08:22:08.7524930Z Current runner version: '2.338.2'
+2026-12-15T08:22:08.7544140Z ##[group]Runner Image Provisioner
+2026-12-15T08:22:08.7544860Z Hosted Compute Agent
+2026-12-15T08:22:08.7545470Z Version: 20261111.635
+2026-12-15T08:22:08.7545900Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T08:22:08.7546480Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T08:22:08.7546950Z Worker ID: {4dd9f456-7286-40b3-aece-352e676ff461}
+2026-12-15T08:22:08.7547630Z Region: westus
+2026-12-15T08:22:08.7548080Z Cloud: MacCloud
+2026-12-15T08:22:08.7548620Z ##[endgroup]
+2026-12-15T08:22:08.7549700Z ##[group]Operating System
+2026-12-15T08:22:08.7550570Z macOS
+2026-12-15T08:22:08.7551440Z 26.7.3
+2026-12-15T08:22:08.7551810Z 25G342
+2026-12-15T08:22:08.7552330Z ##[endgroup]
+2026-12-15T08:22:08.7552860Z ##[group]Runner Image
+2026-12-15T08:22:08.7553440Z Image: macos-26-arm64
+2026-12-15T08:22:08.7553930Z Version: 20261207.0551.1
+2026-12-15T08:22:08.7556120Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261207.0551/images/macos/macos-26-arm64-Readme.md
+2026-12-15T08:22:08.7557550Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261207.0551
+2026-12-15T08:22:08.7558360Z ##[endgroup]
+2026-12-15T08:22:08.7559280Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T08:22:08.7561630Z Contents: read
+2026-12-15T08:22:08.7562510Z Metadata: read
+2026-12-15T08:22:08.7563040Z ##[endgroup]
+2026-12-15T08:22:08.7564690Z Secret source: Actions
+2026-12-15T08:22:08.7565550Z Cache mode: write
+2026-12-15T08:22:08.7566200Z Prepare workflow directory
+2026-12-15T08:22:08.8059380Z Prepare all required actions
+2026-12-15T08:22:08.8140390Z Getting action download info
+2026-12-15T08:22:09.4302140Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T08:22:09.7169470Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T08:22:09.8825620Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+2026-12-15T08:22:10.3517840Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-15T08:22:10.6016260Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-15T08:22:10.7063410Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-15T08:22:10.8039300Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T08:22:11.1603470Z Complete job name: desktop (macos-latest)
+2026-12-15T08:22:11.2757310Z ##[group]Run actions/checkout@v4
+2026-12-15T08:22:11.2758370Z with:
+2026-12-15T08:22:11.2758730Z   ref: 8f6632e0768b778eeb40e59e88f724445b03e695
+2026-12-15T08:22:11.2759270Z   repository: OpenAEC-Foundation/open-office-studio
+2026-12-15T08:22:11.2764280Z   token: ***
+2026-12-15T08:22:11.2764640Z   ssh-strict: true
+2026-12-15T08:22:11.2764950Z   ssh-user: git
+2026-12-15T08:22:11.2765400Z   persist-credentials: true
+2026-12-15T08:22:11.2765770Z   clean: true
+2026-12-15T08:22:11.2766110Z   sparse-checkout-cone-mode: true
+2026-12-15T08:22:11.2766580Z   fetch-depth: 1
+2026-12-15T08:22:11.2766900Z   fetch-tags: false
+2026-12-15T08:22:11.2767220Z   show-progress: true
+2026-12-15T08:22:11.2767590Z   lfs: false
+2026-12-15T08:22:11.2767920Z   submodules: false
+2026-12-15T08:22:11.2768240Z   set-safe-directory: true
+2026-12-15T08:22:11.2768630Z   allow-unsafe-pr-checkout: false
+2026-12-15T08:22:11.2769310Z env:
+2026-12-15T08:22:11.2769610Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:11.2770030Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:11.2770480Z ##[endgroup]
+2026-12-15T08:22:11.9398750Z Syncing repository: OpenAEC-Foundation/open-office-studio
+2026-12-15T08:22:11.9401650Z ##[group]Getting Git version info
+2026-12-15T08:22:11.9403000Z Working directory is '/Users/runner/work/open-office-studio/open-office-studio'
+2026-12-15T08:22:11.9405830Z [command]/opt/homebrew/bin/git version
+2026-12-15T08:22:11.9864810Z git version 2.56.1
+2026-12-15T08:22:11.9918940Z ##[endgroup]
+2026-12-15T08:22:11.9935170Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/21c7e0e7-a0de-4f34-b067-c637c5811539/.gitconfig'
+2026-12-15T08:22:11.9942850Z Temporarily overriding HOME='/Users/runner/work/_temp/21c7e0e7-a0de-4f34-b067-c637c5811539' before making global git config changes
+2026-12-15T08:22:11.9948290Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T08:22:11.9953910Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/open-office-studio/open-office-studio
+2026-12-15T08:22:12.0445180Z Deleting the contents of '/Users/runner/work/open-office-studio/open-office-studio'
+2026-12-15T08:22:12.0455960Z ##[group]Initializing the repository
+2026-12-15T08:22:12.0466180Z [command]/opt/homebrew/bin/git init /Users/runner/work/open-office-studio/open-office-studio
+2026-12-15T08:22:12.0932510Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T08:22:12.0934690Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T08:22:12.0936130Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T08:22:12.0937290Z hint: call:
+2026-12-15T08:22:12.0937990Z hint:
+2026-12-15T08:22:12.0938840Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T08:22:12.0939970Z hint:
+2026-12-15T08:22:12.0941000Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T08:22:12.0942620Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T08:22:12.0943840Z hint:
+2026-12-15T08:22:12.0944590Z hint: 	git branch -m <name>
+2026-12-15T08:22:12.0945520Z hint:
+2026-12-15T08:22:12.0948750Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T08:22:12.0954620Z Initialized empty Git repository in /Users/runner/work/open-office-studio/open-office-studio/.git/
+2026-12-15T08:22:12.0966220Z [command]/opt/homebrew/bin/git remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+2026-12-15T08:22:12.1070880Z ##[endgroup]
+2026-12-15T08:22:12.1072320Z ##[group]Disabling automatic garbage collection
+2026-12-15T08:22:12.1073950Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-15T08:22:12.1157700Z ##[endgroup]
+2026-12-15T08:22:12.1161180Z ##[group]Setting up auth
+2026-12-15T08:22:12.1166350Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T08:22:12.1261650Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T08:22:12.2889040Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T08:22:12.2978990Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T08:22:12.4292130Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T08:22:12.4394680Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T08:22:12.5697760Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T08:22:12.5923650Z ##[endgroup]
+2026-12-15T08:22:12.5925100Z ##[group]Fetching the repository
+2026-12-15T08:22:12.5928330Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 8f6632e0768b778eeb40e59e88f724445b03e695
+2026-12-15T08:22:18.3897630Z From https://github.com/OpenAEC-Foundation/open-office-studio
+2026-12-15T08:22:18.3906020Z  * branch            8f6632e0768b778eeb40e59e88f724445b03e695 -> FETCH_HEAD
+2026-12-15T08:22:18.4291410Z ##[endgroup]
+2026-12-15T08:22:18.4291940Z ##[group]Determining the checkout info
+2026-12-15T08:22:18.4292450Z ##[endgroup]
+2026-12-15T08:22:18.4293500Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-15T08:22:18.4383650Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T08:22:18.4606580Z ##[group]Checking out the ref
+2026-12-15T08:22:18.4608610Z [command]/opt/homebrew/bin/git checkout --progress --force 8f6632e0768b778eeb40e59e88f724445b03e695
+2026-12-15T08:22:19.6292360Z Updating files:  22% (1567/6918)
+2026-12-15T08:22:19.7112450Z Updating files:  23% (1592/6918)
+2026-12-15T08:22:19.7461660Z Updating files:  24% (1661/6918)
+2026-12-15T08:22:19.7608970Z Updating files:  25% (1730/6918)
+2026-12-15T08:22:19.7866220Z Updating files:  26% (1799/6918)
+2026-12-15T08:22:19.8085060Z Updating files:  27% (1868/6918)
+2026-12-15T08:22:19.8368720Z Updating files:  28% (1938/6918)
+2026-12-15T08:22:19.8636350Z Updating files:  29% (2007/6918)
+2026-12-15T08:22:19.9010000Z Updating files:  30% (2076/6918)
+2026-12-15T08:22:19.9353280Z Updating files:  31% (2145/6918)
+2026-12-15T08:22:19.9506020Z Updating files:  32% (2214/6918)
+2026-12-15T08:22:19.9677920Z Updating files:  33% (2283/6918)
+2026-12-15T08:22:19.9917750Z Updating files:  34% (2353/6918)
+2026-12-15T08:22:20.0092140Z Updating files:  35% (2422/6918)
+2026-12-15T08:22:20.0417160Z Updating files:  36% (2491/6918)
+2026-12-15T08:22:20.0731990Z Updating files:  37% (2560/6918)
+2026-12-15T08:22:20.1188430Z Updating files:  38% (2629/6918)
+2026-12-15T08:22:20.1449740Z Updating files:  39% (2699/6918)
+2026-12-15T08:22:20.1854900Z Updating files:  40% (2768/6918)
+2026-12-15T08:22:20.3702940Z Updating files:  41% (2837/6918)
+2026-12-15T08:22:20.5597730Z Updating files:  42% (2906/6918)
+2026-12-15T08:22:20.5733760Z Updating files:  42% (2956/6918)
+2026-12-15T08:22:20.5837930Z Updating files:  43% (2975/6918)
+2026-12-15T08:22:20.6757620Z Updating files:  44% (3044/6918)
+2026-12-15T08:22:20.7006740Z Updating files:  45% (3114/6918)
+2026-12-15T08:22:20.7706940Z Updating files:  46% (3183/6918)
+2026-12-15T08:22:20.7944710Z Updating files:  47% (3252/6918)
+2026-12-15T08:22:20.8486560Z Updating files:  48% (3321/6918)
+2026-12-15T08:22:20.9019970Z Updating files:  49% (3390/6918)
+2026-12-15T08:22:20.9544470Z Updating files:  50% (3459/6918)
+2026-12-15T08:22:20.9896160Z Updating files:  51% (3529/6918)
+2026-12-15T08:22:21.0243870Z Updating files:  52% (3598/6918)
+2026-12-15T08:22:21.0518470Z Updating files:  53% (3667/6918)
+2026-12-15T08:22:21.0843740Z Updating files:  54% (3736/6918)
+2026-12-15T08:22:21.1079100Z Updating files:  55% (3805/6918)
+2026-12-15T08:22:21.1264710Z Updating files:  56% (3875/6918)
+2026-12-15T08:22:21.1527880Z Updating files:  57% (3944/6918)
+2026-12-15T08:22:21.1699220Z Updating files:  58% (4013/6918)
+2026-12-15T08:22:21.1899450Z Updating files:  59% (4082/6918)
+2026-12-15T08:22:21.2152870Z Updating files:  60% (4151/6918)
+2026-12-15T08:22:21.2467270Z Updating files:  61% (4220/6918)
+2026-12-15T08:22:21.2599760Z Updating files:  62% (4290/6918)
+2026-12-15T08:22:21.2768700Z Updating files:  63% (4359/6918)
+2026-12-15T08:22:21.2893990Z Updating files:  64% (4428/6918)
+2026-12-15T08:22:21.3052680Z Updating files:  65% (4497/6918)
+2026-12-15T08:22:21.3190960Z Updating files:  66% (4566/6918)
+2026-12-15T08:22:21.3389300Z Updating files:  67% (4636/6918)
+2026-12-15T08:22:21.3616340Z Updating files:  68% (4705/6918)
+2026-12-15T08:22:21.3747720Z Updating files:  69% (4774/6918)
+2026-12-15T08:22:21.3909620Z Updating files:  70% (4843/6918)
+2026-12-15T08:22:21.4386800Z Updating files:  71% (4912/6918)
+2026-12-15T08:22:21.4763040Z Updating files:  72% (4981/6918)
+2026-12-15T08:22:21.4871830Z Updating files:  73% (5051/6918)
+2026-12-15T08:22:21.5030090Z Updating files:  74% (5120/6918)
+2026-12-15T08:22:21.5198710Z Updating files:  75% (5189/6918)
+2026-12-15T08:22:21.5351200Z Updating files:  76% (5258/6918)
+2026-12-15T08:22:21.5371200Z Updating files:  77% (5327/6918)
+2026-12-15T08:22:21.5533300Z Updating files:  77% (5340/6918)
+2026-12-15T08:22:21.5798290Z Updating files:  78% (5397/6918)
+2026-12-15T08:22:21.5979820Z Updating files:  79% (5466/6918)
+2026-12-15T08:22:21.6156900Z Updating files:  80% (5535/6918)
+2026-12-15T08:22:21.6288170Z Updating files:  81% (5604/6918)
+2026-12-15T08:22:21.6428510Z Updating files:  82% (5673/6918)
+2026-12-15T08:22:21.6585580Z Updating files:  83% (5742/6918)
+2026-12-15T08:22:21.6778630Z Updating files:  84% (5812/6918)
+2026-12-15T08:22:21.6883630Z Updating files:  85% (5881/6918)
+2026-12-15T08:22:21.6984640Z Updating files:  86% (5950/6918)
+2026-12-15T08:22:21.7103530Z Updating files:  87% (6019/6918)
+2026-12-15T08:22:21.7320450Z Updating files:  88% (6088/6918)
+2026-12-15T08:22:21.7414400Z Updating files:  89% (6158/6918)
+2026-12-15T08:22:21.7581500Z Updating files:  90% (6227/6918)
+2026-12-15T08:22:21.7841930Z Updating files:  91% (6296/6918)
+2026-12-15T08:22:21.7954690Z Updating files:  92% (6365/6918)
+2026-12-15T08:22:21.8063920Z Updating files:  93% (6434/6918)
+2026-12-15T08:22:21.8259640Z Updating files:  94% (6503/6918)
+2026-12-15T08:22:21.8449490Z Updating files:  95% (6573/6918)
+2026-12-15T08:22:21.8555170Z Updating files:  96% (6642/6918)
+2026-12-15T08:22:21.8726460Z Updating files:  97% (6711/6918)
+2026-12-15T08:22:21.8838820Z Updating files:  98% (6780/6918)
+2026-12-15T08:22:22.0530970Z Updating files:  99% (6849/6918)
+2026-12-15T08:22:22.0531460Z Updating files: 100% (6918/6918)
+2026-12-15T08:22:22.0531850Z Updating files: 100% (6918/6918), done.
+2026-12-15T08:22:22.0658460Z HEAD is now at 8f6632e fix(calendar): deduplicate normalized CalDAV collection hrefs
+2026-12-15T08:22:22.0805580Z ##[endgroup]
+2026-12-15T08:22:22.1064530Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-15T08:22:22.1179620Z 8f6632e0768b778eeb40e59e88f724445b03e695
+2026-12-15T08:22:22.1859280Z ##[group]Run actions/setup-node@v4
+2026-12-15T08:22:22.1859660Z with:
+2026-12-15T08:22:22.1860010Z   node-version: 22
+2026-12-15T08:22:22.1860180Z   always-auth: false
+2026-12-15T08:22:22.1860430Z   check-latest: false
+2026-12-15T08:22:22.1862490Z   token: ***
+2026-12-15T08:22:22.1862730Z env:
+2026-12-15T08:22:22.1862910Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:22.1863150Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:22.1863320Z ##[endgroup]
+2026-12-15T08:22:22.6371240Z Found in cache @ /Users/runner/hostedtoolcache/node/22.23.5/arm64
+2026-12-15T08:22:22.6375300Z (node:1266) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:22:22.6376130Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:22.6378710Z ##[group]Environment details
+2026-12-15T08:22:23.6408770Z node: v22.23.5
+2026-12-15T08:22:23.6453550Z npm: 10.9.9
+2026-12-15T08:22:23.6454200Z yarn: 1.22.22
+2026-12-15T08:22:23.6457740Z ##[endgroup]
+2026-12-15T08:22:23.6661340Z ##[group]Run pnpm/action-setup@v4
+2026-12-15T08:22:23.6661940Z with:
+2026-12-15T08:22:23.6662190Z   version: 11.25.0
+2026-12-15T08:22:23.6662370Z   dest: ~/setup-pnpm
+2026-12-15T08:22:23.6662560Z   run_install: null
+2026-12-15T08:22:23.6662700Z   cache: false
+2026-12-15T08:22:23.6662880Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-15T08:22:23.6663090Z   package_json_file: package.json
+2026-12-15T08:22:23.6663790Z   standalone: false
+2026-12-15T08:22:23.6663990Z env:
+2026-12-15T08:22:23.6671230Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:23.6671880Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:23.6672140Z ##[endgroup]
+2026-12-15T08:22:23.8820040Z ##[group]Running self-installer...
+2026-12-15T08:22:24.3395940Z (node:1283) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T08:22:24.3398200Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:24.5308210Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-15T08:22:24.5514300Z Packages: +1
+2026-12-15T08:22:24.5617630Z +
+2026-12-15T08:22:25.3111300Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-15T08:22:25.3823400Z 
+2026-12-15T08:22:25.3840860Z dependencies:
+2026-12-15T08:22:25.3848210Z + pnpm 11.25.0 (12.29.0 is available)
+2026-12-15T08:22:25.3852020Z 
+2026-12-15T08:22:25.3946910Z Done in 1.3s
+2026-12-15T08:22:25.4198480Z ##[endgroup]
+2026-12-15T08:22:25.4200950Z Installation Completed!
+2026-12-15T08:22:25.4573860Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-15T08:22:25.4574250Z with:
+2026-12-15T08:22:25.4574510Z   targets: wasm32-unknown-unknown
+2026-12-15T08:22:25.4574720Z   toolchain: stable
+2026-12-15T08:22:25.4574930Z env:
+2026-12-15T08:22:25.4575170Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:25.4575360Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:25.4575640Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:25.4576350Z ##[endgroup]
+2026-12-15T08:22:25.4840300Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-15T08:22:25.4958080Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-15T08:22:25.4959620Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-15T08:22:25.4960540Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-15T08:22:25.4961160Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-15T08:22:25.4961510Z [36;1m  exit 1[0m
+2026-12-15T08:22:25.4961850Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-15T08:22:25.4962170Z [36;1m  if [[ macOS == macOS ]]; then[0m
+2026-12-15T08:22:25.4962580Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:25.4963000Z [36;1m  else[0m
+2026-12-15T08:22:25.4963470Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:25.4963900Z [36;1m  fi[0m
+2026-12-15T08:22:25.4964120Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-15T08:22:25.4964670Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:25.4965410Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-15T08:22:25.4966810Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:25.4967420Z [36;1melse[0m
+2026-12-15T08:22:25.4967640Z [36;1m  delimiter=EOF[0m
+2026-12-15T08:22:25.4967990Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-15T08:22:25.4968460Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:25.4968950Z [36;1mfi[0m
+2026-12-15T08:22:25.5044130Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:25.5044570Z env:
+2026-12-15T08:22:25.5044780Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:25.5045070Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:25.5045320Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:25.5045600Z   toolchain: stable
+2026-12-15T08:22:25.5045810Z ##[endgroup]
+2026-12-15T08:22:25.6326930Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=148]
+2026-12-15T08:22:25.6334600Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-15T08:22:25.6588150Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-15T08:22:25.6588650Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-15T08:22:25.6637450Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:25.6637800Z env:
+2026-12-15T08:22:25.6638020Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:25.6638210Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:25.6639000Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:25.6639290Z ##[endgroup]
+2026-12-15T08:22:25.7427240Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=109]
+2026-12-15T08:22:25.7429460Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-15T08:22:25.7461030Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-15T08:22:25.7461960Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-15T08:22:25.7462590Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-15T08:22:25.7463170Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-15T08:22:25.7463450Z [36;1mfi[0m
+2026-12-15T08:22:25.7509350Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:25.7509620Z env:
+2026-12-15T08:22:25.7509800Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:25.7510090Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:25.7510390Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:25.7510690Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:25.7510880Z ##[endgroup]
+2026-12-15T08:22:25.8141360Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=71]
+2026-12-15T08:22:25.8149530Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-15T08:22:25.8156110Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-15T08:22:25.8169790Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-15T08:22:25.8192990Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-15T08:22:25.8193550Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-15T08:22:25.8194080Z [36;1mflags=()[0m
+2026-12-15T08:22:25.8195020Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-15T08:22:25.8195440Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-15T08:22:25.8195950Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-15T08:22:25.8196330Z [36;1mlog=$(mktemp)[0m
+2026-12-15T08:22:25.8196590Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-15T08:22:25.8196810Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-15T08:22:25.8197290Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-15T08:22:25.8197740Z [36;1m    break[0m
+2026-12-15T08:22:25.8197920Z [36;1m  else[0m
+2026-12-15T08:22:25.8198080Z [36;1m    status=$?[0m
+2026-12-15T08:22:25.8198270Z [36;1m  fi[0m
+2026-12-15T08:22:25.8198520Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-15T08:22:25.8199140Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-15T08:22:25.8199610Z [36;1m    exit "$status"[0m
+2026-12-15T08:22:25.8199790Z [36;1m  fi[0m
+2026-12-15T08:22:25.8200080Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-15T08:22:25.8200420Z [36;1m  sleep 30[0m
+2026-12-15T08:22:25.8200600Z [36;1mdone[0m
+2026-12-15T08:22:25.8239010Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:25.8239300Z env:
+2026-12-15T08:22:25.8239590Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:25.8239810Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:25.8240080Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:25.8240380Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:25.8240570Z   toolchain: stable
+2026-12-15T08:22:25.8240780Z   targets: wasm32-unknown-unknown
+2026-12-15T08:22:25.8240980Z   components: 
+2026-12-15T08:22:25.8241540Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-15T08:22:25.8241790Z ##[endgroup]
+2026-12-15T08:22:26.3725910Z info: syncing channel updates for stable-aarch64-apple-darwin
+2026-12-15T08:22:26.5360970Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-15T08:22:26.5526430Z info: downloading component rust-std
+2026-12-15T08:22:28.7295600Z 
+2026-12-15T08:22:28.7915340Z   stable-aarch64-apple-darwin updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-15T08:22:28.8017940Z 
+2026-12-15T08:22:28.8130260Z info: self-update is disabled for this build of rustup
+2026-12-15T08:22:28.8232920Z info: any updates to rustup will need to be fetched with your system package manager
+2026-12-15T08:22:28.8481170Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=3029]
+2026-12-15T08:22:28.8526730Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-15T08:22:28.8592780Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-15T08:22:28.8593360Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-15T08:22:28.8737400Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:28.8737950Z env:
+2026-12-15T08:22:28.8738250Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:28.8738710Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:28.8739080Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:28.8739650Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:28.8740080Z   toolchain: stable
+2026-12-15T08:22:28.8740350Z ##[endgroup]
+2026-12-15T08:22:29.0090880Z info: using existing install for stable-aarch64-apple-darwin
+2026-12-15T08:22:29.0312520Z info: default toolchain set to stable-aarch64-apple-darwin
+2026-12-15T08:22:29.0313160Z 
+2026-12-15T08:22:29.0646320Z   stable-aarch64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-15T08:22:29.0647060Z 
+2026-12-15T08:22:29.0680730Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=215]
+2026-12-15T08:22:29.0684990Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-15T08:22:29.0774480Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-15T08:22:29.0776670Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-15T08:22:29.0778360Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-15T08:22:29.0779950Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:29.0857780Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:29.0858050Z env:
+2026-12-15T08:22:29.0858360Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:29.0858710Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:29.0859130Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:29.0859480Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:29.0859960Z   toolchain: stable
+2026-12-15T08:22:29.0860220Z ##[endgroup]
+2026-12-15T08:22:29.2900920Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=221]
+2026-12-15T08:22:29.2907770Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-15T08:22:29.2949380Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-15T08:22:29.2950210Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-15T08:22:29.2950860Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-15T08:22:29.2951080Z [36;1mfi[0m
+2026-12-15T08:22:29.3024820Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:29.3026000Z env:
+2026-12-15T08:22:29.3026470Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:29.3027150Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:29.3056400Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:29.3057380Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:29.3058440Z ##[endgroup]
+2026-12-15T08:22:29.3663590Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=75]
+2026-12-15T08:22:29.3666130Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-15T08:22:29.3714660Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-15T08:22:29.3715610Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-15T08:22:29.3716390Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-15T08:22:29.3717050Z [36;1mfi[0m
+2026-12-15T08:22:29.3805660Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:29.3805930Z env:
+2026-12-15T08:22:29.3806110Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:29.3806320Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:29.3806560Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:29.3806900Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:29.3807100Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:29.3807280Z ##[endgroup]
+2026-12-15T08:22:29.4302120Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=63]
+2026-12-15T08:22:29.4306120Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-15T08:22:29.4370640Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-15T08:22:29.4371190Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-15T08:22:29.4372020Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-15T08:22:29.4372980Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-15T08:22:29.4373620Z [36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-15T08:22:29.4374220Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-15T08:22:29.4374720Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-15T08:22:29.4375300Z [36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-15T08:22:29.4375880Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-15T08:22:29.4376370Z [36;1m  fi[0m
+2026-12-15T08:22:29.4376570Z [36;1mfi[0m
+2026-12-15T08:22:29.4455110Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:29.4455490Z env:
+2026-12-15T08:22:29.4455820Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:29.4456170Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:29.4456560Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:29.4457060Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:29.4457410Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:29.4460550Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:29.4461190Z   toolchain: stable
+2026-12-15T08:22:29.4461600Z ##[endgroup]
+2026-12-15T08:22:29.6056990Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=174]
+2026-12-15T08:22:29.6061210Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-15T08:22:29.6119280Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-15T08:22:29.6119980Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-15T08:22:29.6120510Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-15T08:22:29.6120930Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-15T08:22:29.6121260Z [36;1mfi[0m
+2026-12-15T08:22:29.6165450Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:29.6166140Z env:
+2026-12-15T08:22:29.6166370Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:29.6166570Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:29.6166830Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:29.6167160Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:29.6167400Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:29.6167590Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:29.6167970Z   toolchain: stable
+2026-12-15T08:22:29.6168150Z ##[endgroup]
+2026-12-15T08:22:29.7254650Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=119]
+2026-12-15T08:22:29.7260520Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-15T08:22:29.7282680Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-15T08:22:29.7283060Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-15T08:22:29.7325420Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:29.7326930Z env:
+2026-12-15T08:22:29.7327390Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:29.7327950Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:29.7328720Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:29.7329050Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:29.7329300Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:29.7329530Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:29.7329730Z   toolchain: stable
+2026-12-15T08:22:29.7330010Z ##[endgroup]
+2026-12-15T08:22:29.8050090Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-15T08:22:29.8050660Z binary: rustc
+2026-12-15T08:22:29.8051100Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-15T08:22:29.8052170Z commit-date: 2026-11-25
+2026-12-15T08:22:29.8053590Z host: aarch64-apple-darwin
+2026-12-15T08:22:29.8054270Z release: 1.100.1
+2026-12-15T08:22:29.8055010Z LLVM version: 23.1.5
+2026-12-15T08:22:29.8180610Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=91]
+2026-12-15T08:22:29.8307460Z ##[group]Run actions/setup-python@v5
+2026-12-15T08:22:29.8307720Z with:
+2026-12-15T08:22:29.8307890Z   python-version: 3.12
+2026-12-15T08:22:29.8308070Z   check-latest: false
+2026-12-15T08:22:29.8310140Z   token: ***
+2026-12-15T08:22:29.8310360Z   update-environment: true
+2026-12-15T08:22:29.8310590Z   allow-prereleases: false
+2026-12-15T08:22:29.8310820Z   freethreaded: false
+2026-12-15T08:22:29.8311020Z env:
+2026-12-15T08:22:29.8311210Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:29.8311430Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:29.8311670Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:29.8311990Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:29.8312230Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:29.8312450Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:29.8312650Z ##[endgroup]
+2026-12-15T08:22:30.0269010Z ##[group]Installed versions
+2026-12-15T08:22:30.0646980Z (node:1364) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:22:30.0647790Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:30.0648620Z Successfully set up CPython (3.12.10)
+2026-12-15T08:22:30.0649840Z ##[endgroup]
+2026-12-15T08:22:30.0797790Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-15T08:22:30.0798230Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-15T08:22:30.0880800Z shell: /bin/bash -e {0}
+2026-12-15T08:22:30.0881060Z env:
+2026-12-15T08:22:30.0881230Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:30.0881440Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:30.0881680Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:30.0881940Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:30.0882130Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:30.0882320Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:30.0882590Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:30.0883000Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:22:30.0884070Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:30.0884460Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:30.0884890Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:30.0885210Z ##[endgroup]
+2026-12-15T08:22:30.9835120Z Scope: all 2 workspace projects
+2026-12-15T08:22:31.0629590Z ? Verifying lockfile against supply-chain policies (359 entries)...
+2026-12-15T08:22:31.0701920Z Lockfile is up to date, resolution step is skipped
+2026-12-15T08:22:31.1981190Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-15T08:22:31.2275440Z Packages: +299
+2026-12-15T08:22:31.2279250Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-15T08:22:32.2062070Z Progress: resolved 299, reused 0, downloaded 0, added 0
+2026-12-15T08:22:33.2422960Z Progress: resolved 299, reused 0, downloaded 1, added 0
+2026-12-15T08:22:34.2561760Z Progress: resolved 299, reused 0, downloaded 25, added 0
+2026-12-15T08:22:35.2478100Z Progress: resolved 299, reused 0, downloaded 30, added 0
+2026-12-15T08:22:35.9413360Z ✓ Lockfile passes supply-chain policies (359 entries in 4.8s)
+2026-12-15T08:22:36.2498250Z Progress: resolved 299, reused 0, downloaded 48, added 0
+2026-12-15T08:22:37.2566150Z Progress: resolved 299, reused 0, downloaded 62, added 0
+2026-12-15T08:22:37.3515920Z Packages are cloned from the content-addressable store to the virtual store.
+2026-12-15T08:22:37.3570370Z   Content-addressable store is at: /Users/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-15T08:22:37.3571100Z   Virtual store is at:             node_modules/.pnpm
+2026-12-15T08:22:38.2631140Z Progress: resolved 299, reused 0, downloaded 222, added 12
+2026-12-15T08:22:39.2769630Z Progress: resolved 299, reused 0, downloaded 299, added 60
+2026-12-15T08:22:40.2800770Z Progress: resolved 299, reused 0, downloaded 299, added 138
+2026-12-15T08:22:40.6999340Z Progress: resolved 299, reused 0, downloaded 299, added 299, done
+2026-12-15T08:22:40.8800180Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2026-12-15T08:22:41.1949130Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2026-12-15T08:22:41.3390120Z 
+2026-12-15T08:22:41.3415060Z dependencies:
+2026-12-15T08:22:41.3415940Z + @betteroffice/docx 0.5.1
+2026-12-15T08:22:41.3437340Z + @betteroffice/docx-i18n 0.5.1
+2026-12-15T08:22:41.3438150Z + @betteroffice/docx-react 0.5.1
+2026-12-15T08:22:41.3438750Z + @betteroffice/fonts 0.4.0
+2026-12-15T08:22:41.3442250Z + @betteroffice/fonts-cjk 0.4.0
+2026-12-15T08:22:41.3442770Z + @betteroffice/pptx 0.5.1
+2026-12-15T08:22:41.3443200Z + @betteroffice/pptx-i18n 0.5.1
+2026-12-15T08:22:41.3447810Z + @betteroffice/pptx-react 0.5.1
+2026-12-15T08:22:41.3448300Z + @betteroffice/xlsx 0.5.1
+2026-12-15T08:22:41.3449780Z + @betteroffice/xlsx-i18n 0.5.1
+2026-12-15T08:22:41.3450290Z + @betteroffice/xlsx-react 0.5.1
+2026-12-15T08:22:41.3450760Z + @fontsource/inter 5.3.0
+2026-12-15T08:22:41.3451610Z + @fontsource/space-grotesk 5.3.0
+2026-12-15T08:22:41.3452890Z + @tauri-apps/api 2.12.4
+2026-12-15T08:22:41.3453360Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+2026-12-15T08:22:41.3465110Z + @xmldom/xmldom 0.9.12
+2026-12-15T08:22:41.3467110Z + buffer 6.0.3
+2026-12-15T08:22:41.3467650Z + events 3.3.0
+2026-12-15T08:22:41.3468090Z + fflate 0.8.3
+2026-12-15T08:22:41.3468440Z + i18next 26.5.3
+2026-12-15T08:22:41.3469070Z + lucide-react 0.468.0
+2026-12-15T08:22:41.3469500Z + mathjax-full 3.2.2
+2026-12-15T08:22:41.3470920Z + mdast-util-from-markdown 2.1.0
+2026-12-15T08:22:41.3484220Z + mdast-util-gfm 3.1.0
+2026-12-15T08:22:41.3485470Z + mdb-reader 3.2.0
+2026-12-15T08:22:41.3487260Z + micromark-extension-gfm 3.0.0
+2026-12-15T08:22:41.3487720Z + process 0.11.10
+2026-12-15T08:22:41.3488190Z + react 19.3.1
+2026-12-15T08:22:41.3489380Z + react-dom 19.3.1
+2026-12-15T08:22:41.3493060Z + react-i18next 17.1.0
+2026-12-15T08:22:41.3494640Z + react-markdown 10.1.0
+2026-12-15T08:22:41.3502300Z + remark-gfm 4.0.1
+2026-12-15T08:22:41.3502650Z + sql.js 1.14.2
+2026-12-15T08:22:41.3502930Z + stream-browserify 3.0.0
+2026-12-15T08:22:41.3503140Z 
+2026-12-15T08:22:41.3503280Z devDependencies:
+2026-12-15T08:22:41.3503630Z + @tauri-apps/cli 2.12.3
+2026-12-15T08:22:41.3503910Z + @types/node 22.20.5
+2026-12-15T08:22:41.3504280Z + @types/react 19.3.0
+2026-12-15T08:22:41.3504610Z + @types/react-dom 19.3.0
+2026-12-15T08:22:41.3505040Z + @types/sql.js 1.4.11
+2026-12-15T08:22:41.3505720Z + playwright 1.62.1
+2026-12-15T08:22:41.3506020Z + prettier 3.6.2
+2026-12-15T08:22:41.3506400Z + typescript 5.9.3
+2026-12-15T08:22:41.3506690Z + vite 7.3.7
+2026-12-15T08:22:41.3506980Z + vitest 3.2.7
+2026-12-15T08:22:41.3507180Z 
+2026-12-15T08:22:41.4009170Z Done in 11.1s using pnpm v11.25.0
+2026-12-15T08:22:42.2473530Z ##[group]Run actions/cache@v4
+2026-12-15T08:22:42.2474040Z with:
+2026-12-15T08:22:42.2474250Z   path: .local/lettertypen-cache
+2026-12-15T08:22:42.2474750Z   key: lettertypen-fdfe4804b8552f378a675d52015a2f2248f1965a303fdf04673af9ce9486741e
+2026-12-15T08:22:42.2475290Z   enableCrossOsArchive: false
+2026-12-15T08:22:42.2475500Z   fail-on-cache-miss: false
+2026-12-15T08:22:42.2475780Z   lookup-only: false
+2026-12-15T08:22:42.2475960Z   save-always: false
+2026-12-15T08:22:42.2476140Z env:
+2026-12-15T08:22:42.2476310Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:42.2476560Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:42.2476930Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:42.2477240Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:42.2477490Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:42.2477650Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:42.2478030Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:42.2478560Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:22:42.2479000Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:42.2479610Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:42.2480100Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:42.2480630Z ##[endgroup]
+2026-12-15T08:22:42.5070620Z (node:1533) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:22:42.5108920Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:42.8713590Z Cache hit for: lettertypen-fdfe4804b8552f378a675d52015a2f2248f1965a303fdf04673af9ce9486741e
+2026-12-15T08:22:42.8846460Z (node:1533) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T08:22:44.1693510Z Received 763204 of 9151812 (8.3%), 0.7 MBs/sec
+2026-12-15T08:22:44.7108530Z Received 9151812 of 9151812 (100.0%), 5.6 MBs/sec
+2026-12-15T08:22:44.7173730Z Cache Size: ~9 MB (9151812 B)
+2026-12-15T08:22:44.7176140Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/da30da21-cecd-4499-8729-7f9520198ace/cache.tzst -P -C /Users/runner/work/open-office-studio/open-office-studio --delay-directory-restore --use-compress-program unzstd
+2026-12-15T08:22:44.8931640Z Cache restored successfully
+2026-12-15T08:22:44.9292380Z Cache restored from key: lettertypen-fdfe4804b8552f378a675d52015a2f2248f1965a303fdf04673af9ce9486741e
+2026-12-15T08:22:44.9487480Z ##[group]Run node scripts/haal-lettertypen.mjs
+2026-12-15T08:22:44.9488860Z [36;1mnode scripts/haal-lettertypen.mjs[0m
+2026-12-15T08:22:44.9576890Z shell: /bin/bash -e {0}
+2026-12-15T08:22:44.9577230Z env:
+2026-12-15T08:22:44.9577640Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:44.9577930Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:44.9578420Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:44.9578780Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:44.9579130Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:44.9579980Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:44.9580410Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:44.9581000Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:22:44.9581550Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:44.9582240Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:44.9582980Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:44.9583430Z ##[endgroup]
+2026-12-15T08:22:45.4266700Z Lettertypen: 20 extra families (18.3 MB) uit de cache.
+2026-12-15T08:22:45.5974610Z ##[group]Run actions/cache@v4
+2026-12-15T08:22:45.5975170Z with:
+2026-12-15T08:22:45.5975360Z   path: .local/woordenboeken-cache
+2026-12-15T08:22:45.5975930Z   key: woordenboeken-562d5d1916d6dd23b0d8f4629d82ba5b6cb20364c1d54b5245978c2827ae5bce
+2026-12-15T08:22:45.5976310Z   enableCrossOsArchive: false
+2026-12-15T08:22:45.5976580Z   fail-on-cache-miss: false
+2026-12-15T08:22:45.5976780Z   lookup-only: false
+2026-12-15T08:22:45.5976960Z   save-always: false
+2026-12-15T08:22:45.5977220Z env:
+2026-12-15T08:22:45.5977550Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:45.5977790Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:45.5978220Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:45.5978610Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:45.5978940Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:45.5979180Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:45.5979510Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:45.5980040Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:22:45.5980510Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:45.5980870Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:45.5981240Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:45.5981570Z ##[endgroup]
+2026-12-15T08:22:45.8146220Z (node:1549) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:22:45.8252930Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:46.1033400Z Cache hit for: woordenboeken-562d5d1916d6dd23b0d8f4629d82ba5b6cb20364c1d54b5245978c2827ae5bce
+2026-12-15T08:22:46.1115350Z (node:1549) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T08:22:47.1768020Z Received 1128138 of 1128138 (100.0%), 1.4 MBs/sec
+2026-12-15T08:22:47.1770070Z Cache Size: ~1 MB (1128138 B)
+2026-12-15T08:22:47.1813340Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/30d598a7-e180-4673-be96-1cbc1a221712/cache.tzst -P -C /Users/runner/work/open-office-studio/open-office-studio --delay-directory-restore --use-compress-program unzstd
+2026-12-15T08:22:47.2133690Z Cache restored successfully
+2026-12-15T08:22:47.2345330Z Cache restored from key: woordenboeken-562d5d1916d6dd23b0d8f4629d82ba5b6cb20364c1d54b5245978c2827ae5bce
+2026-12-15T08:22:47.2523410Z ##[group]Run node scripts/haal-woordenboeken.mjs
+2026-12-15T08:22:47.2523910Z [36;1mnode scripts/haal-woordenboeken.mjs[0m
+2026-12-15T08:22:47.2615820Z shell: /bin/bash -e {0}
+2026-12-15T08:22:47.2616070Z env:
+2026-12-15T08:22:47.2616260Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:47.2616510Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:47.2618370Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:47.2618760Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:47.2619080Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:47.2619320Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:47.2619640Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:47.2620760Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:22:47.2621290Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:47.2621940Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:47.2622490Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:47.2622900Z ##[endgroup]
+2026-12-15T08:22:47.4542960Z Woordenboeken: 3 talen (3.6 MB) uit de cache.
+2026-12-15T08:22:47.4736180Z ##[group]Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib
+2026-12-15T08:22:47.4736970Z [36;1mcargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib[0m
+2026-12-15T08:22:47.4841610Z shell: /bin/bash -e {0}
+2026-12-15T08:22:47.4842010Z env:
+2026-12-15T08:22:47.4842330Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:47.4842670Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:47.4843060Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:47.4843580Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:47.4843910Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:47.4844110Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:47.4844870Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:47.4847280Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:22:47.4848410Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:47.4849550Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:47.4850670Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:47.4851470Z ##[endgroup]
+2026-12-15T08:22:48.2891480Z [1m[92m    Updating[0m crates.io index
+2026-12-15T08:22:48.4037530Z [1m[92m Downloading[0m crates ...
+2026-12-15T08:22:48.4467030Z [1m[92m  Downloaded[0m foldhash v0.2.0
+2026-12-15T08:22:48.4591430Z [1m[92m  Downloaded[0m hashbrown v0.17.1
+2026-12-15T08:22:48.4813430Z [1m[92m  Downloaded[0m spellbook v0.4.2
+2026-12-15T08:22:48.7112380Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-15T08:22:48.7117240Z [1m[92m   Compiling[0m hashbrown v0.17.1
+2026-12-15T08:22:49.9872600Z [1m[92m   Compiling[0m spellbook v0.4.2
+2026-12-15T08:22:51.7514190Z [1m[92m   Compiling[0m oos-spelling v0.1.0 (/Users/runner/work/open-office-studio/open-office-studio/src/spelling/rust)
+2026-12-15T08:22:56.5239730Z [1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 8.88s
+2026-12-15T08:22:56.5273200Z [1m[92m     Running[0m unittests src/lib.rs (src/spelling/rust/target/debug/build/oos-spelling/876c62d92255b3b8/out/oos_spelling-876c62d92255b3b8)
+2026-12-15T08:22:56.5372330Z 
+2026-12-15T08:22:56.5372920Z running 1 test
+2026-12-15T08:22:56.5378640Z test tests::klein_woordenboek ... ok
+2026-12-15T08:22:56.5379320Z 
+2026-12-15T08:22:56.5380450Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-15T08:22:56.5381780Z 
+2026-12-15T08:22:56.5728390Z ##[group]Run node scripts/bouw-spelling-wasm.mjs
+2026-12-15T08:22:56.5729170Z [36;1mnode scripts/bouw-spelling-wasm.mjs[0m
+2026-12-15T08:22:56.5781330Z shell: /bin/bash -e {0}
+2026-12-15T08:22:56.5781690Z env:
+2026-12-15T08:22:56.5781980Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:56.5782250Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:56.5782720Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:22:56.5783300Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:22:56.5783570Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:56.5783890Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:56.5784310Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:56.5784950Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:22:56.5785520Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:56.5786220Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:56.5787520Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:22:56.5787940Z ##[endgroup]
+2026-12-15T08:23:06.0343280Z Spellingmodule: gebouwd (f3518dadbbf2a045).
+2026-12-15T08:23:06.0632100Z ##[group]Run pnpm versie:check
+2026-12-15T08:23:06.0637390Z [36;1mpnpm versie:check[0m
+2026-12-15T08:23:06.0707090Z shell: /bin/bash -e {0}
+2026-12-15T08:23:06.0707480Z env:
+2026-12-15T08:23:06.0707870Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:06.0708280Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:06.0708660Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:23:06.0709070Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:23:06.0709550Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:06.0709890Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:06.0710290Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:06.0710880Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:23:06.0711780Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:06.0712300Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:06.0713020Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:06.0713610Z ##[endgroup]
+2026-12-15T08:23:06.6952250Z $ node scripts/controleer-weekversie.mjs
+2026-12-15T08:23:06.7584050Z Office en Database gebruiken weekversie 2026-W50.2.
+2026-12-15T08:23:06.7778000Z ##[group]Run node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
+2026-12-15T08:23:06.7778490Z [36;1mnode scripts/corpus-download.mjs docs/tests/smoke-manifest.json[0m
+2026-12-15T08:23:06.7819140Z shell: /bin/bash -e {0}
+2026-12-15T08:23:06.7819390Z env:
+2026-12-15T08:23:06.7819750Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:06.7820120Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:06.7820610Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:23:06.7821140Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:23:06.7821560Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:06.7821750Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:06.7823020Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:06.7823650Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:23:06.7824190Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:06.7824760Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:06.7825290Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:06.7825680Z ##[endgroup]
+2026-12-15T08:23:07.5853650Z {
+2026-12-15T08:23:07.5854240Z   "totaal": 12,
+2026-12-15T08:23:07.5854570Z   "opgehaald": 12,
+2026-12-15T08:23:07.5854900Z   "formaten": {
+2026-12-15T08:23:07.5855240Z     "xlsx": 1,
+2026-12-15T08:23:07.5855490Z     "mdb": 6,
+2026-12-15T08:23:07.5855840Z     "accdb": 5
+2026-12-15T08:23:07.5856120Z   }
+2026-12-15T08:23:07.5856350Z }
+2026-12-15T08:23:07.5975890Z ##[group]Run pnpm exec vitest run src/import/wq2.test.ts src/presentatie/uop.test.ts
+2026-12-15T08:23:07.5976490Z [36;1mpnpm exec vitest run src/import/wq2.test.ts src/presentatie/uop.test.ts[0m
+2026-12-15T08:23:07.6020410Z shell: /bin/bash -e {0}
+2026-12-15T08:23:07.6020590Z env:
+2026-12-15T08:23:07.6020750Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:07.6020940Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:07.6021210Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:23:07.6021570Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:23:07.6021790Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:07.6021950Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:07.6022280Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:07.6022770Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:23:07.6023190Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:07.6024050Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:07.6024420Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:07.6024720Z ##[endgroup]
+2026-12-15T08:23:09.1405160Z 
+2026-12-15T08:23:09.1407440Z [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m/Users/runner/work/open-office-studio/open-office-studio[39m
+2026-12-15T08:23:09.1407840Z 
+2026-12-15T08:23:11.5238160Z  [32m✓[39m src/import/wq2.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 636[2mms[22m[39m
+2026-12-15T08:23:11.5520540Z  [32m✓[39m src/presentatie/uop.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 685[2mms[22m[39m
+2026-12-15T08:23:11.5623520Z    [33m[2m✓[22m[39m UOF1 behoudt de twee expliciete rechthoekvullingen na bewerken en heropenen (#375) [33m 362[2mms[22m[39m
+2026-12-15T08:23:11.5732920Z 
+2026-12-15T08:23:11.5844540Z [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+2026-12-15T08:23:11.5946710Z [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+2026-12-15T08:23:11.6077720Z [2m   Start at [22m 08:23:08
+2026-12-15T08:23:11.6254280Z [2m   Duration [22m 2.42s[2m (transform 716ms, setup 1.16s, collect 1.42s, tests 1.32s, environment 0ms, prepare 244ms)[22m
+2026-12-15T08:23:11.6360880Z 
+2026-12-15T08:23:11.9693980Z ##[group]Run pnpm desktop:build --bundles app,dmg
+2026-12-15T08:23:11.9695280Z [36;1mpnpm desktop:build --bundles app,dmg[0m
+2026-12-15T08:23:11.9949570Z shell: /bin/bash -e {0}
+2026-12-15T08:23:11.9949860Z env:
+2026-12-15T08:23:11.9950140Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:11.9950400Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:11.9950710Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-15T08:23:11.9950970Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-15T08:23:11.9951330Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:11.9951510Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:11.9951800Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:11.9952270Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-15T08:23:11.9954880Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:11.9956140Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:11.9957980Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-15T08:23:11.9958480Z ##[endgroup]
+2026-12-15T08:23:12.7372050Z $ tauri build --bundles app,dmg
+2026-12-15T08:23:13.0467100Z         Info Looking up installed tauri packages to check mismatched versions...
+2026-12-15T08:23:13.7724310Z      Running beforeBuildCommand `pnpm build`
+2026-12-15T08:23:14.4142390Z $ node scripts/kopieer-assets.mjs
+2026-12-15T08:23:15.1366910Z Lettertypen: 20 extra families (18.3 MB) uit de cache.
+2026-12-15T08:23:15.1611740Z Woordenboeken: 3 talen (3.6 MB) uit de cache.
+2026-12-15T08:23:15.1649800Z Spellingmodule: uit de cache (f3518dadbbf2a045).
+2026-12-15T08:23:15.7147230Z Licentieteksten van 241 productieafhankelijkheden opgenomen.
+2026-12-15T08:23:15.7196970Z $ tsc --noEmit && vite build
+2026-12-15T08:24:31.4326700Z [36mvite v7.3.7 [32mbuilding client environment for production...[36m[39m
+2026-12-15T08:24:31.7706200Z transforming...
+2026-12-15T08:24:36.9630520Z [33mnode_modules/.pnpm/sonner@2.0.8_@types+react@19.3.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/sonner/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/sonner@2.0.8_@types+react@19.3.0_react-dom@19.3.1_react@19.3.1__react@19.3.1/node_modules/sonner/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:37.7576790Z [33mnode_modules/.pnpm/@radix-ui+react-select@2.4.1_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_e8fd14f43f640bf7754c8314026f8b0b/node_modules/@radix-ui/react-select/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-select@2.4.1_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_e8fd14f43f640bf7754c8314026f8b0b/node_modules/@radix-ui/react-select/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2639530Z [33mnode_modules/.pnpm/@radix-ui+react-direction@1.2.0_@types+react@19.3.0_react@19.3.1/node_modules/@radix-ui/react-direction/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-direction@1.2.0_@types+react@19.3.0_react@19.3.1/node_modules/@radix-ui/react-direction/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2715360Z [33mnode_modules/.pnpm/@radix-ui+react-focus-scope@1.3.1_@types+react-dom@19.3.0_@types+react@19.3.0__@types+r_6d7db95e6b4b16578fd42789685673fa/node_modules/@radix-ui/react-focus-scope/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-focus-scope@1.3.1_@types+react-dom@19.3.0_@types+react@19.3.0__@types+r_6d7db95e6b4b16578fd42789685673fa/node_modules/@radix-ui/react-focus-scope/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2728430Z [33mnode_modules/.pnpm/@radix-ui+react-dismissable-layer@1.2.1_@types+react-dom@19.3.0_@types+react@19.3.0__@t_aa9a2defeade16af3bdfd2945af978c3/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-dismissable-layer@1.2.1_@types+react-dom@19.3.0_@types+react@19.3.0__@t_aa9a2defeade16af3bdfd2945af978c3/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2732470Z [33mnode_modules/.pnpm/@radix-ui+react-portal@1.2.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_058d94c3625e9af8e54f0154a66c0818/node_modules/@radix-ui/react-portal/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-portal@1.2.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_058d94c3625e9af8e54f0154a66c0818/node_modules/@radix-ui/react-portal/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2736560Z [33mnode_modules/.pnpm/@radix-ui+react-presence@1.1.11_@types+react-dom@19.3.0_@types+react@19.3.0__@types+rea_f62c16392ef5c0f7dddc17b4112d7eab/node_modules/@radix-ui/react-presence/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-presence@1.1.11_@types+react-dom@19.3.0_@types+react@19.3.0__@types+rea_f62c16392ef5c0f7dddc17b4112d7eab/node_modules/@radix-ui/react-presence/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2740380Z [33mnode_modules/.pnpm/@radix-ui+react-primitive@2.2.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+rea_8110221bfe749bbb617b2ef4d8402995/node_modules/@radix-ui/react-primitive/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-primitive@2.2.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+rea_8110221bfe749bbb617b2ef4d8402995/node_modules/@radix-ui/react-primitive/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2757030Z [33mnode_modules/.pnpm/@radix-ui+react-popper@1.4.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_8afc6f49a39cf3de4250aed01ab9dae8/node_modules/@radix-ui/react-popper/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-popper@1.4.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_8afc6f49a39cf3de4250aed01ab9dae8/node_modules/@radix-ui/react-popper/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2839500Z [33mnode_modules/.pnpm/@radix-ui+react-collection@1.2.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+re_6acb2d8ed0d1a5e2d86fa68fa86b38fc/node_modules/@radix-ui/react-collection/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-collection@1.2.0_@types+react-dom@19.3.0_@types+react@19.3.0__@types+re_6acb2d8ed0d1a5e2d86fa68fa86b38fc/node_modules/@radix-ui/react-collection/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.2990050Z [33mnode_modules/.pnpm/@radix-ui+react-focus-guards@1.2.0_@types+react@19.3.0_react@19.3.1/node_modules/@radix-ui/react-focus-guards/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-focus-guards@1.2.0_@types+react@19.3.0_react@19.3.1/node_modules/@radix-ui/react-focus-guards/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:38.3079240Z [33mnode_modules/.pnpm/@radix-ui+react-visually-hidden@1.2.13_@types+react-dom@19.3.0_@types+react@19.3.0__@ty_703f89cfbdd73455c4bf03a3c2fc4305/node_modules/@radix-ui/react-visually-hidden/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-visually-hidden@1.2.13_@types+react-dom@19.3.0_@types+react@19.3.0__@ty_703f89cfbdd73455c4bf03a3c2fc4305/node_modules/@radix-ui/react-visually-hidden/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:39.0042840Z [33mnode_modules/.pnpm/@radix-ui+react-arrow@1.1.17_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_42c166494782f9339172e39dfcc4494e/node_modules/@radix-ui/react-arrow/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-arrow@1.1.17_@types+react-dom@19.3.0_@types+react@19.3.0__@types+react@_42c166494782f9339172e39dfcc4494e/node_modules/@radix-ui/react-arrow/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:42.3640860Z [33mModule "src/tekst/pagina/tekst.ts" tried to import "src/i18n/locales/nl/writer.json" with "type": "json" attributes, but it was already imported elsewhere with no attributes. Please ensure that import attributes for the same module are always consistent.[39m
+2026-12-15T08:25:20.7363970Z [32m✓[39m 3622 modules transformed.
+2026-12-15T08:25:29.2392430Z rendering chunks...
+2026-12-15T08:25:32.2066280Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:32.2177420Z (!) /Users/runner/work/open-office-studio/open-office-studio/packages/email/src/tauri-backend.ts is dynamically imported by /Users/runner/work/open-office-studio/open-office-studio/packages/email/src/backend.ts but also statically imported by /Users/runner/work/open-office-studio/open-office-studio/packages/email/src/backend.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:32.2284880Z [39m
+2026-12-15T08:25:34.5513390Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:34.5530480Z (!) /Users/runner/work/open-office-studio/open-office-studio/src/import/macros.ts is dynamically imported by /Users/runner/work/open-office-studio/open-office-studio/src/import/bron.ts but also statically imported by /Users/runner/work/open-office-studio/open-office-studio/src/ifcx/opslag.ts, /Users/runner/work/open-office-studio/open-office-studio/src/import/openen.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:34.5536170Z [39m
+2026-12-15T08:25:34.5538000Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:34.5543710Z (!) /Users/runner/work/open-office-studio/open-office-studio/packages/database/src/cfb.ts is dynamically imported by /Users/runner/work/open-office-studio/open-office-studio/src/import/macros.ts but also statically imported by /Users/runner/work/open-office-studio/open-office-studio/src/import/bronmacros.ts, /Users/runner/work/open-office-studio/open-office-studio/src/import/versleuteling.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:34.5549520Z [39m
+2026-12-15T08:25:34.5551250Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:34.5558440Z (!) /Users/runner/work/open-office-studio/open-office-studio/src/import/versleuteling.ts is dynamically imported by /Users/runner/work/open-office-studio/open-office-studio/src/import/bron.ts but also statically imported by /Users/runner/work/open-office-studio/open-office-studio/src/ifcx/opslag.ts, /Users/runner/work/open-office-studio/open-office-studio/src/import/odfVersleuteling.ts, /Users/runner/work/open-office-studio/open-office-studio/src/import/openen.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:34.5567010Z [39m
+2026-12-15T08:25:34.5569800Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:34.5578400Z (!) /Users/runner/work/open-office-studio/open-office-studio/src/export/bewaar.ts is dynamically imported by /Users/runner/work/open-office-studio/open-office-studio/src/afdrukken/AfdrukvoorbeeldHost.tsx but also statically imported by /Users/runner/work/open-office-studio/open-office-studio/src/OfficeStudio.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/tekst/samenvoegen/uitvoer.ts, /Users/runner/work/open-office-studio/open-office-studio/src/werkbestand.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:34.5587470Z [39m
+2026-12-15T08:25:34.5674200Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:34.5752530Z (!) /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-opdrachten.ts is dynamically imported by /Users/runner/work/open-office-studio/open-office-studio/src/assistent/appTools.ts, /Users/runner/work/open-office-studio/open-office-studio/src/export/editorKoppeling.ts but also statically imported by /Users/runner/work/open-office-studio/open-office-studio/src/RekenbladKoppen.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/grafieken/ui/rekenblad.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-dialogen.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-doelzoeken.ts, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-duplicaten.ts, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-formulebalk.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-gegevens.ts, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-gegevensgereedschap.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-laag.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-statistiek.ts, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-tekstkolommen.ts, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-toetsen.ts, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad-vensters.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/lint/rekenblad.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/BeveiligingLint.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/BeveiligingUi.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/BladEigenschappenVenster.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/BladVensters.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/CelnotitieUi.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/CelstijlUi.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/DiscussieUi.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/DraaitabelUi.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/GetalVenster.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/GroepenBesturing.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/GroepenVenster.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/HulpVensters.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/NamenBeheer.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/ObjectenGroep.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/RekenbladExtra.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/TabelUi.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/TekenobjectLaag.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/ValidatieLint.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/ValidatieUi.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/VoorwaardelijkeOpmaakVenster.tsx, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/aantalInvoegen.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/beeldNeerzetten.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/beeldPlakken.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/bladNaarWerkmap.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/bladen.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/bladslepen.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/getalopmaak.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/groepsbediening.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/klembord.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/koppelingen.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/namen.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/notatieOpdrachten.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/objectBewerking.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/structuur.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/voorwaardelijke-opmaak.ts, /Users/runner/work/open-office-studio/open-office-studio/src/rekenblad/werkmapregio.ts, /Users/runner/work/open-office-studio/open-office-studio/src/spelling/rekenblad/sessie.ts, /Users/runner/work/open-office-studio/open-office-studio/src/status/useEditorStatus.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:34.5808730Z [39m
+2026-12-15T08:25:37.4631250Z computing gzip size...
+2026-12-15T08:25:39.8245050Z [2mdist/[22m[2massets/[22m[32mcontract-BeMGiR-b.js                                [39m[1m[2m     0.19 kB[22m[1m[22m
+2026-12-15T08:25:39.8247330Z [2mdist/[22m[32mindex.html                                                 [39m[1m[2m     0.44 kB[22m[1m[22m[2m │ gzip:     0.31 kB[22m
+2026-12-15T08:25:39.8248270Z [2mdist/[22m[2massets/[22m[32mmodules-BBbINxlS.js                                 [39m[1m[2m     0.50 kB[22m[1m[22m
+2026-12-15T08:25:39.8249540Z [2mdist/[22m[2massets/[22m[32mchunk-YTGFUEEE-ZcWMuOpY.js                          [39m[1m[2m     0.61 kB[22m[1m[22m
+2026-12-15T08:25:39.8250480Z [2mdist/[22m[2massets/[22m[32mworkspace-CkTlJjfU.js                               [39m[1m[2m     0.67 kB[22m[1m[22m
+2026-12-15T08:25:39.8251640Z [2mdist/[22m[2massets/[22m[32mworkspace-DTKNFSM9.js                               [39m[1m[2m     0.75 kB[22m[1m[22m
+2026-12-15T08:25:39.8252560Z [2mdist/[22m[2massets/[22m[32mworkspace-DkgIYise.js                               [39m[1m[2m     0.79 kB[22m[1m[22m
+2026-12-15T08:25:39.8253730Z [2mdist/[22m[2massets/[22m[32mworkspace-SMy1u4FY.js                               [39m[1m[2m     0.84 kB[22m[1m[22m
+2026-12-15T08:25:39.8254960Z [2mdist/[22m[2massets/[22m[32mworkspace-CkidPWUb.js                               [39m[1m[2m     0.85 kB[22m[1m[22m
+2026-12-15T08:25:39.8256360Z [2mdist/[22m[2massets/[22m[32mworkspace-MZquDK0G.js                               [39m[1m[2m     0.86 kB[22m[1m[22m
+2026-12-15T08:25:39.8257590Z [2mdist/[22m[2massets/[22m[32mcommon-C1bNukzU.js                                  [39m[1m[2m     0.97 kB[22m[1m[22m
+2026-12-15T08:25:39.8258780Z [2mdist/[22m[2massets/[22m[32mcommon-D9mmEBad.js                                  [39m[1m[2m     0.98 kB[22m[1m[22m
+2026-12-15T08:25:39.8260100Z [2mdist/[22m[2massets/[22m[32mcommon-CGJQ_sXW.js                                  [39m[1m[2m     0.98 kB[22m[1m[22m
+2026-12-15T08:25:39.8261780Z [2mdist/[22m[2massets/[22m[32mcommon-Br_i4fBL.js                                  [39m[1m[2m     0.99 kB[22m[1m[22m
+2026-12-15T08:25:39.8264900Z [2mdist/[22m[2massets/[22m[32mcommon-C2l8n80y.js                                  [39m[1m[2m     1.00 kB[22m[1m[22m
+2026-12-15T08:25:39.8266320Z [2mdist/[22m[2massets/[22m[32mcommon-DATRH3Sm.js                                  [39m[1m[2m     1.01 kB[22m[1m[22m
+2026-12-15T08:25:39.8267720Z [2mdist/[22m[2massets/[22m[32mcommon-Detr89un.js                                  [39m[1m[2m     1.01 kB[22m[1m[22m
+2026-12-15T08:25:39.8269000Z [2mdist/[22m[2massets/[22m[32mcommon-bGxSuCoj.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:39.8270390Z [2mdist/[22m[2massets/[22m[32mcommon-SDy9PCqo.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:39.8271610Z [2mdist/[22m[2massets/[22m[32mcommon-CjYOtsS4.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:39.8273130Z [2mdist/[22m[2massets/[22m[32mcommon-DYr5jgAX.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:39.8274180Z [2mdist/[22m[2massets/[22m[32mcommon-C_4WKndr.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:39.8277640Z [2mdist/[22m[2massets/[22m[32mcommon-q6POmtIG.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:39.8278620Z [2mdist/[22m[2massets/[22m[32mcommon-CnlSCDeB.js                                  [39m[1m[2m     1.04 kB[22m[1m[22m
+2026-12-15T08:25:39.8279840Z [2mdist/[22m[2massets/[22m[32mcommon-B8nNafGx.js                                  [39m[1m[2m     1.04 kB[22m[1m[22m
+2026-12-15T08:25:39.8281010Z [2mdist/[22m[2massets/[22m[32mcommon-DWdXHnvU.js                                  [39m[1m[2m     1.04 kB[22m[1m[22m
+2026-12-15T08:25:39.8282410Z [2mdist/[22m[2massets/[22m[32mcommon-3anlyiYw.js                                  [39m[1m[2m     1.04 kB[22m[1m[22m
+2026-12-15T08:25:39.8284790Z [2mdist/[22m[2massets/[22m[32mcommon-Cw_TTM_1.js                                  [39m[1m[2m     1.07 kB[22m[1m[22m
+2026-12-15T08:25:39.8286130Z [2mdist/[22m[2massets/[22m[32mcommon-BnA9mddq.js                                  [39m[1m[2m     1.11 kB[22m[1m[22m
+2026-12-15T08:25:39.8287120Z [2mdist/[22m[2massets/[22m[32mcommon-CWcqgpOt.js                                  [39m[1m[2m     1.12 kB[22m[1m[22m
+2026-12-15T08:25:39.8288170Z [2mdist/[22m[2massets/[22m[32mevent-BpJs8Uy7.js                                   [39m[1m[2m     1.12 kB[22m[1m[22m
+2026-12-15T08:25:39.8289330Z [2mdist/[22m[2massets/[22m[32mcommon-Cjg_JyA7.js                                  [39m[1m[2m     1.12 kB[22m[1m[22m
+2026-12-15T08:25:39.8290540Z [2mdist/[22m[2massets/[22m[32mcommon-BrOe8SGg.js                                  [39m[1m[2m     1.14 kB[22m[1m[22m
+2026-12-15T08:25:39.8291720Z [2mdist/[22m[2massets/[22m[32mcommon-o0oRhueD.js                                  [39m[1m[2m     1.19 kB[22m[1m[22m
+2026-12-15T08:25:39.8292810Z [2mdist/[22m[2massets/[22m[32mcommon-4eDfYcy2.js                                  [39m[1m[2m     1.21 kB[22m[1m[22m
+2026-12-15T08:25:39.8293860Z [2mdist/[22m[2massets/[22m[32mcommon-BYqQqIuG.js                                  [39m[1m[2m     1.26 kB[22m[1m[22m
+2026-12-15T08:25:39.8294990Z [2mdist/[22m[2massets/[22m[32mcommon-Cti_nj7L.js                                  [39m[1m[2m     1.28 kB[22m[1m[22m
+2026-12-15T08:25:39.8296370Z [2mdist/[22m[2massets/[22m[32mcommon-BQw7VhbX.js                                  [39m[1m[2m     1.30 kB[22m[1m[22m
+2026-12-15T08:25:39.8297630Z [2mdist/[22m[2massets/[22m[32mcommon-BXtsOm5N.js                                  [39m[1m[2m     1.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8298710Z [2mdist/[22m[2massets/[22m[32mcommon-d5HGAsXy.js                                  [39m[1m[2m     1.40 kB[22m[1m[22m
+2026-12-15T08:25:39.8300030Z [2mdist/[22m[2massets/[22m[32mcommon-CKgKqmJK.js                                  [39m[1m[2m     1.40 kB[22m[1m[22m
+2026-12-15T08:25:39.8301430Z [2mdist/[22m[2massets/[22m[32mfonts-BRlGvkm_.js                                   [39m[1m[2m     1.45 kB[22m[1m[22m
+2026-12-15T08:25:39.8302410Z [2mdist/[22m[2massets/[22m[32mfeedback-bpJ6hMZI.js                                [39m[1m[2m     1.56 kB[22m[1m[22m
+2026-12-15T08:25:39.8304160Z [2mdist/[22m[2massets/[22m[32mprint-BDWK_E-J.js                                   [39m[1m[2m     1.56 kB[22m[1m[22m
+2026-12-15T08:25:39.8306070Z [2mdist/[22m[2massets/[22m[32mdefaultTemplates-DN4X3iM0.js                        [39m[1m[2m     1.60 kB[22m[1m[22m
+2026-12-15T08:25:39.8309220Z [2mdist/[22m[2massets/[22m[32mfonts-C-9p-qOX.js                                   [39m[1m[2m     1.61 kB[22m[1m[22m
+2026-12-15T08:25:39.8310820Z [2mdist/[22m[2massets/[22m[32mfonts-DhURsKe3.js                                   [39m[1m[2m     1.63 kB[22m[1m[22m
+2026-12-15T08:25:39.8312010Z [2mdist/[22m[2massets/[22m[32mfonts-Dc4v4cZk.js                                   [39m[1m[2m     1.67 kB[22m[1m[22m
+2026-12-15T08:25:39.8313660Z [2mdist/[22m[2massets/[22m[32mfeedback-DjPrN1Hd.js                                [39m[1m[2m     1.69 kB[22m[1m[22m
+2026-12-15T08:25:39.8314890Z [2mdist/[22m[2massets/[22m[32mfonts-5Ox2eXbT.js                                   [39m[1m[2m     1.69 kB[22m[1m[22m
+2026-12-15T08:25:39.8317050Z [2mdist/[22m[2massets/[22m[32mfeedback-DfcYbYIE.js                                [39m[1m[2m     1.73 kB[22m[1m[22m
+2026-12-15T08:25:39.8318510Z [2mdist/[22m[2massets/[22m[32mfeedback-DLvYPrV_.js                                [39m[1m[2m     1.73 kB[22m[1m[22m
+2026-12-15T08:25:39.8319680Z [2mdist/[22m[2massets/[22m[32mfonts-B6b7i2H2.js                                   [39m[1m[2m     1.74 kB[22m[1m[22m
+2026-12-15T08:25:39.8320900Z [2mdist/[22m[2massets/[22m[32mfeedback-DOeQExDb.js                                [39m[1m[2m     1.75 kB[22m[1m[22m
+2026-12-15T08:25:39.8322480Z [2mdist/[22m[2massets/[22m[32mdefaultTemplates-BKWaxofC.js                        [39m[1m[2m     1.76 kB[22m[1m[22m
+2026-12-15T08:25:39.8324070Z [2mdist/[22m[2massets/[22m[32mdefaultTemplates-yTn2xTcg.js                        [39m[1m[2m     1.77 kB[22m[1m[22m
+2026-12-15T08:25:39.8334370Z [2mdist/[22m[2massets/[22m[32mdefaultTemplates-CKsqSW_e.js                        [39m[1m[2m     1.79 kB[22m[1m[22m
+2026-12-15T08:25:39.8335880Z [2mdist/[22m[2massets/[22m[32mfeedback-AFyS6FTc.js                                [39m[1m[2m     1.80 kB[22m[1m[22m
+2026-12-15T08:25:39.8337070Z [2mdist/[22m[2massets/[22m[32mdefaultTemplates-DtyvrK2I.js                        [39m[1m[2m     1.82 kB[22m[1m[22m
+2026-12-15T08:25:39.8338320Z [2mdist/[22m[2massets/[22m[32mdefaultTemplates-Cl7NJNgt.js                        [39m[1m[2m     1.82 kB[22m[1m[22m
+2026-12-15T08:25:39.8339930Z [2mdist/[22m[2massets/[22m[32mprint-cJOSyGOo.js                                   [39m[1m[2m     1.85 kB[22m[1m[22m
+2026-12-15T08:25:39.8341170Z [2mdist/[22m[2massets/[22m[32mstatusbar-CMOPljjD.js                               [39m[1m[2m     1.86 kB[22m[1m[22m
+2026-12-15T08:25:39.8343520Z [2mdist/[22m[2massets/[22m[32mprint-CblvAcB-.js                                   [39m[1m[2m     1.89 kB[22m[1m[22m
+2026-12-15T08:25:39.8344750Z [2mdist/[22m[2massets/[22m[32mprint-6tlPZXAM.js                                   [39m[1m[2m     1.90 kB[22m[1m[22m
+2026-12-15T08:25:39.8345940Z [2mdist/[22m[2massets/[22m[32mprint-DPXRpQzY.js                                   [39m[1m[2m     1.92 kB[22m[1m[22m
+2026-12-15T08:25:39.8350700Z [2mdist/[22m[2massets/[22m[32mprint-DOngrv1r.js                                   [39m[1m[2m     1.92 kB[22m[1m[22m
+2026-12-15T08:25:39.8363650Z [2mdist/[22m[2massets/[22m[32mspelling-D_ypK5Zt.js                                [39m[1m[2m     1.99 kB[22m[1m[22m
+2026-12-15T08:25:39.8371800Z [2mdist/[22m[2massets/[22m[32mstatusbar-CkcNn4rD.js                               [39m[1m[2m     2.17 kB[22m[1m[22m
+2026-12-15T08:25:39.8373320Z [2mdist/[22m[2massets/[22m[32mspelling-iztp4zFV.js                                [39m[1m[2m     2.34 kB[22m[1m[22m
+2026-12-15T08:25:39.8374630Z [2mdist/[22m[2massets/[22m[32mspelling-BrrN_HJI.js                                [39m[1m[2m     2.34 kB[22m[1m[22m
+2026-12-15T08:25:39.8376030Z [2mdist/[22m[2massets/[22m[32mspelling-DjSCmsi4.js                                [39m[1m[2m     2.41 kB[22m[1m[22m
+2026-12-15T08:25:39.8384520Z [2mdist/[22m[2massets/[22m[32mspelling-Cw9K9oJ6.js                                [39m[1m[2m     2.42 kB[22m[1m[22m
+2026-12-15T08:25:39.8385740Z [2mdist/[22m[2massets/[22m[32mspelling-CfMYB0WD.js                                [39m[1m[2m     2.42 kB[22m[1m[22m
+2026-12-15T08:25:39.8386770Z [2mdist/[22m[2massets/[22m[32mstatusbar-DAK2EscA.js                               [39m[1m[2m     2.49 kB[22m[1m[22m
+2026-12-15T08:25:39.8389210Z [2mdist/[22m[2massets/[22m[32mstatusbar-BGKhjvn6.js                               [39m[1m[2m     2.51 kB[22m[1m[22m
+2026-12-15T08:25:39.8390500Z [2mdist/[22m[2massets/[22m[32mstatusbar-B0oV2kwU.js                               [39m[1m[2m     2.54 kB[22m[1m[22m
+2026-12-15T08:25:39.8392180Z [2mdist/[22m[2massets/[22m[32mstatusbar-CNCQxao0.js                               [39m[1m[2m     2.61 kB[22m[1m[22m
+2026-12-15T08:25:39.8393580Z [2mdist/[22m[2massets/[22m[32mwerkkopie-brug-pK8tqxYn.js                          [39m[1m[2m     2.96 kB[22m[1m[22m
+2026-12-15T08:25:39.8394930Z [2mdist/[22m[2massets/[22m[32mworker-CBU0dGMn.js                                  [39m[1m[2m     3.02 kB[22m[1m[22m
+2026-12-15T08:25:39.8396210Z [2mdist/[22m[2massets/[22m[32mdatabase-worker-DGrfCbUW.js                         [39m[1m[2m     3.48 kB[22m[1m[22m
+2026-12-15T08:25:39.8398140Z [2mdist/[22m[2massets/[22m[32mspace-grotesk-vietnamese-700-normal-DMty7AZE.woff2  [39m[1m[2m     4.20 kB[22m[1m[22m
+2026-12-15T08:25:39.8399920Z [2mdist/[22m[2massets/[22m[32mspace-grotesk-vietnamese-600-normal-DUi7WF5p.woff2  [39m[1m[2m     4.31 kB[22m[1m[22m
+2026-12-15T08:25:39.8401250Z [2mdist/[22m[2massets/[22m[32mifc-worker-gu4CudsW.js                              [39m[1m[2m     4.79 kB[22m[1m[22m
+2026-12-15T08:25:39.8402320Z [2mdist/[22m[2massets/[22m[32minter-vietnamese-400-normal-DMkecbls.woff2          [39m[1m[2m     4.97 kB[22m[1m[22m
+2026-12-15T08:25:39.8403560Z [2mdist/[22m[2massets/[22m[32minter-vietnamese-600-normal-Cc8MFFhd.woff2          [39m[1m[2m     5.10 kB[22m[1m[22m
+2026-12-15T08:25:39.8404910Z [2mdist/[22m[2massets/[22m[32minter-vietnamese-700-normal-DlLaEgI2.woff2          [39m[1m[2m     5.10 kB[22m[1m[22m
+2026-12-15T08:25:39.8408400Z [2mdist/[22m[2massets/[22m[32minter-vietnamese-500-normal-DOriooB6.woff2          [39m[1m[2m     5.11 kB[22m[1m[22m
+2026-12-15T08:25:39.8409630Z [2mdist/[22m[2massets/[22m[32minter-greek-ext-400-normal-DGGRlc-M.woff2           [39m[1m[2m     5.26 kB[22m[1m[22m
+2026-12-15T08:25:39.8411090Z [2mdist/[22m[2massets/[22m[32minter-greek-ext-500-normal-C4iEst2y.woff2           [39m[1m[2m     5.43 kB[22m[1m[22m
+2026-12-15T08:25:39.8412420Z [2mdist/[22m[2massets/[22m[32minter-greek-ext-600-normal-DRtmH8MT.woff2           [39m[1m[2m     5.43 kB[22m[1m[22m
+2026-12-15T08:25:39.8414240Z [2mdist/[22m[2massets/[22m[32minter-greek-ext-700-normal-qfdV9bQt.woff2           [39m[1m[2m     5.44 kB[22m[1m[22m
+2026-12-15T08:25:39.8415420Z [2mdist/[22m[2massets/[22m[32mdesktop-B3ZaBmpG.js                                 [39m[1m[2m     5.99 kB[22m[1m[22m
+2026-12-15T08:25:39.8416660Z [2mdist/[22m[2massets/[22m[32mshell-D4m4Jf1Y.js                                   [39m[1m[2m     6.20 kB[22m[1m[22m
+2026-12-15T08:25:39.8418450Z [2mdist/[22m[2massets/[22m[32mdocument.worker-7RjK7xuY.js                         [39m[1m[2m     6.72 kB[22m[1m[22m
+2026-12-15T08:25:39.8420070Z [2mdist/[22m[2massets/[22m[32mshell-CCDAyw_H.js                                   [39m[1m[2m     7.12 kB[22m[1m[22m
+2026-12-15T08:25:39.8421100Z [2mdist/[22m[2massets/[22m[32mshell-B6sn8e7Q.js                                   [39m[1m[2m     7.13 kB[22m[1m[22m
+2026-12-15T08:25:39.8425590Z [2mdist/[22m[2massets/[22m[32mshell-C7HRuiCu.js                                   [39m[1m[2m     7.14 kB[22m[1m[22m
+2026-12-15T08:25:39.8431120Z [2mdist/[22m[2massets/[22m[32mdesktop-CXfD18eV.js                                 [39m[1m[2m     7.33 kB[22m[1m[22m
+2026-12-15T08:25:39.8435370Z [2mdist/[22m[2massets/[22m[32mdesktop-CA6zg8Pv.js                                 [39m[1m[2m     7.34 kB[22m[1m[22m
+2026-12-15T08:25:39.8436950Z [2mdist/[22m[2massets/[22m[32mdesktop-GcXXDY0W.js                                 [39m[1m[2m     7.43 kB[22m[1m[22m
+2026-12-15T08:25:39.8440840Z [2mdist/[22m[2massets/[22m[32mdesktop-Jn929W0k.js                                 [39m[1m[2m     7.44 kB[22m[1m[22m
+2026-12-15T08:25:39.8443910Z [2mdist/[22m[2massets/[22m[32mshell-D_mj8tKo.js                                   [39m[1m[2m     7.51 kB[22m[1m[22m
+2026-12-15T08:25:39.8453060Z [2mdist/[22m[2massets/[22m[32mshell-BmMn8xyN.js                                   [39m[1m[2m     7.55 kB[22m[1m[22m
+2026-12-15T08:25:39.8454480Z [2mdist/[22m[2massets/[22m[32msettings-CnCSdZ5G.js                                [39m[1m[2m     7.55 kB[22m[1m[22m
+2026-12-15T08:25:39.8456750Z [2mdist/[22m[2massets/[22m[32mdesktop-Bp_wq3_y.js                                 [39m[1m[2m     7.71 kB[22m[1m[22m
+2026-12-15T08:25:39.8469370Z [2mdist/[22m[2massets/[22m[32minter-cyrillic-400-normal-obahsSVq.woff2            [39m[1m[2m     7.71 kB[22m[1m[22m
+2026-12-15T08:25:39.8477980Z [2mdist/[22m[2massets/[22m[32minter-greek-400-normal-B4URO6DV.woff2               [39m[1m[2m     7.78 kB[22m[1m[22m
+2026-12-15T08:25:39.8529240Z [2mdist/[22m[2massets/[22m[32minter-cyrillic-500-normal-BasfLYem.woff2            [39m[1m[2m     7.90 kB[22m[1m[22m
+2026-12-15T08:25:39.8535500Z [2mdist/[22m[2massets/[22m[32minter-cyrillic-700-normal-CjBOestx.woff2            [39m[1m[2m     7.90 kB[22m[1m[22m
+2026-12-15T08:25:39.8632330Z [2mdist/[22m[2massets/[22m[32minter-greek-500-normal-BIZE56-Y.woff2               [39m[1m[2m     7.92 kB[22m[1m[22m
+2026-12-15T08:25:39.8634670Z [2mdist/[22m[2massets/[22m[32minter-greek-700-normal-C3JjAnD8.woff2               [39m[1m[2m     7.92 kB[22m[1m[22m
+2026-12-15T08:25:39.8645530Z [2mdist/[22m[2massets/[22m[32minter-greek-600-normal-plRanbMR.woff2               [39m[1m[2m     7.94 kB[22m[1m[22m
+2026-12-15T08:25:39.8649360Z [2mdist/[22m[2massets/[22m[32minter-cyrillic-600-normal-CWCymEST.woff2            [39m[1m[2m     7.97 kB[22m[1m[22m
+2026-12-15T08:25:39.8652600Z [2mdist/[22m[2massets/[22m[32mnotes-Bz1seni9.js                                   [39m[1m[2m     8.49 kB[22m[1m[22m
+2026-12-15T08:25:39.8655940Z [2mdist/[22m[2massets/[22m[32msettings-CssvwoE-.js                                [39m[1m[2m     8.66 kB[22m[1m[22m
+2026-12-15T08:25:39.8658600Z [2mdist/[22m[2massets/[22m[32msettings-CaJCkmxg.js                                [39m[1m[2m     8.77 kB[22m[1m[22m
+2026-12-15T08:25:39.8661670Z [2mdist/[22m[2massets/[22m[32msettings-CCvDx_5T.js                                [39m[1m[2m     8.81 kB[22m[1m[22m
+2026-12-15T08:25:39.8664650Z [2mdist/[22m[2massets/[22m[32msettings-B4MMQz2w.js                                [39m[1m[2m     9.00 kB[22m[1m[22m
+2026-12-15T08:25:39.8667660Z [2mdist/[22m[2massets/[22m[32msettings-xz5UDTeW.js                                [39m[1m[2m     9.17 kB[22m[1m[22m
+2026-12-15T08:25:39.8670950Z [2mdist/[22m[2massets/[22m[32mnotes-CbWrp8aW.js                                   [39m[1m[2m     9.99 kB[22m[1m[22m
+2026-12-15T08:25:39.8673920Z [2mdist/[22m[2massets/[22m[32mnotes-C8QXkjBB.js                                   [39m[1m[2m    10.05 kB[22m[1m[22m
+2026-12-15T08:25:39.8687660Z [2mdist/[22m[2massets/[22m[32minter-cyrillic-ext-400-normal-BQZuk6qB.woff2        [39m[1m[2m    10.23 kB[22m[1m[22m
+2026-12-15T08:25:39.8689270Z [2mdist/[22m[2massets/[22m[32mnotes-Bx5f1qPb.js                                   [39m[1m[2m    10.31 kB[22m[1m[22m
+2026-12-15T08:25:39.8690710Z [2mdist/[22m[2massets/[22m[32mnotes-dGfjXhAa.js                                   [39m[1m[2m    10.32 kB[22m[1m[22m
+2026-12-15T08:25:39.8692330Z [2mdist/[22m[2massets/[22m[32mnotes-gIwTrSwP.js                                   [39m[1m[2m    10.40 kB[22m[1m[22m
+2026-12-15T08:25:39.8693540Z [2mdist/[22m[2massets/[22m[32minter-cyrillic-ext-500-normal-B0yAr1jD.woff2        [39m[1m[2m    10.43 kB[22m[1m[22m
+2026-12-15T08:25:39.8694590Z [2mdist/[22m[2massets/[22m[32minter-cyrillic-ext-600-normal-Dfes3d0z.woff2        [39m[1m[2m    10.48 kB[22m[1m[22m
+2026-12-15T08:25:39.8696490Z [2mdist/[22m[2massets/[22m[32minter-cyrillic-ext-700-normal-BjwYoWNd.woff2        [39m[1m[2m    10.50 kB[22m[1m[22m
+2026-12-15T08:25:39.8697590Z [2mdist/[22m[2massets/[22m[32mcharts-CV2rsD1h.js                                  [39m[1m[2m    10.55 kB[22m[1m[22m
+2026-12-15T08:25:39.8699550Z [2mdist/[22m[2massets/[22m[32mcharts-YwdwJpV1.js                                  [39m[1m[2m    11.98 kB[22m[1m[22m
+2026-12-15T08:25:39.8700980Z [2mdist/[22m[2massets/[22m[32mspace-grotesk-latin-ext-700-normal-BQnZhY3m.woff2   [39m[1m[2m    11.99 kB[22m[1m[22m
+2026-12-15T08:25:39.8702360Z [2mdist/[22m[2massets/[22m[32mcharts-DfOG5Nwi.js                                  [39m[1m[2m    12.06 kB[22m[1m[22m
+2026-12-15T08:25:39.8703890Z [2mdist/[22m[2massets/[22m[32mcharts-DxepueBw.js                                  [39m[1m[2m    12.16 kB[22m[1m[22m
+2026-12-15T08:25:39.8709110Z [2mdist/[22m[2massets/[22m[32mspace-grotesk-latin-ext-600-normal-DxxdqCpr.woff2   [39m[1m[2m    12.29 kB[22m[1m[22m
+2026-12-15T08:25:39.8711020Z [2mdist/[22m[2massets/[22m[32mcharts-dLaSnA1u.js                                  [39m[1m[2m    12.29 kB[22m[1m[22m
+2026-12-15T08:25:39.8714000Z [2mdist/[22m[2massets/[22m[32mchunk-YEDZERHF-F86F4OJc.js                          [39m[1m[2m    12.59 kB[22m[1m[22m
+2026-12-15T08:25:39.8715220Z [2mdist/[22m[2massets/[22m[32mchunk-XUXC3ZKS-But6xQJI.js                          [39m[1m[2m    12.64 kB[22m[1m[22m
+2026-12-15T08:25:39.8716950Z [2mdist/[22m[2massets/[22m[32mspace-grotesk-latin-700-normal-RjhwGPKo.woff2       [39m[1m[2m    12.84 kB[22m[1m[22m
+2026-12-15T08:25:39.8719350Z [2mdist/[22m[2massets/[22m[32mcharts-BNhOCOUq.js                                  [39m[1m[2m    12.95 kB[22m[1m[22m
+2026-12-15T08:25:39.8722560Z [2mdist/[22m[2massets/[22m[32mspace-grotesk-latin-600-normal-DjKNqYRj.woff2       [39m[1m[2m    13.28 kB[22m[1m[22m
+2026-12-15T08:25:39.8726750Z [2mdist/[22m[2massets/[22m[32mimport-DyenkVQU.js                                  [39m[1m[2m    15.47 kB[22m[1m[22m
+2026-12-15T08:25:39.8728130Z [2mdist/[22m[2massets/[22m[32mvba-CvpUXBVm.js                                     [39m[1m[2m    15.75 kB[22m[1m[22m
+2026-12-15T08:25:39.8729890Z [2mdist/[22m[2massets/[22m[32mfunctions-_1ha9r-M.js                               [39m[1m[2m    16.01 kB[22m[1m[22m
+2026-12-15T08:25:39.8847650Z [2mdist/[22m[2massets/[22m[32mindex-zlk2MBF8.js                                   [39m[1m[2m    16.05 kB[22m[1m[22m
+2026-12-15T08:25:39.8848570Z [2mdist/[22m[2massets/[22m[32mbackstage-QepRCZFS.js                               [39m[1m[2m    16.13 kB[22m[1m[22m
+2026-12-15T08:25:39.8850980Z [2mdist/[22m[2massets/[22m[32mvba-C2r6Pw1v.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8852440Z [2mdist/[22m[2massets/[22m[32mvba-DSH5ziIf.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8853400Z [2mdist/[22m[2massets/[22m[32mvba-DLIdw-wG.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8854130Z [2mdist/[22m[2massets/[22m[32mvba-Dy6IqSIn.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8855240Z [2mdist/[22m[2massets/[22m[32mvba-ClW0LRHA.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8865060Z [2mdist/[22m[2massets/[22m[32mvba-lQSh_Oip.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8866140Z [2mdist/[22m[2massets/[22m[32mvba-DrLg1Zpp.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8867570Z [2mdist/[22m[2massets/[22m[32mvba-37UZ7x7f.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8869120Z [2mdist/[22m[2massets/[22m[32mvba-CrrpULnQ.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8870640Z [2mdist/[22m[2massets/[22m[32mvba-CP3oTn4S.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8871730Z [2mdist/[22m[2massets/[22m[32mvba-BjAUT_Jg.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8872630Z [2mdist/[22m[2massets/[22m[32mvba-C6IB5SG8.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8873470Z [2mdist/[22m[2massets/[22m[32mvba-CBU7oVJu.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8874470Z [2mdist/[22m[2massets/[22m[32mvba-CNiy1bK_.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8875230Z [2mdist/[22m[2massets/[22m[32mvba-C7IEkB6c.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8876460Z [2mdist/[22m[2massets/[22m[32mvba-4seUC-PM.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8877580Z [2mdist/[22m[2massets/[22m[32mvba-B-Qi6lg9.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8878540Z [2mdist/[22m[2massets/[22m[32mvba-k7xeEZ1T.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8879520Z [2mdist/[22m[2massets/[22m[32mvba-Dn36xZ0e.js                                     [39m[1m[2m    17.77 kB[22m[1m[22m
+2026-12-15T08:25:39.8880610Z [2mdist/[22m[2massets/[22m[32mvba--9x-9RY0.js                                     [39m[1m[2m    17.85 kB[22m[1m[22m
+2026-12-15T08:25:39.8881710Z [2mdist/[22m[2massets/[22m[32mvba-D-o9-ziY.js                                     [39m[1m[2m    18.11 kB[22m[1m[22m
+2026-12-15T08:25:39.8882810Z [2mdist/[22m[2massets/[22m[32mvba-BjF3Dp-Y.js                                     [39m[1m[2m    18.11 kB[22m[1m[22m
+2026-12-15T08:25:39.8883850Z [2mdist/[22m[2massets/[22m[32mvba-CsMFzm02.js                                     [39m[1m[2m    18.14 kB[22m[1m[22m
+2026-12-15T08:25:39.8884800Z [2mdist/[22m[2massets/[22m[32mvba-DXTLpNI7.js                                     [39m[1m[2m    18.19 kB[22m[1m[22m
+2026-12-15T08:25:39.8885910Z [2mdist/[22m[2massets/[22m[32mvba-Dy8_PvOs.js                                     [39m[1m[2m    18.24 kB[22m[1m[22m
+2026-12-15T08:25:39.8886950Z [2mdist/[22m[2massets/[22m[32mvba-bdoXixZY.js                                     [39m[1m[2m    18.28 kB[22m[1m[22m
+2026-12-15T08:25:39.8892360Z [2mdist/[22m[2massets/[22m[32mbackstage-CQHLV-F_.js                               [39m[1m[2m    18.45 kB[22m[1m[22m
+2026-12-15T08:25:39.8904650Z [2mdist/[22m[2massets/[22m[32mvba-BMS60gh9.js                                     [39m[1m[2m    18.52 kB[22m[1m[22m
+2026-12-15T08:25:39.8905900Z [2mdist/[22m[2massets/[22m[32mvba-DQbXh4vK.js                                     [39m[1m[2m    18.52 kB[22m[1m[22m
+2026-12-15T08:25:39.8906900Z [2mdist/[22m[2massets/[22m[32mbackstage-CfFY6Fho.js                               [39m[1m[2m    18.63 kB[22m[1m[22m
+2026-12-15T08:25:39.8907820Z [2mdist/[22m[2massets/[22m[32mbackstage-J2bqwD1f.js                               [39m[1m[2m    18.72 kB[22m[1m[22m
+2026-12-15T08:25:39.8908850Z [2mdist/[22m[2massets/[22m[32mbackstage-BoW7daIe.js                               [39m[1m[2m    18.73 kB[22m[1m[22m
+2026-12-15T08:25:39.8909840Z [2mdist/[22m[2massets/[22m[32mfunctions-EVcUpV4B.js                               [39m[1m[2m    18.86 kB[22m[1m[22m
+2026-12-15T08:25:39.8910720Z [2mdist/[22m[2massets/[22m[32mpresentation-BHDo6Rac.js                            [39m[1m[2m    18.93 kB[22m[1m[22m
+2026-12-15T08:25:39.8912010Z [2mdist/[22m[2massets/[22m[32mfunctions-Cte1tieY.js                               [39m[1m[2m    19.19 kB[22m[1m[22m
+2026-12-15T08:25:39.8912990Z [2mdist/[22m[2massets/[22m[32mbackstage-BO3VBDr7.js                               [39m[1m[2m    19.31 kB[22m[1m[22m
+2026-12-15T08:25:39.8913950Z [2mdist/[22m[2massets/[22m[32mfunctions-CA9oE9sM.js                               [39m[1m[2m    19.42 kB[22m[1m[22m
+2026-12-15T08:25:39.8914840Z [2mdist/[22m[2massets/[22m[32mimport-B3l-pLL8.js                                  [39m[1m[2m    19.49 kB[22m[1m[22m
+2026-12-15T08:25:39.8915690Z [2mdist/[22m[2massets/[22m[32mimport-CBkQXLH_.js                                  [39m[1m[2m    19.56 kB[22m[1m[22m
+2026-12-15T08:25:39.8916480Z [2mdist/[22m[2massets/[22m[32mfunctions-CAtbkmGz.js                               [39m[1m[2m    19.65 kB[22m[1m[22m
+2026-12-15T08:25:39.8917330Z [2mdist/[22m[2massets/[22m[32mimport-BR6N_mea.js                                  [39m[1m[2m    19.65 kB[22m[1m[22m
+2026-12-15T08:25:39.8919950Z [2mdist/[22m[2massets/[22m[32mfunctions-FEP8Ss1P.js                               [39m[1m[2m    19.75 kB[22m[1m[22m
+2026-12-15T08:25:39.8922450Z [2mdist/[22m[2massets/[22m[32mimport-1bJiU643.js                                  [39m[1m[2m    19.91 kB[22m[1m[22m
+2026-12-15T08:25:39.8924700Z [2mdist/[22m[2massets/[22m[32mpresentation-B5bfglCm.js                            [39m[1m[2m    21.07 kB[22m[1m[22m
+2026-12-15T08:25:39.8927010Z [2mdist/[22m[2massets/[22m[32mimport-CYnCRau-.js                                  [39m[1m[2m    21.26 kB[22m[1m[22m
+2026-12-15T08:25:39.8929140Z [2mdist/[22m[2massets/[22m[32mribbon-CO6Mmrsf.js                                  [39m[1m[2m    21.37 kB[22m[1m[22m
+2026-12-15T08:25:39.8931420Z [2mdist/[22m[2massets/[22m[32mpresentation-B1j4HQO3.js                            [39m[1m[2m    21.59 kB[22m[1m[22m
+2026-12-15T08:25:39.8933810Z [2mdist/[22m[2massets/[22m[32mpresentation-O581zUb3.js                            [39m[1m[2m    21.59 kB[22m[1m[22m
+2026-12-15T08:25:39.8937600Z [2mdist/[22m[2massets/[22m[32mpresentation-CSbb5lOE.js                            [39m[1m[2m    21.84 kB[22m[1m[22m
+2026-12-15T08:25:39.8938600Z [2mdist/[22m[2massets/[22m[32mpresentation-aFc-16J2.js                            [39m[1m[2m    22.52 kB[22m[1m[22m
+2026-12-15T08:25:39.8940770Z [2mdist/[22m[2massets/[22m[32minter-latin-400-normal-C38fXH4l.woff2               [39m[1m[2m    23.66 kB[22m[1m[22m
+2026-12-15T08:25:39.8942210Z [2mdist/[22m[2massets/[22m[32minter-latin-500-normal-Cerq10X2.woff2               [39m[1m[2m    24.27 kB[22m[1m[22m
+2026-12-15T08:25:39.8943660Z [2mdist/[22m[2massets/[22m[32minter-latin-700-normal-Yt3aPRUw.woff2               [39m[1m[2m    24.36 kB[22m[1m[22m
+2026-12-15T08:25:39.8945530Z [2mdist/[22m[2massets/[22m[32minter-latin-600-normal-LgqL8muc.woff2               [39m[1m[2m    24.45 kB[22m[1m[22m
+2026-12-15T08:25:39.8946900Z [2mdist/[22m[2massets/[22m[32mribbon-D2HBTIpB.js                                  [39m[1m[2m    24.51 kB[22m[1m[22m
+2026-12-15T08:25:39.8948080Z [2mdist/[22m[2massets/[22m[32mribbon-BF3B5lWU.js                                  [39m[1m[2m    24.87 kB[22m[1m[22m
+2026-12-15T08:25:39.8949040Z [2mdist/[22m[2massets/[22m[32mribbon-CFfkKI4O.js                                  [39m[1m[2m    24.99 kB[22m[1m[22m
+2026-12-15T08:25:39.8949830Z [2mdist/[22m[2massets/[22m[32mribbon-BxvoV5sX.js                                  [39m[1m[2m    25.05 kB[22m[1m[22m
+2026-12-15T08:25:39.8950760Z [2mdist/[22m[2massets/[22m[32mribbon-B0TBwOyV.js                                  [39m[1m[2m    25.91 kB[22m[1m[22m
+2026-12-15T08:25:39.8951500Z [2mdist/[22m[2massets/[22m[32mvba-BvOPzN0y.js                                     [39m[1m[2m    30.35 kB[22m[1m[22m
+2026-12-15T08:25:39.8952380Z [2mdist/[22m[2massets/[22m[32minter-latin-ext-400-normal-C1nco2VV.woff2           [39m[1m[2m    35.00 kB[22m[1m[22m
+2026-12-15T08:25:39.8953840Z [2mdist/[22m[2massets/[22m[32minter-latin-ext-500-normal-CV4jyFjo.woff2           [39m[1m[2m    36.02 kB[22m[1m[22m
+2026-12-15T08:25:39.8954900Z [2mdist/[22m[2massets/[22m[32minter-latin-ext-700-normal-Ca8adRJv.woff2           [39m[1m[2m    36.24 kB[22m[1m[22m
+2026-12-15T08:25:39.8955780Z [2mdist/[22m[2massets/[22m[32minter-latin-ext-600-normal-D2bJ5OIk.woff2           [39m[1m[2m    36.26 kB[22m[1m[22m
+2026-12-15T08:25:39.8956740Z [2mdist/[22m[2massets/[22m[32msqljs-browser-Cvc6zMo2.js                           [39m[1m[2m    40.25 kB[22m[1m[22m
+2026-12-15T08:25:39.8957660Z [2mdist/[22m[2massets/[22m[32mchunk-2JXEG5CF-BhoNSBlU.js                          [39m[1m[2m    40.50 kB[22m[1m[22m
+2026-12-15T08:25:39.8958500Z [2mdist/[22m[2massets/[22m[32memail-DNqG_CF1.js                                   [39m[1m[2m    43.52 kB[22m[1m[22m
+2026-12-15T08:25:39.8959450Z [2mdist/[22m[2massets/[22m[32mspreadsheet-C4TKyvbK.js                             [39m[1m[2m    43.80 kB[22m[1m[22m
+2026-12-15T08:25:39.8960300Z [2mdist/[22m[2massets/[22m[32mspreadsheet-CuIFX1fH.js                             [39m[1m[2m    48.10 kB[22m[1m[22m
+2026-12-15T08:25:39.8968420Z [2mdist/[22m[2massets/[22m[32mspreadsheet-IUp0ypIP.js                             [39m[1m[2m    48.68 kB[22m[1m[22m
+2026-12-15T08:25:39.8969640Z [2mdist/[22m[2massets/[22m[32mspreadsheet-UrwcmWk0.js                             [39m[1m[2m    48.91 kB[22m[1m[22m
+2026-12-15T08:25:39.8970500Z [2mdist/[22m[2massets/[22m[32mspreadsheet-Bxrpixa1.js                             [39m[1m[2m    48.98 kB[22m[1m[22m
+2026-12-15T08:25:39.8971340Z [2mdist/[22m[2massets/[22m[32memail-CC_6A43d.js                                   [39m[1m[2m    50.21 kB[22m[1m[22m
+2026-12-15T08:25:39.8972170Z [2mdist/[22m[2massets/[22m[32memail-BI1896Wl.js                                   [39m[1m[2m    50.28 kB[22m[1m[22m
+2026-12-15T08:25:39.8972960Z [2mdist/[22m[2massets/[22m[32mspreadsheet-DMYgRJQn.js                             [39m[1m[2m    50.37 kB[22m[1m[22m
+2026-12-15T08:25:39.8973950Z [2mdist/[22m[2massets/[22m[32memail-C16fUBPM.js                                   [39m[1m[2m    50.93 kB[22m[1m[22m
+2026-12-15T08:25:39.8974900Z [2mdist/[22m[2massets/[22m[32memail-CW5x88I5.js                                   [39m[1m[2m    51.14 kB[22m[1m[22m
+2026-12-15T08:25:39.8975880Z [2mdist/[22m[2massets/[22m[32memail-DKeRP_vg.js                                   [39m[1m[2m    53.38 kB[22m[1m[22m
+2026-12-15T08:25:39.8977370Z [2mdist/[22m[2massets/[22m[32mwriter-B5F5WxNr.js                                  [39m[1m[2m    64.93 kB[22m[1m[22m
+2026-12-15T08:25:39.8979030Z [2mdist/[22m[2massets/[22m[32mdatabase-BKCC9t9T.js                                [39m[1m[2m    76.16 kB[22m[1m[22m
+2026-12-15T08:25:39.8979900Z [2mdist/[22m[2massets/[22m[32mwriter-8ovwvGhm.js                                  [39m[1m[2m    77.42 kB[22m[1m[22m
+2026-12-15T08:25:39.8980750Z [2mdist/[22m[2massets/[22m[32mwriter-DGjAup6X.js                                  [39m[1m[2m    77.48 kB[22m[1m[22m
+2026-12-15T08:25:39.8981840Z [2mdist/[22m[2massets/[22m[32mwriter-DKGZxJND.js                                  [39m[1m[2m    77.65 kB[22m[1m[22m
+2026-12-15T08:25:39.8982830Z [2mdist/[22m[2massets/[22m[32mwriter-CyiFI6aH.js                                  [39m[1m[2m    78.14 kB[22m[1m[22m
+2026-12-15T08:25:39.8983790Z [2mdist/[22m[2massets/[22m[32mdatabase-PmW2q2iz.js                                [39m[1m[2m    78.83 kB[22m[1m[22m
+2026-12-15T08:25:39.8984820Z [2mdist/[22m[2massets/[22m[32mdatabase-Bx2cT2mM.js                                [39m[1m[2m    78.92 kB[22m[1m[22m
+2026-12-15T08:25:39.8985890Z [2mdist/[22m[2massets/[22m[32mdatabase-FdBq-G_X.js                                [39m[1m[2m    79.31 kB[22m[1m[22m
+2026-12-15T08:25:39.8990330Z [2mdist/[22m[2massets/[22m[32mdatabase-DzVgIwSt.js                                [39m[1m[2m    79.48 kB[22m[1m[22m
+2026-12-15T08:25:39.9001400Z [2mdist/[22m[2massets/[22m[32mdatabase-C4efjb-N.js                                [39m[1m[2m    79.92 kB[22m[1m[22m
+2026-12-15T08:25:39.9002380Z [2mdist/[22m[2massets/[22m[32mwriter-DTvkHEeD.js                                  [39m[1m[2m    80.04 kB[22m[1m[22m
+2026-12-15T08:25:39.9003310Z [2mdist/[22m[2massets/[22m[32mdatabase-B9ijfhR0.js                                [39m[1m[2m    81.33 kB[22m[1m[22m
+2026-12-15T08:25:39.9004110Z [2mdist/[22m[2massets/[22m[32mdatabase-DR3ZGZku.js                                [39m[1m[2m    83.31 kB[22m[1m[22m
+2026-12-15T08:25:39.9005010Z [2mdist/[22m[2massets/[22m[32mdatabase-D2a__Iga.js                                [39m[1m[2m    83.31 kB[22m[1m[22m
+2026-12-15T08:25:39.9005820Z [2mdist/[22m[2massets/[22m[32mdatabase-22dHQQrW.js                                [39m[1m[2m    83.54 kB[22m[1m[22m
+2026-12-15T08:25:39.9006710Z [2mdist/[22m[2massets/[22m[32mdatabase-DMZnrPOp.js                                [39m[1m[2m    85.24 kB[22m[1m[22m
+2026-12-15T08:25:39.9007650Z [2mdist/[22m[2massets/[22m[32mdatabase-BLYdihhz.js                                [39m[1m[2m    85.62 kB[22m[1m[22m
+2026-12-15T08:25:39.9009390Z [2mdist/[22m[2massets/[22m[32mdatabase-xRs6DW6l.js                                [39m[1m[2m    85.90 kB[22m[1m[22m
+2026-12-15T08:25:39.9012040Z [2mdist/[22m[2massets/[22m[32mdatabase-D9dPv0jp.js                                [39m[1m[2m    86.09 kB[22m[1m[22m
+2026-12-15T08:25:39.9013970Z [2mdist/[22m[2massets/[22m[32mdatabase-D2VZTdjF.js                                [39m[1m[2m    87.05 kB[22m[1m[22m
+2026-12-15T08:25:39.9015040Z [2mdist/[22m[2massets/[22m[32mdatabase-DHOPYP7Q.js                                [39m[1m[2m    87.64 kB[22m[1m[22m
+2026-12-15T08:25:39.9016080Z [2mdist/[22m[2massets/[22m[32mdatabase-CirAM1Qv.js                                [39m[1m[2m    87.70 kB[22m[1m[22m
+2026-12-15T08:25:39.9016900Z [2mdist/[22m[2massets/[22m[32mdatabase-DnkJksQe.js                                [39m[1m[2m    88.15 kB[22m[1m[22m
+2026-12-15T08:25:39.9025330Z [2mdist/[22m[2massets/[22m[32mdatabase-BDBIq88x.js                                [39m[1m[2m    91.97 kB[22m[1m[22m
+2026-12-15T08:25:39.9027700Z [2mdist/[22m[2massets/[22m[32mdatabase-XwadDON_.js                                [39m[1m[2m    92.07 kB[22m[1m[22m
+2026-12-15T08:25:39.9029970Z [2mdist/[22m[2massets/[22m[32mdatabase-BF_F63Jz.js                                [39m[1m[2m    92.08 kB[22m[1m[22m
+2026-12-15T08:25:39.9032270Z [2mdist/[22m[2massets/[22m[32mdatabase-oQRP_-vG.js                                [39m[1m[2m    93.50 kB[22m[1m[22m
+2026-12-15T08:25:39.9033640Z [2mdist/[22m[2massets/[22m[32mdatabase-DySxd-FJ.js                                [39m[1m[2m    93.60 kB[22m[1m[22m
+2026-12-15T08:25:39.9034600Z [2mdist/[22m[2massets/[22m[32mdatabase-BTobEQOI.js                                [39m[1m[2m    94.18 kB[22m[1m[22m
+2026-12-15T08:25:39.9035560Z [2mdist/[22m[2massets/[22m[32mdatabase-BWo617xf.js                                [39m[1m[2m    96.95 kB[22m[1m[22m
+2026-12-15T08:25:39.9036480Z [2mdist/[22m[2massets/[22m[32mdatabase-CnYQ8GnS.js                                [39m[1m[2m    97.18 kB[22m[1m[22m
+2026-12-15T08:25:39.9037330Z [2mdist/[22m[2massets/[22m[32mdatabase-DnGZtixI.js                                [39m[1m[2m    97.69 kB[22m[1m[22m
+2026-12-15T08:25:39.9038280Z [2mdist/[22m[2massets/[22m[32mdatabase-XEAqQHst.js                                [39m[1m[2m   101.70 kB[22m[1m[22m
+2026-12-15T08:25:39.9039300Z [2mdist/[22m[2massets/[22m[32mdatabase-wmRELudq.js                                [39m[1m[2m   102.35 kB[22m[1m[22m
+2026-12-15T08:25:39.9040540Z [2mdist/[22m[2massets/[22m[32mwerkkopie-DKAQJGuq.js                               [39m[1m[2m   120.73 kB[22m[1m[22m
+2026-12-15T08:25:39.9041430Z [2mdist/[22m[2massets/[22m[32mdatabase-omST4JAs.js                                [39m[1m[2m   160.76 kB[22m[1m[22m
+2026-12-15T08:25:39.9042370Z [2mdist/[22m[2massets/[22m[32mpptxSessionWorker-0EoZ9UYe.js                       [39m[1m[2m   168.14 kB[22m[1m[22m
+2026-12-15T08:25:39.9043290Z [2mdist/[22m[2massets/[22m[32mxlsxSessionWorker-CJQRNzlN.js                       [39m[1m[2m   168.26 kB[22m[1m[22m
+2026-12-15T08:25:39.9044270Z [2mdist/[22m[2massets/[22m[32mvba-worker-Tzzu5H2b.js                              [39m[1m[2m   195.78 kB[22m[1m[22m
+2026-12-15T08:25:39.9045250Z [2mdist/[22m[2massets/[22m[32mindex-CRxkfRuV.js                                   [39m[1m[2m   243.78 kB[22m[1m[22m
+2026-12-15T08:25:39.9046060Z [2mdist/[22m[2massets/[22m[32mdatabase-gedeeld-Cw_luWwD.js                        [39m[1m[2m   259.95 kB[22m[1m[22m
+2026-12-15T08:25:39.9046910Z [2mdist/[22m[2massets/[22m[32mdatabase-gedeeld-CQ47mij5.js                        [39m[1m[2m   322.05 kB[22m[1m[22m
+2026-12-15T08:25:39.9048060Z [2mdist/[22m[2massets/[22m[32mooxml_opc_bg-Bwx9T1Uy.wasm                          [39m[1m[2m   383.73 kB[22m[1m[22m[2m │ gzip:   173.60 kB[22m
+2026-12-15T08:25:39.9049220Z [2mdist/[22m[2massets/[22m[32msql-wasm-browser-DfANybxk.wasm                      [39m[1m[2m   658.41 kB[22m[1m[22m[2m │ gzip:   322.99 kB[22m
+2026-12-15T08:25:39.9050380Z [2mdist/[22m[2massets/[22m[32mdocxWorker-Gt1b0nLR.js                              [39m[1m[2m 1,707.94 kB[22m[1m[22m
+2026-12-15T08:25:39.9051280Z [2mdist/[22m[2massets/[22m[32mdocx_layout_bg-B5335NQL.wasm                        [39m[1m[2m 4,373.50 kB[22m[1m[22m[2m │ gzip: 1,547.01 kB[22m
+2026-12-15T08:25:39.9052260Z [2mdist/[22m[2massets/[22m[32mpptx_wasm_bg-CJHE01bI.wasm                          [39m[1m[2m 6,302.18 kB[22m[1m[22m[2m │ gzip: 2,414.59 kB[22m
+2026-12-15T08:25:39.9053330Z [2mdist/[22m[2massets/[22m[32mdocx_parse_bg-CrNtYsJD.wasm                         [39m[1m[2m 6,418.46 kB[22m[1m[22m[2m │ gzip: 2,421.65 kB[22m
+2026-12-15T08:25:39.9054350Z [2mdist/[22m[2massets/[22m[32mxlsx_wasm_bg-BOV5-wow.wasm                          [39m[1m[2m 7,797.98 kB[22m[1m[22m[2m │ gzip: 2,991.72 kB[22m
+2026-12-15T08:25:39.9055600Z [2mdist/[22m[2massets/[22m[32mdocx_edit_bg-D0A4_I37.wasm                          [39m[1m[2m24,563.80 kB[22m[1m[22m[2m │ gzip: 8,478.76 kB[22m
+2026-12-15T08:25:39.9057110Z [2mdist/[22m[2massets/[22m[35mAfdrukvoorbeeld-C0KvlCaI.css                        [39m[1m[2m     4.12 kB[22m[1m[22m[2m │ gzip:     1.29 kB[22m
+2026-12-15T08:25:39.9058860Z [2mdist/[22m[2massets/[22m[35mvoorstelling-BXUXZrCV.css                           [39m[1m[2m     4.20 kB[22m[1m[22m[2m │ gzip:     1.38 kB[22m
+2026-12-15T08:25:39.9060670Z [2mdist/[22m[2massets/[22m[35mpresentatie-BMqwoMNR.css                            [39m[1m[2m     4.43 kB[22m[1m[22m[2m │ gzip:     1.35 kB[22m
+2026-12-15T08:25:39.9061630Z [2mdist/[22m[2massets/[22m[35mEmailStudio-DfounKcR.css                            [39m[1m[2m    10.41 kB[22m[1m[22m[2m │ gzip:     2.82 kB[22m
+2026-12-15T08:25:39.9062630Z [2mdist/[22m[2massets/[22m[35mAgenda-BuoMAbYX.css                                 [39m[1m[2m    15.75 kB[22m[1m[22m[2m │ gzip:     3.67 kB[22m
+2026-12-15T08:25:39.9063690Z [2mdist/[22m[2massets/[22m[35mNotitiesStudio-BKYNGfcp.css                         [39m[1m[2m    17.21 kB[22m[1m[22m[2m │ gzip:     3.86 kB[22m
+2026-12-15T08:25:39.9064920Z [2mdist/[22m[2massets/[22m[35memail-CXC4IBQQ.css                                  [39m[1m[2m    25.71 kB[22m[1m[22m[2m │ gzip:     5.10 kB[22m
+2026-12-15T08:25:39.9066070Z [2mdist/[22m[2massets/[22m[35mDatabaseStudio-C-mi0v98.css                         [39m[1m[2m    38.92 kB[22m[1m[22m[2m │ gzip:     7.06 kB[22m
+2026-12-15T08:25:39.9067610Z [2mdist/[22m[2massets/[22m[35mindex-DfNiVPFp.css                                  [39m[1m[2m   125.37 kB[22m[1m[22m[2m │ gzip:    22.63 kB[22m
+2026-12-15T08:25:39.9068690Z [2mdist/[22m[2massets/[22m[35meditors-CuJRXcFn.css                                [39m[1m[2m   140.32 kB[22m[1m[22m[2m │ gzip:    27.29 kB[22m
+2026-12-15T08:25:39.9070040Z [2mdist/[22m[2massets/[22m[36munderline-njFA7n28.js                               [39m[1m[2m     0.19 kB[22m[1m[22m[2m │ gzip:     0.17 kB[22m
+2026-12-15T08:25:39.9071250Z [2mdist/[22m[2massets/[22m[36mcode-xml-HVEVGM75.js                                [39m[1m[2m     0.20 kB[22m[1m[22m[2m │ gzip:     0.17 kB[22m
+2026-12-15T08:25:39.9072470Z [2mdist/[22m[2massets/[22m[36mcopy-CQyBp7Mc.js                                    [39m[1m[2m     0.23 kB[22m[1m[22m[2m │ gzip:     0.20 kB[22m
+2026-12-15T08:25:39.9073600Z [2mdist/[22m[2massets/[22m[36mzoom-out-BUm5qhOd.js                                [39m[1m[2m     0.24 kB[22m[1m[22m[2m │ gzip:     0.19 kB[22m
+2026-12-15T08:25:39.9074720Z [2mdist/[22m[2massets/[22m[36mindex-MEWnyqj0.js                                   [39m[1m[2m     0.25 kB[22m[1m[22m[2m │ gzip:     0.18 kB[22m
+2026-12-15T08:25:39.9075800Z [2mdist/[22m[2massets/[22m[36mupload-Sm9ZbRO3.js                                  [39m[1m[2m     0.25 kB[22m[1m[22m[2m │ gzip:     0.21 kB[22m
+2026-12-15T08:25:39.9076780Z [2mdist/[22m[2massets/[22m[36mfolder-plus-BUf-Ena9.js                             [39m[1m[2m     0.30 kB[22m[1m[22m[2m │ gzip:     0.22 kB[22m
+2026-12-15T08:25:39.9077900Z [2mdist/[22m[2massets/[22m[36mstartWorker-B1jB3Xob.js                             [39m[1m[2m     0.34 kB[22m[1m[22m[2m │ gzip:     0.26 kB[22m
+2026-12-15T08:25:39.9079020Z [2mdist/[22m[2massets/[22m[36mdiatitel-CAVGSgGn.js                                [39m[1m[2m     0.34 kB[22m[1m[22m[2m │ gzip:     0.23 kB[22m
+2026-12-15T08:25:39.9080130Z [2mdist/[22m[2massets/[22m[36mrotate-ccw-5XyJM_bT.js                              [39m[1m[2m     0.35 kB[22m[1m[22m[2m │ gzip:     0.25 kB[22m
+2026-12-15T08:25:39.9081190Z [2mdist/[22m[2massets/[22m[36mrotate-cw-BIijQS1W.js                               [39m[1m[2m     0.37 kB[22m[1m[22m[2m │ gzip:     0.26 kB[22m
+2026-12-15T08:25:39.9082320Z [2mdist/[22m[2massets/[22m[36mdesktop-BeTHGr5_.js                                 [39m[1m[2m     0.43 kB[22m[1m[22m[2m │ gzip:     0.31 kB[22m
+2026-12-15T08:25:39.9083370Z [2mdist/[22m[2massets/[22m[36mundo-2-CPKlU2Fa.js                                  [39m[1m[2m     0.43 kB[22m[1m[22m[2m │ gzip:     0.28 kB[22m
+2026-12-15T08:25:39.9084540Z [2mdist/[22m[2massets/[22m[36mzoom-in-BZGen6l0.js                                 [39m[1m[2m     0.45 kB[22m[1m[22m[2m │ gzip:     0.28 kB[22m
+2026-12-15T08:25:39.9086040Z [2mdist/[22m[2massets/[22m[36mkey-round-DhPwOjE9.js                               [39m[1m[2m     0.50 kB[22m[1m[22m[2m │ gzip:     0.31 kB[22m
+2026-12-15T08:25:39.9087180Z [2mdist/[22m[2massets/[22m[36mshield-check-CtBM6kXa.js                            [39m[1m[2m     0.52 kB[22m[1m[22m[2m │ gzip:     0.33 kB[22m
+2026-12-15T08:25:39.9088250Z [2mdist/[22m[2massets/[22m[36mtext-cursor-input-It-SYtjb.js                       [39m[1m[2m     0.53 kB[22m[1m[22m[2m │ gzip:     0.31 kB[22m
+2026-12-15T08:25:39.9089200Z [2mdist/[22m[2massets/[22m[36mbewaren-DSiKrzY0.js                                 [39m[1m[2m     0.58 kB[22m[1m[22m[2m │ gzip:     0.42 kB[22m
+2026-12-15T08:25:39.9090120Z [2mdist/[22m[2massets/[22m[36mpanel-left-ye7XnyhH.js                              [39m[1m[2m     0.62 kB[22m[1m[22m[2m │ gzip:     0.31 kB[22m
+2026-12-15T08:25:39.9091130Z [2mdist/[22m[2massets/[22m[36mindex-BMTbKqLO.js                                   [39m[1m[2m     0.63 kB[22m[1m[22m[2m │ gzip:     0.19 kB[22m
+2026-12-15T08:25:39.9092390Z [2mdist/[22m[2massets/[22m[36mlist-BKe0p_St.js                                    [39m[1m[2m     0.82 kB[22m[1m[22m[2m │ gzip:     0.40 kB[22m
+2026-12-15T08:25:39.9094130Z [2mdist/[22m[2massets/[22m[36mchunk-BYOMNVCR-BiTY5qPl.js                          [39m[1m[2m     1.02 kB[22m[1m[22m[2m │ gzip:     0.49 kB[22m
+2026-12-15T08:25:39.9095260Z [2mdist/[22m[2massets/[22m[36mVerzendAlsBijlage-CoPRi8xI.js                       [39m[1m[2m     1.14 kB[22m[1m[22m[2m │ gzip:     0.67 kB[22m
+2026-12-15T08:25:39.9096400Z [2mdist/[22m[2massets/[22m[36mchunk-5FFUQOQU-C7kuEBA0.js                          [39m[1m[2m     1.20 kB[22m[1m[22m[2m │ gzip:     0.70 kB[22m
+2026-12-15T08:25:39.9097450Z [2mdist/[22m[2massets/[22m[36mchunk-J3YQUJUG-Cw8QnFmg.js                          [39m[1m[2m     1.36 kB[22m[1m[22m[2m │ gzip:     0.71 kB[22m
+2026-12-15T08:25:39.9098710Z [2mdist/[22m[2massets/[22m[36mevent-Cs6lN1fb.js                                   [39m[1m[2m     1.41 kB[22m[1m[22m[2m │ gzip:     0.68 kB[22m
+2026-12-15T08:25:39.9099830Z [2mdist/[22m[2massets/[22m[36mchunk-HQ2N3DQ7-CuZ8jmCj.js                          [39m[1m[2m     1.43 kB[22m[1m[22m[2m │ gzip:     0.67 kB[22m
+2026-12-15T08:25:39.9101000Z [2mdist/[22m[2massets/[22m[36mtekenhulp-JnAjsHdO.js                               [39m[1m[2m     1.45 kB[22m[1m[22m[2m │ gzip:     0.81 kB[22m
+2026-12-15T08:25:39.9102450Z [2mdist/[22m[2massets/[22m[36mindex-BHzlBZnq.js                                   [39m[1m[2m     1.46 kB[22m[1m[22m[2m │ gzip:     0.52 kB[22m
+2026-12-15T08:25:39.9103710Z [2mdist/[22m[2massets/[22m[36movergang-beeld-CCtmrCkm.js                          [39m[1m[2m     1.47 kB[22m[1m[22m[2m │ gzip:     0.73 kB[22m
+2026-12-15T08:25:39.9106020Z [2mdist/[22m[2massets/[22m[36mtekstOpmerkingen-DpRpLaZz.js                        [39m[1m[2m     1.64 kB[22m[1m[22m[2m │ gzip:     0.84 kB[22m
+2026-12-15T08:25:39.9108080Z [2mdist/[22m[2massets/[22m[36mindeling-BxI5k1FO.js                                [39m[1m[2m     1.71 kB[22m[1m[22m[2m │ gzip:     0.89 kB[22m
+2026-12-15T08:25:39.9110800Z [2mdist/[22m[2massets/[22m[36mzh-CN-BEObBOTq.js                                   [39m[1m[2m     1.73 kB[22m[1m[22m[2m │ gzip:     0.89 kB[22m
+2026-12-15T08:25:39.9114490Z [2mdist/[22m[2massets/[22m[36mchunk-P4QPIGM3-CBqYfRCA.js                          [39m[1m[2m     1.73 kB[22m[1m[22m[2m │ gzip:     0.79 kB[22m
+2026-12-15T08:25:39.9115660Z [2mdist/[22m[2massets/[22m[36modf-medianamen-DtkiRuoK.js                          [39m[1m[2m     1.75 kB[22m[1m[22m[2m │ gzip:     0.95 kB[22m
+2026-12-15T08:25:39.9116900Z [2mdist/[22m[2massets/[22m[36mid-D544MosF.js                                      [39m[1m[2m     1.77 kB[22m[1m[22m[2m │ gzip:     0.79 kB[22m
+2026-12-15T08:25:39.9118610Z [2mdist/[22m[2massets/[22m[36mpl-uFiseKGT.js                                      [39m[1m[2m     1.80 kB[22m[1m[22m[2m │ gzip:     0.83 kB[22m
+2026-12-15T08:25:39.9120260Z [2mdist/[22m[2massets/[22m[36mtr-BytG3ndw.js                                      [39m[1m[2m     1.80 kB[22m[1m[22m[2m │ gzip:     0.83 kB[22m
+2026-12-15T08:25:39.9121630Z [2mdist/[22m[2massets/[22m[36mpt-BR-EmHNbjBA.js                                   [39m[1m[2m     1.80 kB[22m[1m[22m[2m │ gzip:     0.82 kB[22m
+2026-12-15T08:25:39.9122850Z [2mdist/[22m[2massets/[22m[36mde-CbHTEqZj.js                                      [39m[1m[2m     1.83 kB[22m[1m[22m[2m │ gzip:     0.83 kB[22m
+2026-12-15T08:25:39.9124270Z [2mdist/[22m[2massets/[22m[36mwebviewWindow-DpN8nidt.js                           [39m[1m[2m     1.83 kB[22m[1m[22m[2m │ gzip:     0.81 kB[22m
+2026-12-15T08:25:39.9125540Z [2mdist/[22m[2massets/[22m[36mfr-CUFzaZI-.js                                      [39m[1m[2m     1.83 kB[22m[1m[22m[2m │ gzip:     0.84 kB[22m
+2026-12-15T08:25:39.9128170Z [2mdist/[22m[2massets/[22m[36mwq2-BT1xLZjq.js                                     [39m[1m[2m     1.85 kB[22m[1m[22m[2m │ gzip:     1.03 kB[22m
+2026-12-15T08:25:39.9129280Z [2mdist/[22m[2massets/[22m[36mhe-Bm0FwI1I.js                                      [39m[1m[2m     1.88 kB[22m[1m[22m[2m │ gzip:     0.89 kB[22m
+2026-12-15T08:25:39.9130310Z [2mdist/[22m[2massets/[22m[36mtekstopname-VKT_6qaU.js                             [39m[1m[2m     1.93 kB[22m[1m[22m[2m │ gzip:     0.96 kB[22m
+2026-12-15T08:25:39.9131350Z [2mdist/[22m[2massets/[22m[36muop-Fk_tDUQx.js                                     [39m[1m[2m     1.97 kB[22m[1m[22m[2m │ gzip:     1.22 kB[22m
+2026-12-15T08:25:39.9132850Z [2mdist/[22m[2massets/[22m[36mmarkdown-D3S8Gx9g.js                                [39m[1m[2m     2.00 kB[22m[1m[22m[2m │ gzip:     1.13 kB[22m
+2026-12-15T08:25:39.9133810Z [2mdist/[22m[2massets/[22m[36mtauriVensters-HbH_bz_y.js                           [39m[1m[2m     2.07 kB[22m[1m[22m[2m │ gzip:     1.00 kB[22m
+2026-12-15T08:25:39.9134790Z [2mdist/[22m[2massets/[22m[36mafdrukframe-D6eS9pg_.js                             [39m[1m[2m     2.13 kB[22m[1m[22m[2m │ gzip:     1.19 kB[22m
+2026-12-15T08:25:39.9135960Z [2mdist/[22m[2massets/[22m[36mchunk-3TTZUGDD-BLQdwcsv.js                          [39m[1m[2m     2.15 kB[22m[1m[22m[2m │ gzip:     1.16 kB[22m
+2026-12-15T08:25:39.9137070Z [2mdist/[22m[2massets/[22m[36mhi-BHJC0JNg.js                                      [39m[1m[2m     2.21 kB[22m[1m[22m[2m │ gzip:     0.98 kB[22m
+2026-12-15T08:25:39.9138170Z [2mdist/[22m[2massets/[22m[36mdocument-C-Ue4eVC.js                                [39m[1m[2m     2.28 kB[22m[1m[22m[2m │ gzip:     1.13 kB[22m
+2026-12-15T08:25:39.9139390Z [2mdist/[22m[2massets/[22m[36mbronRapport-B7J9Nnqd.js                             [39m[1m[2m     2.44 kB[22m[1m[22m[2m │ gzip:     1.22 kB[22m
+2026-12-15T08:25:39.9140610Z [2mdist/[22m[2massets/[22m[36mcelAnnotaties-zCR4npbQ.js                           [39m[1m[2m     2.57 kB[22m[1m[22m[2m │ gzip:     1.34 kB[22m
+2026-12-15T08:25:39.9141840Z [2mdist/[22m[2massets/[22m[36mToeschouwerVenster-B-NbZlKz.js                      [39m[1m[2m     2.65 kB[22m[1m[22m[2m │ gzip:     1.33 kB[22m
+2026-12-15T08:25:39.9142990Z [2mdist/[22m[2massets/[22m[36mcore-BUhCcD2K.js                                    [39m[1m[2m     2.70 kB[22m[1m[22m[2m │ gzip:     1.11 kB[22m
+2026-12-15T08:25:39.9144810Z [2mdist/[22m[2massets/[22m[36mdatabase-BMp4HhFh.j

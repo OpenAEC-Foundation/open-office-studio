@@ -1,0 +1,1458 @@
+﻿2026-12-15T08:22:08.4709527Z Current runner version: '2.338.2'
+2026-12-15T08:22:08.4732829Z ##[group]Runner Image Provisioner
+2026-12-15T08:22:08.4733556Z Hosted Compute Agent
+2026-12-15T08:22:08.4734049Z Version: 20261207.648
+2026-12-15T08:22:08.4734610Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-15T08:22:08.4735283Z Build Date: 2026-12-07T12:11:09Z
+2026-12-15T08:22:08.4735834Z Worker ID: {d23a659c-3b81-4093-b665-332c0100ed34}
+2026-12-15T08:22:08.4736416Z Region: westcentralus
+2026-12-15T08:22:08.4736899Z Cloud: Azure
+2026-12-15T08:22:08.4737344Z ##[endgroup]
+2026-12-15T08:22:08.4738368Z ##[group]Operating System
+2026-12-15T08:22:08.4738895Z Microsoft Windows Server 2025
+2026-12-15T08:22:08.4739384Z 10.0.26100
+2026-12-15T08:22:08.4739841Z Datacenter
+2026-12-15T08:22:08.4740276Z ##[endgroup]
+2026-12-15T08:22:08.4740770Z ##[group]Runner Image
+2026-12-15T08:22:08.4741273Z Image: windows-2025-vs2026
+2026-12-15T08:22:08.4741768Z Version: 20261207.335.1
+2026-12-15T08:22:08.4743006Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+2026-12-15T08:22:08.4744450Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+2026-12-15T08:22:08.4745293Z ##[endgroup]
+2026-12-15T08:22:08.4746354Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T08:22:08.4748109Z Contents: read
+2026-12-15T08:22:08.4748626Z Metadata: read
+2026-12-15T08:22:08.4749129Z ##[endgroup]
+2026-12-15T08:22:08.4750930Z Secret source: Actions
+2026-12-15T08:22:08.4751896Z Cache mode: write
+2026-12-15T08:22:08.4752557Z Prepare workflow directory
+2026-12-15T08:22:08.5088766Z Prepare all required actions
+2026-12-15T08:22:08.5127485Z Getting action download info
+2026-12-15T08:22:08.9185312Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T08:22:09.0790532Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T08:22:09.2174034Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+2026-12-15T08:22:09.7157943Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+2026-12-15T08:22:09.8889834Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-15T08:22:10.0180475Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-15T08:22:10.1462785Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T08:22:10.7347782Z Complete job name: desktop (windows-latest)
+2026-12-15T08:22:10.9510427Z ##[group]Run actions/checkout@v4
+2026-12-15T08:22:10.9511493Z with:
+2026-12-15T08:22:10.9512054Z   ref: 8f6632e0768b778eeb40e59e88f724445b03e695
+2026-12-15T08:22:10.9512831Z   repository: OpenAEC-Foundation/open-office-studio
+2026-12-15T08:22:10.9518820Z   token: ***
+2026-12-15T08:22:10.9519351Z   ssh-strict: true
+2026-12-15T08:22:10.9519868Z   ssh-user: git
+2026-12-15T08:22:10.9520396Z   persist-credentials: true
+2026-12-15T08:22:10.9520960Z   clean: true
+2026-12-15T08:22:10.9521480Z   sparse-checkout-cone-mode: true
+2026-12-15T08:22:10.9522086Z   fetch-depth: 1
+2026-12-15T08:22:10.9522569Z   fetch-tags: false
+2026-12-15T08:22:10.9523075Z   show-progress: true
+2026-12-15T08:22:10.9523583Z   lfs: false
+2026-12-15T08:22:10.9524050Z   submodules: false
+2026-12-15T08:22:10.9524568Z   set-safe-directory: true
+2026-12-15T08:22:10.9525156Z   allow-unsafe-pr-checkout: false
+2026-12-15T08:22:10.9525943Z env:
+2026-12-15T08:22:10.9526433Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:10.9527066Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:10.9527628Z ##[endgroup]
+2026-12-15T08:22:11.0700701Z Syncing repository: OpenAEC-Foundation/open-office-studio
+2026-12-15T08:22:11.0702551Z ##[group]Getting Git version info
+2026-12-15T08:22:11.0703394Z Working directory is 'D:\a\open-office-studio\open-office-studio'
+2026-12-15T08:22:11.1320649Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-15T08:22:11.6746825Z git version 2.56.1.windows.2
+2026-12-15T08:22:11.6787877Z ##[endgroup]
+2026-12-15T08:22:11.6805763Z Temporarily overriding HOME='D:\a\_temp\ab455bcd-807c-4ee6-829b-29377b4976ef' before making global git config changes
+2026-12-15T08:22:11.6807102Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T08:22:11.6815244Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\open-office-studio\open-office-studio
+2026-12-15T08:22:11.7402336Z Deleting the contents of 'D:\a\open-office-studio\open-office-studio'
+2026-12-15T08:22:11.7407020Z ##[group]Initializing the repository
+2026-12-15T08:22:11.7414552Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\open-office-studio\open-office-studio
+2026-12-15T08:22:11.8236156Z Initialized empty Git repository in D:/a/open-office-studio/open-office-studio/.git/
+2026-12-15T08:22:11.8276638Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/OpenAEC-Foundation/open-office-studio
+2026-12-15T08:22:11.8858136Z ##[endgroup]
+2026-12-15T08:22:11.8858732Z ##[group]Disabling automatic garbage collection
+2026-12-15T08:22:11.8867101Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-15T08:22:11.9211607Z ##[endgroup]
+2026-12-15T08:22:11.9211989Z ##[group]Setting up auth
+2026-12-15T08:22:11.9227022Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T08:22:11.9614862Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-15T08:22:14.0356628Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T08:22:14.0653602Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-15T08:22:14.5254840Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T08:22:14.5551112Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-15T08:22:14.9879341Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-15T08:22:15.0171858Z ##[endgroup]
+2026-12-15T08:22:15.0172726Z ##[group]Fetching the repository
+2026-12-15T08:22:15.0181954Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 8f6632e0768b778eeb40e59e88f724445b03e695
+2026-12-15T08:22:20.5529693Z From https://github.com/OpenAEC-Foundation/open-office-studio
+2026-12-15T08:22:20.5530352Z  * branch            8f6632e0768b778eeb40e59e88f724445b03e695 -> FETCH_HEAD
+2026-12-15T08:22:20.5567136Z ##[endgroup]
+2026-12-15T08:22:20.5567603Z ##[group]Determining the checkout info
+2026-12-15T08:22:20.5569289Z ##[endgroup]
+2026-12-15T08:22:20.5579434Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-15T08:22:20.8757716Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-15T08:22:20.9137770Z ##[group]Checking out the ref
+2026-12-15T08:22:20.9155022Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 8f6632e0768b778eeb40e59e88f724445b03e695
+2026-12-15T08:22:22.0120317Z Updating files:  23% (1647/6918)
+2026-12-15T08:22:22.0482715Z Updating files:  24% (1661/6918)
+2026-12-15T08:22:22.0621797Z Updating files:  25% (1730/6918)
+2026-12-15T08:22:22.0782972Z Updating files:  26% (1799/6918)
+2026-12-15T08:22:22.0973773Z Updating files:  27% (1868/6918)
+2026-12-15T08:22:22.1220810Z Updating files:  28% (1938/6918)
+2026-12-15T08:22:22.1398986Z Updating files:  29% (2007/6918)
+2026-12-15T08:22:22.1604421Z Updating files:  30% (2076/6918)
+2026-12-15T08:22:22.1926032Z Updating files:  31% (2145/6918)
+2026-12-15T08:22:22.2089039Z Updating files:  32% (2214/6918)
+2026-12-15T08:22:22.2279308Z Updating files:  33% (2283/6918)
+2026-12-15T08:22:22.2461278Z Updating files:  34% (2353/6918)
+2026-12-15T08:22:22.2611419Z Updating files:  35% (2422/6918)
+2026-12-15T08:22:22.2828236Z Updating files:  36% (2491/6918)
+2026-12-15T08:22:22.3056148Z Updating files:  37% (2560/6918)
+2026-12-15T08:22:22.3377730Z Updating files:  38% (2629/6918)
+2026-12-15T08:22:22.3587169Z Updating files:  39% (2699/6918)
+2026-12-15T08:22:22.3882170Z Updating files:  40% (2768/6918)
+2026-12-15T08:22:22.4554614Z Updating files:  41% (2837/6918)
+2026-12-15T08:22:22.5094718Z Updating files:  42% (2906/6918)
+2026-12-15T08:22:22.5245063Z Updating files:  43% (2975/6918)
+2026-12-15T08:22:22.5424448Z Updating files:  44% (3044/6918)
+2026-12-15T08:22:22.5566510Z Updating files:  45% (3114/6918)
+2026-12-15T08:22:22.5806639Z Updating files:  46% (3183/6918)
+2026-12-15T08:22:22.5973560Z Updating files:  47% (3252/6918)
+2026-12-15T08:22:22.6449243Z Updating files:  48% (3321/6918)
+2026-12-15T08:22:22.6713360Z Updating files:  49% (3390/6918)
+2026-12-15T08:22:22.7021591Z Updating files:  50% (3459/6918)
+2026-12-15T08:22:22.7230932Z Updating files:  51% (3529/6918)
+2026-12-15T08:22:22.7418420Z Updating files:  52% (3598/6918)
+2026-12-15T08:22:22.7579915Z Updating files:  53% (3667/6918)
+2026-12-15T08:22:22.7747624Z Updating files:  54% (3736/6918)
+2026-12-15T08:22:22.7911398Z Updating files:  55% (3805/6918)
+2026-12-15T08:22:22.8091726Z Updating files:  56% (3875/6918)
+2026-12-15T08:22:22.8252936Z Updating files:  57% (3944/6918)
+2026-12-15T08:22:22.8410398Z Updating files:  58% (4013/6918)
+2026-12-15T08:22:22.8569079Z Updating files:  59% (4082/6918)
+2026-12-15T08:22:22.8733113Z Updating files:  60% (4151/6918)
+2026-12-15T08:22:22.9015031Z Updating files:  61% (4220/6918)
+2026-12-15T08:22:22.9156377Z Updating files:  62% (4290/6918)
+2026-12-15T08:22:22.9313533Z Updating files:  63% (4359/6918)
+2026-12-15T08:22:22.9469019Z Updating files:  64% (4428/6918)
+2026-12-15T08:22:22.9618994Z Updating files:  65% (4497/6918)
+2026-12-15T08:22:23.4771972Z Updating files:  66% (4566/6918)
+2026-12-15T08:22:23.5056772Z Updating files:  66% (4575/6918)
+2026-12-15T08:22:23.5193405Z Updating files:  67% (4636/6918)
+2026-12-15T08:22:23.5341779Z Updating files:  68% (4705/6918)
+2026-12-15T08:22:23.5484352Z Updating files:  69% (4774/6918)
+2026-12-15T08:22:23.5642114Z Updating files:  70% (4843/6918)
+2026-12-15T08:22:23.5996546Z Updating files:  71% (4912/6918)
+2026-12-15T08:22:23.6282171Z Updating files:  72% (4981/6918)
+2026-12-15T08:22:23.6439731Z Updating files:  73% (5051/6918)
+2026-12-15T08:22:23.6582763Z Updating files:  74% (5120/6918)
+2026-12-15T08:22:23.6775829Z Updating files:  75% (5189/6918)
+2026-12-15T08:22:23.6989008Z Updating files:  76% (5258/6918)
+2026-12-15T08:22:23.7208949Z Updating files:  77% (5327/6918)
+2026-12-15T08:22:23.7372865Z Updating files:  78% (5397/6918)
+2026-12-15T08:22:23.7555142Z Updating files:  79% (5466/6918)
+2026-12-15T08:22:23.7775180Z Updating files:  80% (5535/6918)
+2026-12-15T08:22:23.7965432Z Updating files:  81% (5604/6918)
+2026-12-15T08:22:23.8133895Z Updating files:  82% (5673/6918)
+2026-12-15T08:22:23.8293863Z Updating files:  83% (5742/6918)
+2026-12-15T08:22:23.8454040Z Updating files:  84% (5812/6918)
+2026-12-15T08:22:23.8593687Z Updating files:  85% (5881/6918)
+2026-12-15T08:22:23.8736725Z Updating files:  86% (5950/6918)
+2026-12-15T08:22:23.8884667Z Updating files:  87% (6019/6918)
+2026-12-15T08:22:23.9024171Z Updating files:  88% (6088/6918)
+2026-12-15T08:22:23.9174496Z Updating files:  89% (6158/6918)
+2026-12-15T08:22:23.9308933Z Updating files:  90% (6227/6918)
+2026-12-15T08:22:23.9444682Z Updating files:  91% (6296/6918)
+2026-12-15T08:22:23.9582640Z Updating files:  92% (6365/6918)
+2026-12-15T08:22:23.9711098Z Updating files:  93% (6434/6918)
+2026-12-15T08:22:23.9856757Z Updating files:  94% (6503/6918)
+2026-12-15T08:22:23.9987533Z Updating files:  95% (6573/6918)
+2026-12-15T08:22:24.0085094Z Updating files:  96% (6642/6918)
+2026-12-15T08:22:24.0130364Z Updating files:  96% (6690/6918)
+2026-12-15T08:22:24.0259920Z Updating files:  97% (6711/6918)
+2026-12-15T08:22:24.0401336Z Updating files:  98% (6780/6918)
+2026-12-15T08:22:24.1970959Z Updating files:  99% (6849/6918)
+2026-12-15T08:22:24.1971562Z Updating files: 100% (6918/6918)
+2026-12-15T08:22:24.1972279Z Updating files: 100% (6918/6918), done.
+2026-12-15T08:22:24.2129576Z Note: switching to '8f6632e0768b778eeb40e59e88f724445b03e695'.
+2026-12-15T08:22:24.2129935Z 
+2026-12-15T08:22:24.2130170Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T08:22:24.2130782Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T08:22:24.2131379Z state without impacting any branches by switching back to a branch.
+2026-12-15T08:22:24.2131733Z 
+2026-12-15T08:22:24.2131962Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T08:22:24.2132506Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T08:22:24.2132815Z 
+2026-12-15T08:22:24.2132981Z   git switch -c <new-branch-name>
+2026-12-15T08:22:24.2133199Z 
+2026-12-15T08:22:24.2133313Z Or undo this operation with:
+2026-12-15T08:22:24.2133510Z 
+2026-12-15T08:22:24.2133606Z   git switch -
+2026-12-15T08:22:24.2133770Z 
+2026-12-15T08:22:24.2134029Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T08:22:24.2134412Z 
+2026-12-15T08:22:24.2134694Z HEAD is now at 8f6632e fix(calendar): deduplicate normalized CalDAV collection hrefs
+2026-12-15T08:22:24.2344923Z ##[endgroup]
+2026-12-15T08:22:24.2704879Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-15T08:22:24.2968407Z 8f6632e0768b778eeb40e59e88f724445b03e695
+2026-12-15T08:22:24.3341297Z ##[group]Run actions/setup-node@v4
+2026-12-15T08:22:24.3341691Z with:
+2026-12-15T08:22:24.3341904Z   node-version: 22
+2026-12-15T08:22:24.3342141Z   always-auth: false
+2026-12-15T08:22:24.3342389Z   check-latest: false
+2026-12-15T08:22:24.3346308Z   token: ***
+2026-12-15T08:22:24.3346542Z env:
+2026-12-15T08:22:24.3346748Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:24.3347018Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:24.3347296Z ##[endgroup]
+2026-12-15T08:22:24.5723142Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.5\x64
+2026-12-15T08:22:24.5964632Z (node:9760) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:22:24.5965195Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:24.5967523Z ##[group]Environment details
+2026-12-15T08:22:30.4920073Z node: v22.23.5
+2026-12-15T08:22:30.4920376Z npm: 10.9.9
+2026-12-15T08:22:30.4920927Z yarn: 1.22.22
+2026-12-15T08:22:30.4921767Z ##[endgroup]
+2026-12-15T08:22:30.5187916Z ##[group]Run pnpm/action-setup@v4
+2026-12-15T08:22:30.5188179Z with:
+2026-12-15T08:22:30.5188326Z   version: 11.25.0
+2026-12-15T08:22:30.5188487Z   dest: ~/setup-pnpm
+2026-12-15T08:22:30.5188650Z   run_install: null
+2026-12-15T08:22:30.5188797Z   cache: false
+2026-12-15T08:22:30.5188961Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-15T08:22:30.5189182Z   package_json_file: package.json
+2026-12-15T08:22:30.5189369Z   standalone: false
+2026-12-15T08:22:30.5189522Z env:
+2026-12-15T08:22:30.5189670Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:30.5189855Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:30.5190028Z ##[endgroup]
+2026-12-15T08:22:30.6661884Z ##[group]Running self-installer...
+2026-12-15T08:22:31.0200184Z (node:9912) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T08:22:31.0201399Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:31.2179023Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-15T08:22:31.2251389Z Packages: +1
+2026-12-15T08:22:31.2251694Z +
+2026-12-15T08:22:32.4253312Z Progress: resolved 1, reused 0, downloaded 1, added 0
+2026-12-15T08:22:32.6546406Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-15T08:22:32.7375105Z 
+2026-12-15T08:22:32.7375889Z dependencies:
+2026-12-15T08:22:32.7376265Z + pnpm 11.25.0 (12.29.0 is available)
+2026-12-15T08:22:32.7376476Z 
+2026-12-15T08:22:32.7500546Z Done in 1.9s
+2026-12-15T08:22:32.7672334Z ##[endgroup]
+2026-12-15T08:22:32.7672890Z Installation Completed!
+2026-12-15T08:22:32.8002607Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-15T08:22:32.8002879Z with:
+2026-12-15T08:22:32.8003069Z   targets: wasm32-unknown-unknown
+2026-12-15T08:22:32.8003258Z   toolchain: stable
+2026-12-15T08:22:32.8003409Z env:
+2026-12-15T08:22:32.8003554Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:32.8003732Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:32.8003984Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:32.8004234Z ##[endgroup]
+2026-12-15T08:22:32.8056123Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-15T08:22:32.8185481Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-15T08:22:32.8185795Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-15T08:22:32.8186215Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-15T08:22:32.8186652Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-15T08:22:32.8186914Z [36;1m  exit 1[0m
+2026-12-15T08:22:32.8187172Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-15T08:22:32.8187489Z [36;1m  if [[ Windows == macOS ]]; then[0m
+2026-12-15T08:22:32.8187885Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:32.8188252Z [36;1m  else[0m
+2026-12-15T08:22:32.8188550Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:32.8188903Z [36;1m  fi[0m
+2026-12-15T08:22:32.8189126Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-15T08:22:32.8189516Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:32.8189852Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-15T08:22:32.8190234Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:32.8190624Z [36;1melse[0m
+2026-12-15T08:22:32.8190782Z [36;1m  delimiter=EOF[0m
+2026-12-15T08:22:32.8191026Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-15T08:22:32.8191405Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:32.8191711Z [36;1mfi[0m
+2026-12-15T08:22:32.8255640Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:32.8255948Z env:
+2026-12-15T08:22:32.8256105Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:32.8256429Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:32.8256801Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:32.8257063Z   toolchain: stable
+2026-12-15T08:22:32.8257242Z ##[endgroup]
+2026-12-15T08:22:33.0127694Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=207]
+2026-12-15T08:22:33.0131378Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-15T08:22:33.0238565Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV
+2026-12-15T08:22:33.0238958Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV[0m
+2026-12-15T08:22:33.0251522Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:33.0251813Z env:
+2026-12-15T08:22:33.0251965Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:33.0252149Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:33.0252390Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:33.0252646Z ##[endgroup]
+2026-12-15T08:22:33.0576660Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=44]
+2026-12-15T08:22:33.0580030Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-15T08:22:33.0588580Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-15T08:22:33.0590171Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-15T08:22:33.0695686Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-15T08:22:33.0695987Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-15T08:22:33.0696583Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://win.rustup.rs/x86_64 --output 'D:\a\_temp\rustup-init.exe'[0m
+2026-12-15T08:22:33.0697220Z [36;1m  'D:\a\_temp\rustup-init.exe' --default-toolchain none --no-modify-path -y[0m
+2026-12-15T08:22:33.0697544Z [36;1m  echo "$CARGO_HOME\bin" >> $GITHUB_PATH[0m
+2026-12-15T08:22:33.0697755Z [36;1mfi[0m
+2026-12-15T08:22:33.0708695Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:33.0709010Z env:
+2026-12-15T08:22:33.0709171Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:33.0709358Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:33.0709613Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:33.0709880Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:33.0710083Z ##[endgroup]
+2026-12-15T08:22:33.1185193Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=success;conclusion=success;duration_ms=59]
+2026-12-15T08:22:33.1198532Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-15T08:22:33.1319154Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-15T08:22:33.1319681Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-15T08:22:33.1320005Z [36;1mflags=()[0m
+2026-12-15T08:22:33.1320224Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-15T08:22:33.1320546Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-15T08:22:33.1320933Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-15T08:22:33.1321254Z [36;1mlog=$(mktemp)[0m
+2026-12-15T08:22:33.1321449Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-15T08:22:33.1321759Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-15T08:22:33.1322276Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-15T08:22:33.1322827Z [36;1m    break[0m
+2026-12-15T08:22:33.1323064Z [36;1m  else[0m
+2026-12-15T08:22:33.1323277Z [36;1m    status=$?[0m
+2026-12-15T08:22:33.1323531Z [36;1m  fi[0m
+2026-12-15T08:22:33.1323831Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-15T08:22:33.1324361Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-15T08:22:33.1324780Z [36;1m    exit "$status"[0m
+2026-12-15T08:22:33.1325021Z [36;1m  fi[0m
+2026-12-15T08:22:33.1325555Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-15T08:22:33.1325943Z [36;1m  sleep 30[0m
+2026-12-15T08:22:33.1326166Z [36;1mdone[0m
+2026-12-15T08:22:33.1337471Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:33.1337851Z env:
+2026-12-15T08:22:33.1352692Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:33.1353068Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:33.1353701Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:33.1354133Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:33.1354417Z   toolchain: stable
+2026-12-15T08:22:33.1354593Z   targets: wasm32-unknown-unknown
+2026-12-15T08:22:33.1354786Z   components: 
+2026-12-15T08:22:33.1354945Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-15T08:22:33.1355826Z ##[endgroup]
+2026-12-15T08:22:42.0257308Z info: syncing channel updates for stable-x86_64-pc-windows-msvc
+2026-12-15T08:22:42.9112119Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-15T08:22:42.9274964Z info: downloading component rust-std
+2026-12-15T08:22:45.5190843Z 
+2026-12-15T08:22:45.5823505Z   stable-x86_64-pc-windows-msvc updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.1 (20ddd0171 2026-11-25))
+2026-12-15T08:22:45.5824538Z 
+2026-12-15T08:22:45.6305995Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=12510]
+2026-12-15T08:22:45.6311717Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-15T08:22:45.6419898Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-15T08:22:45.6420216Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-15T08:22:45.6431588Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:45.6431954Z env:
+2026-12-15T08:22:45.6432109Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:45.6432311Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:45.6432551Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:45.6432816Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:45.6433020Z   toolchain: stable
+2026-12-15T08:22:45.6433179Z ##[endgroup]
+2026-12-15T08:22:45.7069356Z info: using existing install for stable-x86_64-pc-windows-msvc
+2026-12-15T08:22:45.7151946Z info: default toolchain set to stable-x86_64-pc-windows-msvc
+2026-12-15T08:22:45.7152360Z 
+2026-12-15T08:22:45.7338059Z   stable-x86_64-pc-windows-msvc unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-15T08:22:45.7338389Z 
+2026-12-15T08:22:45.7410430Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=109]
+2026-12-15T08:22:45.7414703Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-15T08:22:45.7518180Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-15T08:22:45.7518858Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-15T08:22:45.7519351Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-15T08:22:45.7519733Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-15T08:22:45.7530299Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:45.7530596Z env:
+2026-12-15T08:22:45.7530756Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:45.7530946Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:45.7531194Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:45.7531459Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:45.7531672Z   toolchain: stable
+2026-12-15T08:22:45.7531826Z ##[endgroup]
+2026-12-15T08:22:46.8524458Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=1110]
+2026-12-15T08:22:46.8526630Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-15T08:22:46.8623644Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-15T08:22:46.8623942Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-15T08:22:46.8624204Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-15T08:22:46.8624430Z [36;1mfi[0m
+2026-12-15T08:22:46.8635837Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:46.8636139Z env:
+2026-12-15T08:22:46.8636297Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:46.8636488Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:46.8636736Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:46.8637154Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:46.8637357Z ##[endgroup]
+2026-12-15T08:22:46.8961549Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=43]
+2026-12-15T08:22:46.8963482Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-15T08:22:46.9063216Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-15T08:22:46.9063506Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-15T08:22:46.9063761Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-15T08:22:46.9063992Z [36;1mfi[0m
+2026-12-15T08:22:46.9074979Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:46.9075277Z env:
+2026-12-15T08:22:46.9075462Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:46.9075690Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:46.9075971Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:46.9076253Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:46.9076453Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:46.9076613Z ##[endgroup]
+2026-12-15T08:22:46.9406500Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=44]
+2026-12-15T08:22:46.9409887Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-15T08:22:46.9520888Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-15T08:22:46.9521290Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-15T08:22:46.9521791Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-15T08:22:46.9522395Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-15T08:22:46.9522823Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-15T08:22:46.9523193Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-15T08:22:46.9523599Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-15T08:22:46.9523994Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-15T08:22:46.9524346Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-15T08:22:46.9524604Z [36;1m  fi[0m
+2026-12-15T08:22:46.9524748Z [36;1mfi[0m
+2026-12-15T08:22:46.9536357Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:46.9536649Z env:
+2026-12-15T08:22:46.9536803Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:46.9536991Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:46.9537233Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:46.9537502Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:46.9537714Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:46.9537887Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:46.9538056Z   toolchain: stable
+2026-12-15T08:22:46.9538370Z ##[endgroup]
+2026-12-15T08:22:47.1413129Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=200]
+2026-12-15T08:22:47.1416397Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-15T08:22:47.1534497Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-15T08:22:47.1535434Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-15T08:22:47.1536227Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-15T08:22:47.1536814Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-15T08:22:47.1537188Z [36;1mfi[0m
+2026-12-15T08:22:47.1550275Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:47.1550580Z env:
+2026-12-15T08:22:47.1550949Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:47.1551157Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:47.1551399Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:47.1551671Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:47.1551880Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:47.1552049Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:47.1552239Z   toolchain: stable
+2026-12-15T08:22:47.1552405Z ##[endgroup]
+2026-12-15T08:22:47.2641167Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=122]
+2026-12-15T08:22:47.2646030Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-15T08:22:47.2756596Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-15T08:22:47.2756885Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-15T08:22:47.2767736Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T08:22:47.2768037Z env:
+2026-12-15T08:22:47.2768187Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:47.2768389Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:47.2768636Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:47.2768910Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:47.2769118Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:47.2769286Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:47.2769456Z   toolchain: stable
+2026-12-15T08:22:47.2769617Z ##[endgroup]
+2026-12-15T08:22:47.3448263Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-15T08:22:47.3448706Z binary: rustc
+2026-12-15T08:22:47.3449109Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-15T08:22:47.3449530Z commit-date: 2026-11-25
+2026-12-15T08:22:47.3449855Z host: x86_64-pc-windows-msvc
+2026-12-15T08:22:47.3450163Z release: 1.100.1
+2026-12-15T08:22:47.3450435Z LLVM version: 23.1.5
+2026-12-15T08:22:47.3563504Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=91]
+2026-12-15T08:22:47.3741877Z ##[group]Run actions/setup-python@v5
+2026-12-15T08:22:47.3742169Z with:
+2026-12-15T08:22:47.3742326Z   python-version: 3.12
+2026-12-15T08:22:47.3742501Z   check-latest: false
+2026-12-15T08:22:47.3744739Z   token: ***
+2026-12-15T08:22:47.3744904Z   update-environment: true
+2026-12-15T08:22:47.3745093Z   allow-prereleases: false
+2026-12-15T08:22:47.3745260Z   freethreaded: false
+2026-12-15T08:22:47.3745409Z env:
+2026-12-15T08:22:47.3745549Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:47.3745732Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:47.3745978Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:47.3746250Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:47.3746459Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:47.3746629Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:47.3746798Z ##[endgroup]
+2026-12-15T08:22:47.4995621Z ##[group]Installed versions
+2026-12-15T08:22:47.5187592Z (node:6652) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:22:47.5189431Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:47.5189884Z Successfully set up CPython (3.12.10)
+2026-12-15T08:22:47.5190321Z ##[endgroup]
+2026-12-15T08:22:47.5415593Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-15T08:22:47.5415924Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-15T08:22:47.5958716Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:22:47.5959201Z env:
+2026-12-15T08:22:47.5959431Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:47.5959697Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:47.5959949Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:47.5960215Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:47.5960420Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:47.5960583Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:47.5960823Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:47.5961203Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:22:47.5961553Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:47.5961917Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:47.5962215Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:47.5962458Z ##[endgroup]
+2026-12-15T08:22:49.2186216Z Scope: all 2 workspace projects
+2026-12-15T08:22:49.4565034Z ? Verifying lockfile against supply-chain policies (359 entries)...
+2026-12-15T08:22:49.4673748Z Lockfile is up to date, resolution step is skipped
+2026-12-15T08:22:49.6601785Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-15T08:22:49.7233352Z Packages: +298
+2026-12-15T08:22:49.7233898Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-15T08:22:50.3811067Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-15T08:22:50.3817006Z   Content-addressable store is at: D:\.pnpm-store\v11
+2026-12-15T08:22:50.3818621Z   Virtual store is at:             node_modules/.pnpm
+2026-12-15T08:22:50.6660243Z Progress: resolved 298, reused 0, downloaded 8, added 2
+2026-12-15T08:22:51.6659113Z Progress: resolved 298, reused 0, downloaded 38, added 6
+2026-12-15T08:22:52.6667145Z Progress: resolved 298, reused 0, downloaded 84, added 9
+2026-12-15T08:22:53.2811203Z ✓ Lockfile passes supply-chain policies (359 entries in 3.8s)
+2026-12-15T08:22:53.6662545Z Progress: resolved 298, reused 0, downloaded 298, added 42
+2026-12-15T08:22:54.5357192Z Progress: resolved 298, reused 0, downloaded 298, added 298, done
+2026-12-15T08:22:54.6966383Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2026-12-15T08:22:54.8718787Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2026-12-15T08:22:54.9437605Z 
+2026-12-15T08:22:54.9438175Z dependencies:
+2026-12-15T08:22:54.9438543Z + @betteroffice/docx 0.5.1
+2026-12-15T08:22:54.9438947Z + @betteroffice/docx-i18n 0.5.1
+2026-12-15T08:22:54.9439304Z + @betteroffice/docx-react 0.5.1
+2026-12-15T08:22:54.9439643Z + @betteroffice/fonts 0.4.0
+2026-12-15T08:22:54.9439982Z + @betteroffice/fonts-cjk 0.4.0
+2026-12-15T08:22:54.9440331Z + @betteroffice/pptx 0.5.1
+2026-12-15T08:22:54.9440654Z + @betteroffice/pptx-i18n 0.5.1
+2026-12-15T08:22:54.9440993Z + @betteroffice/pptx-react 0.5.1
+2026-12-15T08:22:54.9441304Z + @betteroffice/xlsx 0.5.1
+2026-12-15T08:22:54.9441614Z + @betteroffice/xlsx-i18n 0.5.1
+2026-12-15T08:22:54.9441958Z + @betteroffice/xlsx-react 0.5.1
+2026-12-15T08:22:54.9442275Z + @fontsource/inter 5.3.0
+2026-12-15T08:22:54.9442612Z + @fontsource/space-grotesk 5.3.0
+2026-12-15T08:22:54.9442945Z + @tauri-apps/api 2.12.4
+2026-12-15T08:22:54.9443321Z + @tauri-apps/plugin-clipboard-manager 2.3.2
+2026-12-15T08:22:54.9443687Z + @xmldom/xmldom 0.9.12
+2026-12-15T08:22:54.9443924Z + buffer 6.0.3
+2026-12-15T08:22:54.9444915Z + events 3.3.0
+2026-12-15T08:22:54.9445511Z + fflate 0.8.3
+2026-12-15T08:22:54.9445747Z + i18next 26.5.3
+2026-12-15T08:22:54.9446015Z + lucide-react 0.468.0
+2026-12-15T08:22:54.9446300Z + mathjax-full 3.2.2
+2026-12-15T08:22:54.9446596Z + mdast-util-from-markdown 2.1.0
+2026-12-15T08:22:54.9449366Z + mdast-util-gfm 3.1.0
+2026-12-15T08:22:54.9449794Z + mdb-reader 3.2.0
+2026-12-15T08:22:54.9450108Z + micromark-extension-gfm 3.0.0
+2026-12-15T08:22:54.9450412Z + process 0.11.10
+2026-12-15T08:22:54.9450641Z + react 19.3.1
+2026-12-15T08:22:54.9450873Z + react-dom 19.3.1
+2026-12-15T08:22:54.9451130Z + react-i18next 17.1.0
+2026-12-15T08:22:54.9451412Z + react-markdown 10.1.0
+2026-12-15T08:22:54.9451687Z + remark-gfm 4.0.1
+2026-12-15T08:22:54.9451943Z + sql.js 1.14.2
+2026-12-15T08:22:54.9452172Z + stream-browserify 3.0.0
+2026-12-15T08:22:54.9452349Z 
+2026-12-15T08:22:54.9452441Z devDependencies:
+2026-12-15T08:22:54.9452691Z + @tauri-apps/cli 2.12.3
+2026-12-15T08:22:54.9452969Z + @types/node 22.20.5
+2026-12-15T08:22:54.9453220Z + @types/react 19.3.0
+2026-12-15T08:22:54.9453490Z + @types/react-dom 19.3.0
+2026-12-15T08:22:54.9453746Z + @types/sql.js 1.4.11
+2026-12-15T08:22:54.9454006Z + playwright 1.62.1
+2026-12-15T08:22:54.9454244Z + prettier 3.6.2
+2026-12-15T08:22:54.9454499Z + typescript 5.9.3
+2026-12-15T08:22:54.9454737Z + vite 7.3.7
+2026-12-15T08:22:54.9454949Z + vitest 3.2.7
+2026-12-15T08:22:54.9455082Z 
+2026-12-15T08:22:54.9923392Z Done in 7s using pnpm v11.25.0
+2026-12-15T08:22:55.2768580Z ##[group]Run actions/cache@v4
+2026-12-15T08:22:55.2768890Z with:
+2026-12-15T08:22:55.2769065Z   path: .local/lettertypen-cache
+2026-12-15T08:22:55.2769398Z   key: lettertypen-e8c9325cee5302608615965ee2a87f94b704c75d6b7892927fc29899e746f1fe
+2026-12-15T08:22:55.2769745Z   enableCrossOsArchive: false
+2026-12-15T08:22:55.2769932Z   fail-on-cache-miss: false
+2026-12-15T08:22:55.2770106Z   lookup-only: false
+2026-12-15T08:22:55.2770268Z   save-always: false
+2026-12-15T08:22:55.2770419Z env:
+2026-12-15T08:22:55.2770570Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:55.2770782Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:55.2771021Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:55.2771287Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:55.2771488Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:55.2771656Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:55.2771888Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:55.2772268Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:22:55.2772616Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:55.2772918Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:55.2773220Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:55.2773455Z ##[endgroup]
+2026-12-15T08:22:55.3860540Z (node:6140) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:22:55.3861546Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:55.7441649Z Cache hit for: lettertypen-e8c9325cee5302608615965ee2a87f94b704c75d6b7892927fc29899e746f1fe
+2026-12-15T08:22:55.7527414Z (node:6140) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T08:22:56.5125844Z Received 8063329 of 8063329 (100.0%), 13.7 MBs/sec
+2026-12-15T08:22:56.5127063Z Cache Size: ~8 MB (8063329 B)
+2026-12-15T08:22:56.5149650Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/6b51bb1e-5895-42b7-a4af-d4aa6fa5488d/cache.tzst -P -C D:/a/open-office-studio/open-office-studio --force-local --use-compress-program "zstd -d"
+2026-12-15T08:22:56.7723082Z Cache restored successfully
+2026-12-15T08:22:56.7815850Z Cache restored from key: lettertypen-e8c9325cee5302608615965ee2a87f94b704c75d6b7892927fc29899e746f1fe
+2026-12-15T08:22:56.8053305Z ##[group]Run node scripts/haal-lettertypen.mjs
+2026-12-15T08:22:56.8053799Z [36;1mnode scripts/haal-lettertypen.mjs[0m
+2026-12-15T08:22:56.8112230Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:22:56.8112631Z env:
+2026-12-15T08:22:56.8112849Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:56.8113055Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:56.8113303Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:56.8113578Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:56.8113791Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:56.8113976Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:56.8114229Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:56.8114593Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:22:56.8114947Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:56.8115314Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:56.8115636Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:56.8115884Z ##[endgroup]
+2026-12-15T08:22:57.2187548Z Lettertypen: 20 extra families (18.3 MB) uit de cache.
+2026-12-15T08:22:57.4113572Z ##[group]Run actions/cache@v4
+2026-12-15T08:22:57.4113841Z with:
+2026-12-15T08:22:57.4114013Z   path: .local/woordenboeken-cache
+2026-12-15T08:22:57.4114352Z   key: woordenboeken-f713ef53c8f2715a913599c7550f7910b27ac502c8dc768fa8a3e2a8342e317d
+2026-12-15T08:22:57.4114711Z   enableCrossOsArchive: false
+2026-12-15T08:22:57.4114901Z   fail-on-cache-miss: false
+2026-12-15T08:22:57.4115084Z   lookup-only: false
+2026-12-15T08:22:57.4115243Z   save-always: false
+2026-12-15T08:22:57.4115390Z env:
+2026-12-15T08:22:57.4115540Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:57.4115723Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:57.4115960Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:57.4116247Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:57.4116463Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:57.4116632Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:57.4116868Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:57.4117242Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:22:57.4117584Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:57.4117895Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:57.4118207Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:57.4118448Z ##[endgroup]
+2026-12-15T08:22:57.5165540Z (node:7580) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T08:22:57.5166290Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T08:22:57.7585547Z Cache hit for: woordenboeken-f713ef53c8f2715a913599c7550f7910b27ac502c8dc768fa8a3e2a8342e317d
+2026-12-15T08:22:57.7671839Z (node:7580) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T08:22:58.2722160Z Received 1135067 of 1135067 (100.0%), 3.4 MBs/sec
+2026-12-15T08:22:58.2723326Z Cache Size: ~1 MB (1135067 B)
+2026-12-15T08:22:58.2744124Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/4b659f0c-848f-4c07-89fd-f4f5882d1019/cache.tzst -P -C D:/a/open-office-studio/open-office-studio --force-local --use-compress-program "zstd -d"
+2026-12-15T08:22:58.3513921Z Cache restored successfully
+2026-12-15T08:22:58.3600185Z Cache restored from key: woordenboeken-f713ef53c8f2715a913599c7550f7910b27ac502c8dc768fa8a3e2a8342e317d
+2026-12-15T08:22:58.3836233Z ##[group]Run node scripts/haal-woordenboeken.mjs
+2026-12-15T08:22:58.3836990Z [36;1mnode scripts/haal-woordenboeken.mjs[0m
+2026-12-15T08:22:58.3908253Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:22:58.3908720Z env:
+2026-12-15T08:22:58.3908973Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:58.3909301Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:58.3909717Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:58.3910183Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:58.3910550Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:58.3910827Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:58.3911245Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:58.3911860Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:22:58.3912471Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:58.3913067Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:58.3913609Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:58.3914060Z ##[endgroup]
+2026-12-15T08:22:58.6990788Z Woordenboeken: 3 talen (3.6 MB) uit de cache.
+2026-12-15T08:22:58.8064223Z ##[group]Run cargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib
+2026-12-15T08:22:58.8064762Z [36;1mcargo test --manifest-path src/spelling/rust/Cargo.toml --locked --lib[0m
+2026-12-15T08:22:58.8120059Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:22:58.8120339Z env:
+2026-12-15T08:22:58.8120506Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:22:58.8120704Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:22:58.8120961Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:22:58.8121246Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:22:58.8121464Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:22:58.8121640Z   CARGO_TERM_COLOR: always
+2026-12-15T08:22:58.8121897Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:58.8122265Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:22:58.8122648Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:58.8122974Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:58.8123475Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:22:58.8123738Z ##[endgroup]
+2026-12-15T08:23:01.7641631Z [1m[92m    Updating[0m crates.io index
+2026-12-15T08:23:02.4373346Z [1m[92m Downloading[0m crates ...
+2026-12-15T08:23:02.6380294Z [1m[92m  Downloaded[0m foldhash v0.2.0
+2026-12-15T08:23:02.6708861Z [1m[92m  Downloaded[0m hashbrown v0.17.1
+2026-12-15T08:23:02.7116863Z [1m[92m  Downloaded[0m spellbook v0.4.2
+2026-12-15T08:23:03.2001379Z [1m[92m   Compiling[0m foldhash v0.2.0
+2026-12-15T08:23:03.2001974Z [1m[92m   Compiling[0m hashbrown v0.17.1
+2026-12-15T08:23:11.2791287Z [1m[92m   Compiling[0m spellbook v0.4.2
+2026-12-15T08:23:13.6755842Z [1m[92m   Compiling[0m oos-spelling v0.1.0 (D:\a\open-office-studio\open-office-studio\src\spelling\rust)
+2026-12-15T08:23:17.2407554Z [1m[92m    Finished[0m `test` profile [unoptimized] target(s) in 17.20s
+2026-12-15T08:23:17.2492677Z [1m[92m     Running[0m unittests src\lib.rs (src\spelling\rust\target\debug\build\oos-spelling/9c0eb96abc7c9cae\out\oos_spelling-9c0eb96abc7c9cae.exe)
+2026-12-15T08:23:17.2586225Z 
+2026-12-15T08:23:17.2586395Z running 1 test
+2026-12-15T08:23:17.2594496Z test tests::klein_woordenboek ... ok
+2026-12-15T08:23:17.2595269Z 
+2026-12-15T08:23:17.2596034Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-15T08:23:17.2596507Z 
+2026-12-15T08:23:17.4118362Z ##[group]Run node scripts/bouw-spelling-wasm.mjs
+2026-12-15T08:23:17.4118734Z [36;1mnode scripts/bouw-spelling-wasm.mjs[0m
+2026-12-15T08:23:17.4174741Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:23:17.4175031Z env:
+2026-12-15T08:23:17.4175369Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:17.4175576Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:17.4175823Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:23:17.4176102Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:23:17.4176315Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:17.4176488Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:17.4176735Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:17.4177090Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:23:17.4177441Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:17.4177793Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:17.4178100Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:17.4178340Z ##[endgroup]
+2026-12-15T08:23:28.4867157Z Spellingmodule: gebouwd (663989181ec0cd4b).
+2026-12-15T08:23:28.6078806Z ##[group]Run pnpm versie:check
+2026-12-15T08:23:28.6079108Z [36;1mpnpm versie:check[0m
+2026-12-15T08:23:28.6132800Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:23:28.6133081Z env:
+2026-12-15T08:23:28.6133240Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:28.6133440Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:28.6133695Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:23:28.6133968Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:23:28.6134184Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:28.6134358Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:28.6134607Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:28.6134964Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:23:28.6135313Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:28.6135663Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:28.6135976Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:28.6136218Z ##[endgroup]
+2026-12-15T08:23:29.3953857Z $ node scripts/controleer-weekversie.mjs
+2026-12-15T08:23:29.4520775Z Office en Database gebruiken weekversie 2026-W50.2.
+2026-12-15T08:23:29.5665271Z ##[group]Run node scripts/corpus-download.mjs docs/tests/smoke-manifest.json
+2026-12-15T08:23:29.5665780Z [36;1mnode scripts/corpus-download.mjs docs/tests/smoke-manifest.json[0m
+2026-12-15T08:23:29.5721870Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:23:29.5722146Z env:
+2026-12-15T08:23:29.5722307Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:29.5722518Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:29.5722771Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:23:29.5723059Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:23:29.5723269Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:29.5723438Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:29.5723709Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:29.5724068Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:23:29.5724452Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:29.5724765Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:29.5725078Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:29.5725331Z ##[endgroup]
+2026-12-15T08:23:30.6271241Z {
+2026-12-15T08:23:30.6271484Z   "totaal": 12,
+2026-12-15T08:23:30.6271703Z   "opgehaald": 12,
+2026-12-15T08:23:30.6272075Z   "formaten": {
+2026-12-15T08:23:30.6272239Z     "xlsx": 1,
+2026-12-15T08:23:30.6272395Z     "mdb": 6,
+2026-12-15T08:23:30.6272544Z     "accdb": 5
+2026-12-15T08:23:30.6272703Z   }
+2026-12-15T08:23:30.6272846Z }
+2026-12-15T08:23:30.7326491Z ##[group]Run pnpm exec vitest run src/import/wq2.test.ts src/presentatie/uop.test.ts
+2026-12-15T08:23:30.7327207Z [36;1mpnpm exec vitest run src/import/wq2.test.ts src/presentatie/uop.test.ts[0m
+2026-12-15T08:23:30.7448820Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:23:30.7449121Z env:
+2026-12-15T08:23:30.7449286Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:30.7449484Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:30.7449742Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:23:30.7450270Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:23:30.7450490Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:30.7450681Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:30.7450926Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:30.7451380Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:23:30.7451774Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:30.7452096Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:30.7452418Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:30.7452667Z ##[endgroup]
+2026-12-15T08:23:32.2728334Z 
+2026-12-15T08:23:32.2730922Z [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/a/open-office-studio/open-office-studio[39m
+2026-12-15T08:23:32.2731257Z 
+2026-12-15T08:23:34.0482279Z  [32m✓[39m src/presentatie/uop.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 433[2mms[22m[39m
+2026-12-15T08:23:34.0816024Z  [32m✓[39m src/import/wq2.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 448[2mms[22m[39m
+2026-12-15T08:23:34.1018518Z 
+2026-12-15T08:23:34.1020006Z [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+2026-12-15T08:23:34.1021037Z [2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+2026-12-15T08:23:34.1022501Z [2m   Start at [22m 08:23:32
+2026-12-15T08:23:34.1023559Z [2m   Duration [22m 1.83s[2m (transform 510ms, setup 918ms, collect 1.19s, tests 881ms, environment 0ms, prepare 206ms)[22m
+2026-12-15T08:23:34.1024267Z 
+2026-12-15T08:23:34.3649766Z ##[group]Run ./scripts/voorbereiden-windows.ps1
+2026-12-15T08:23:34.3650128Z [36;1m./scripts/voorbereiden-windows.ps1[0m
+2026-12-15T08:23:34.3706367Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:23:34.3706644Z env:
+2026-12-15T08:23:34.3706805Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:23:34.3706999Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:23:34.3707245Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:23:34.3707527Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:23:34.3707738Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:23:34.3707912Z   CARGO_TERM_COLOR: always
+2026-12-15T08:23:34.3708167Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:34.3708528Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:23:34.3708879Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:34.3709242Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:34.3709547Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:23:34.3709797Z ##[endgroup]
+2026-12-15T08:23:34.6627768Z [1m[92m    Updating[0m crates.io index
+2026-12-15T08:23:36.2335232Z [1m[92m Downloading[0m crates ...
+2026-12-15T08:23:36.3186723Z [1m[92m  Downloaded[0m zeroize_derive v1.5.0
+2026-12-15T08:23:36.6775313Z [1m[92m  Downloaded[0m tokio-macros v2.7.2
+2026-12-15T08:23:36.7215456Z [1m[92m  Downloaded[0m windows-link v0.2.1
+2026-12-15T08:23:36.7597462Z [1m[92m  Downloaded[0m crossbeam-utils v0.8.23
+2026-12-15T08:23:36.9159089Z [1m[92m  Downloaded[0m time-core v0.1.9
+2026-12-15T08:23:36.9809929Z [1m[92m  Downloaded[0m potential_utf v0.1.6
+2026-12-15T08:23:37.0599311Z [1m[92m  Downloaded[0m percent-encoding v2.3.2
+2026-12-15T08:23:37.0888402Z [1m[92m  Downloaded[0m untrusted v0.9.0
+2026-12-15T08:23:37.1631771Z [1m[92m  Downloaded[0m num-conv v0.2.2
+2026-12-15T08:23:37.2135793Z [1m[92m  Downloaded[0m cfg-if v1.0.5
+2026-12-15T08:23:37.3234813Z [1m[92m  Downloaded[0m serde_spanned v1.1.2
+2026-12-15T08:23:37.3985268Z [1m[92m  Downloaded[0m serialize-to-javascript v0.1.2
+2026-12-15T08:23:37.4607462Z [1m[92m  Downloaded[0m sync_wrapper v1.0.2
+2026-12-15T08:23:37.4828750Z [1m[92m  Downloaded[0m yoke-derive v0.8.4
+2026-12-15T08:23:37.5050924Z [1m[92m  Downloaded[0m zerofrom v0.1.8
+2026-12-15T08:23:37.5297500Z [1m[92m  Downloaded[0m idna_adapter v1.2.2
+2026-12-15T08:23:37.5487447Z [1m[92m  Downloaded[0m form_urlencoded v1.2.2
+2026-12-15T08:23:37.5836316Z [1m[92m  Downloaded[0m same-file v1.0.6
+2026-12-15T08:23:37.6415694Z [1m[92m  Downloaded[0m subtle v2.6.1
+2026-12-15T08:23:38.0247384Z [1m[92m  Downloaded[0m utf8_iter v1.0.4
+2026-12-15T08:23:38.0580419Z [1m[92m  Downloaded[0m zerofrom-derive v0.1.8
+2026-12-15T08:23:38.1134157Z [1m[92m  Downloaded[0m equivalent v1.0.3
+2026-12-15T08:23:38.1405231Z [1m[92m  Downloaded[0m winapi-util v0.1.11
+2026-12-15T08:23:38.1514483Z [1m[92m  Downloaded[0m windows-threading v0.2.1
+2026-12-15T08:23:38.1588563Z [1m[92m  Downloaded[0m pin-project-lite v0.2.17
+2026-12-15T08:23:38.6382954Z [1m[92m  Downloaded[0m synstructure v0.14.0
+2026-12-15T08:23:38.6768152Z [1m[92m  Downloaded[0m displaydoc v0.2.7
+2026-12-15T08:23:38.7049861Z [1m[92m  Downloaded[0m toml_datetime v1.1.2+spec-1.1.0
+2026-12-15T08:23:38.7158652Z [1m[92m  Downloaded[0m serde_repr v0.1.21
+2026-12-15T08:23:38.7443090Z [1m[92m  Downloaded[0m zeroize v1.9.1
+2026-12-15T08:23:38.7552143Z [1m[92m  Downloaded[0m quote v1.0.47
+2026-12-15T08:23:38.7997003Z [1m[92m  Downloaded[0m rand_core v0.10.1
+2026-12-15T08:23:38.8289010Z [1m[92m  Downloaded[0m stable_deref_trait v1.2.1
+2026-12-15T08:23:38.8387040Z [1m[92m  Downloaded[0m vswhom-sys v0.1.3
+2026-12-15T08:23:38.8549938Z [1m[92m  Downloaded[0m try-lock v0.2.5
+2026-12-15T08:23:38.8716390Z [1m[92m  Downloaded[0m quick-error v2.0.1
+2026-12-15T08:23:38.8867841Z [1m[92m  Downloaded[0m tower-layer v0.3.3
+2026-12-15T08:23:38.8997445Z [1m[92m  Downloaded[0m futures-task v0.3.34
+2026-12-15T08:23:38.9223176Z [1m[92m  Downloaded[0m adler2 v2.0.1
+2026-12-15T08:23:38.9496056Z [1m[92m  Downloaded[0m futures-io v0.3.34
+2026-12-15T08:23:38.9676624Z [1m[92m  Downloaded[0m tower-service v0.3.3
+2026-12-15T08:23:38.9745414Z [1m[92m  Downloaded[0m powerfmt v0.2.1
+2026-12-15T08:23:38.9986236Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.15
+2026-12-15T08:23:39.0278194Z [1m[92m  Downloaded[0m zerovec-derive v0.11.6
+2026-12-15T08:23:39.6073691Z [1m[92m  Downloaded[0m shlex v2.0.1
+2026-12-15T08:23:39.6168718Z [1m[92m  Downloaded[0m critical-section v1.2.0
+2026-12-15T08:23:39.6360328Z [1m[92m  Downloaded[0m fastrand v2.5.0
+2026-12-15T08:23:39.6452945Z [1m[92m  Downloaded[0m deranged v0.5.9
+2026-12-15T08:23:39.6537039Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2026-12-15T08:23:39.7259217Z [1m[92m  Downloaded[0m tauri-plugin v2.7.2
+2026-12-15T08:23:39.7339015Z [1m[92m  Downloaded[0m toml_writer v1.1.3+spec-1.1.0
+2026-12-15T08:23:39.7462762Z [1m[92m  Downloaded[0m tokio-rustls v0.26.6
+2026-12-15T08:23:39.7618930Z [1m[92m  Downloaded[0m walkdir v2.5.0
+2026-12-15T08:23:40.8093914Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2026-12-15T08:23:40.8314436Z [1m[92m  Downloaded[0m writeable v0.6.4
+2026-12-15T08:23:40.8473990Z [1m[92m  Downloaded[0m async-channel v1.9.0
+2026-12-15T08:23:40.8561837Z [1m[92m  Downloaded[0m rustls-pki-types v1.15.1
+2026-12-15T08:23:40.8840657Z [1m[92m  Downloaded[0m tinystr v0.8.4
+2026-12-15T08:23:40.8999475Z [1m[92m  Downloaded[0m tempfile v3.27.0
+2026-12-15T08:23:40.9210439Z [1m[92m  Downloaded[0m smallvec v1.16.3
+2026-12-15T08:23:40.9296789Z [1m[92m  Downloaded[0m litemap v0.8.3
+2026-12-15T08:23:40.9552564Z [1m[92m  Downloaded[0m time-macros v0.2.32
+2026-12-15T08:23:40.9773887Z [1m[92m  Downloaded[0m block-buffer v0.10.4
+2026-12-15T08:23:40.9880057Z [1m[92m  Downloaded[0m unicode-ident v1.0.27
+2026-12-15T08:23:41.0471972Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2026-12-15T08:23:41.0763494Z [1m[92m  Downloaded[0m yoke v0.8.3
+2026-12-15T08:23:41.0941305Z [1m[92m  Downloaded[0m icu_provider v2.3.1
+2026-12-15T08:23:41.1137619Z [1m[92m  Downloaded[0m urlpattern v0.6.0
+2026-12-15T08:23:41.1352806Z [1m[92m  Downloaded[0m heck v0.5.0
+2026-12-15T08:23:41.1473884Z [1m[92m  Downloaded[0m socket2 v0.6.5
+2026-12-15T08:23:41.1584085Z [1m[92m  Downloaded[0m pin-utils v0.1.1
+2026-12-15T08:23:41.1681223Z [1m[92m  Downloaded[0m event-listener-strategy v0.5.4
+2026-12-15T08:23:41.1765848Z [1m[92m  Downloaded[0m ref-cast-impl v1.0.27
+2026-12-15T08:23:41.1835141Z [1m[92m  Downloaded[0m getrandom v0.2.17
+2026-12-15T08:23:41.2121850Z [1m[92m  Downloaded[0m serde_with_macros v3.24.0
+2026-12-15T08:23:41.2259199Z [1m[92m  Downloaded[0m option-ext v0.2.0
+2026-12-15T08:23:41.2357185Z [1m[92m  Downloaded[0m futures-sink v0.3.34
+2026-12-15T08:23:41.2423291Z [1m[92m  Downloaded[0m futures-core v0.3.34
+2026-12-15T08:23:41.2574192Z [1m[92m  Downloaded[0m want v0.3.2
+2026-12-15T08:23:41.2646720Z [1m[92m  Downloaded[0m serialize-to-javascript-impl v0.1.2
+2026-12-15T08:23:41.2709731Z [1m[92m  Downloaded[0m http-body v1.1.0
+2026-12-15T08:23:41.2793857Z [1m[92m  Downloaded[0m crossbeam-epoch v0.9.21
+2026-12-15T08:23:41.3015269Z [1m[92m  Downloaded[0m proc-macro2 v1.0.107
+2026-12-15T08:23:41.3599122Z [1m[92m  Downloaded[0m uuid v1.28.0
+2026-12-15T08:23:41.3820210Z [1m[92m  Downloaded[0m getrandom v0.4.3
+2026-12-15T08:23:41.4201331Z [1m[92m  Downloaded[0m serde_derive v1.0.229
+2026-12-15T08:23:41.4501854Z [1m[92m  Downloaded[0m log v0.4.34
+2026-12-15T08:23:41.4652859Z [1m[92m  Downloaded[0m crc32fast v1.5.3
+2026-12-15T08:23:41.4828410Z [1m[92m  Downloaded[0m icu_locale_core v2.3.0
+2026-12-15T08:23:41.5513777Z [1m[92m  Downloaded[0m icu_normalizer_data v2.3.0
+2026-12-15T08:23:41.5719625Z [1m[92m  Downloaded[0m toml v1.1.8+spec-1.1.0
+2026-12-15T08:23:41.6078017Z [1m[92m  Downloaded[0m toml_parser v1.1.5+spec-1.1.0
+2026-12-15T08:23:41.6246196Z [1m[92m  Downloaded[0m version_check v0.9.5
+2026-12-15T08:23:41.6382105Z [1m[92m  Downloaded[0m cpufeatures v0.2.17
+2026-12-15T08:23:41.6535890Z [1m[92m  Downloaded[0m vswhom v0.1.0
+2026-12-15T08:23:41.6624637Z [1m[92m  Downloaded[0m prefix-trie v0.8.4
+2026-12-15T08:23:41.6946000Z [1m[92m  Downloaded[0m serde_core v1.0.229
+2026-12-15T08:23:41.7170061Z [1m[92m  Downloaded[0m bytes v1.12.1
+2026-12-15T08:23:41.7455380Z [1m[92m  Downloaded[0m serde v1.0.229
+2026-12-15T08:23:41.7893775Z [1m[92m  Downloaded[0m rustls-webpki v0.103.15
+2026-12-15T08:23:42.1585122Z [1m[92m  Downloaded[0m tauri-plugin-updater v2.14.0
+2026-12-15T08:23:42.1748447Z [1m[92m  Downloaded[0m memchr v2.8.3
+2026-12-15T08:23:42.2117706Z [1m[92m  Downloaded[0m indexmap v2.14.2
+2026-12-15T08:23:42.2379241Z [1m[92m  Downloaded[0m url v2.5.8
+2026-12-15T08:23:42.2560532Z [1m[92m  Downloaded[0m icu_properties v2.3.0
+2026-12-15T08:23:42.2722076Z [1m[92m  Downloaded[0m zerotrie v0.2.5
+2026-12-15T08:23:42.2990909Z [1m[92m  Downloaded[0m icu_collections v2.3.0
+2026-12-15T08:23:42.3527476Z [1m[92m  Downloaded[0m mio v1.2.4
+2026-12-15T08:23:42.3972792Z [1m[92m  Downloaded[0m zip v4.6.1
+2026-12-15T08:23:42.4216169Z [1m[92m  Downloaded[0m zerovec v0.11.8
+2026-12-15T08:23:42.4705734Z [1m[92m  Downloaded[0m darling_core v0.24.1
+2026-12-15T08:23:42.5260457Z [1m[92m  Downloaded[0m serde-untagged v0.1.9
+2026-12-15T08:23:42.5368794Z [1m[92m  Downloaded[0m typeid v1.0.3
+2026-12-15T08:23:42.5454976Z [1m[92m  Downloaded[0m scopeguard v1.2.0
+2026-12-15T08:23:42.5536379Z [1m[92m  Downloaded[0m rustversion v1.0.23
+2026-12-15T08:23:42.5781946Z [1m[92m  Downloaded[0m phf_macros v0.13.1
+2026-12-15T08:23:42.5846537Z [1m[92m  Downloaded[0m web-time v1.1.0
+2026-12-15T08:23:42.5941351Z [1m[92m  Downloaded[0m fnv v1.0.7
+2026-12-15T08:23:42.6005815Z [1m[92m  Downloaded[0m phf_codegen v0.13.1
+2026-12-15T08:23:42.6071364Z [1m[92m  Downloaded[0m rustc_version v0.4.1
+2026-12-15T08:23:42.6158022Z [1m[92m  Downloaded[0m dtoa-short v0.3.5
+2026-12-15T08:23:42.6247078Z [1m[92m  Downloaded[0m string_cache v0.9.0
+2026-12-15T08:23:42.6406342Z [1m[92m  Downloaded[0m alloc-no-stdlib v3.0.0
+2026-12-15T08:23:42.6541122Z [1m[92m  Downloaded[0m dirs-sys v0.5.0
+2026-12-15T08:23:42.6643963Z [1m[92m  Downloaded[0m futures-macro v0.3.34
+2026-12-15T08:23:42.6718085Z [1m[92m  Downloaded[0m atomic-waker v1.1.2
+2026-12-15T08:23:42.6796886Z [1m[92m  Downloaded[0m async-compression v0.4.51
+2026-12-15T08:23:42.7281695Z [1m[92m  Downloaded[0m syn v2.0.119
+2026-12-15T08:23:42.7993481Z [1m[92m  Downloaded[0m cc v1.9.0
+2026-12-15T08:23:42.8237845Z [1m[92m  Downloaded[0m portable-atomic v1.15.0
+2026-12-15T08:23:42.8873533Z [1m[92m  Downloaded[0m idna v1.1.0
+2026-12-15T08:23:42.9052590Z [1m[92m  Downloaded[0m icu_properties_data v2.3.0
+2026-12-15T08:23:43.0333389Z [1m[92m  Downloaded[0m tauri-utils v2.10.2
+2026-12-15T08:23:43.0577021Z [1m[92m  Downloaded[0m regex v1.13.1
+2026-12-15T08:23:43.0942138Z [1m[92m  Downloaded[0m aho-corasick v1.1.5
+2026-12-15T08:23:43.1284551Z [1m[92m  Downloaded[0m serde_with v3.24.0
+2026-12-15T08:23:43.8036988Z [1m[92m  Downloaded[0m serde_json v1.0.154
+2026-12-15T08:23:43.8632896Z [1m[92m  Downloaded[0m hashbrown v0.12.3
+2026-12-15T08:23:43.8832393Z [1m[92m  Downloaded[0m num-traits v0.2.19
+2026-12-15T08:23:43.9045660Z [1m[92m  Downloaded[0m tendril v0.5.1
+2026-12-15T08:23:43.9178116Z [1m[92m  Downloaded[0m cssparser v0.37.0
+2026-12-15T08:23:43.9338481Z [1m[92m  Downloaded[0m parking_lot v0.12.5
+2026-12-15T08:23:43.9508724Z [1m[92m  Downloaded[0m anyhow v1.0.104
+2026-12-15T08:23:43.9897279Z [1m[92m  Downloaded[0m webview2-com-macros v0.8.1
+2026-12-15T08:23:43.9963386Z [1m[92m  Downloaded[0m dpi v0.1.2
+2026-12-15T08:23:44.0038729Z [1m[92m  Downloaded[0m static_vcruntime v3.0.0
+2026-12-15T08:23:44.0195639Z [1m[92m  Downloaded[0m dirs v7.0.0
+2026-12-15T08:23:44.0283729Z [1m[92m  Downloaded[0m generic-array v0.14.7
+2026-12-15T08:23:44.0398905Z [1m[92m  Downloaded[0m webview2-com v0.39.1
+2026-12-15T08:23:44.0474733Z [1m[92m  Downloaded[0m embed-resource v3.0.12
+2026-12-15T08:23:44.0615133Z [1m[92m  Downloaded[0m minisign-verify v0.3.0
+2026-12-15T08:23:44.0779730Z [1m[92m  Downloaded[0m jiff-tzdb-platform v0.1.3
+2026-12-15T08:23:44.0941499Z [1m[92m  Downloaded[0m crypto-common v0.1.7
+2026-12-15T08:23:44.1010113Z [1m[92m  Downloaded[0m tauri-winres v0.3.7
+2026-12-15T08:23:44.1135017Z [1m[92m  Downloaded[0m zune-core v0.5.3
+2026-12-15T08:23:44.1331833Z [1m[92m  Downloaded[0m webpki-roots v1.0.9
+2026-12-15T08:23:44.1438471Z [1m[92m  Downloaded[0m winnow v1.0.4
+2026-12-15T08:23:44.2144422Z [1m[92m  Downloaded[0m fdeflate v0.3.7
+2026-12-15T08:23:44.2299067Z [1m[92m  Downloaded[0m mime v0.3.17
+2026-12-15T08:23:44.2389464Z [1m[92m  Downloaded[0m ipnet v2.12.2
+2026-12-15T08:23:44.2511701Z [1m[92m  Downloaded[0m attribute-derive v0.10.5
+2026-12-15T08:23:44.2635881Z [1m[92m  Downloaded[0m derive-where v1.7.0
+2026-12-15T08:23:44.3031687Z [1m[92m  Downloaded[0m roxmltree v0.20.0
+2026-12-15T08:23:44.4204723Z [1m[92m  Downloaded[0m syn v3.0.9
+2026-12-15T08:23:44.4854016Z [1m[92m  Downloaded[0m rustls v0.23.46
+2026-12-15T08:23:44.8993176Z [1m[92m  Downloaded[0m time v0.3.55
+2026-12-15T08:23:45.0136289Z [1m[92m  Downloaded[0m regex-syntax v0.8.11
+2026-12-15T08:23:45.0464066Z [1m[92m  Downloaded[0m quick-xml v0.42.0
+2026-12-15T08:23:45.0839398Z [1m[92m  Downloaded[0m interpolator v0.5.0
+2026-12-15T08:23:45.1015299Z [1m[92m  Downloaded[0m inout v0.1.4
+2026-12-15T08:23:45.1090210Z [1m[92m  Downloaded[0m block-padding v0.3.3
+2026-12-15T08:23:45.1149868Z [1m[92m  Downloaded[0m icu_normalizer v2.3.0
+2026-12-15T08:23:45.1505506Z [1m[92m  Downloaded[0m thiserror v1.0.69
+2026-12-15T08:23:45.2421423Z [1m[92m  Downloaded[0m lo_odf v0.5.3
+2026-12-15T08:23:45.2541797Z [1m[92m  Downloaded[0m httpdate v1.0.3
+2026-12-15T08:23:45.2637705Z [1m[92m  Downloaded[0m regex-automata v0.4.18
+2026-12-15T08:23:45.3353136Z [1m[92m  Downloaded[0m typed-path v0.12.4
+2026-12-15T08:23:45.3892786Z [1m[92m  Downloaded[0m cfb v0.16.0
+2026-12-15T08:23:45.4242901Z [1m[92m  Downloaded[0m keyring v4.2.0
+2026-12-15T08:23:45.4419425Z [1m[92m  Downloaded[0m chacha20 v0.10.2
+2026-12-15T08:23:45.4604751Z [1m[92m  Downloaded[0m concurrent-queue v2.5.0
+2026-12-15T08:23:45.4709007Z [1m[92m  Downloaded[0m darling_macro v0.24.1
+2026-12-15T08:23:45.4762421Z [1m[92m  Downloaded[0m quick-xml v0.37.5
+2026-12-15T08:23:45.5107405Z [1m[92m  Downloaded[0m zip v8.6.0
+2026-12-15T08:23:45.5478658Z [1m[92m  Downloaded[0m resolv-conf v0.7.6
+2026-12-15T08:23:45.5614550Z [1m[92m  Downloaded[0m ident_case v1.0.1
+2026-12-15T08:23:45.5702939Z [1m[92m  Downloaded[0m simd-adler32 v0.3.10
+2026-12-15T08:23:45.5863580Z [1m[92m  Downloaded[0m windows-registry v0.6.1
+2026-12-15T08:23:45.5983264Z [1m[92m  Downloaded[0m http-body-util v0.1.5
+2026-12-15T08:23:45.6187005Z [1m[92m  Downloaded[0m hashify v0.2.9
+2026-12-15T08:23:45.6286554Z [1m[92m  Downloaded[0m hickory-resolver v0.26.3
+2026-12-15T08:23:45.6606084Z [1m[92m  Downloaded[0m strsim v0.11.1
+2026-12-15T08:23:45.6694148Z [1m[92m  Downloaded[0m erased-serde v0.4.10
+2026-12-15T08:23:45.6889584Z [1m[92m  Downloaded[0m semver v1.0.28
+2026-12-15T08:23:45.7075250Z [1m[92m  Downloaded[0m phf_shared v0.13.1
+2026-12-15T08:23:45.7140669Z [1m[92m  Downloaded[0m siphasher v1.0.4
+2026-12-15T08:23:45.7242213Z [1m[92m  Downloaded[0m windows-collections v0.3.2
+2026-12-15T08:23:45.7326500Z [1m[92m  Downloaded[0m raw-window-handle v0.6.2
+2026-12-15T08:23:45.7499086Z [1m[92m  Downloaded[0m tauri-macros v2.7.3
+2026-12-15T08:23:45.7600008Z [1m[92m  Downloaded[0m sha2 v0.10.9
+2026-12-15T08:23:45.7878868Z [1m[92m  Downloaded[0m hyper-rustls v0.27.10
+2026-12-15T08:23:45.7998930Z [1m[92m  Downloaded[0m error-code v3.4.0
+2026-12-15T08:23:45.8112438Z [1m[92m  Downloaded[0m windows-targets v0.52.6
+2026-12-15T08:23:45.8202734Z [1m[92m  Downloaded[0m pptx-rs2 v0.5.0
+2026-12-15T08:23:45.8663435Z [1m[92m  Downloaded[0m rand v0.10.3
+2026-12-15T08:23:45.8950223Z [1m[92m  Downloaded[0m cpufeatures v0.3.1
+2026-12-15T08:23:45.9041316Z [1m[92m  Downloaded[0m event-listener v2.5.3
+2026-12-15T08:23:45.9119760Z [1m[92m  Downloaded[0m tokio v1.54.0
+2026-12-15T08:23:48.4430546Z [1m[92m  Downloaded[0m jiff-core v0.1.1
+2026-12-15T08:23:48.4629526Z [1m[92m  Downloaded[0m defmt-macros v1.2.0
+2026-12-15T08:23:48.4886896Z [1m[92m  Downloaded[0m base64 v0.23.1
+2026-12-15T08:23:48.5147267Z [1m[92m  Downloaded[0m tauri-runtime v2.12.2
+2026-12-15T08:23:48.5295527Z [1m[92m  Downloaded[0m tracing-core v0.1.36
+2026-12-15T08:23:48.5640691Z [1m[92m  Downloaded[0m tracing-attributes v0.1.31
+2026-12-15T08:23:48.5865106Z [1m[92m  Downloaded[0m tauri-codegen v2.7.3
+2026-12-15T08:23:48.5952083Z [1m[92m  Downloaded[0m digest v0.10.7
+2026-12-15T08:23:48.6084454Z [1m[92m  Downloaded[0m byteorder v1.5.0
+2026-12-15T08:23:48.6180346Z [1m[92m  Downloaded[0m tauri-build v2.7.3
+2026-12-15T08:23:48.6293975Z [1m[92m  Downloaded[0m winreg v0.56.0
+2026-12-15T08:23:48.6566236Z [1m[92m  Downloaded[0m cargo_toml v1.0.1
+2026-12-15T08:23:48.6664586Z [1m[92m  Downloaded[0m slab v0.4.12
+2026-12-15T08:23:48.6751832Z [1m[92m  Downloaded[0m futures-channel v0.3.34
+2026-12-15T08:23:48.6882374Z [1m[92m  Downloaded[0m weezl v0.1.12
+2026-12-15T08:23:48.7098619Z [1m[92m  Downloaded[0m rust_xlsxwriter v0.105.0
+2026-12-15T08:23:50.2608683Z [1m[92m  Downloaded[0m ring v0.17.14
+2026-12-15T08:23:50.8947295Z [1m[92m  Downloaded[0m tray-icon v0.25.1
+2026-12-15T08:23:50.9112222Z [1m[92m  Downloaded[0m softbuffer v0.4.8
+2026-12-15T08:23:50.9416406Z [1m[92m  Downloaded[0m tauri-plugin-single-instance v2.5.4
+2026-12-15T08:23:50.9544907Z [1m[92m  Downloaded[0m cookie v0.18.2
+2026-12-15T08:23:50.9709913Z [1m[92m  Downloaded[0m getrandom v0.3.4
+2026-12-15T08:23:50.9985519Z [1m[92m  Downloaded[0m rustls-platform-verifier v0.7.1
+2026-12-15T08:23:51.0299514Z [1m[92m  Downloaded[0m httparse v1.10.1
+2026-12-15T08:23:51.0446306Z [1m[92m  Downloaded[0m half v2.7.1
+2026-12-15T08:23:51.0644982Z [1m[92m  Downloaded[0m futures v0.3.34
+2026-12-15T08:23:51.1077900Z [1m[92m  Downloaded[0m windows-sys v0.61.2
+2026-12-15T08:23:51.6344132Z [1m[92m  Downloaded[0m parking_lot_core v0.9.12
+2026-12-15T08:23:51.6535162Z [1m[92m  Downloaded[0m cargo_metadata v0.19.2
+2026-12-15T08:23:51.6673532Z [1m[92m  Downloaded[0m cargo-platform v0.1.9
+2026-12-15T08:23:52.1781795Z [1m[92m  Downloaded[0m alloc-stdlib v0.3.0
+2026-12-15T08:23:52.8867607Z [1m[92m  Downloaded[0m windows-numerics v0.3.1
+2026-12-15T08:23:52.8978208Z [1m[92m  Downloaded[0m windows-core v0.62.2
+2026-12-15T08:23:52.9256715Z [1m[92m  Downloaded[0m windows-strings v0.5.1
+2026-12-15T08:23:52.9387045Z [1m[92m  Downloaded[0m tauri-runtime-wry v2.12.2
+2026-12-15T08:23:53.5201922Z [1m[92m  Downloaded[0m constant_time_eq v0.6.2
+2026-12-15T08:23:53.5348375Z [1m[92m  Downloaded[0m sha1 v0.10.7
+2026-12-15T08:23:53.5446457Z [1m[92m  Downloaded[0m thiserror-impl v1.0.69
+2026-12-15T08:23:53.5584717Z [1m[92m  Downloaded[0m rand_chacha v0.3.1
+2026-12-15T08:23:53.5660351Z [1m[92m  Downloaded[0m ppv-lite86 v0.2.21
+2026-12-15T08:23:53.5751185Z [1m[92m  Downloaded[0m camino v1.2.6
+2026-12-15T08:23:53.5851660Z [1m[92m  Downloaded[0m rand_core v0.6.4
+2026-12-15T08:23:53.5940319Z [1m[92m  Downloaded[0m itoa v1.0.18
+2026-12-15T08:23:53.6034082Z [1m[92m  Downloaded[0m rust-odf v0.2.0
+2026-12-15T08:23:53.6197964Z [1m[92m  Downloaded[0m dunce v1.0.5
+2026-12-15T08:23:53.6265276Z [1m[92m  Downloaded[0m windows-future v0.3.2
+2026-12-15T08:23:53.6396922Z [1m[92m  Downloaded[0m arboard v3.7.0
+2026-12-15T08:23:53.6625205Z [1m[92m  Downloaded[0m rand v0.8.8
+2026-12-15T08:23:53.6867249Z [1m[92m  Downloaded[0m ooxml-core v0.1.0
+2026-12-15T08:23:53.7014932Z [1m[92m  Downloaded[0m ref-cast v1.0.27
+2026-12-15T08:23:53.7267364Z [1m[92m  Downloaded[0m windows-result v0.4.1
+2026-12-15T08:23:53.7412258Z [1m[92m  Downloaded[0m typed-path v0.13.0
+2026-12-15T08:23:53.7941199Z [1m[92m  Downloaded[0m miniz_oxide v0.9.1
+2026-12-15T08:23:53.8070683Z [1m[92m  Downloaded[0m hmac v0.12.1
+2026-12-15T08:23:53.8241847Z [1m[92m  Downloaded[0m darling v0.24.1
+2026-12-15T08:23:53.8904437Z [1m[92m  Downloaded[0m keyboard-types v0.8.3
+2026-12-15T08:23:53.9150613Z [1m[92m  Downloaded[0m ico v0.5.0
+2026-12-15T08:23:53.9412684Z [1m[92m  Downloaded[0m schemars v1.2.3
+2026-12-15T08:23:54.0965473Z [1m[92m  Downloaded[0m defmt v1.2.0
+2026-12-15T08:23:54.1469180Z [1m[92m  Downloaded[0m plist v1.10.2
+2026-12-15T08:23:54.1790030Z [1m[92m  Downloaded[0m lock_api v0.4.14
+2026-12-15T08:23:54.1888511Z [1m[92m  Downloaded[0m brotli-decompressor v6.0.1
+2026-12-15T08:23:54.2178370Z [1m[92m  Downloaded[0m miniz_oxide v0.8.9
+2026-12-15T08:23:54.2375945Z [1m[92m  Downloaded[0m flate2 v1.1.10
+2026-12-15T08:23:54.2762142Z [1m[92m  Downloaded[0m base64 v0.22.1
+2026-12-15T08:23:54.2993954Z [1m[92m  Downloaded[0m fax v0.2.7
+2026-12-15T08:23:54.3112413Z [1m[92m  Downloaded[0m crossbeam-channel v0.5.17
+2026-12-15T08:23:54.3404234Z [1m[92m  Downloaded[0m stop-token v0.7.0
+2026-12-15T08:23:54.3566129Z [1m[92m  Downloaded[0m phf_generator v0.13.1
+2026-12-15T08:23:54.3672728Z [1m[92m  Downloaded[0m typenum v1.20.1
+2026-12-15T08:23:54.3841937Z [1m[92m  Downloaded[0m tiff v0.11.3
+2026-12-15T08:23:54.4190694Z [1m[92m  Downloaded[0m zune-jpeg v0.5.15
+2026-12-15T08:23:54.4401213Z [1m[92m  Downloaded[0m image-webp v0.2.5
+2026-12-15T08:23:54.4594165Z [1m[92m  Downloaded[0m kparse v3.0.5
+2026-12-15T08:23:54.4806612Z [1m[92m  Downloaded[0m zmij v1.0.23
+2026-12-15T08:23:54.4910406Z [1m[92m  Downloaded[0m png v0.17.16
+2026-12-15T08:23:54.5187781Z [1m[92m  Downloaded[0m tower v0.5.3
+2026-12-15T08:23:56.0249886Z [1m[92m  Downloaded[0m async-channel v2.5.0
+2026-12-15T08:23:56.0327814Z [1m[92m  Downloaded[0m event-listener v5.4.2
+2026-12-15T08:23:56.0426757Z [1m[92m  Downloaded[0m schemars v0.8.22
+2026-12-15T08:23:56.1747714Z [1m[92m  Downloaded[0m serde_derive_internals v0.29.1
+2026-12-15T08:23:56.1905504Z [1m[92m  Downloaded[0m dtoa v1.0.11
+2026-12-15T08:23:56.2015546Z [1m[92m  Downloaded[0m html5ever v0.39.0
+2026-12-15T08:23:56.2315706Z [1m[92m  Downloaded[0m muda v0.20.0
+2026-12-15T08:23:56.2646644Z [1m[92m  Downloaded[0m unicode-segmentation v1.13.3
+2026-12-15T08:23:56.2768412Z [1m[92m  Downloaded[0m png v0.18.1
+2026-12-15T08:23:56.3076065Z [1m[92m  Downloaded[0m tower-http v0.6.11
+2026-12-15T08:23:56.3843266Z [1m[92m  Downloaded[0m tokio-util v0.7.20
+2026-12-15T08:23:56.4430900Z [1m[92m  Downloaded[0m hyper-util v0.1.21
+2026-12-15T08:23:56.4815524Z [1m[92m  Downloaded[0m tauri-plugin-clipboard-manager v2.3.2
+2026-12-15T08:23:56.5191723Z [1m[92m  Downloaded[0m bumpalo v3.20.3
+2026-12-15T08:23:56.5333354Z [1m[92m  Downloaded[0m attribute-derive-macro v0.10.5
+2026-12-15T08:23:56.5395100Z [1m[92m  Downloaded[0m collection_literals v1.0.3
+2026-12-15T08:23:56.5466775Z [1m[92m  Downloaded[0m angle v0.5.0
+2026-12-15T08:23:56.5525243Z [1m[92m  Downloaded[0m quick-xml v0.40.1
+2026-12-15T08:23:56.5864514Z [1m[92m  Downloaded[0m async-imap v0.11.3
+2026-12-15T08:23:56.6077915Z [1m[92m  Downloaded[0m self_cell v1.3.0
+2026-12-15T08:23:56.6141631Z [1m[92m  Downloaded[0m pin-project v1.1.13
+2026-12-15T08:23:56.7541628Z [1m[92m  Downloaded[0m pin-project-internal v1.1.13
+2026-12-15T08:23:56.7673882Z [1m[92m  Downloaded[0m imap-proto v0.16.7
+2026-12-15T08:23:56.7879032Z [1m[92m  Downloaded[0m compression-core v0.4.34
+2026-12-15T08:23:56.7955985Z [1m[92m  Downloaded[0m compression-codecs v0.4.46
+2026-12-15T08:23:56.8274589Z [1m[92m  Downloaded[0m bs58 v0.5.1
+2026-12-15T08:23:56.8416131Z [1m[92m  Downloaded[0m tinyvec v1.13.3
+2026-12-15T08:23:56.8648443Z [1m[92m  Downloaded[0m schemars_derive v0.8.22
+2026-12-15T08:23:56.8767794Z [1m[92m  Downloaded[0m multiversion_no_op v1.0.0
+2026-12-15T08:23:56.8833822Z [1m[92m  Downloaded[0m json-patch v4.2.0
+2026-12-15T08:23:56.8901685Z [1m[92m  Downloaded[0m infer v0.22.0
+2026-12-15T08:23:56.9093946Z [1m[92m  Downloaded[0m dom_query v0.28.0
+2026-12-15T08:23:56.9509806Z [1m[92m  Downloaded[0m new_debug_unreachable v1.0.6
+2026-12-15T08:23:56.9585639Z [1m[92m  Downloaded[0m derive_more-impl v2.1.1
+2026-12-15T08:23:56.9948315Z [1m[92m  Downloaded[0m bit-set v0.8.0
+2026-12-15T08:23:57.0036206Z [1m[92m  Downloaded[0m tauri v2.12.4
+2026-12-15T08:23:57.1090160Z [1m[92m  Downloaded[0m reqwest v0.13.5
+2026-12-15T08:23:57.1421455Z [1m[92m  Downloaded[0m futures-util v0.3.34
+2026-12-15T08:23:57.2578000Z [1m[92m  Downloaded[0m hyper v1.12.0
+2026-12-15T08:23:57.3072539Z [1m[92m  Downloaded[0m byteorder-lite v0.1.0
+2026-12-15T08:23:58.0648430Z [1m[92m  Downloaded[0m bytemuck v1.25.2
+2026-12-15T08:23:59.4867713Z [1m[92m  Downloaded[0m clipboard-win v5.4.3
+2026-12-15T08:23:59.4995804Z [1m[92m  Downloaded[0m color-rs2 v0.9.0
+2026-12-15T08:23:59.5149097Z [1m[92m  Downloaded[0m lo_zip v0.5.3
+2026-12-15T08:23:59.5218147Z [1m[92m  Downloaded[0m lo_core v0.5.5
+2026-12-15T08:23:59.5836566Z [1m[92m  Downloaded[0m subsetter v0.2.6
+2026-12-15T08:23:59.6054724Z [1m[92m  Downloaded[0m async-trait v0.1.92
+2026-12-15T08:23:59.6395285Z [1m[92m  Downloaded[0m windows-native-keyring-store v1.1.0
+2026-12-15T08:23:59.6484509Z [1m[92m  Downloaded[0m keyring-core v1.0.1
+2026-12-15T08:23:59.6623365Z [1m[92m  Downloaded[0m parking v2.2.1
+2026-12-15T08:23:59.6701406Z [1m[92m  Downloaded[0m hex v0.4.3
+2026-12-15T08:23:59.6804584Z [1m[92m  Downloaded[0m simdutf8 v0.1.5
+2026-12-15T08:23:59.6962118Z [1m[92m  Downloaded[0m core_detect v1.0.0
+2026-12-15T08:23:59.7064479Z [1m[92m  Downloaded[0m jsonptr v0.7.1
+2026-12-15T08:23:59.7286465Z [1m[92m  Downloaded[0m brotli v9.0.0
+2026-12-15T08:23:59.7900167Z [1m[92m  Downloaded[0m windows-interface v0.59.3
+2026-12-15T08:23:59.7963784Z [1m[92m  Downloaded[0m wry v0.57.0
+2026-12-15T08:23:59.8511718Z [1m[92m  Downloaded[0m zlib-rs v0.6.8
+2026-12-15T08:23:59.8889641Z [1m[92m  Downloaded[0m zerocopy-derive v0.8.63
+2026-12-15T08:24:00.0064534Z [1m[92m  Downloaded[0m chrono v0.4.45
+2026-12-15T08:24:00.0441304Z [1m[92m  Downloaded[0m phf v0.13.1
+2026-12-15T08:24:00.4147442Z [1m[92m  Downloaded[0m lettre v0.11.23
+2026-12-15T08:24:00.8991563Z [1m[92m  Downloaded[0m dyn-clone v1.0.20
+2026-12-15T08:24:00.9107344Z [1m[92m  Downloaded[0m encoding_rs v0.8.44
+2026-12-15T08:24:00.9371080Z [1m[92m  Downloaded[0m moxcms v0.8.1
+2026-12-15T08:24:01.0162898Z [1m[92m  Downloaded[0m image v0.25.10
+2026-12-15T08:24:01.0751626Z [1m[92m  Downloaded[0m debug_unsafe v0.1.4
+2026-12-15T08:24:01.0846175Z [1m[92m  Downloaded[0m quoted_printable v0.5.2
+2026-12-15T08:24:01.0905416Z [1m[92m  Downloaded[0m rustc-hash v2.1.3
+2026-12-15T08:24:01.0999553Z [1m[92m  Downloaded[0m precomputed-hash v0.1.1
+2026-12-15T08:24:01.1108155Z [1m[92m  Downloaded[0m tao v0.37.1
+2026-12-15T08:24:01.1929727Z [1m[92m  Downloaded[0m tracing v0.1.44
+2026-12-15T08:24:01.2584933Z [1m[92m  Downloaded[0m zerocopy v0.8.63
+2026-12-15T08:24:02.3830006Z [1m[92m  Downloaded[0m cfb v0.10.0
+2026-12-15T08:24:02.4145140Z [1m[92m  Downloaded[0m ttf-parser v0.25.1
+2026-12-15T08:24:02.4984321Z [1m[92m  Downloaded[0m nom v8.0.0
+2026-12-15T08:24:02.5292001Z [1m[92m  Downloaded[0m schemars v0.9.0
+2026-12-15T08:24:02.6534948Z [1m[92m  Downloaded[0m spreadsheet-ods v1.0.4
+2026-12-15T08:24:02.7366127Z [1m[92m  Downloaded[0m bytecount v0.6.9
+2026-12-15T08:24:02.7518741Z [1m[92m  Downloaded[0m lazy_static v1.5.1
+2026-12-15T08:24:02.7716069Z [1m[92m  Downloaded[0m open v5.4.4
+2026-12-15T08:24:02.7853245Z [1m[92m  Downloaded[0m zopfli v0.8.4
+2026-12-15T08:24:03.0112556Z [1m[92m  Downloaded[0m nom_locate v4.2.0
+2026-12-15T08:24:03.0219922Z [1m[92m  Downloaded[0m lo_math v0.5.3
+2026-12-15T08:24:03.0279467Z [1m[92m  Downloaded[0m quick-xml v0.38.4
+2026-12-15T08:24:03.0597780Z [1m[92m  Downloaded[0m libc v0.2.191
+2026-12-15T08:24:03.3464401Z [1m[92m  Downloaded[0m codepage v0.1.3
+2026-12-15T08:24:03.3539490Z [1m[92m  Downloaded[0m atoi_simd v0.18.1
+2026-12-15T08:24:03.3680172Z [1m[92m  Downloaded[0m jiff-tzdb v0.1.9
+2026-12-15T08:24:03.3754908Z [1m[92m  Downloaded[0m bitflags v1.3.2
+2026-12-15T08:24:03.4041165Z [1m[92m  Downloaded[0m autocfg v1.5.1
+2026-12-15T08:24:03.4163718Z [1m[92m  Downloaded[0m servo_arc v0.4.3
+2026-12-15T08:24:03.4221460Z [1m[92m  Downloaded[0m pxfm v0.1.30
+2026-12-15T08:24:03.5858618Z [1m[92m  Downloaded[0m email_address v0.2.9
+2026-12-15T08:24:03.6056638Z [1m[92m  Downloaded[0m email-encoding v0.4.2
+2026-12-15T08:24:03.6194300Z [1m[92m  Downloaded[0m derive_more v2.1.1
+2026-12-15T08:24:03.7435309Z [1m[92m  Downloaded[0m nom v7.1.3
+2026-12-15T08:24:03.7791090Z [1m[92m  Downloaded[0m ipconfig v0.3.4
+2026-12-15T08:24:03.7914718Z [1m[92m  Downloaded[0m futures-executor v0.3.34
+2026-12-15T08:24:03.8028725Z [1m[92m  Downloaded[0m rfd v0.15.4
+2026-12-15T08:24:03.8461991Z [1m[92m  Downloaded[0m minimal-lexical v0.2.1
+2026-12-15T08:24:03.8812401Z [1m[92m  Downloaded[0m tagptr v0.2.0
+2026-12-15T08:24:03.8931921Z [1m[92m  Downloaded[0m hickory-net v0.26.3
+2026-12-15T08:24:04.4437719Z [1m[92m  Downloaded[0m cssparser-macros v0.7.1
+2026-12-15T08:24:04.5072616Z [1m[92m  Downloaded[0m get-size2 v0.7.4
+2026-12-15T08:24:04.5262926Z [1m[92m  Downloaded[0m defmt-parser v1.1.0
+2026-12-15T08:24:04.5336351Z [1m[92m  Downloaded[0m bitflags v2.13.2
+2026-12-15T08:24:04.5698291Z [1m[92m  Downloaded[0m string_cache_codegen v0.6.1
+2026-12-15T08:24:04.5760640Z [1m[92m  Downloaded[0m windows-version v0.1.7
+2026-12-15T08:24:04.5827886Z [1m[92m  Downloaded[0m data-encoding v2.11.1
+2026-12-15T08:24:04.5888405Z [1m[92m  Downloaded[0m glob v0.3.4
+2026-12-15T08:24:04.6014080Z [1m[92m  Downloaded[0m markup5ever v0.39.0
+2026-12-15T08:24:04.6097558Z [1m[92m  Downloaded[0m web_atoms v0.2.6
+2026-12-15T08:24:04.6168227Z [1m[92m  Downloaded[0m get-size-derive2 v0.7.4
+2026-12-15T08:24:04.6237220Z [1m[92m  Downloaded[0m manyhow-macros v0.11.4
+2026-12-15T08:24:04.6291579Z [1m[92m  Downloaded[0m proc-macro-utils v0.10.0
+2026-12-15T08:24:04.6400382Z [1m[92m  Downloaded[0m quote-use-macros v0.8.4
+2026-12-15T08:24:04.6471648Z [1m[92m  Downloaded[0m memmap2 v0.9.12
+2026-12-15T08:24:04.6580812Z [1m[92m  Downloaded[0m indexmap v1.9.3
+2026-12-15T08:24:04.6775002Z [1m[92m  Downloaded[0m selectors v0.38.0
+2026-12-15T08:24:04.6893953Z [1m[92m  Downloaded[0m windows-implement v0.60.2
+2026-12-15T08:24:04.6968563Z [1m[92m  Downloaded[0m manyhow v0.11.4
+2026-12-15T08:24:04.7158498Z [1m[92m  Downloaded[0m quote-use v0.8.4
+2026-12-15T08:24:04.7210796Z [1m[92m  Downloaded[0m cbc v0.1.2
+2026-12-15T08:24:04.7309874Z [1m[92m  Downloaded[0m cipher v0.4.4
+2026-12-15T08:24:04.7455496Z [1m[92m  Downloaded[0m fast-float2 v0.2.4
+2026-12-15T08:24:04.7614973Z [1m[92m  Downloaded[0m widestring v1.2.1
+2026-12-15T08:24:04.7845210Z [1m[92m  Downloaded[0m either v1.19.0
+2026-12-15T08:24:04.8001098Z [1m[92m  Downloaded[0m bit-vec v0.8.0
+2026-12-15T08:24:04.8094388Z [1m[92m  Downloaded[0m ctor v1.0.13
+2026-12-15T08:24:04.8303528Z [1m[92m  Downloaded[0m slotmap v1.1.1
+2026-12-15T08:24:04.8472440Z [1m[92m  Downloaded[0m aes v0.8.4
+2026-12-15T08:24:04.8708770Z [1m[92m  Downloaded[0m lo_writer v0.5.6
+2026-12-15T08:24:04.8833549Z [1m[92m  Downloaded[0m fontdb v0.24.0
+2026-12-15T08:24:04.8987513Z [1m[92m  Downloaded[0m unicode-width v0.2.3
+2026-12-15T08:24:04.9175253Z [1m[92m  Downloaded[0m calamine v0.39.0
+2026-12-15T08:24:04.9542709Z [1m[92m  Downloaded[0m cfb v0.14.0
+2026-12-15T08:24:04.9859385Z [1m[92m  Downloaded[0m zip v6.0.0
+2026-12-15T08:24:05.0159957Z [1m[92m  Downloaded[0m http v1.5.0
+2026-12-15T08:24:05.0441525Z [1m[92m  Downloaded[0m quick-xml v0.41.0
+2026-12-15T08:24:06.3485002Z [1m[92m  Downloaded[0m moka v0.12.16
+2026-12-15T08:24:06.4045795Z [1m[92m  Downloaded[0m zip v9.9.0
+2026-12-15T08:24:06.4495705Z [1m[92m  Downloaded[0m hickory-proto v0.26.3
+2026-12-15T08:24:06.5253924Z [1m[92m  Downloaded[0m mail-parser v0.11.9
+2026-12-15T08:24:06.7738563Z [1m[92m  Downloaded[0m jiff v0.2.38
+2026-12-15T08:24:06.8538623Z [1m[92m  Downloaded[0m windows_x86_64_msvc v0.52.6
+2026-12-15T08:24:06.8704138Z [1m[92m  Downloaded[0m webview2-com-sys v0.39.1
+2026-12-15T08:24:07.2698317Z [1m[92m  Downloaded[0m window-vibrancy v0.8.1
+2026-12-15T08:24:07.3027986Z [1m[92m  Downloaded[0m windows-sys v0.59.0
+2026-12-15T08:24:07.5436464Z [1m[92m  Downloaded[0m windows v0.62.2
+2026-12-15T08:24:08.9576621Z ##[group]Run pnpm desktop:build --bundles nsis
+2026-12-15T08:24:08.9576956Z [36;1mpnpm desktop:build --bundles nsis[0m
+2026-12-15T08:24:08.9631504Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T08:24:08.9631782Z env:
+2026-12-15T08:24:08.9631950Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-15T08:24:08.9632143Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-15T08:24:08.9632390Z   PNPM_HOME: C:\Users\runneradmin\setup-pnpm\node_modules\.bin
+2026-12-15T08:24:08.9632667Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-15T08:24:08.9632883Z   CARGO_INCREMENTAL: 0
+2026-12-15T08:24:08.9633063Z   CARGO_TERM_COLOR: always
+2026-12-15T08:24:08.9633307Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:24:08.9633663Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-15T08:24:08.9634018Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:24:08.9634534Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:24:08.9634848Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-15T08:24:08.9635099Z ##[endgroup]
+2026-12-15T08:24:09.7421833Z $ tauri build "--bundles" "nsis"
+2026-12-15T08:24:09.8975879Z         Info Looking up installed tauri packages to check mismatched versions...
+2026-12-15T08:24:10.5663810Z      Running beforeBuildCommand `pnpm build`
+2026-12-15T08:24:11.1070631Z $ node scripts/kopieer-assets.mjs
+2026-12-15T08:24:11.4046271Z Lettertypen: 20 extra families (18.3 MB) uit de cache.
+2026-12-15T08:24:11.4205250Z Woordenboeken: 3 talen (3.6 MB) uit de cache.
+2026-12-15T08:24:11.4252568Z Spellingmodule: uit de cache (663989181ec0cd4b).
+2026-12-15T08:24:11.8532293Z Licentieteksten van 241 productieafhankelijkheden opgenomen.
+2026-12-15T08:24:11.8627198Z $ tsc --noEmit && vite build
+2026-12-15T08:24:42.1810257Z [36mvite v7.3.7 [32mbuilding client environment for production...[36m[39m
+2026-12-15T08:24:42.4901476Z transforming...
+2026-12-15T08:24:47.5782044Z [33mnode_modules/.pnpm/sonner@2.0.8_@types+react@1_a4a83cacc98a5853740e8e3e24a10bd1/node_modules/sonner/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/sonner@2.0.8_@types+react@1_a4a83cacc98a5853740e8e3e24a10bd1/node_modules/sonner/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:48.9494519Z [33mnode_modules/.pnpm/@radix-ui+react-select@2.4._e8fd14f43f640bf7754c8314026f8b0b/node_modules/@radix-ui/react-select/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-select@2.4._e8fd14f43f640bf7754c8314026f8b0b/node_modules/@radix-ui/react-select/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2384791Z [33mnode_modules/.pnpm/@radix-ui+react-focus-guard_c0670c59f51feaa6adb45a3bc8fcd0e3/node_modules/@radix-ui/react-focus-guards/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-focus-guard_c0670c59f51feaa6adb45a3bc8fcd0e3/node_modules/@radix-ui/react-focus-guards/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2453444Z [33mnode_modules/.pnpm/@radix-ui+react-collection@_6acb2d8ed0d1a5e2d86fa68fa86b38fc/node_modules/@radix-ui/react-collection/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-collection@_6acb2d8ed0d1a5e2d86fa68fa86b38fc/node_modules/@radix-ui/react-collection/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2503212Z [33mnode_modules/.pnpm/@radix-ui+react-direction@1_527de58341a1b41b1117c799ae82b79a/node_modules/@radix-ui/react-direction/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-direction@1_527de58341a1b41b1117c799ae82b79a/node_modules/@radix-ui/react-direction/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2516125Z [33mnode_modules/.pnpm/@radix-ui+react-dismissable_aa9a2defeade16af3bdfd2945af978c3/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-dismissable_aa9a2defeade16af3bdfd2945af978c3/node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2564778Z [33mnode_modules/.pnpm/@radix-ui+react-focus-scope_6d7db95e6b4b16578fd42789685673fa/node_modules/@radix-ui/react-focus-scope/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-focus-scope_6d7db95e6b4b16578fd42789685673fa/node_modules/@radix-ui/react-focus-scope/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2596062Z [33mnode_modules/.pnpm/@radix-ui+react-portal@1.2._058d94c3625e9af8e54f0154a66c0818/node_modules/@radix-ui/react-portal/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-portal@1.2._058d94c3625e9af8e54f0154a66c0818/node_modules/@radix-ui/react-portal/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2624584Z [33mnode_modules/.pnpm/@radix-ui+react-primitive@2_8110221bfe749bbb617b2ef4d8402995/node_modules/@radix-ui/react-primitive/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-primitive@2_8110221bfe749bbb617b2ef4d8402995/node_modules/@radix-ui/react-primitive/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2648794Z [33mnode_modules/.pnpm/@radix-ui+react-popper@1.4._8afc6f49a39cf3de4250aed01ab9dae8/node_modules/@radix-ui/react-popper/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-popper@1.4._8afc6f49a39cf3de4250aed01ab9dae8/node_modules/@radix-ui/react-popper/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2708167Z [33mnode_modules/.pnpm/@radix-ui+react-presence@1._f62c16392ef5c0f7dddc17b4112d7eab/node_modules/@radix-ui/react-presence/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-presence@1._f62c16392ef5c0f7dddc17b4112d7eab/node_modules/@radix-ui/react-presence/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.2849185Z [33mnode_modules/.pnpm/@radix-ui+react-visually-hi_703f89cfbdd73455c4bf03a3c2fc4305/node_modules/@radix-ui/react-visually-hidden/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-visually-hi_703f89cfbdd73455c4bf03a3c2fc4305/node_modules/@radix-ui/react-visually-hidden/dist/index.mjs" was ignored.[39m
+2026-12-15T08:24:49.4058896Z [33mModule "src/tekst/pagina/tekst.ts" tried to import "src/i18n/locales/nl/writer.json" with "type": "json" attributes, but it was already imported elsewhere with no attributes. Please ensure that import attributes for the same module are always consistent.[39m
+2026-12-15T08:24:49.7910299Z [33mnode_modules/.pnpm/@radix-ui+react-arrow@1.1.1_42c166494782f9339172e39dfcc4494e/node_modules/@radix-ui/react-arrow/dist/index.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/.pnpm/@radix-ui+react-arrow@1.1.1_42c166494782f9339172e39dfcc4494e/node_modules/@radix-ui/react-arrow/dist/index.mjs" was ignored.[39m
+2026-12-15T08:25:07.1136722Z [32m✓[39m 3625 modules transformed.
+2026-12-15T08:25:08.3684172Z rendering chunks...
+2026-12-15T08:25:08.5953637Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:08.6010783Z (!) D:/a/open-office-studio/open-office-studio/packages/email/src/tauri-backend.ts is dynamically imported by D:/a/open-office-studio/open-office-studio/packages/email/src/backend.ts but also statically imported by D:/a/open-office-studio/open-office-studio/packages/email/src/backend.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:08.6013834Z [39m
+2026-12-15T08:25:09.2507745Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:09.2510817Z (!) D:/a/open-office-studio/open-office-studio/src/import/macros.ts is dynamically imported by D:/a/open-office-studio/open-office-studio/src/import/bron.ts but also statically imported by D:/a/open-office-studio/open-office-studio/src/ifcx/opslag.ts, D:/a/open-office-studio/open-office-studio/src/import/openen.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:09.2512044Z [39m
+2026-12-15T08:25:09.2512273Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:09.2513695Z (!) D:/a/open-office-studio/open-office-studio/packages/database/src/cfb.ts is dynamically imported by D:/a/open-office-studio/open-office-studio/src/import/macros.ts but also statically imported by D:/a/open-office-studio/open-office-studio/src/import/bronmacros.ts, D:/a/open-office-studio/open-office-studio/src/import/versleuteling.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:09.2514828Z [39m
+2026-12-15T08:25:09.2515093Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:09.2516802Z (!) D:/a/open-office-studio/open-office-studio/src/import/versleuteling.ts is dynamically imported by D:/a/open-office-studio/open-office-studio/src/import/bron.ts but also statically imported by D:/a/open-office-studio/open-office-studio/src/ifcx/opslag.ts, D:/a/open-office-studio/open-office-studio/src/import/odfVersleuteling.ts, D:/a/open-office-studio/open-office-studio/src/import/openen.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:09.2518081Z [39m
+2026-12-15T08:25:09.2518278Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:09.2519862Z (!) D:/a/open-office-studio/open-office-studio/src/export/bewaar.ts is dynamically imported by D:/a/open-office-studio/open-office-studio/src/afdrukken/AfdrukvoorbeeldHost.tsx but also statically imported by D:/a/open-office-studio/open-office-studio/src/OfficeStudio.tsx, D:/a/open-office-studio/open-office-studio/src/tekst/samenvoegen/uitvoer.ts, D:/a/open-office-studio/open-office-studio/src/werkbestand.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:09.2521210Z [39m
+2026-12-15T08:25:09.2525717Z [33m[plugin vite:reporter] 
+2026-12-15T08:25:09.2544813Z (!) D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-opdrachten.ts is dynamically imported by D:/a/open-office-studio/open-office-studio/src/assistent/appTools.ts, D:/a/open-office-studio/open-office-studio/src/export/editorKoppeling.ts but also statically imported by D:/a/open-office-studio/open-office-studio/src/RekenbladKoppen.tsx, D:/a/open-office-studio/open-office-studio/src/grafieken/ui/rekenblad.tsx, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-dialogen.tsx, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-doelzoeken.ts, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-duplicaten.ts, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-formulebalk.tsx, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-gegevens.ts, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-gegevensgereedschap.tsx, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-laag.tsx, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-statistiek.ts, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-tekstkolommen.ts, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-toetsen.ts, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad-vensters.tsx, D:/a/open-office-studio/open-office-studio/src/lint/rekenblad.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/BeveiligingLint.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/BeveiligingUi.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/BladEigenschappenVenster.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/BladVensters.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/CelnotitieUi.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/CelstijlUi.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/DiscussieUi.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/DraaitabelUi.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/GetalVenster.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/GroepenBesturing.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/GroepenVenster.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/HulpVensters.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/NamenBeheer.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/ObjectenGroep.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/RekenbladExtra.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/TabelUi.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/TekenobjectLaag.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/ValidatieLint.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/ValidatieUi.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/VoorwaardelijkeOpmaakVenster.tsx, D:/a/open-office-studio/open-office-studio/src/rekenblad/aantalInvoegen.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/beeldNeerzetten.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/beeldPlakken.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/bladNaarWerkmap.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/bladen.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/bladslepen.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/getalopmaak.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/groepsbediening.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/klembord.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/koppelingen.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/namen.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/notatieOpdrachten.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/objectBewerking.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/structuur.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/voorwaardelijke-opmaak.ts, D:/a/open-office-studio/open-office-studio/src/rekenblad/werkmapregio.ts, D:/a/open-office-studio/open-office-studio/src/spelling/rekenblad/sessie.ts, D:/a/open-office-studio/open-office-studio/src/status/useEditorStatus.ts, dynamic import will not move module into another chunk.
+2026-12-15T08:25:09.2556618Z [39m
+2026-12-15T08:25:10.4934625Z computing gzip size...
+2026-12-15T08:25:12.1383105Z [2mdist/[22m[32massets/contract-BeMGiR-b.js                                [39m[1m[2m     0.19 kB[22m[1m[22m
+2026-12-15T08:25:12.1384482Z [2mdist/[22m[32mindex.html                                                 [39m[1m[2m     0.44 kB[22m[1m[22m[2m │ gzip:     0.31 kB[22m
+2026-12-15T08:25:12.1385420Z [2mdist/[22m[32massets/modules-BBbINxlS.js                                 [39m[1m[2m     0.50 kB[22m[1m[22m
+2026-12-15T08:25:12.1386368Z [2mdist/[22m[32massets/chunk-YTGFUEEE-ZcWMuOpY.js                          [39m[1m[2m     0.61 kB[22m[1m[22m
+2026-12-15T08:25:12.1387366Z [2mdist/[22m[32massets/workspace-CkTlJjfU.js                               [39m[1m[2m     0.67 kB[22m[1m[22m
+2026-12-15T08:25:12.1388292Z [2mdist/[22m[32massets/workspace-DTKNFSM9.js                               [39m[1m[2m     0.75 kB[22m[1m[22m
+2026-12-15T08:25:12.1389215Z [2mdist/[22m[32massets/workspace-DkgIYise.js                               [39m[1m[2m     0.79 kB[22m[1m[22m
+2026-12-15T08:25:12.1390135Z [2mdist/[22m[32massets/workspace-SMy1u4FY.js                               [39m[1m[2m     0.84 kB[22m[1m[22m
+2026-12-15T08:25:12.1391056Z [2mdist/[22m[32massets/workspace-CkidPWUb.js                               [39m[1m[2m     0.85 kB[22m[1m[22m
+2026-12-15T08:25:12.1391988Z [2mdist/[22m[32massets/workspace-MZquDK0G.js                               [39m[1m[2m     0.86 kB[22m[1m[22m
+2026-12-15T08:25:12.1393342Z [2mdist/[22m[32massets/common-C1bNukzU.js                                  [39m[1m[2m     0.97 kB[22m[1m[22m
+2026-12-15T08:25:12.1394271Z [2mdist/[22m[32massets/common-D9mmEBad.js                                  [39m[1m[2m     0.98 kB[22m[1m[22m
+2026-12-15T08:25:12.1395182Z [2mdist/[22m[32massets/common-CGJQ_sXW.js                                  [39m[1m[2m     0.98 kB[22m[1m[22m
+2026-12-15T08:25:12.1396062Z [2mdist/[22m[32massets/common-Br_i4fBL.js                                  [39m[1m[2m     0.99 kB[22m[1m[22m
+2026-12-15T08:25:12.1396955Z [2mdist/[22m[32massets/common-C2l8n80y.js                                  [39m[1m[2m     1.00 kB[22m[1m[22m
+2026-12-15T08:25:12.1397844Z [2mdist/[22m[32massets/common-DATRH3Sm.js                                  [39m[1m[2m     1.01 kB[22m[1m[22m
+2026-12-15T08:25:12.1398747Z [2mdist/[22m[32massets/common-Detr89un.js                                  [39m[1m[2m     1.01 kB[22m[1m[22m
+2026-12-15T08:25:12.1399646Z [2mdist/[22m[32massets/common-bGxSuCoj.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:12.1400712Z [2mdist/[22m[32massets/common-SDy9PCqo.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:12.1401615Z [2mdist/[22m[32massets/common-CjYOtsS4.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:12.1402521Z [2mdist/[22m[32massets/common-DYr5jgAX.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:12.1403420Z [2mdist/[22m[32massets/common-C_4WKndr.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:12.1404515Z [2mdist/[22m[32massets/common-q6POmtIG.js                                  [39m[1m[2m     1.02 kB[22m[1m[22m
+2026-12-15T08:25:12.1405398Z [2mdist/[22m[32massets/common-CnlSCDeB.js                                  [39m[1m[2m     1.04 kB[22m[1m[22m
+2026-12-15T08:25:12.1406294Z [2mdist/[22m[32massets/common-B8nNafGx.js                                  [39m[1m[2m     1.04 kB[22m[1m[22m
+2026-12-15T08:25:12.1407190Z [2mdist/[22m[32massets/common-DWdXHnvU.js                                  [39m[1m[2m     1.04 kB[22m[1m[22m
+2026-12-15T08:25:12.1408082Z [2mdist/[22m[32massets/common-3anlyiYw.js                                  [39m[1m[2m     1.04 kB[22m[1m[22m
+2026-12-15T08:25:12.1408951Z [2mdist/[22m[32massets/common-Cw_TTM_1.js                                  [39m[1m[2m     1.07 kB[22m[1m[22m
+2026-12-15T08:25:12.1409799Z [2mdist/[22m[32massets/common-BnA9mddq.js                                  [39m[1m[2m     1.11 kB[22m[1m[22m
+2026-12-15T08:25:12.1410690Z [2mdist/[22m[32massets/common-CWcqgpOt.js                                  [39m[1m[2m     1.12 kB[22m[1m[22m
+2026-12-15T08:25:12.1411602Z [2mdist/[22m[32massets/event-BpJs8Uy7.js                                   [39m[1m[2m     1.12 kB[22m[1m[22m
+2026-12-15T08:25:12.1412478Z [2mdist/[22m[32massets/common-Cjg_JyA7.js                                  [39m[1m[2m     1.12 kB[22m[1m[22m
+2026-12-15T08:25:12.1413377Z [2mdist/[22m[32massets/common-BrOe8SGg.js                                  [39m[1m[2m     1.14 kB[22m[1m[22m
+2026-12-15T08:25:12.1414261Z [2mdist/[22m[32massets/common-o0oRhueD.js                                  [39m[1m[2m     1.19 kB[22m[1m[22m
+2026-12-15T08:25:12.1415169Z [2mdist/[22m[32massets/common-4eDfYcy2.js                                  [39m[1m[2m     1.21 kB[22m[1m[22m
+2026-12-15T08:25:12.1416060Z [2mdist/[22m[32massets/common-BYqQqIuG.js                                  [39m[1m[2m     1.26 kB[22m[1m[22m
+2026-12-15T08:25:12.1416956Z [2mdist/[22m[32massets/common-Cti_nj7L.js                                  [39m[1m[2m     1.28 kB[22m[1m[22m
+2026-12-15T08:25:12.1417830Z [2mdist/[22m[32massets/common-BQw7VhbX.js                                  [39m[1m[2m     1.30 kB[22m[1m[22m
+2026-12-15T08:25:12.1419718Z [2mdist/[22m[32massets/common-BXtsOm5N.js                                  [39m[1m[2m     1.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1420661Z [2mdist/[22m[32massets/common-d5HGAsXy.js                                  [39m[1m[2m     1.40 kB[22m[1m[22m
+2026-12-15T08:25:12.1421538Z [2mdist/[22m[32massets/common-CKgKqmJK.js                                  [39m[1m[2m     1.40 kB[22m[1m[22m
+2026-12-15T08:25:12.1422423Z [2mdist/[22m[32massets/fonts-BRlGvkm_.js                                   [39m[1m[2m     1.45 kB[22m[1m[22m
+2026-12-15T08:25:12.1423338Z [2mdist/[22m[32massets/feedback-bpJ6hMZI.js                                [39m[1m[2m     1.56 kB[22m[1m[22m
+2026-12-15T08:25:12.1424432Z [2mdist/[22m[32massets/print-BDWK_E-J.js                                   [39m[1m[2m     1.56 kB[22m[1m[22m
+2026-12-15T08:25:12.1425350Z [2mdist/[22m[32massets/defaultTemplates-DN4X3iM0.js                        [39m[1m[2m     1.60 kB[22m[1m[22m
+2026-12-15T08:25:12.1426446Z [2mdist/[22m[32massets/fonts-C-9p-qOX.js                                   [39m[1m[2m     1.61 kB[22m[1m[22m
+2026-12-15T08:25:12.1427325Z [2mdist/[22m[32massets/fonts-DhURsKe3.js                                   [39m[1m[2m     1.63 kB[22m[1m[22m
+2026-12-15T08:25:12.1428217Z [2mdist/[22m[32massets/fonts-Dc4v4cZk.js                                   [39m[1m[2m     1.67 kB[22m[1m[22m
+2026-12-15T08:25:12.1429109Z [2mdist/[22m[32massets/feedback-DjPrN1Hd.js                                [39m[1m[2m     1.69 kB[22m[1m[22m
+2026-12-15T08:25:12.1430010Z [2mdist/[22m[32massets/fonts-5Ox2eXbT.js                                   [39m[1m[2m     1.69 kB[22m[1m[22m
+2026-12-15T08:25:12.1430948Z [2mdist/[22m[32massets/feedback-DfcYbYIE.js                                [39m[1m[2m     1.73 kB[22m[1m[22m
+2026-12-15T08:25:12.1431858Z [2mdist/[22m[32massets/feedback-DLvYPrV_.js                                [39m[1m[2m     1.73 kB[22m[1m[22m
+2026-12-15T08:25:12.1432774Z [2mdist/[22m[32massets/fonts-B6b7i2H2.js                                   [39m[1m[2m     1.74 kB[22m[1m[22m
+2026-12-15T08:25:12.1433651Z [2mdist/[22m[32massets/feedback-DOeQExDb.js                                [39m[1m[2m     1.75 kB[22m[1m[22m
+2026-12-15T08:25:12.1434600Z [2mdist/[22m[32massets/defaultTemplates-BKWaxofC.js                        [39m[1m[2m     1.76 kB[22m[1m[22m
+2026-12-15T08:25:12.1435573Z [2mdist/[22m[32massets/defaultTemplates-yTn2xTcg.js                        [39m[1m[2m     1.77 kB[22m[1m[22m
+2026-12-15T08:25:12.1436599Z [2mdist/[22m[32massets/defaultTemplates-CKsqSW_e.js                        [39m[1m[2m     1.79 kB[22m[1m[22m
+2026-12-15T08:25:12.1437516Z [2mdist/[22m[32massets/feedback-AFyS6FTc.js                                [39m[1m[2m     1.80 kB[22m[1m[22m
+2026-12-15T08:25:12.1438505Z [2mdist/[22m[32massets/defaultTemplates-DtyvrK2I.js                        [39m[1m[2m     1.82 kB[22m[1m[22m
+2026-12-15T08:25:12.1439521Z [2mdist/[22m[32massets/defaultTemplates-Cl7NJNgt.js                        [39m[1m[2m     1.82 kB[22m[1m[22m
+2026-12-15T08:25:12.1440226Z [2mdist/[22m[32massets/print-cJOSyGOo.js                                   [39m[1m[2m     1.85 kB[22m[1m[22m
+2026-12-15T08:25:12.1441039Z [2mdist/[22m[32massets/statusbar-CMOPljjD.js                               [39m[1m[2m     1.86 kB[22m[1m[22m
+2026-12-15T08:25:12.1441999Z [2mdist/[22m[32massets/print-CblvAcB-.js                                   [39m[1m[2m     1.89 kB[22m[1m[22m
+2026-12-15T08:25:12.1442765Z [2mdist/[22m[32massets/print-6tlPZXAM.js                                   [39m[1m[2m     1.90 kB[22m[1m[22m
+2026-12-15T08:25:12.1443443Z [2mdist/[22m[32massets/print-DPXRpQzY.js                                   [39m[1m[2m     1.92 kB[22m[1m[22m
+2026-12-15T08:25:12.1444203Z [2mdist/[22m[32massets/print-DOngrv1r.js                                   [39m[1m[2m     1.92 kB[22m[1m[22m
+2026-12-15T08:25:12.1444919Z [2mdist/[22m[32massets/spelling-D_ypK5Zt.js                                [39m[1m[2m     1.99 kB[22m[1m[22m
+2026-12-15T08:25:12.1445525Z [2mdist/[22m[32massets/statusbar-CkcNn4rD.js                               [39m[1m[2m     2.17 kB[22m[1m[22m
+2026-12-15T08:25:12.1446119Z [2mdist/[22m[32massets/spelling-iztp4zFV.js                                [39m[1m[2m     2.34 kB[22m[1m[22m
+2026-12-15T08:25:12.1446743Z [2mdist/[22m[32massets/spelling-BrrN_HJI.js                                [39m[1m[2m     2.34 kB[22m[1m[22m
+2026-12-15T08:25:12.1447341Z [2mdist/[22m[32massets/spelling-DjSCmsi4.js                                [39m[1m[2m     2.41 kB[22m[1m[22m
+2026-12-15T08:25:12.1447942Z [2mdist/[22m[32massets/spelling-Cw9K9oJ6.js                                [39m[1m[2m     2.42 kB[22m[1m[22m
+2026-12-15T08:25:12.1448935Z [2mdist/[22m[32massets/spelling-CfMYB0WD.js                                [39m[1m[2m     2.42 kB[22m[1m[22m
+2026-12-15T08:25:12.1449939Z [2mdist/[22m[32massets/statusbar-DAK2EscA.js                               [39m[1m[2m     2.49 kB[22m[1m[22m
+2026-12-15T08:25:12.1450840Z [2mdist/[22m[32massets/statusbar-BGKhjvn6.js                               [39m[1m[2m     2.51 kB[22m[1m[22m
+2026-12-15T08:25:12.1451726Z [2mdist/[22m[32massets/statusbar-B0oV2kwU.js                               [39m[1m[2m     2.54 kB[22m[1m[22m
+2026-12-15T08:25:12.1452332Z [2mdist/[22m[32massets/statusbar-CNCQxao0.js                               [39m[1m[2m     2.61 kB[22m[1m[22m
+2026-12-15T08:25:12.1452943Z [2mdist/[22m[32massets/werkkopie-brug-pK8tqxYn.js                          [39m[1m[2m     2.96 kB[22m[1m[22m
+2026-12-15T08:25:12.1453536Z [2mdist/[22m[32massets/worker-CBU0dGMn.js                                  [39m[1m[2m     3.02 kB[22m[1m[22m
+2026-12-15T08:25:12.1454143Z [2mdist/[22m[32massets/database-worker-DGrfCbUW.js                         [39m[1m[2m     3.48 kB[22m[1m[22m
+2026-12-15T08:25:12.1454832Z [2mdist/[22m[32massets/space-grotesk-vietnamese-700-normal-DMty7AZE.woff2  [39m[1m[2m     4.20 kB[22m[1m[22m
+2026-12-15T08:25:12.1455556Z [2mdist/[22m[32massets/space-grotesk-vietnamese-600-normal-DUi7WF5p.woff2  [39m[1m[2m     4.31 kB[22m[1m[22m
+2026-12-15T08:25:12.1456203Z [2mdist/[22m[32massets/ifc-worker-gu4CudsW.js                              [39m[1m[2m     4.79 kB[22m[1m[22m
+2026-12-15T08:25:12.1456843Z [2mdist/[22m[32massets/inter-vietnamese-400-normal-DMkecbls.woff2          [39m[1m[2m     4.97 kB[22m[1m[22m
+2026-12-15T08:25:12.1457516Z [2mdist/[22m[32massets/inter-vietnamese-600-normal-Cc8MFFhd.woff2          [39m[1m[2m     5.10 kB[22m[1m[22m
+2026-12-15T08:25:12.1458191Z [2mdist/[22m[32massets/inter-vietnamese-700-normal-DlLaEgI2.woff2          [39m[1m[2m     5.10 kB[22m[1m[22m
+2026-12-15T08:25:12.1458861Z [2mdist/[22m[32massets/inter-vietnamese-500-normal-DOriooB6.woff2          [39m[1m[2m     5.11 kB[22m[1m[22m
+2026-12-15T08:25:12.1459550Z [2mdist/[22m[32massets/inter-greek-ext-400-normal-DGGRlc-M.woff2           [39m[1m[2m     5.26 kB[22m[1m[22m
+2026-12-15T08:25:12.1460227Z [2mdist/[22m[32massets/inter-greek-ext-500-normal-C4iEst2y.woff2           [39m[1m[2m     5.43 kB[22m[1m[22m
+2026-12-15T08:25:12.1460945Z [2mdist/[22m[32massets/inter-greek-ext-600-normal-DRtmH8MT.woff2           [39m[1m[2m     5.43 kB[22m[1m[22m
+2026-12-15T08:25:12.1461630Z [2mdist/[22m[32massets/inter-greek-ext-700-normal-qfdV9bQt.woff2           [39m[1m[2m     5.44 kB[22m[1m[22m
+2026-12-15T08:25:12.1462281Z [2mdist/[22m[32massets/desktop-B3ZaBmpG.js                                 [39m[1m[2m     5.99 kB[22m[1m[22m
+2026-12-15T08:25:12.1462884Z [2mdist/[22m[32massets/shell-D4m4Jf1Y.js                                   [39m[1m[2m     6.20 kB[22m[1m[22m
+2026-12-15T08:25:12.1463621Z [2mdist/[22m[32massets/document.worker-7RjK7xuY.js                         [39m[1m[2m     6.72 kB[22m[1m[22m
+2026-12-15T08:25:12.1464584Z [2mdist/[22m[32massets/shell-CCDAyw_H.js                                   [39m[1m[2m     7.12 kB[22m[1m[22m
+2026-12-15T08:25:12.1465182Z [2mdist/[22m[32massets/shell-B6sn8e7Q.js                                   [39m[1m[2m     7.13 kB[22m[1m[22m
+2026-12-15T08:25:12.1465759Z [2mdist/[22m[32massets/shell-C7HRuiCu.js                                   [39m[1m[2m     7.14 kB[22m[1m[22m
+2026-12-15T08:25:12.1466346Z [2mdist/[22m[32massets/desktop-CXfD18eV.js                                 [39m[1m[2m     7.33 kB[22m[1m[22m
+2026-12-15T08:25:12.1466926Z [2mdist/[22m[32massets/desktop-CA6zg8Pv.js                                 [39m[1m[2m     7.34 kB[22m[1m[22m
+2026-12-15T08:25:12.1467509Z [2mdist/[22m[32massets/desktop-GcXXDY0W.js                                 [39m[1m[2m     7.43 kB[22m[1m[22m
+2026-12-15T08:25:12.1468089Z [2mdist/[22m[32massets/desktop-Jn929W0k.js                                 [39m[1m[2m     7.44 kB[22m[1m[22m
+2026-12-15T08:25:12.1468747Z [2mdist/[22m[32massets/shell-D_mj8tKo.js                                   [39m[1m[2m     7.51 kB[22m[1m[22m
+2026-12-15T08:25:12.1469315Z [2mdist/[22m[32massets/shell-BmMn8xyN.js                                   [39m[1m[2m     7.55 kB[22m[1m[22m
+2026-12-15T08:25:12.1469899Z [2mdist/[22m[32massets/settings-CnCSdZ5G.js                                [39m[1m[2m     7.55 kB[22m[1m[22m
+2026-12-15T08:25:12.1470482Z [2mdist/[22m[32massets/desktop-Bp_wq3_y.js                                 [39m[1m[2m     7.71 kB[22m[1m[22m
+2026-12-15T08:25:12.1471112Z [2mdist/[22m[32massets/inter-cyrillic-400-normal-obahsSVq.woff2            [39m[1m[2m     7.71 kB[22m[1m[22m
+2026-12-15T08:25:12.1471767Z [2mdist/[22m[32massets/inter-greek-400-normal-B4URO6DV.woff2               [39m[1m[2m     7.78 kB[22m[1m[22m
+2026-12-15T08:25:12.1472433Z [2mdist/[22m[32massets/inter-cyrillic-500-normal-BasfLYem.woff2            [39m[1m[2m     7.90 kB[22m[1m[22m
+2026-12-15T08:25:12.1473097Z [2mdist/[22m[32massets/inter-cyrillic-700-normal-CjBOestx.woff2            [39m[1m[2m     7.90 kB[22m[1m[22m
+2026-12-15T08:25:12.1473764Z [2mdist/[22m[32massets/inter-greek-500-normal-BIZE56-Y.woff2               [39m[1m[2m     7.92 kB[22m[1m[22m
+2026-12-15T08:25:12.1474413Z [2mdist/[22m[32massets/inter-greek-700-normal-C3JjAnD8.woff2               [39m[1m[2m     7.92 kB[22m[1m[22m
+2026-12-15T08:25:12.1475065Z [2mdist/[22m[32massets/inter-greek-600-normal-plRanbMR.woff2               [39m[1m[2m     7.94 kB[22m[1m[22m
+2026-12-15T08:25:12.1475718Z [2mdist/[22m[32massets/inter-cyrillic-600-normal-CWCymEST.woff2            [39m[1m[2m     7.97 kB[22m[1m[22m
+2026-12-15T08:25:12.1476341Z [2mdist/[22m[32massets/notes-Bz1seni9.js                                   [39m[1m[2m     8.49 kB[22m[1m[22m
+2026-12-15T08:25:12.1476918Z [2mdist/[22m[32massets/settings-CssvwoE-.js                                [39m[1m[2m     8.66 kB[22m[1m[22m
+2026-12-15T08:25:12.1477512Z [2mdist/[22m[32massets/settings-CaJCkmxg.js                                [39m[1m[2m     8.77 kB[22m[1m[22m
+2026-12-15T08:25:12.1478092Z [2mdist/[22m[32massets/settings-CCvDx_5T.js                                [39m[1m[2m     8.81 kB[22m[1m[22m
+2026-12-15T08:25:12.1478682Z [2mdist/[22m[32massets/settings-B4MMQz2w.js                                [39m[1m[2m     9.00 kB[22m[1m[22m
+2026-12-15T08:25:12.1479275Z [2mdist/[22m[32massets/settings-xz5UDTeW.js                                [39m[1m[2m     9.17 kB[22m[1m[22m
+2026-12-15T08:25:12.1479855Z [2mdist/[22m[32massets/notes-CbWrp8aW.js                                   [39m[1m[2m     9.99 kB[22m[1m[22m
+2026-12-15T08:25:12.1480419Z [2mdist/[22m[32massets/notes-C8QXkjBB.js                                   [39m[1m[2m    10.05 kB[22m[1m[22m
+2026-12-15T08:25:12.1481139Z [2mdist/[22m[32massets/inter-cyrillic-ext-400-normal-BQZuk6qB.woff2        [39m[1m[2m    10.23 kB[22m[1m[22m
+2026-12-15T08:25:12.1481779Z [2mdist/[22m[32massets/notes-Bx5f1qPb.js                                   [39m[1m[2m    10.31 kB[22m[1m[22m
+2026-12-15T08:25:12.1482362Z [2mdist/[22m[32massets/notes-dGfjXhAa.js                                   [39m[1m[2m    10.32 kB[22m[1m[22m
+2026-12-15T08:25:12.1482930Z [2mdist/[22m[32massets/notes-gIwTrSwP.js                                   [39m[1m[2m    10.40 kB[22m[1m[22m
+2026-12-15T08:25:12.1483591Z [2mdist/[22m[32massets/inter-cyrillic-ext-500-normal-B0yAr1jD.woff2        [39m[1m[2m    10.43 kB[22m[1m[22m
+2026-12-15T08:25:12.1484839Z [2mdist/[22m[32massets/inter-cyrillic-ext-600-normal-Dfes3d0z.woff2        [39m[1m[2m    10.48 kB[22m[1m[22m
+2026-12-15T08:25:12.1485911Z [2mdist/[22m[32massets/inter-cyrillic-ext-700-normal-BjwYoWNd.woff2        [39m[1m[2m    10.50 kB[22m[1m[22m
+2026-12-15T08:25:12.1487060Z [2mdist/[22m[32massets/charts-CV2rsD1h.js                                  [39m[1m[2m    10.55 kB[22m[1m[22m
+2026-12-15T08:25:12.1487908Z [2mdist/[22m[32massets/charts-YwdwJpV1.js                                  [39m[1m[2m    11.98 kB[22m[1m[22m
+2026-12-15T08:25:12.1488861Z [2mdist/[22m[32massets/space-grotesk-latin-ext-700-normal-BQnZhY3m.woff2   [39m[1m[2m    11.99 kB[22m[1m[22m
+2026-12-15T08:25:12.1489844Z [2mdist/[22m[32massets/charts-DfOG5Nwi.js                                  [39m[1m[2m    12.06 kB[22m[1m[22m
+2026-12-15T08:25:12.1490800Z [2mdist/[22m[32massets/charts-DxepueBw.js                                  [39m[1m[2m    12.16 kB[22m[1m[22m
+2026-12-15T08:25:12.1491827Z [2mdist/[22m[32massets/space-grotesk-latin-ext-600-normal-DxxdqCpr.woff2   [39m[1m[2m    12.29 kB[22m[1m[22m
+2026-12-15T08:25:12.1492880Z [2mdist/[22m[32massets/charts-dLaSnA1u.js                                  [39m[1m[2m    12.29 kB[22m[1m[22m
+2026-12-15T08:25:12.1493909Z [2mdist/[22m[32massets/chunk-YEDZERHF-F86F4OJc.js                          [39m[1m[2m    12.59 kB[22m[1m[22m
+2026-12-15T08:25:12.1494891Z [2mdist/[22m[32massets/chunk-XUXC3ZKS-But6xQJI.js                          [39m[1m[2m    12.64 kB[22m[1m[22m
+2026-12-15T08:25:12.1495965Z [2mdist/[22m[32massets/space-grotesk-latin-700-normal-RjhwGPKo.woff2       [39m[1m[2m    12.84 kB[22m[1m[22m
+2026-12-15T08:25:12.1496991Z [2mdist/[22m[32massets/charts-BNhOCOUq.js                                  [39m[1m[2m    12.95 kB[22m[1m[22m
+2026-12-15T08:25:12.1498046Z [2mdist/[22m[32massets/space-grotesk-latin-600-normal-DjKNqYRj.woff2       [39m[1m[2m    13.28 kB[22m[1m[22m
+2026-12-15T08:25:12.1499119Z [2mdist/[22m[32massets/import-DyenkVQU.js                                  [39m[1m[2m    15.47 kB[22m[1m[22m
+2026-12-15T08:25:12.1500048Z [2mdist/[22m[32massets/vba-CvpUXBVm.js                                     [39m[1m[2m    15.75 kB[22m[1m[22m
+2026-12-15T08:25:12.1501008Z [2mdist/[22m[32massets/functions-_1ha9r-M.js                               [39m[1m[2m    16.01 kB[22m[1m[22m
+2026-12-15T08:25:12.1502378Z [2mdist/[22m[32massets/index-zlk2MBF8.js                                   [39m[1m[2m    16.05 kB[22m[1m[22m
+2026-12-15T08:25:12.1521605Z [2mdist/[22m[32massets/backstage-QepRCZFS.js                               [39m[1m[2m    16.13 kB[22m[1m[22m
+2026-12-15T08:25:12.1522812Z [2mdist/[22m[32massets/vba-C2r6Pw1v.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1523782Z [2mdist/[22m[32massets/vba-DSH5ziIf.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1524486Z [2mdist/[22m[32massets/vba-DLIdw-wG.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1525049Z [2mdist/[22m[32massets/vba-Dy6IqSIn.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1526225Z [2mdist/[22m[32massets/vba-ClW0LRHA.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1526821Z [2mdist/[22m[32massets/vba-lQSh_Oip.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1527397Z [2mdist/[22m[32massets/vba-DrLg1Zpp.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1527959Z [2mdist/[22m[32massets/vba-37UZ7x7f.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1528535Z [2mdist/[22m[32massets/vba-CrrpULnQ.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1529102Z [2mdist/[22m[32massets/vba-CP3oTn4S.js                                     [39m[1m[2m    16.38 kB[22m[1m[22m
+2026-12-15T08:25:12.1529665Z [2mdist/[22m[32massets/vba-BjAUT_Jg
