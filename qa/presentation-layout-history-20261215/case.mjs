@@ -177,6 +177,12 @@ export async function guardedChoose(select, value, page, input) {
  await input(() => page.keyboard.press("Enter"));
  assert.equal(await select.inputValue(), value);
 }
+/** Playwright FilePayload.buffer must be a Node Buffer, including a subarray's exact view. */
+export function presentationFilePayload(bytes, name) {
+  assert(bytes instanceof Uint8Array && bytes.byteLength > 0, "Nonempty byte view required");
+  assert(typeof name === "string" && name.endsWith(".pptx"));
+  return { name, mimeType: "application/vnd.openxmlformats-officedocument.presentationml.presentation", buffer: Buffer.from(bytes) };
+}
 export async function runPresentationLayoutHistory({
   browser,
   url,
@@ -309,12 +315,7 @@ export async function runPresentationLayoutHistory({
       ),
       false,
     );
-    await input(() => page.locator(".office input[type=file]").first().setInputFiles({
-      name,
-      mimeType:
-        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-      buffer: bytes,
-    }));
+    await input(() => page.locator(".office input[type=file]").first().setInputFiles(presentationFilePayload(bytes, name)));
     await page
       .locator('[data-testid="pptx-slide-canvas"]')
       .waitFor({ state: "visible" });

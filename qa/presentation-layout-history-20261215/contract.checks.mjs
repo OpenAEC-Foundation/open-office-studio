@@ -10,6 +10,7 @@ import {
   sameTitleEdit,
   guardedChoose,
   titleStartShortcut,
+  presentationFilePayload,
   layoutTarget,
   sameLayoutChange,
   titleText,
@@ -226,3 +227,20 @@ test('selected Target is the sole relationship XML difference; invalid root/name
 test('actual choose emits no key after its click crosses workEnd',async()=>{let clock=0,keys=0;const select={locator(){return{async evaluateAll(){return ['a','b'];}};},async click(){clock=11;},async inputValue(){return 'b';}},page={keyboard:{async press(){keys++;}}},input=async action=>{assert(clock<10);const r=await action();assert(clock<10);return r;};await assert.rejects(guardedChoose(select,'b',page,input));assert.equal(keys,0);});
 
 test("explicit Chromium native textarea document-start follows each platform",()=>{assert.equal(titleStartShortcut("darwin"),"Meta+ArrowUp");for(const p of["win32","linux"])assert.equal(titleStartShortcut(p),"Control+Home");});
+
+test('actual upload seam returns Buffer; fixed fixture bytes/base64 survive exact view and reopen Buffer',()=>{
+ const prepared=makeFixture(fixture),payload=presentationFilePayload(prepared,'Layout443.pptx');
+ assert(prepared instanceof Uint8Array); assert(!Buffer.isBuffer(prepared));
+ assert(Buffer.isBuffer(payload.buffer)); assert.equal(payload.buffer.length,37962);
+ assert.deepEqual(payload.buffer,Buffer.from(prepared));
+ assert.equal(payload.name,'Layout443.pptx'); assert.equal(payload.mimeType,'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+ const encoded=payload.buffer.toString('base64'),decoded=Buffer.from(atob(encoded),'binary'); assert.deepEqual(decoded,Buffer.from(prepared));
+ assert.throws(()=>atob(prepared.toString('base64')),/Invalid character/i,'actual old Uint8Array buffer produces invalid base64 transport');
+ const offset=new Uint8Array([99,1,2,3,88]).subarray(1,4),view=presentationFilePayload(offset,'view.pptx');assert.deepEqual([...view.buffer],[1,2,3]);offset[0]=77;assert.deepEqual([...view.buffer],[1,2,3],'payload owns its exact byte copy');
+ const reopen=presentationFilePayload(payload.buffer,'reopened.pptx');assert(Buffer.isBuffer(reopen.buffer));assert.deepEqual(reopen.buffer,payload.buffer);
+});
+test('invalid upload payloads refuse before setInputFiles; actual open seam delegates once',()=>{
+ for(const value of[null,undefined,[],[1,2],new ArrayBuffer(4),'PK',new Uint8Array()])assert.throws(()=>presentationFilePayload(value,'bad.pptx'));
+ assert.throws(()=>presentationFilePayload(new Uint8Array([1]),'bad.docx'));
+ const source=readFileSync(new URL('./case.mjs',import.meta.url),'utf8');assert.equal((source.match(/setInputFiles\(presentationFilePayload\(bytes, name\)\)/g)||[]).length,1);assert(!source.includes('buffer: bytes'));
+});

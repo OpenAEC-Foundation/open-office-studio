@@ -86,5 +86,28 @@
     },
     "yaml": "PASS actual locked Playwright-core reader",
     "syntax": "PASS"
+  },
+  "transportClosure": {
+    "parent": "8ba83dba7b31de47ac32391791af81046b96477f",
+    "recordedLinuxFailure": {
+      "run": "49509071588",
+      "job": "152418769091",
+      "phase": "before PPTX open/checkpoints/stages",
+      "finding": "Uint8Array file payload serialized as invalid base64"
+    },
+    "productUnchanged": true,
+    "fixtureUnchanged": true,
+    "caseSha256": "b9f531e0f66a81c50e61e7159e282d256e5e5ba3d9ed88bb18c9a5f238ed8fa5",
+    "checks": {
+      "consumerPassed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "oldTypedArrayBase64FailureReproduced": true,
+      "BufferRoundtripExactBytes": 37962,
+      "offsetViewAndReopenedBuffer": true,
+      "invalidPayloadsRefused": true
+    },
+    "actualNewBrowser": "NOT_RUN",
+    "clockOrCheckoutDelta": false
   }
 }

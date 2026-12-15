@@ -80,8 +80,8 @@
   "modules": [
     {
       "path": "qa/presentation-layout-history-20261215/case.mjs",
-      "bytes": 19574,
-      "sha256": "639306d7e819895de040bccf38f43c599aca9ec973526a5fdfde871bf302813a"
+      "bytes": 19911,
+      "sha256": "b9f531e0f66a81c50e61e7159e282d256e5e5ba3d9ed88bb18c9a5f238ed8fa5"
     },
     {
       "path": "qa/presentation-layout-history-20261215/fixture.mjs",
@@ -90,8 +90,8 @@
     },
     {
       "path": "qa/presentation-layout-history-20261215/contract.checks.mjs",
-      "bytes": 9891,
-      "sha256": "866d1ece3e1ddd811de4368c18e183c688b1f6fe5e0dc276563e978a73810fb4"
+      "bytes": 11733,
+      "sha256": "524cc1a4b8e652bb9ecc8b54dc05ca7df560a6ba07d8dd41c13aa49fc335cdbe"
     },
     {
       "path": "qa/presentation-layout-history-20261215/README.md",
@@ -120,7 +120,7 @@
     "MacNative": "NOT_RUN",
     "productionBrowser": "NOT_RUN"
   },
-  "pureChecks": 15,
+  "pureChecks": 17,
   "syntax": "PASS",
   "parentRequirements": [
     "Exact reviewed candidate/source/fixture and all module/transitive hashes",
@@ -142,7 +142,8 @@
       "Only intended title text delta; other XML/package parts unchanged",
       "Relationships root/namespace and complete XML apart from selected Target",
       "Every actual input has original work-clock guard before/after; choose overrun emits no late keys",
-      "Explicit native textarea document-start command by platform; no fallback"
+      "Explicit native textarea document-start command by platform; no fallback",
+      "Actual setInputFiles seam wraps its byte view in Buffer.from; exact fixture/view/reopened/base64 controls"
     ]
   }
 }
