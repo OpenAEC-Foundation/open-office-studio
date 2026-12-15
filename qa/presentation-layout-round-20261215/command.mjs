@@ -13,6 +13,7 @@ export function commandSpec(kind, appRoot, qaRoot) {
   const choices = {
     "app-install": { ...pnpm(["install", "--frozen-lockfile", "--ignore-scripts"]), cwd: appRoot, minimumMs: 16 * 60_000 },
     "qa-install": { ...pnpm(["install", "--offline", "--frozen-lockfile", "--ignore-scripts"]), cwd: qaRoot, minimumMs: 16 * 60_000 },
+    "parent-checks": { command: process.execPath, args: ["--test", "--test-reporter=tap", "qa/presentation-layout-round-20261215/contract.checks.mjs", "qa/presentation-layout-round-20261215/entry.checks.mjs", "qa/presentation-layout-history-20261215/contract.checks.mjs"], cwd: qaRoot, minimumMs: 16 * 60_000 },
     "browser-install": { ...pnpm(["exec", "playwright", "install", "--with-deps", "chromium"]), cwd: appRoot, minimumMs: 16 * 60_000 },
     "build-root": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/presentation-layout-dist", "/"], cwd: appRoot, minimumMs: 16 * 60_000 },
     "build-hosted": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/presentation-layout-dist-hosted", "/office/"], cwd: appRoot, minimumMs: 16 * 60_000 },

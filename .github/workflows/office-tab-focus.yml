@@ -299,6 +299,8 @@ jobs:
         run: node .local/control/qa/presentation-layout-round-20261215/command.mjs app-install .local/app
       - name: Materialize QA dependencies from that same offline pnpm store
         run: node .local/control/qa/presentation-layout-round-20261215/command.mjs qa-install .local/app
+      - name: Require actual controller and title checks on this isolated runner before browser input
+        run: node .local/control/qa/presentation-layout-round-20261215/command.mjs parent-checks .local/app
       - name: Install Chromium inside original work clock
         run: node .local/control/qa/presentation-layout-round-20261215/command.mjs browser-install .local/app
       - name: Build source-bound original APP at root route
