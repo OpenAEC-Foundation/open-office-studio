@@ -144,7 +144,7 @@ describe("CalDAV: antwoorden lezen (#103)", () => {
       ["twee met slash", "werk/", "werk/"],
       ["relatief en absoluut", "werk", `${basis}werk`],
     ])("bewaart dezelfde agenda één keer met de eerste naam en kleur: %s", (_geval, eerste, tweede) => {
-      const xml = multistatus(verzameling(eerste, "Eerste", "#FF0000"), verzameling(tweede, "Latere", "#2e8b57"));
+      const xml = multistatus(verzameling(eerste, "Eerste", "#FF0000"), verzameling(tweede, "Latere", "#2e8b57").replace("VEVENT", "VTODO"));
       expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([{ href: `${basis}werk/`, naam: "Eerste", kleur: "crimson", onderdelen: ["VEVENT"] }]);
     });
 
@@ -154,6 +154,11 @@ describe("CalDAV: antwoorden lezen (#103)", () => {
         { href: `${basis}werk/`, naam: "Werk", kleur: "crimson", onderdelen: ["VEVENT"] },
         { href: `${basis}priv%C3%A9/`, naam: "Privé", kleur: "seagreen", onderdelen: ["VEVENT"] },
       ]);
+    });
+
+    it("laat een ongeschikte eerste verzameling geen geldige agenda met hetzelfde adres verbergen", () => {
+      const xml = multistatus(verzameling("werk", "Dagboek", "#2e8b57").replace("VEVENT", "VJOURNAL"), verzameling("werk", "Werk", "#FF0000"));
+      expect(kalendersUit(leesMultistatus(xml), basis)).toEqual([{ href: `${basis}werk/`, naam: "Werk", kleur: "crimson", onderdelen: ["VEVENT"] }]);
     });
 
     it("ontdekt één agenda via de echte PROPFIND-route bij herhaalde verwijzingen zonder slash", async () => {
