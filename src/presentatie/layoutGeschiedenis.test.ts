@@ -5,7 +5,6 @@ import {
   openPresentation,
   type PresentationHandle,
 } from "@betteroffice/pptx";
-import type { PptxEditorApi } from "@betteroffice/pptx-react";
 import { unzipSync } from "fflate";
 import { Pakket } from "../grafieken/pakket";
 import { attr, kind, leesXml, zoekAlle } from "../grafieken/xml";
@@ -66,9 +65,7 @@ function setup() {
   const api = {
     handle: h,
     flushPendingInput: flush,
-    commands: {
-      getState: () => ({ enabled: enabled.value }),
-    } as PptxEditorApi["commands"],
+    commands: { getState: () => ({ enabled: enabled.value }) },
   };
   const bytes = h.save(),
     info = leesOntwerp(bytes);

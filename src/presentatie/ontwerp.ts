@@ -115,7 +115,9 @@ export interface EnkeleLayoutWijziging {
 
 /** Eén SDK-bewerking; geen documentvervanging, meervoudige mutatie of foutfallback. */
 export async function wijzigEnkeleLayout(
-  api: Pick<PptxEditorApi, "handle" | "commands" | "flushPendingInput">,
+  api: Pick<PptxEditorApi, "handle" | "flushPendingInput"> & {
+    commands: { getState(id: "insertSlide"): { enabled: boolean } };
+  },
   verzoek: EnkeleLayoutWijziging,
   actief: () => boolean,
 ): Promise<boolean> {
