@@ -1,0 +1,32 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "source": "43a20428c72f5e7a4450425c77be63f014306f12",
+  "tree": "6c1af01176056405d7eef0f2cda36b0083a68f8d",
+  "parent": "5fb58bd72a4b9de0c991de4a8379e7fed64e6241",
+  "consumerLeaf": "d711e0ad364a7e4d57687c6b4bf403d09f337f2a",
+  "consumerReviewSha256": "926905f2c66e9ec43342629abe444653fdbf7094e13cdab3c8726b5385c5b21c",
+  "findings": [
+    {
+      "id": "STALE_CONSUMER447_MODULE_AUTHORITY",
+      "severity": "blocking QA source binding",
+      "actual": "bindings.json/current consumer.module SHA307e5160... but authority and both embedded workflow copies still demand old7a00ae5b...; disabled request also carries oldSHA.",
+      "independentActualCountercase": "New canonical moduleSHA request rejected by actual authorize(); oldSHA request admitted but differs from canonical consumer. Unchanged source.mjs compares canonical moduleSHA to request, so no request can satisfy both.",
+      "needed": "Update exact new moduleSHA in authority/both embeddings/template/positive contract; require staleSHA reject, then requalify full manifest."
+    }
+  ],
+  "checked": [
+    "All75 canonical source input hashes/sizes match selected Git pin.",
+    "Navigator folder byte-exact independently reviewed d711;448/Q4 and critical runtime/clock/supervisor/nativecase code unchanged.",
+    "New consumerreviewSHA926905 exact in authority/two workflow embeddings and bindings, but moduleSHA guard still stale.",
+    "BASEf768 is exactly8th rev-list item. An extra child commit would move it outside currentdepth8 unless history/depth handling is explicitly corrected and reviewed."
+  ],
+  "tests": {
+    "actualAuthorizeCountercase": "Reproduced",
+    "hostBrowserGetBuildOrHangModels": 0
+  },
+  "limits": [
+    "All actual allocation2 FAILs remain; no new runtimeGO or allocation.",
+    "Previous consumer review remains valid independently; parent binding is blocked."
+  ],
+  "runtimeGo": false
+}
