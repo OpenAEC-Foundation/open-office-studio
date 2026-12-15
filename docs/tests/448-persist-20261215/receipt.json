@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "PASS_NEW_PUBLIC_HANDLER_WASM_AND_SAVED_XML_ONLY",
+  "createdUTC": "2026-12-15T13:27:37.204035+00:00",
+  "target": {
+    "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+    "version": "2026.50.2",
+    "productPin": "49c2b35559e1ea9d21d1bfa2cb0d54dfad34cc7d",
+    "reusedQaSourcePins": "85d9990509d864e06c482e972c29c7833b77e4ac"
+  },
+  "productFilesUnchanged": {
+    "src/lint/rekenblad-toetsen.ts": {
+      "sha256": "d7a922f8894dab574f5576b7490f0328f7843e1193cc5796665d1e78ff3d8d71",
+      "bytes": 11202
+    },
+    "src/rekenblad/regionaleInvoer.ts": {
+      "sha256": "475486f9c2a9b5e38b47343d9925dcdd6f1ade150963c022ac6f5f7687747270",
+      "bytes": 435
+    },
+    "vendor/rekenbladengine/xlsx_wasm_bg.wasm": {
+      "sha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "bytes": 7797977
+    }
+  },
+  "newSource": {
+    "src/rekenblad/ctrlenter-regiowissel.test.ts": {
+      "bytes": 5373,
+      "sha256": "408488dd598ae6fa82eade8018795a9e822ae016fc570861bcee7b97dcd186ef"
+    },
+    "qa/448-persist-20261215/oracle.py": {
+      "bytes": 3889,
+      "sha256": "d8712eed7bd8abf2d1ce73875ae54c26102db31983d916bb99c6a2e5eae8c32b"
+    },
+    "qa/448-persist-20261215/oracle.checks.py": {
+      "bytes": 1782,
+      "sha256": "d30bf5c7c1293099f74492112b9ebf05dec34afdc07b8963600678da762f70b7"
+    }
+  },
+  "checks": {
+    "newVitestCases": 2,
+    "failed": 0,
+    "skipped": 0,
+    "actualSavedXlsx": 12,
+    "independentPythonOracle": "PASS_12_ACTUAL_SAVED_XLSX",
+    "actualFileOracleMutantsRejected": 5,
+    "typescriptNoEmitExit": 0,
+    "old26TestsRepeated": false
+  },
+  "scope": "Both directions of persisted workbook-locale switch, subsequent identical CtrlEnter input, single-Undo/Redo, saved caches/formulas and fresh handles",
+  "oracle": "Always-on JS XML parser in test plus independent standard-library Python Decimal/XML/ZIP oracle on retained actual files; no SDK in Python oracle",
+  "runtime": {
+    "platform": "Windows Node/Vitest, real production WASM",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "dependencyLockSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+    "xlsx": "0.5.1",
+    "newBuildOrDependencyInstall": false
+  },
+  "notRun": [
+    "actual keyboard/modifier delivery",
+    "browser /",
+    "browser /office/",
+    "native Windows",
+    "native Linux",
+    "native macOS",
+    "host/CI/build",
+    "clipboard/capture",
+    "broad formula corpus"
+  ],
+  "newProductFinding": null,
+  "parent59And448NotClosed": true,
+  "rawSha256": {
+    "handler-tests.json": "87c19214dfa235431d33680ce334ce52fbb83bff9b9dcee195754717cfe4b131",
+    "oracle-controls.txt": "f0c2e44e51d86ecb2f9597d3abf8698d85531b91a271a7f3d04f60c4c5ace330",
+    "typescript.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "xml-audit.json": "e04162c2e634bbe9f5ed37d591a1529b95a022b36ed81f36ea4844fb1fd234ef",
+    "outputs/en-US--nl-NL__changed.xlsx": "2d6a1ad2a59f3c320c578af9160449362eb8a9185db7ee0a77d2c9fefc16910e",
+    "outputs/en-US--nl-NL__initial.xlsx": "e172318b52b45b969832ff705894407cf0b69ee5f24db47b140270644e28465c",
+    "outputs/en-US--nl-NL__locale-only.xlsx": "74015e7584a4a394fd50eb0dff13a7d6507c7ff7be8902c5d5de8b6cd9c2dde5",
+    "outputs/en-US--nl-NL__redo.xlsx": "2d6a1ad2a59f3c320c578af9160449362eb8a9185db7ee0a77d2c9fefc16910e",
+    "outputs/en-US--nl-NL__reopened.xlsx": "2d6a1ad2a59f3c320c578af9160449362eb8a9185db7ee0a77d2c9fefc16910e",
+    "outputs/en-US--nl-NL__undo.xlsx": "74015e7584a4a394fd50eb0dff13a7d6507c7ff7be8902c5d5de8b6cd9c2dde5",
+    "outputs/nl-NL--en-US__changed.xlsx": "e172318b52b45b969832ff705894407cf0b69ee5f24db47b140270644e28465c",
+    "outputs/nl-NL--en-US__initial.xlsx": "2d6a1ad2a59f3c320c578af9160449362eb8a9185db7ee0a77d2c9fefc16910e",
+    "outputs/nl-NL--en-US__locale-only.xlsx": "d381905ffb91c6b7d54be86fc5c3f18d05abcc6895c6e3f0b50888a2893c3f4c",
+    "outputs/nl-NL--en-US__redo.xlsx": "e172318b52b45b969832ff705894407cf0b69ee5f24db47b140270644e28465c",
+    "outputs/nl-NL--en-US__reopened.xlsx": "e172318b52b45b969832ff705894407cf0b69ee5f24db47b140270644e28465c",
+    "outputs/nl-NL--en-US__undo.xlsx": "d381905ffb91c6b7d54be86fc5c3f18d05abcc6895c6e3f0b50888a2893c3f4c"
+  },
+  "deadline": {
+    "windDownCET": "14:40",
+    "evidenceCleanupCET": "14:50",
+    "hardStopCET": "15:00",
+    "autoResume": false
+  },
+  "newPersistentRuntimeResources": []
+}
