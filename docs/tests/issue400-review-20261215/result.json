@@ -1,0 +1,329 @@
+{
+  "schema": "issue400-admission-recovery-review-20261215-v1",
+  "status": "CURRENT_OFFLINE_ADMISSION_CORE_RECOVERY_PASS_ORIGINAL_INPUT_UI_NATIVE_PREVIEW_OPEN",
+  "recordedAtUtc": "2026-12-15T09:24:48.477Z",
+  "issue": 400,
+  "issueStateRead": "OPEN",
+  "issueCommentsRead": 0,
+  "owner": "counter366_followup_20261130 exclusively assigned by integration coordinator",
+  "branch": "codex/review-400-20261215",
+  "appSource": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+  "appTree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
+  "version": "2026.50.2",
+  "qaCommit": "48f3118b3ba9aa6dd6a5953e40e05be7e0f1b3b1",
+  "productChanges": [],
+  "qaProvenance": {
+    "donor": "17c8edea6627eb73cf2fbace4f314363a7f9ecbb",
+    "paths": [
+      "scripts/qa-400-core.mjs",
+      "src/tekst/import-nesting400-engine.test.ts"
+    ],
+    "canonicalBytesUnchanged": true,
+    "ancestorOfCurrentApp": false,
+    "note": "Reused existing bounded regression files absent from current main; no new kernel backport or protection implementation."
+  },
+  "qualification": {
+    "source": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+    "tree": "1b617b6628191e19e6628a1b46ac9f809aafb502",
+    "version": "2026.50.2",
+    "node": "v24.24.0",
+    "platform": "win32",
+    "arch": "x64",
+    "canonicalLockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "workingLockSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+    "installedLockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "packages": {
+      "@betteroffice/docx": {
+        "version": "0.5.1",
+        "packageJsonSha256": "cc0cbc627cb64f872f6c2fd7f61ae30aa298f59144513fc183bce3831938da05"
+      },
+      "@betteroffice/docx-react": {
+        "version": "0.5.1",
+        "packageJsonSha256": "ca026f459eb1d9685924938dbb00c38d663ced8e4be0caacc6a4a455629ba250"
+      },
+      "vitest": {
+        "version": "3.2.7",
+        "packageJsonSha256": "3f3dc1ef7acc6ffac8d0a7f10c4460f98e36026837b57f774426d962d546d740"
+      },
+      "vite": {
+        "version": "7.3.7",
+        "packageJsonSha256": "aae1f593c0e6f320989b60af6e90f8ed4ea5137e5a0b9db663f9b0088333eb3c"
+      },
+      "fflate": {
+        "version": "0.8.3",
+        "packageJsonSha256": "5922d8150b307bc0e4e441491c779c45379e9913d348848fca8d5cf02db4d134"
+      }
+    },
+    "kernels": [
+      {
+        "kind": "edit",
+        "path": "vendor/tekstengine/docx_edit_bg.wasm",
+        "size": 24563803,
+        "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+        "expectedSha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1"
+      },
+      {
+        "kind": "layout",
+        "path": "vendor/tekstengine/docx_layout_bg.wasm",
+        "size": 4373500,
+        "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81",
+        "expectedSha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81"
+      }
+    ],
+    "noAlternativeKernelEnvironment": true,
+    "patchSha256": "b40985c3ad03a53bb88d4f00147ec9a2f329f3e70d4aec0b6e48d15990a90cc0",
+    "autocrlf": "true"
+  },
+  "sourceFindings": [
+    {
+      "path": "src/pakketcontrole.ts:264",
+      "fact": "App admission threshold27 already on main; iterative SDT depth preflight across word/*.xml before returning package. UTF16/prefix handling and bounded ZIP processing remain. This is content-control nesting, not list nesting."
+    },
+    {
+      "path": "src/import/openen.ts:103",
+      "fact": "Admission error becomes actionable localized message; direct DOCX/DOTX/macro routes and recursive decrypted routes are checked before engine entry, converted output is checked separately. Compared with ba7, the only importer delta is ODF incomplete-inspection/copy handling, not the DOCX admission branches."
+    },
+    {
+      "path": "src/OfficeStudio.tsx:902",
+      "fact": "Ordinary file opening awaits bereidOpenen before openDocument; the catch reports failure without creating the refused new tab. Source-equal to ba7; this does not prove actual UI/worker recovery."
+    },
+    {
+      "path": "src/i18n/talen.ts:44",
+      "fact": "All9 offered interface languages have the nestedContentControls message. The32 prepared language folders are not32 active languages. English fallback is configured in i18n/config.ts; no locale edit performed."
+    },
+    {
+      "path": "scripts/test-office-tab-undo.mjs:193",
+      "fact": "Main already contains the28-level refusal/next-document edit/download/reimport browser case. Source-equal to ba7 and included in merged PR431, but no current-kernel refusal/recovery UI run is available; prior ordinary-document native proofs do not cover refusal first."
+    },
+    {
+      "path": "patches/tekstengine-nootnummering.json:1",
+      "fact": "Actual current edit1db32/layoutf561 differ from ba7 and v50.1 edit728af/layout51bd. The container32/8MiB story parser mitigation remains recorded. No kernel compiled or replaced here."
+    },
+    {
+      "path": "scripts/tekstengine-compatibiliteit.ts:22",
+      "fact": "Production loader checks patch and replacement/original WASM hashes plus complete JS/WASM imports/exports. Current isolated child uses this normal loader, without override env."
+    },
+    {
+      "path": "packages/voorbeeld/frame/tekst.tsx:1",
+      "fact": "Standalone browser read-only preview uses DocxEditor directly and the same core plugin; it is not the normal Writer admission route. Native Rust preview remains a separately untested path."
+    }
+  ],
+  "acceptance": [
+    {
+      "criterion": "Affected fixture opens readable text OR controlled actionable refusal",
+      "currentAppAPI": "PASS for independently generated40-level distinct-positive-ID DOCX/DOTX/DOCM: actionable refusal, no converter, input bytes unchanged",
+      "currentCore": "PASS: raw40-level input raises controlled nestingDepth limit, not WebAssembly.RuntimeError",
+      "exactOriginalFixture": "OPEN: original77c9a5f4ee968ea43440f6f94511560b83c1a406e395942f2c839e21daec2519 bytes/path unavailable; no fabricated replacement or private-folder search",
+      "normalWriterUI": "NOT_RUN on these actual kernels"
+    },
+    {
+      "criterion": "Next ordinary document editable/save/reopen after that input",
+      "currentCore": "PASS: fresh Yrs session in same loaded production module after controlled refusal; actual insert/save XML/fresh-session reopen checked",
+      "normalWriterUI": "OPEN: ordinary-document-only native passes do not establish this refusal-first sequence",
+      "sessionBoundary": "The hostile document session is destroyed; recovery uses a new document session, not reuse of an already-loaded session."
+    },
+    {
+      "criterion": "Original control cases retain distinct IDs and text",
+      "currentCore": "PASS for current synthetic levels0/26/27: text across all stories and IDs1..n through save/fresh-session reopen/second save",
+      "exactOriginalControlBytes": "OPEN: historical control ZIP bytes are not retained here; no equality claim"
+    },
+    {
+      "criterion": "Actual Office core, note/field regressions, first public mitigation",
+      "currentActualKernels": "PASS: both actual vendor hashes match current manifest and isolated production compatibility guard",
+      "selectedRegressions": "PASS64 existing cases plus7 current nesting cases, in2 separate green commands; not a full project/platform acceptance run",
+      "firstPublicMitigation": {
+        "tag": "v2026.50.1",
+        "publishedAt": "2026-12-08T12:51:54Z",
+        "commit": "dc7a01e8838c31e2ca7e660945d2b81fc0df95fc",
+        "source": "First identified by preserved10Dec tag inventory and independently still-public metadata checked15Dec",
+        "limitation": "Its728af/51bd kernels differ from current1db32/f561; not evidence that current binaries are publicly released or full issue400 acceptance is complete"
+      },
+      "version50_2Query": "Actual gh release view v2026.50.2 returned status1/release not found; no public50.2 package claim."
+    },
+    {
+      "criterion": "Native preview separately affected?",
+      "nativeRustPreview": "NOT_RUN/OPEN; no unaffectedness claim",
+      "browserPreview": "Source-bound plugin only; dynamic preview refusal/render/recovery NOT_RUN"
+    }
+  ],
+  "tests": {
+    "platform": "Local Windows x64, Nodev24.24.0",
+    "dependencies": "Own frozen offline install, scripts disabled; installed lock exact canonical e33a, own node_modules. Working checkout CRLF hashes retained separately.",
+    "newCurrentCases": {
+      "pass": 7,
+      "fail": 0,
+      "commandReceipt": "retained/current-core-command.json",
+      "result": "retained/current-core.json"
+    },
+    "existingRegressionCases": {
+      "pass": 64,
+      "fail": 0,
+      "commandReceipt": "retained/current-regressions-command.json",
+      "result": "retained/current-regressions.json"
+    },
+    "uniqueTargetedConditions": 71,
+    "saveEvidence": "Assertions inspect in-memory real SDK saved/reopened OOXML and IDs; saved DOCX byte artifacts are not independently retained by these unit tests.",
+    "notRun": [
+      "Browser UI",
+      "Native Windows",
+      "Native Linux",
+      "Native macOS",
+      "Native Rust preview",
+      "Frontend/app build",
+      "CI",
+      "Full project suite/typecheck"
+    ]
+  },
+  "historicalEvidence": {
+    "commit": "fd4683717cc997e6dc2ff3cc7d152f4d48252396",
+    "path": "docs/tests/issue400-review-20261210/result.json",
+    "sha256": "d12a3b8a62d3e75ddbd84c31cd13bb11cbe78f13d9dbe0545b2184164ec2c0ed",
+    "retainedUnchanged": true,
+    "limits": "Earlier malformed QA assumptions and mixed70-pass/1-cold-import failure remain in that immutable history; no red rewritten. Old4364 engine failure remains historical and was not rerun."
+  },
+  "duplicates": {
+    "queries": [
+      "\"content controls\"",
+      "\"nested\" \"DOCX\"",
+      "\"WebAssembly\" \"Writer\""
+    ],
+    "readOpenAndClosed": [
+      400,
+      372,
+      55,
+      279
+    ],
+    "assessment": "400 is the matching bounded issue.372 is Windows archive extraction;55 columns/sections;279 cursor read scope.416/431 broad integration PRs do not replace issue400. No new issue, labels, assignment or status mutation."
+  },
+  "minimumRemainingIntake": [
+    "Obtain the exact original77c9 input and original0/26/27 control bytes if retained by their original author; absent bytes remain an explicit gap.",
+    "On one frozen package/core point, retain the normal Writer actionable refusal followed by real focus/type/UndoRedo/save/full normal close/new-process reopen of a separate ordinary document, with output OOXML and source/package identities; root owns any later platform allocation.",
+    "Qualify the actual native preview route separately; do not infer it from WASM/browser read-only preview or normal editor."
+  ],
+  "limits": [
+    "No independently reproduced remaining app bug; no speculative product fix or kernel backport.",
+    "No issue close, PR, main/tag/release/publication change.",
+    "No GUI, clipboard, screen recording, Computer Use, app build, native host, CI or large artifact download.",
+    "Source/API/core passing tests do not establish tab focus, worker recovery, native lifecycle, preview, performance or general document acceptance."
+  ],
+  "cleanup": {
+    "allOwnedBoundedCommandsCompleted": true,
+    "isolatedChildNormalExitRequiredByTest": true,
+    "productionMiddlewareLoaderClosedByFinally": true,
+    "networkListeningServerStarted": false,
+    "GUIorCaptureStarted": false,
+    "sharedProcessesTouched": false
+  },
+  "evidenceInventory": [
+    {
+      "path": "retained/current-core-command.json",
+      "bytes": 575,
+      "sha256": "4a981659eda55d9349d170a50cadb0ff550d913571e86a9a1dfbc27c05d18ed2"
+    },
+    {
+      "path": "retained/current-core.json",
+      "bytes": 2635,
+      "sha256": "6aba2fe654f9a46f27799ab0fc76a9209be0fb73a3466e2994ec79058b9cf313"
+    },
+    {
+      "path": "retained/current-core.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "retained/current-core.stdout.txt",
+      "bytes": 135,
+      "sha256": "e5c8c6d9fc21b7b30cbd89100545983a601d2ab1323c1013caaca65dd8513861"
+    },
+    {
+      "path": "retained/current-qualification.json",
+      "bytes": 1987,
+      "sha256": "7bda08b92e55bb3f3595e80c8568b282aa0adb832827565543b4198f4330e31d"
+    },
+    {
+      "path": "retained/current-regressions-command.json",
+      "bytes": 778,
+      "sha256": "5e86e1962b0e712aeeb76cffd9dec34c05ae072dafbcd1ec4a102216feab506a"
+    },
+    {
+      "path": "retained/current-regressions.json",
+      "bytes": 24617,
+      "sha256": "9b4c49cddf1842751f56b53423db74f1947dfbff8d9dac7b116c1b3388416863"
+    },
+    {
+      "path": "retained/current-regressions.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "retained/current-regressions.stdout.txt",
+      "bytes": 142,
+      "sha256": "2655f389149fe241244a3fe45735eb7df9646ef0f549fd99c8ca508b889cf1e5"
+    },
+    {
+      "path": "retained/duplicates-0.json",
+      "bytes": 3746,
+      "sha256": "ae65125a71f1c3b1fdf1d12517b3c9986d21eb080d2991495ceafe73cb60d133"
+    },
+    {
+      "path": "retained/duplicates-1.json",
+      "bytes": 15527,
+      "sha256": "3bb1a6abc225f89ac019c3a3cd88f23416c8fa6b72e2b4fe697ec8563846a0a0"
+    },
+    {
+      "path": "retained/duplicates-2.json",
+      "bytes": 3746,
+      "sha256": "ae65125a71f1c3b1fdf1d12517b3c9986d21eb080d2991495ceafe73cb60d133"
+    },
+    {
+      "path": "retained/input-hashes.json",
+      "bytes": 1811,
+      "sha256": "6b8b03642b20fc771de4a03183404d020f7cfdd2173edca388f21ce8fa390995"
+    },
+    {
+      "path": "retained/issue400.json",
+      "bytes": 3773,
+      "sha256": "6d73ee639cd62e4807306267ed7bcf22ad9bdd23d22788ace6ccc4a35a333a09"
+    },
+    {
+      "path": "retained/locales.json",
+      "bytes": 7057,
+      "sha256": "4dbb3bdad622374a70e696cf02ba7b7dee4fb30028c96ceab0c03eddb57e8841"
+    },
+    {
+      "path": "retained/pr416.json",
+      "bytes": 5534,
+      "sha256": "8134ce16d41ffe4aa3323f8aae86daa1b1b9a11cf73bf6fa1e6c1b5513be3eae"
+    },
+    {
+      "path": "retained/pr431.json",
+      "bytes": 2340,
+      "sha256": "8389b017b75471e220ba9935d2131bae558f5980f8a2ef086e2ca4f162966eef"
+    },
+    {
+      "path": "retained/pr442.json",
+      "bytes": 706,
+      "sha256": "60cbd7fc5d964841643349c7e0e5df76539ebf5fec6a60484ea4a05bdf64cfba"
+    },
+    {
+      "path": "retained/release-kernel-pins.json",
+      "bytes": 426,
+      "sha256": "d9749b783c2b1cd37f88020fc4eef5fe1588cadc05142fd3f0155e1a0469092c"
+    },
+    {
+      "path": "retained/release-v2026.50.1.json",
+      "bytes": 266,
+      "sha256": "464cd2a387141f6d7102891177350967f2043607549c1ddcbf4db04bd886b4ad"
+    },
+    {
+      "path": "retained/release-v2026.50.2-query.json",
+      "bytes": 318,
+      "sha256": "918f4e565d59c862eec330640818f67e32dc0d47b694cb4a4a524bab62d29613"
+    },
+    {
+      "path": "retained/source-review.json",
+      "bytes": 9439,
+      "sha256": "e198260be09d953e2f01c2fee4c9856511d3951fc1fe1332d78ef1c396c95156"
+    }
+  ]
+}
