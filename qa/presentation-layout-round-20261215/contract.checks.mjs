@@ -45,3 +45,9 @@ test('Workflow normal job and authority qualify checkout LF/CRLF before canonica
  assert(!workflow.includes('push:\n'));assert(workflow.includes('default: false'));
 });
 test('Import/default CLI cannot launch round',()=>{const p=spawnSync(process.execPath,['qa/presentation-layout-round-20261215/run.mjs'],{cwd:root,encoding:'utf8'});assert.notEqual(p.status,0);assert(p.stderr.includes('DISABLED'));});
+
+test('actual APP and current QA include required BASE within frozen depth8; missing BASE remains terminal',()=>{
+ for(const source of[APP_SOURCE,'HEAD']){const commits=execFileSync('git',['rev-list','--max-count=8',source],{cwd:root,encoding:'utf8'}).trim().split('\n');assert(commits.includes(BASE),source+' required BASE absent within depth8');}
+ assert.throws(()=>tree(root,'0'.repeat(40)),/Command failed/);
+ const workflow=fs.readFileSync(path.join(root,'.github/workflows/office-tab-focus.yml'),'utf8');assert.equal((workflow.match(/fetch-depth: 8/g)||[]).length,2);assert(!workflow.includes('fetch-depth: 0'));assert(!workflow.includes('unshallow'));
+});

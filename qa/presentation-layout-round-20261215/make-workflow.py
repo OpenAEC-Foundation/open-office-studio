@@ -58,14 +58,14 @@ job+='''          LAYOUT_AUTHORITY
         with:
           ref: ${{ fromJSON(format('{0}', '{}')) }}
           path: .local/app
-          fetch-depth: 0
+          fetch-depth: 8
           persist-credentials: false
       - uses: actions/checkout@v4
         timeout-minutes: 2
         with:
           ref: ${{ github.sha }}
           path: .local/control
-          fetch-depth: 0
+          fetch-depth: 8
           persist-credentials: false
       - name: Qualify immutable APP and QA, full input trees and remaining reserve
         working-directory: .local/control

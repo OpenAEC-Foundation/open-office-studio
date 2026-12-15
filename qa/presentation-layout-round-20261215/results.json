@@ -108,6 +108,25 @@
       "invalidPayloadsRefused": true
     },
     "actualNewBrowser": "NOT_RUN",
-    "clockOrCheckoutDelta": false
+    "clockOrCheckoutDelta": false,
+    "allParentAndConsumerChecks": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "checkoutClosure": {
+    "recordedMacFailure": {
+      "run": "49509071588",
+      "job": "152418769620",
+      "phase": "first APP checkout all-heads/tags depth0 fetch",
+      "startedUTC": "2026-12-15T09:34:19.958Z",
+      "endedUTC": "2026-12-15T09:36:19.380Z",
+      "result": "two-minute checkout timeout; browser/case NOT_RUN"
+    },
+    "change": "Both private checkouts fetch-depth8; original two-minute timeout and absolute budgets unchanged",
+    "requiredBase": "e482327ef97da7eded8a8ae98698a02f729b9abe",
+    "missingBase": "STOP via existing full-tree sourcegate; no fetch fallback",
+    "normalWorkflowUnchanged": true
   }
 }
