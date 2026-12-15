@@ -1,0 +1,308 @@
+TAP version 13
+# Subtest: actual production verifier receives outDir for both parent routes and child; stale assets still reject
+ok 1 - actual production verifier receives outDir for both parent routes and child; stale assets still reject
+  ---
+  duration_ms: 315.018291
+  type: 'test'
+  ...
+# Subtest: all actual parent and child verification calls use the reviewed adapter
+ok 2 - all actual parent and child verification calls use the reviewed adapter
+  ---
+  duration_ms: 3.243292
+  type: 'test'
+  ...
+# fatal: not a tree object
+# fatal: path 'qa/paste-special-20261210/browser.mjs' does not exist in 'f311b7e5daefca656895304732749cd45d55a25e'
+# fatal: not a tree object
+# Subtest: Actual authority: three platforms; request, actor, purpose, source, reviews, queue and hardstop negatives
+ok 3 - Actual authority: three platforms; request, actor, purpose, source, reviews, queue and hardstop negatives
+  ---
+  duration_ms: 18.026875
+  type: 'test'
+  ...
+# Subtest: Original 35+5+3 clock cannot reset; both complete cases sum honestly within each route
+ok 4 - Original 35+5+3 clock cannot reset; both complete cases sum honestly within each route
+  ---
+  duration_ms: 2.875292
+  type: 'test'
+  ...
+# Subtest: Actual runtime sequence: first exception or failed cleanup prevents second consumer; no replay
+ok 5 - Actual runtime sequence: first exception or failed cleanup prevents second consumer; no replay
+  ---
+  duration_ms: 3.015083
+  type: 'test'
+  ...
+# Subtest: Fixed APP7 vs QA-only trees; every product mutation and missing BASE rejects
+not ok 6 - Fixed APP7 vs QA-only trees; every product mutation and missing BASE rejects
+  ---
+  duration_ms: 39.234791
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: git ls-tree -r -z 747f0bc7244a5d56bdaceaa6374f2b4d4df74eea
+    fatal: not a tree object
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    runGit (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/source.mjs:9:191)
+    tree (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/source.mjs:11:91)
+    TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:23:121)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: Actual bounded Git batch preserves text and binary bytes; malformed/truncated/extra/duplicate blobs reject
+not ok 7 - Actual bounded Git batch preserves text and binary bytes; malformed/truncated/extra/duplicate blobs reject
+  ---
+  duration_ms: 9.7975
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: 'Expected complete Git blob'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    decodeBlobs (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/source.mjs:12:269)
+    blobs (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/source.mjs:13:207)
+    TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:24:211)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Canonical checkout admits exact LF/CRLF only, mixed EOL or changes reject
+ok 8 - Canonical checkout admits exact LF/CRLF only, mixed EOL or changes reject
+  ---
+  duration_ms: 0.316666
+  type: 'test'
+  ...
+# Subtest: Private Git environment actually materializes canonical LF despite local core.autocrlf=true
+not ok 9 - Private Git environment actually materializes canonical LF despite local core.autocrlf=true
+  ---
+  duration_ms: 78.39275
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'one\ntwo\n'
+    - 'one\r\ntwo\r\n'
+           ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    one
+    two
+    
+  actual: |-
+    one
+    two
+    
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:26:734)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Q4 f311 exact four canonical files load only qualified helper functions; real verifier refuses absent dist
+not ok 10 - Q4 f311 exact four canonical files load only qualified helper functions; real verifier refuses absent dist
+  ---
+  duration_ms: 8.005625
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: git show f311b7e5daefca656895304732749cd45d55a25e:qa/paste-special-20261210/browser.mjs
+    fatal: path 'qa/paste-special-20261210/browser.mjs' does not exist in 'f311b7e5daefca656895304732749cd45d55a25e'
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:27:473)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: Both consumer folders remain byte-identical to reviewed leaves
+not ok 11 - Both consumer folders remain byte-identical to reviewed leaves
+  ---
+  duration_ms: 8.962125
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Command failed: git ls-tree -r --name-only 3831849177162f8042b3aa3409a764c6135790fc -- qa/navigator447-20261215
+    fatal: not a tree object
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    genericNodeError (node:internal/errors:983:15)
+    wrappedFn (node:internal/errors:537:14)
+    checkExecSyncError (node:child_process:916:11)
+    execFileSync (node:child_process:952:15)
+    TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/contract.checks.mjs:28:265)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: Fixed command floors reserve full two-route work; no arbitrary commands
+ok 12 - Fixed command floors reserve full two-route work; no arbitrary commands
+  ---
+  duration_ms: 0.655334
+  type: 'test'
+  ...
+# Subtest: Runtime export selection is passive and rejects missing/ambiguous tooling
+ok 13 - Runtime export selection is passive and rejects missing/ambiguous tooling
+  ---
+  duration_ms: 0.31475
+  type: 'test'
+  ...
+# Subtest: Hard own-origin HTTP and all-WS gate exists before any page
+ok 14 - Hard own-origin HTTP and all-WS gate exists before any page
+  ---
+  duration_ms: 0.272209
+  type: 'test'
+  ...
+# Subtest: Normal workflow job remains canonical unchanged; authority embedded twice; no new entry/default permission
+ok 15 - Normal workflow job remains canonical unchanged; authority embedded twice; no new entry/default permission
+  ---
+  duration_ms: 27.756209
+  type: 'test'
+  ...
+# Subtest: Import/default CLI cannot launch round or consumers
+ok 16 - Import/default CLI cannot launch round or consumers
+  ---
+  duration_ms: 77.166667
+  type: 'test'
+  ...
+# Subtest: Actual route scheduling reserves full remaining routes plus10s before original outer workEnd
+ok 17 - Actual route scheduling reserves full remaining routes plus10s before original outer workEnd
+  ---
+  duration_ms: 0.485209
+  type: 'test'
+  ...
+# Subtest: Actual owned entry observes normal child exit and preserves original deadline/reserves
+not ok 18 - Actual owned entry observes normal child exit and preserves original deadline/reserves
+  ---
+  duration_ms: 69.191
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Whole round failed or exceeded its original deadline
+    
+    'FAIL' !== 'PASS'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'PASS'
+  actual: 'FAIL'
+  operator: 'strictEqual'
+  stack: |-
+    validateRoundExit (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/round-entry.mjs:19:9)
+    superviseRound (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/round-entry.mjs:27:47)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async fixture (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:17:20)
+    async TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:30:105)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Actual pre-route verifier-position hang is killed, retained TIMEOUT, own root gone
+not ok 19 - Actual pre-route verifier-position hang is killed, retained TIMEOUT, own root gone
+  ---
+  duration_ms: 62.562375
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/feature-round-envelope-8rlwfr/phase.json'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    Object.readFileSync (node:fs:444:35)
+    fixture (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:19:29)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:31:101)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Actual post-route verifier-position hang is killed, retained TIMEOUT, own root gone
+not ok 20 - Actual post-route verifier-position hang is killed, retained TIMEOUT, own root gone
+  ---
+  duration_ms: 65.287333
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/feature-round-envelope-qEwryF/phase.json'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    Object.readFileSync (node:fs:444:35)
+    fixture (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:19:29)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:32:102)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Actual child nonzero exit is retained and rejected without timeout/pass promotion
+not ok 21 - Actual child nonzero exit is retained and rejected without timeout/pass promotion
+  ---
+  duration_ms: 74.171041
+  type: 'test'
+  location: '/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/feature-round-envelope-bB2CSH/phase.json'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    Object.readFileSync (node:fs:444:35)
+    fixture (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:19:29)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async TestContext.<anonymous> (file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261215/entry.checks.mjs:33:100)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Exit acceptance rejects changed deadline, unobserved, signalled, late or cleanup-unconfirmed receipt
+ok 22 - Exit acceptance rejects changed deadline, unobserved, signalled, late or cleanup-unconfirmed receipt
+  ---
+  duration_ms: 1.214875
+  type: 'test'
+  ...
+# Subtest: Entry import/default CLI has no execution authority
+ok 23 - Entry import/default CLI has no execution authority
+  ---
+  duration_ms: 67.58025
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 14
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 771.053
