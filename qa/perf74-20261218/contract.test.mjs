@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -218,4 +219,140 @@ test("twelve completed alternating wheel motions require moving row headers", ()
   assert.throws(() => summarize({ steps: steps.slice(1), frames }));
   steps[0].last = 0;
   assert.throws(() => summarize({ steps, frames }));
+});
+
+// Run the actual driver functions from this checkout, without opening a browser.
+// Each scripted await can exhaust the clock while its timer is still pending.
+function lateDriver(stopAfter) {
+  const source = read("./measure.mjs");
+  const code = source.slice(
+    source.indexOf("function inputBudget("),
+    source.indexOf("// Browser-wide"),
+  );
+  let now = 10,
+    focusReads = 0;
+  const actions = [];
+  const did = (label, value) => {
+    if (label === stopAfter) now = 20;
+    return value;
+  };
+  const action = (label, value) => {
+    actions.push(label);
+    return did(label, value);
+  };
+  const locator = {
+    waitFor: async () => did("attached"),
+    count: async () => did("clean", 0),
+    evaluate: async () =>
+      did(++focusReads === 1 ? "focused" : "typed-focus", true),
+    inputValue: async () => did("value", "12"),
+    click: async () => action("click"),
+    fill: async () => action("fill"),
+    press: async () => action("name-enter"),
+    setInputFiles: async () => action("upload"),
+    boundingBox: async () =>
+      did("box", { x: 0, y: 0, width: 400, height: 400 }),
+    first: () => locator,
+    getByRole: () => locator,
+  };
+  const page = {
+    locator: (selector) =>
+      selector === "address"
+        ? { ...locator, inputValue: async () => did("away", "A2") }
+        : locator,
+    getByRole: () => locator,
+    waitForFunction: async () => did("cell"),
+    keyboard: { press: async (key) => action(key) },
+    mouse: {
+      move: async () => action("move"),
+      wheel: async () => action("wheel"),
+    },
+    waitForEvent: () => new Promise(() => {}),
+    on: () => {},
+    setDefaultTimeout: () => {},
+    route: async () => {},
+    addInitScript: async () => did("init"),
+    goto: async () => action("goto"),
+    url: () => "http://127.0.0.1/office/",
+    evaluate: async () => did("snapshot", { top: 0, header: 0 }),
+  };
+  const browser = { newPage: async () => action("open", page) };
+  const driver = runInNewContext(
+    code + "\n({edit,persist,newDocument,scroll,inputBudget})",
+    {
+      assert,
+      URL,
+      clock: { workEnd: 20 },
+      expired: false,
+      Date: { now: () => now },
+      performance,
+      save: () => {},
+      browser,
+      report: { edits: [] },
+      grid: "grid",
+      formula: "field",
+      row: "row",
+      address: "address",
+      origin: "http://127.0.0.1",
+      route: "/office/",
+    },
+  );
+  return {
+    driver,
+    page,
+    actions,
+    expire: () => {
+      now = 20;
+    },
+  };
+}
+for (const [stop, method, expected] of [
+  ["init", "newDocument", ["open"]],
+  ["attached", "newDocument", ["open", "goto"]],
+  ["clean", "edit", []],
+  ["focused", "edit", ["click"]],
+  ["Control+a", "edit", ["click", "Control+a"]],
+  ["1", "edit", ["click", "Control+a", "1"]],
+  ["typed-focus", "edit", ["click", "Control+a", "1", "2"]],
+  ["away", "edit", ["click", "Control+a", "1", "2", "Enter"]],
+  ["fill", "edit", ["click", "Control+a", "1", "2", "Enter", "fill"]],
+  ["Control+s", "persist", ["Control+s"]],
+  ["box", "scroll", []],
+  ["snapshot", "scroll", ["move"]],
+]) {
+  test("late " + stop + " blocks next " + method + " input", async () => {
+    const { driver, page, actions } = lateDriver(stop);
+    await assert.rejects(
+      driver[method](page, 0, "", "12", ""),
+      /Absolute input deadline/,
+    );
+    assert.deepEqual(actions, expected);
+  });
+}
+test("delayed download resolution cannot issue saveAs after expiry", async () => {
+  const { driver, page, actions, expire } = lateDriver("none");
+  let download;
+  page.waitForEvent = () =>
+    new Promise((resolve) => {
+      download = resolve;
+    });
+  page.getByRole = () => ({ waitFor: () => new Promise(() => {}) });
+  const result = driver.persist(page, "unused", "12");
+  assert.deepEqual(actions, ["Control+s"]);
+  expire();
+  download({ saveAs: () => actions.push("saveAs") });
+  await assert.rejects(result, /Absolute input deadline/);
+  assert.deepEqual(actions, ["Control+s"]);
+});
+test("expired before browser context and cap never renews", async () => {
+  const { driver, page, actions, expire } = lateDriver("none");
+  assert.equal(driver.inputBudget(5), 5);
+  assert.equal(driver.inputBudget(360000), 10);
+  expire();
+  await assert.rejects(driver.newDocument("x"), /Absolute input deadline/);
+  await assert.rejects(
+    driver.persist(page, "x", "12"),
+    /Absolute input deadline/,
+  );
+  assert.deepEqual(actions, []);
 });

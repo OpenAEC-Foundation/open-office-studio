@@ -66,7 +66,15 @@ let browser,
   monitor,
   sampling,
   expired = false;
+// Timer callbacks can run after queued promise continuations. Recheck the
+// original absolute cutoff synchronously at every driver action boundary.
+function inputBudget(cap = 30000) {
+  const left = clock.workEnd - Date.now();
+  assert(!expired && left > 0, "Absolute input deadline");
+  return Math.min(cap, left);
+}
 async function newDocument(file) {
+  inputBudget();
   const page = await browser.newPage({
     viewport: { width: 1366, height: 900 },
     serviceWorkers: "block",
@@ -88,12 +96,12 @@ async function newDocument(file) {
       JSON.stringify({ taal: "en", thema: "light" }),
     ),
   );
-  await page.goto(origin + route);
+  await page.goto(origin + route, { timeout: inputBudget() });
   assert.equal(new URL(page.url()).pathname, route);
   const picker = page.locator(".office > input[type=file]");
   await picker.waitFor({ state: "attached" });
   const start = performance.now();
-  await picker.setInputFiles(file, { timeout: 360000 });
+  await picker.setInputFiles(file, { timeout: inputBudget(360000) });
   return { page, start };
 }
 async function cell(page, a, value, timeout = 30000) {
@@ -130,15 +138,19 @@ async function edit(page, start, initial, value, next, wasDirty = false) {
   result.readyMs = performance.now() - start;
   save("ready-" + value);
   const field = page.locator(formula + ":visible");
-  await field.click();
+  await field.click({ timeout: inputBudget() });
   assert(
     await field.evaluate(
       (e) => document.activeElement === e && document.hasFocus(),
     ),
   );
+  inputBudget();
   await page.keyboard.press("Control+a");
   const begin = performance.now();
-  await page.keyboard.type(value);
+  for (const digit of value) {
+    inputBudget();
+    await page.keyboard.press(digit);
+  }
   result.typed = await field.inputValue();
   result.typedMs = performance.now() - start;
   result.typeDurationMs = performance.now() - begin;
@@ -148,6 +160,7 @@ async function edit(page, start, initial, value, next, wasDirty = false) {
       (e) => document.activeElement === e && document.hasFocus(),
     ),
   );
+  inputBudget();
   await page.keyboard.press("Enter");
   await page.locator(".office-tab.is-gewijzigd:visible").waitFor();
   result.dirtyMs = performance.now() - start;
@@ -157,8 +170,8 @@ async function edit(page, start, initial, value, next, wasDirty = false) {
   result.away = await page.locator(address).inputValue();
   result.commitAndAdvanceMs = performance.now() - begin;
   const name = page.locator(address + ":visible");
-  await name.fill("A1");
-  await name.press("Enter");
+  await name.fill("A1", { timeout: inputBudget() });
+  await name.press("Enter", { timeout: inputBudget() });
   await cell(page, "A1", value);
   result.back = await name.inputValue();
   result.readback = await field.inputValue();
@@ -167,6 +180,7 @@ async function edit(page, start, initial, value, next, wasDirty = false) {
   save("confirmed-" + value);
 }
 async function persist(page, file, expected) {
+  inputBudget();
   const start = performance.now();
   const download = page.waitForEvent("download", { timeout: 150000 });
   const dialog = page.getByRole("dialog", { name: "Save as", exact: true });
@@ -174,10 +188,17 @@ async function persist(page, file, expected) {
     download.then(() => "download"),
     dialog.waitFor({ timeout: 150000 }).then(() => "dialog"),
   ]);
+  // Closing a page after expiry may reject pending listeners.
+  void first.catch(() => {});
+  inputBudget();
   await page.keyboard.press("Control+s");
-  if ((await first) === "dialog")
-    await dialog.getByRole("button", { name: "Save", exact: true }).click();
-  await (await download).saveAs(file);
+  if ((await first) === "dialog") {
+    const button = dialog.getByRole("button", { name: "Save", exact: true });
+    await button.click({ timeout: inputBudget() });
+  }
+  const actual = await download;
+  inputBudget();
+  await actual.saveAs(file);
   const saved = {
     milliseconds: performance.now() - start,
     sha256: sha(readFileSync(file)),
@@ -207,6 +228,7 @@ async function scroll(page) {
   const view = page.locator(grid + ":visible");
   const box = await view.boundingBox();
   assert(box && box.width > 100 && box.height > 100);
+  inputBudget();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.locator(row).first().waitFor();
   await page.evaluate(
@@ -234,6 +256,7 @@ async function scroll(page) {
     const sign = i % 2 ? -1 : 1,
       { top: from, header: first } = await snapshot();
     const t = performance.now();
+    inputBudget();
     await page.mouse.wheel(0, sign * 120);
     await page.waitForFunction(
       ({ grid, row, sign, from, first }) => {
@@ -298,6 +321,7 @@ const deadline = setTimeout(() => {
 }, clock.workEnd - Date.now());
 try {
   report.files = await verify();
+  inputBudget();
   server = await preview({
     configFile: false,
     base: route,
@@ -305,7 +329,7 @@ try {
     preview: { host: "127.0.0.1", port: 0, open: false },
   });
   origin = "http://127.0.0.1:" + server.httpServer.address().port;
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, timeout: inputBudget() });
   report.chromium = browser.version();
   await preflight();
   const cdp = await browser.newBrowserCDPSession();
