@@ -1,0 +1,218 @@
+{
+  "schema": "native454-macos-independent-proof-review-v1",
+  "status": "PASS_OFFLINE_PROOF_JOINS_WITH_BOUNDED_READABILITY_AND_SIGNATURE_LIMITS",
+  "app": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+  "appTree": "16fcefa341cc114e857bb61e312410190cf200dc",
+  "version": "2026.51.1",
+  "run": {
+    "id": 50255902048,
+    "attempt": 1,
+    "cachedStatus": "in_progress",
+    "cachedConclusion": null,
+    "qualification": "Snapshot only; not promoted to whole-run success"
+  },
+  "job": {
+    "id": 155002258979,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 17209134008,
+    "bytes": 1171810,
+    "sha256": "f435920c3086eac7327af529d815a4c1fe96a4117527b8a9c4e8efd2f6dfada9",
+    "crcAndMemberHashesVerified": 26
+  },
+  "source": {
+    "eventHead": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+    "actualCheckoutHead": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+    "actualTree": "16fcefa341cc114e857bb61e312410190cf200dc",
+    "configSha256": "62c30270d8840728cd42c7b5708947e728af71893c508688988eefd398b90bf4",
+    "collectorGitSha256": "5caf82e18424b5395be6e6fed9f76d335b720503724e2861533653c8e822ed19",
+    "eventEqualsActualCheckout": true
+  },
+  "smallProofQualification": "Whole retained1,171,810-byte official artifact rehashed/CRC26/members actual SHA/size/CRC; all base64 stdout/stderr and source/config/plist/inventory joins independently verified. Source event and actual PR checkout recorded separately and equal.",
+  "package": {
+    "sha256": "792272ae8ac53f8b333f38d9bbc18d66b9f18403b0bccbad423b9f904d3b444b",
+    "identifier": "org.openaec.office-studio",
+    "version": "2026.51.1",
+    "executable": "open-office-studio",
+    "associations": 32
+  },
+  "producerInventory": {
+    "entries": 7,
+    "recordedSha256": "4b9d5dd80322d6e2a91eb68a4babb03df4d6a1a7a0d44c9028c233a6e57c8b7c",
+    "internallyRecomputedManifestSha256": "4b9d5dd80322d6e2a91eb68a4babb03df4d6a1a7a0d44c9028c233a6e57c8b7c",
+    "beforeAfterEqualReported": true,
+    "mainExecutableRecordedBytes": 80266320,
+    "mainExecutableRecordedSha256": "fcc0395d57c8a0363fb8455b04e4e1fa664f972f2d1ff7490c26c55c2403d7e4",
+    "mainExecutableIndependentlyRehashed": false,
+    "limits": "Executable/icon bytes absent from this small proof; producer-reported inventory joins only; extended attributes absent"
+  },
+  "signature": {
+    "actualVerifyExitCode": 1,
+    "releaseSignatureAcceptance": "FAIL_NOT_RELEASE_SIGNED",
+    "display": "adhoc/linker-signed; Info.plist not bound; TeamIdentifier not set; Sealed Resources none",
+    "collectionCompleteIsNotSignaturePass": true
+  },
+  "visualReview": [
+    {
+      "path": "writer-docx-open.png",
+      "sha256": "2a7dd2c9199a11d20597a145730d0f947e7457eddb824d33eb3ab6d4ae82aed8",
+      "bytes": 98071,
+      "recordedPid": 35323,
+      "recordedSecondsToReadability": 7.76,
+      "previousProcessClosedVia": "NSRunningApplication.terminate",
+      "visual": "Original PNG inspected: Winter morning / Silver lantern / Garden window readable as three separate lines; ribbon and own document tab visible. Open image still has loading status/font-substitution advice; no complete-editor-ready claim."
+    },
+    {
+      "path": "writer-docx-heropen.png",
+      "sha256": "8a4ed9cf01ffa314f5493e6df7082d1eb54ef82eeff238674b93f11f69a550b7",
+      "bytes": 89789,
+      "recordedPid": 35850,
+      "recordedSecondsToReadability": 11.18,
+      "previousProcessClosedVia": "NSRunningApplication.terminate",
+      "visual": "Original PNG inspected: Winter morning / Silver lantern / Garden window readable as three separate lines; ribbon and own document tab visible. Open image still has loading status/font-substitution advice; no complete-editor-ready claim."
+    },
+    {
+      "path": "writer-odt-open.png",
+      "sha256": "cf52b6eb2b70bd55ae0ea88c84f42496467fa4e0fb2281fe9813f010942940ca",
+      "bytes": 97459,
+      "recordedPid": 36365,
+      "recordedSecondsToReadability": 10.35,
+      "previousProcessClosedVia": "NSRunningApplication.terminate",
+      "visual": "Original PNG inspected: Spring garden / Open window / Morning light readable as three separate lines. Converted editable DOCX-copy advice and unsaved state visible. Open/reopen PNG bytes identical; distinct lifecycle rests on recorded PID/source, not image difference."
+    },
+    {
+      "path": "writer-odt-heropen.png",
+      "sha256": "cf52b6eb2b70bd55ae0ea88c84f42496467fa4e0fb2281fe9813f010942940ca",
+      "bytes": 97459,
+      "recordedPid": 36688,
+      "recordedSecondsToReadability": 10.43,
+      "previousProcessClosedVia": "SIGTERM",
+      "visual": "Original PNG inspected: Spring garden / Open window / Morning light readable as three separate lines. Converted editable DOCX-copy advice and unsaved state visible. Open/reopen PNG bytes identical; distinct lifecycle rests on recorded PID/source, not image difference."
+    }
+  ],
+  "lifecycle": {
+    "distinctRecordedWriterPids": 4,
+    "priorCloseMethods": [
+      "NSRunningApplication.terminate",
+      "NSRunningApplication.terminate",
+      "NSRunningApplication.terminate",
+      "SIGTERM"
+    ],
+    "finalOwnAppClosedReported": true,
+    "qualification": "Reopen with distinct PIDs recorded, not four normal exit0 processes; source final cleanup also uses SIGTERM"
+  },
+  "launchServices": [
+    {
+      "naam": "Rekenblad met spaties %.xlsx",
+      "sha256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544",
+      "viaLaunchServicesVerwerkt": true,
+      "eenAppProces": true,
+      "bronOngewijzigd": true
+    },
+    {
+      "naam": "Tweede document.docx",
+      "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+      "viaLaunchServicesVerwerkt": true,
+      "eenAppProces": true,
+      "bronOngewijzigd": true
+    }
+  ],
+  "boundedActualClaims": [
+    "Producer recorded two LaunchServices file opens including filename spaces and percent sign, same running app and unchanged source files",
+    "Producer recorded four distinct Writer PIDs for DOCX/ODT original-open and reopen; final originals visually readable",
+    "All four first captures were not readable; observed source-report timing only, not a general startup/performance benchmark",
+    "Collector success is collection completeness only; actual signature verification exit1 is preserved"
+  ],
+  "notProven": [
+    "No independent80,266,320-byte Mach-O or full bundle payload rehash; those bytes are absent from this small ZIP",
+    "No Developer ID/team/resource seal/notarization/Gatekeeper or release-signature acceptance",
+    "No four normal exit0 processes: three prior-close methods are NSRunningApplication.terminate, one is SIGTERM; final cleanup source also uses SIGTERM",
+    "No edit/UndoRedo/save or reopened-saved-output content oracle; this is open/readability, not full Writer/recovery acceptance",
+    "No native #24/#400 feature, NVDA/VoiceOver/spoken-audio or performance acceptance from ASCII text/screenshots",
+    "No whole3OS run success from cached in_progress/null run snapshot; Mac job success only",
+    "No feature447448 or other app/source equivalence inferred"
+  ],
+  "initialReviewerSetupError": "First audit script used unsupported Python subprocess maxBuffer keyword and stopped before Git source reads. Corrected to Python timeout-only call; complete exact script then passed. This was an offline reviewer helper error, not product/runtime evidence.",
+  "reviewerActions": {
+    "newGETs": 0,
+    "installerDownloads": 0,
+    "hostAllocations": 0,
+    "nativeExecutions": 0,
+    "guiOrCaptureSessions": 0,
+    "builds": 0,
+    "imageReview": "Four original local PNGs only; view_image, no app interaction"
+  },
+  "retention": {
+    "originCache": "C:/Users/alper/Desktop/Documents/ChatGPT/code slaafjes/.local/integration-20261218/native454/17209134008",
+    "wholeSmallZip": "docs/tests/2026-12-18-native454-macos-independent-audit/proof/original-proof.zip",
+    "wholeSmallZipSHA256": "f435920c3086eac7327af529d815a4c1fe96a4117527b8a9c4e8efd2f6dfada9",
+    "metadata": "Unmodified root-cached API/members/download/verified JSON retained beside ZIP; no second acquisition",
+    "auditScript": "docs/tests/2026-12-18-native454-macos-independent-audit/audit.py"
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 81,
+      "sha256": "607b25cbe2579a28ee100da90d4841235ea08d81629b79b92794ebc5a3f423ab"
+    },
+    {
+      "path": "audit-output.txt",
+      "bytes": 165,
+      "sha256": "78f51193d8b80b984ff365c9b0c2fb2c27b21b7c9d0ca12a6f63daa4595e7765"
+    },
+    {
+      "path": "audit.py",
+      "bytes": 8924,
+      "sha256": "f5672bee9f8f83a0e851b7f05b66cdba29f0189ab847c9a86004d5c88ade4229"
+    },
+    {
+      "path": "offline-result.json",
+      "bytes": 4428,
+      "sha256": "00a90de6bddbd11d4ef34aa7a943b7999c6a51e7c018933433358256f35dde3d"
+    },
+    {
+      "path": "proof/artifact.json",
+      "bytes": 840,
+      "sha256": "377f0ba989404c5d0ab8fb3344e8480c20d89c23a147a804dcd501e02769dc9e"
+    },
+    {
+      "path": "proof/download.json",
+      "bytes": 66,
+      "sha256": "575b39275dbe60ad2f319fbfd1611fa55a063497bfefaac59cc77c88f463e77c"
+    },
+    {
+      "path": "proof/job.json",
+      "bytes": 14667,
+      "sha256": "7984708f807bf6216208f738c31098ed599584cef17d5aaad82990dc50cde24f"
+    },
+    {
+      "path": "proof/members.json",
+      "bytes": 4808,
+      "sha256": "f58b19b313615dd6de7a72224a36d8f1a21865bd499cc8eda94a7559b692d81b"
+    },
+    {
+      "path": "proof/original-proof.zip",
+      "bytes": 1171810,
+      "sha256": "f435920c3086eac7327af529d815a4c1fe96a4117527b8a9c4e8efd2f6dfada9"
+    },
+    {
+      "path": "proof/run.json",
+      "bytes": 14669,
+      "sha256": "fdd205d70c2e6f5b5d3f6e2c29cea41b3e823318e81597ac23768ed047238bb0"
+    },
+    {
+      "path": "proof/verified.json",
+      "bytes": 321,
+      "sha256": "d2a84b9a1d2a961b08e4674555bcd7c54817e5d5fb0d7db4b638bbcad16a6f26"
+    },
+    {
+      "path": "README.md",
+      "bytes": 764,
+      "sha256": "a01e4ada3d927052e60bb71ade00b9c420a870847f3837d2183af1aecfd5d775"
+    }
+  ],
+  "runtimeOrReleaseGo": false,
+  "cleanup": "Only offline read/hash/Git helper processes used; all calls completed. No native app/browser/driver/capture resources created. Worktree attached."
+}

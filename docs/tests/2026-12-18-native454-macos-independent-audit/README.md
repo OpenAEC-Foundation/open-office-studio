@@ -1,0 +1,3 @@
+Offline independent audit of Mac small proof17209134008 from run50255902048/job155002258979, app5ceb85f2/tree16fcefa3/version2026.51.1.
+
+Read review.json for bounded acceptance and explicit signature/lifecycle limits. The whole small official ZIP and unmodified root-cached metadata are retained under proof/. Reproduce only offline: python -B docs/tests/2026-12-18-native454-macos-independent-audit/audit.py. It reads hashes/JSON/plist/ZIP and exact Git source; it runs no Mac tools/app/GUI/network. The80MB executable is not present and its producer-reported hash is not independently revalidated here. The original codesignVerify exit1 remains a failure. No edit/save/feature/accessibility/audio/performance or stable-release approval follows from this report.

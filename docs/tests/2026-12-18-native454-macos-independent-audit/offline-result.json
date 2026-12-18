@@ -1,0 +1,116 @@
+{
+  "schema": "native454-small-proof-offline-audit-v1",
+  "status": "PASS_BOUNDED_OFFLINE_PROOF_JOINS_WITH_SIGNATURE_AND_FUNCTIONAL_LIMITS",
+  "artifact": {
+    "id": 17209134008,
+    "bytes": 1171810,
+    "sha256": "f435920c3086eac7327af529d815a4c1fe96a4117527b8a9c4e8efd2f6dfada9",
+    "crcAndMemberHashesVerified": 26
+  },
+  "run": {
+    "id": 50255902048,
+    "attempt": 1,
+    "cachedStatus": "in_progress",
+    "cachedConclusion": null,
+    "qualification": "Snapshot only; not promoted to whole-run success"
+  },
+  "job": {
+    "id": 155002258979,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "source": {
+    "eventHead": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+    "actualCheckoutHead": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+    "actualTree": "16fcefa341cc114e857bb61e312410190cf200dc",
+    "configSha256": "62c30270d8840728cd42c7b5708947e728af71893c508688988eefd398b90bf4",
+    "collectorGitSha256": "5caf82e18424b5395be6e6fed9f76d335b720503724e2861533653c8e822ed19",
+    "eventEqualsActualCheckout": true
+  },
+  "infoPlist": {
+    "sha256": "792272ae8ac53f8b333f38d9bbc18d66b9f18403b0bccbad423b9f904d3b444b",
+    "identifier": "org.openaec.office-studio",
+    "version": "2026.51.1",
+    "executable": "open-office-studio",
+    "associations": 32
+  },
+  "producerInventory": {
+    "entries": 7,
+    "recordedSha256": "4b9d5dd80322d6e2a91eb68a4babb03df4d6a1a7a0d44c9028c233a6e57c8b7c",
+    "internallyRecomputedManifestSha256": "4b9d5dd80322d6e2a91eb68a4babb03df4d6a1a7a0d44c9028c233a6e57c8b7c",
+    "beforeAfterEqualReported": true,
+    "mainExecutableRecordedBytes": 80266320,
+    "mainExecutableRecordedSha256": "fcc0395d57c8a0363fb8455b04e4e1fa664f972f2d1ff7490c26c55c2403d7e4",
+    "mainExecutableIndependentlyRehashed": false,
+    "limits": "Executable/icon bytes absent from this small proof; producer-reported inventory joins only; extended attributes absent"
+  },
+  "signature": {
+    "actualVerifyExitCode": 1,
+    "releaseSignatureAcceptance": "FAIL_NOT_RELEASE_SIGNED",
+    "display": "adhoc/linker-signed; Info.plist not bound; TeamIdentifier not set; Sealed Resources none",
+    "collectionCompleteIsNotSignaturePass": true
+  },
+  "launchServices": [
+    {
+      "naam": "Rekenblad met spaties %.xlsx",
+      "sha256": "0f3ba70a70215b2814959b2b70e651a63f4b497c66b7eedbf9fb2ead2f2ee544",
+      "viaLaunchServicesVerwerkt": true,
+      "eenAppProces": true,
+      "bronOngewijzigd": true
+    },
+    {
+      "naam": "Tweede document.docx",
+      "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+      "viaLaunchServicesVerwerkt": true,
+      "eenAppProces": true,
+      "bronOngewijzigd": true
+    }
+  ],
+  "writerFinalImages": [
+    {
+      "path": "writer-docx-open.png",
+      "sha256": "2a7dd2c9199a11d20597a145730d0f947e7457eddb824d33eb3ab6d4ae82aed8",
+      "bytes": 98071,
+      "recordedPid": 35323,
+      "recordedSecondsToReadability": 7.76,
+      "previousProcessClosedVia": "NSRunningApplication.terminate"
+    },
+    {
+      "path": "writer-docx-heropen.png",
+      "sha256": "8a4ed9cf01ffa314f5493e6df7082d1eb54ef82eeff238674b93f11f69a550b7",
+      "bytes": 89789,
+      "recordedPid": 35850,
+      "recordedSecondsToReadability": 11.18,
+      "previousProcessClosedVia": "NSRunningApplication.terminate"
+    },
+    {
+      "path": "writer-odt-open.png",
+      "sha256": "cf52b6eb2b70bd55ae0ea88c84f42496467fa4e0fb2281fe9813f010942940ca",
+      "bytes": 97459,
+      "recordedPid": 36365,
+      "recordedSecondsToReadability": 10.35,
+      "previousProcessClosedVia": "NSRunningApplication.terminate"
+    },
+    {
+      "path": "writer-odt-heropen.png",
+      "sha256": "cf52b6eb2b70bd55ae0ea88c84f42496467fa4e0fb2281fe9813f010942940ca",
+      "bytes": 97459,
+      "recordedPid": 36688,
+      "recordedSecondsToReadability": 10.43,
+      "previousProcessClosedVia": "SIGTERM"
+    }
+  ],
+  "lifecycle": {
+    "distinctRecordedWriterPids": 4,
+    "priorCloseMethods": [
+      "NSRunningApplication.terminate",
+      "NSRunningApplication.terminate",
+      "NSRunningApplication.terminate",
+      "SIGTERM"
+    ],
+    "finalOwnAppClosedReported": true,
+    "qualification": "Reopen with distinct PIDs recorded, not four normal exit0 processes; source final cleanup also uses SIGTERM"
+  },
+  "runtimeClaims": "Launch/open/readability only; no edit/save/reopen-of-saved-output or new feature acceptance",
+  "reviewerNativeExecution": false
+}
