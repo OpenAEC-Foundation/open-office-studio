@@ -1,0 +1,274 @@
+{
+  "status": "FAIL_LARGE_RASTER_NOT_OBSERVED_WITH_BOUNDED_SMALL_PREFLIGHT_PASS",
+  "run": 50276700348,
+  "job": 155072349704,
+  "attempt": 1,
+  "qaSource": "932fc9c3f70c8e04dee069e7fd7a4680a43197af",
+  "qaTree": "7482dcdfd013952a2b29fbcb8f74c1e085789611",
+  "appSource": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+  "appTree": "16fcefa341cc114e857bb61e312410190cf200dc",
+  "requestSha256": "7b807169cef54def74697038447fb6fe9cae8f376e2a17a92d6e2eb95175cfee",
+  "nonce": "3b8772c7f756fa26efdbd57612aeb4ac",
+  "artifact": {
+    "id": 17217954174,
+    "bytes": 54620,
+    "sha256": "5c91784b634cbc6c1179b68caccf504b1f2636794cf06b07589fc187af341ed4",
+    "members": 35
+  },
+  "sourceWitnesses": 10,
+  "clock": {
+    "issued": 1797589864000,
+    "firstStep": 1797589882349,
+    "workEnd": 1797591604000,
+    "cleanupEnd": 1797591784000,
+    "stop": 1797591964000,
+    "actualFinished": 1797590335472,
+    "sourceClockReviewReused": true
+  },
+  "phases": [
+    {
+      "label": "contracts",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589891247,
+      "finished": 1797589891344
+    },
+    {
+      "label": "rust-setup",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589891345,
+      "finished": 1797589896155
+    },
+    {
+      "label": "rust-targets",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589896156,
+      "finished": 1797589896169
+    },
+    {
+      "label": "rust-version",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589896170,
+      "finished": 1797589896177
+    },
+    {
+      "label": "cargo-version",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589896178,
+      "finished": 1797589896482
+    },
+    {
+      "label": "dependencies",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589896483,
+      "finished": 1797589901959
+    },
+    {
+      "label": "chromium",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589901960,
+      "finished": 1797589925432
+    },
+    {
+      "label": "fixture",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589925444,
+      "finished": 1797589927995
+    },
+    {
+      "label": "frontend",
+      "status": "PASS",
+      "exitCode": 0,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589928055,
+      "finished": 1797589971136
+    },
+    {
+      "label": "measurement",
+      "status": "FAIL",
+      "exitCode": 1,
+      "timedOut": false,
+      "signal": null,
+      "ownedRootExitObserved": true,
+      "started": 1797589971137,
+      "finished": 1797590335482
+    }
+  ],
+  "checks": {
+    "actualNodeSpecFormat": true,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0
+  },
+  "toolchain": {
+    "selected": "stable",
+    "rustcRelease": "1.100.1",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "targetInstalled": "wasm32-unknown-unknown"
+  },
+  "frontend": {
+    "status": "PASS",
+    "source": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+    "tree": "16fcefa341cc114e857bb61e312410190cf200dc",
+    "route": "/office/",
+    "builder": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
+    "lockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "inventoryFiles": 625,
+    "reportedBeforeAfterVerify": 625,
+    "actualFrontendBytesInArchive": false,
+    "wasmInventory": [
+      {
+        "file": "assets/docx_edit_bg-D0A4_I37.wasm",
+        "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1"
+      },
+      {
+        "file": "assets/docx_layout_bg-B5335NQL.wasm",
+        "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81"
+      },
+      {
+        "file": "assets/docx_parse_bg-CrNtYsJD.wasm",
+        "sha256": "e6188f8e0e4d03ce4b67ef5bcbcf23e6203419fe4a145a60e1e60f26a96b558b"
+      },
+      {
+        "file": "assets/ooxml_opc_bg-Bwx9T1Uy.wasm",
+        "sha256": "7a9f857e21f4e79682b1ab494f409545656acf2e77e7b7d42e357cd0d501dba9"
+      },
+      {
+        "file": "assets/pptx_wasm_bg-CJHE01bI.wasm",
+        "sha256": "3a4be9329de1bca77437137ce6417c7910e35c1c7c0e78571bb81f9fe16e5563"
+      },
+      {
+        "file": "assets/xlsx_wasm_bg-BOV5-wow.wasm",
+        "sha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec"
+      },
+      {
+        "file": "spelling/oos_spelling.wasm",
+        "sha256": "a833e98b44ad6ff22d2757b482dcb848f07ce73be19ea721fb84e7c2087fe002"
+      }
+    ]
+  },
+  "smallPreflight": {
+    "status": "PASS_BOUNDED_RECORDED_UI_AND_INDEPENDENT_XML",
+    "editValue": "743",
+    "sourceFocusAndRealKeyPath": "Immutable source uses formula input click/focus plus real Playwright key calls; no retained isTrusted event ledger or screenshot",
+    "saved": {
+      "sha256": "c896c825de6a69320c1eb49a46b925b88c2798eebb12b98a245c75930ec1a0ca",
+      "bytes": 5006,
+      "parts": 9,
+      "xmlparts": 9,
+      "rels": 6,
+      "sheet": "xl/worksheets/sheet1.xml",
+      "exactCells": {
+        "A1": {
+          "type": "numeric",
+          "value": "743",
+          "formula": null
+        }
+      },
+      "allCRCXMLAndOPC": true
+    },
+    "freshContextReopenRecorded": "743"
+  },
+  "large": {
+    "status": "FAIL_BEFORE_FIRST_LARGE_EDIT",
+    "declaredFixture": {
+      "naam": "100k-rijen-30-kolommen",
+      "bestand": "100k-rijen-30-kolommen.xlsx",
+      "rijen": 100000,
+      "kolommen": 30,
+      "cellen": 3000000,
+      "formules": 0,
+      "bytes": 11042994,
+      "sha256": "73ca1c568aca5cca41ff71870c75502a3474abcba4d7d33af484583049849df8"
+    },
+    "observedPhase": "upload returned then visible xlsx-scroll wait exceeded360s",
+    "pendingEditOnly": {
+      "value": "7401"
+    },
+    "scrollSteps": 0,
+    "savedOutput": false,
+    "frameMetrics": false,
+    "largeUIEdit": false,
+    "firstError": "locator.waitFor: Timeout 360000ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\"xlsx-scroll\"]:visible') to be visible\n\n    at edit (/home/runner/work/open-office-studio/open-office-studio/app/.local/qa/measure.mjs:130:41)\n    at /home/runner/work/open-office-studio/open-office-studio/app/.local/qa/measure.mjs:351:9",
+    "errors": [],
+    "external": [],
+    "failureDOMOrPixelsRetained": false,
+    "cause": "UNPROVEN from runtime evidence; empty errors/external arrays do not establish cause. Separate later size-limit source finding is not reconstructed or promoted here."
+  },
+  "sampledMemory": {
+    "count": 361,
+    "readPidsMin": 3,
+    "readPidsMax": 4,
+    "processInventoryMin": 3,
+    "processInventoryMax": 4,
+    "peakSampledRSSKiB": 461692,
+    "selected": [
+      {
+        "at": 1797589974829,
+        "readPids": 3,
+        "total": 3,
+        "sumKiB": 273400
+      },
+      {
+        "at": 1797590154967,
+        "readPids": 4,
+        "total": 4,
+        "sumKiB": 428968
+      },
+      {
+        "at": 1797590335100,
+        "readPids": 4,
+        "total": 4,
+        "sumKiB": 430700
+      }
+    ],
+    "limit": "Summed private CDP-process sampled RSS proxy, not host total/peak guarantee or large-loaded-workbook memory result"
+  },
+  "cleanup": {
+    "browserReportedClosed": true,
+    "previewReportedClosed": true,
+    "measurementOwnedRootExit": 1,
+    "noSignal": true,
+    "noSupervisorTimeout": true,
+    "completeDescendantPIDAbsenceWitness": false
+  },
+  "limits": [
+    "Whole hardFAIL remains; no performance/speed/large-usability claim",
+    "Large fixture XML/input bytes and built frontend625files are not in archive; source/builder/manifest verifier claims are retained, not locally recomputed frontend or loaded-response hashes",
+    "Fresh-context preflight readback is recorded DOM value; no native app lifecycle/pixels/HID acceptance",
+    "No new test/host/browser/build/GET/GUI/sourceedit/identicalretry executed by reviewer"
+  ]
+}
