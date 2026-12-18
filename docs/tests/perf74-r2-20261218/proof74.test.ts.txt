@@ -1,0 +1,45 @@
+import { it, expect } from "vitest";
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { unzipSync } from "fflate";
+import { controleerPakket } from "./pakketcontrole";
+import { bereidOpenen } from "./import/openen";
+import { werkbladBytes, beoordeelWerkmap } from "./import/werkmapgrootte";
+
+it("reproduces #74 R2 input rejection before editor initialization", async () => {
+  const input = readFileSync(".local/proof74/fixture/runner.xlsx");
+  const sha256 = createHash("sha256").update(input).digest("hex");
+  expect(sha256).toBe("73ca1c568aca5cca41ff71870c75502a3474abcba4d7d33af484583049849df8");
+  expect(input.byteLength).toBe(11042994);
+  const sizes: Record<string, number> = {};
+  unzipSync(input, { filter: (f) => {
+    sizes[f.name] = f.originalSize;
+    return false;
+  }});
+  const total = Object.values(sizes).reduce((a,b)=>a+b,0);
+  expect(Object.keys(sizes)).toHaveLength(9);
+  expect(total).toBe(85841989);
+  expect(Object.keys(sizes).filter(name=>sizes[name]>64*1024**2)).toEqual(["xl/worksheets/sheet1.xml"]);
+  const sheetBytes = werkbladBytes(input);
+  expect(sheetBytes).toBe(85826012);
+  const sizeGate = beoordeelWerkmap(input.length, sheetBytes);
+  expect(sizeGate.besluit).toBe("open");
+  const errors: Record<string,string> = {};
+  let conversionCalls = 0, promptCalls = 0;
+  try { controleerPakket(input,"xlsx"); }
+  catch(e) { errors.controleerPakket=(e as Error).message; }
+  try {
+    await bereidOpenen("100k-rijen-30-kolommen.xlsx", input, {
+      converteer: async()=>{conversionCalls++;throw Error("unexpected conversion");},
+      vraagGroot: async()=>{promptCalls++;throw Error("unexpected prompt");},
+    });
+  } catch(e) { errors.bereidOpenen=(e as Error).message; }
+  const expected = "Dit pakket is te groot om veilig te openen: maximaal 256 MB uitgepakt, 64 MB per onderdeel en 10.000 onderdelen.";
+  expect(errors).toEqual({controleerPakket:expected, bereidOpenen:expected});
+  expect(conversionCalls).toBe(0);
+  expect(promptCalls).toBe(0);
+  writeFileSync(".local/proof74/result.json", JSON.stringify({
+    node:process.version,platform:process.platform,bytes:input.length,sha256,sizes,total,sheetBytes,
+    sizeGate,errors,conversionCalls,promptCalls
+  },null,2)+"\n");
+});
