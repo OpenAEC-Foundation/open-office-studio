@@ -114,6 +114,17 @@ describe("i18next", () => {
     expect(i18next.t("settings:title")).toBe("Instellingen");
   });
 
+  it.each(INTERFACETALEN)("laadt voor %s alle eigen interfacebundels zonder Engelse terugval", async (taal) => {
+    try {
+      await zetTaal(taal);
+      expect(huidigeTaal()).toBe(taal);
+      expect(NAMESPACES.filter((ns) => !i18next.hasResourceBundle(taal, ns))).toEqual([]);
+      expect(i18next.t("common:save")).toBe(i18next.getResource(taal, "common", "save"));
+    } finally {
+      await zetTaal("nl");
+    }
+  });
+
   it("laadt een andere taal lui en valt terug op Engels", async () => {
     await zetTaal("de");
     expect(huidigeTaal()).toBe("de");
