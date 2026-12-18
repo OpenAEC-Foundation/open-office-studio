@@ -1,0 +1,50 @@
+{
+  "status": "PASS_SOURCE_AND_MODELS_ONLY",
+  "scope": "qa/mac-select-control-20261218",
+  "previous": "87ea83a10f121b5d7125757a3509a16479c569a2",
+  "reviewed": "fb0aa8d635f98e4a82928c12efe68f4a0cdace4d",
+  "files": {
+    "files.json": "d87e833cebb028c07911f3e8e0aefe0b835a274c7d7b681f82b660c43a65cb08",
+    "control.mjs": "f1ae5ed1915fd4c2f36330dab4ba436b59018ca2c75edc7b6c9c03ae0fa4ba85",
+    "closure-receipt.json": "254f936aafbb7c16bfa2f7cbcc4b8ee7fbeae69d0e1a439fd1d3b99e3d74090a",
+    "review.checks.mjs": "fe8e7f5e42f386a360270cf2f22302df2ff3528d21359740369b160cf961e155",
+    "run.tap": "b667d6928924877cd21ab7b491565d27f91d1e0cfe31f5ea8ad59575bdd41378",
+    "peer.mjs": "58f68a4d414dee0bc99e234394ca167ecd044ced6abc8e84f3866f81d25a7c26"
+  },
+  "checks": {
+    "authorSuiteRerun": 58,
+    "failures": 0,
+    "lock": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "coreFiles": 10,
+    "optionsFromOriginalArtifact": 10,
+    "artifact": 17211871986,
+    "pathCorrected": true
+  },
+  "peer": {
+    "unchanged": [
+      "Owned",
+      "bounded",
+      "finish",
+      "neutralPackets",
+      "physicalPointer",
+      "qualify",
+      "requireState",
+      "retainFailure",
+      "runMacSelectControl",
+      "sendNeutralPair",
+      "verifyToolBytes"
+    ],
+    "mutants": 112,
+    "originalCounterexamples": 2,
+    "alsoRejectedWithNewFlags": true,
+    "observerPositive": [
+      "baseline",
+      "en-US to en-GB",
+      "en-GB to nl-NL"
+    ]
+  },
+  "probeSource": "import * as prev from '../control.mjs';\nimport * as cur from './control.mjs';\nimport {readFileSync} from 'node:fs';\nimport assert from 'node:assert/strict';\nimport vm from 'node:vm';\nconst options=JSON.parse(readFileSync('pins.json')).options;\nconst old=JSON.parse(readFileSync('../model.json'));\nconst unchanged=Object.keys(prev).filter(k=>prev[k].toString()===cur[k].toString());\nassert.equal(unchanged.length,11);\nconst own={ownTarget:true,targetFocused:true,targetConnected:true};\nfor(const [k,ev] of Object.entries(old)){\n const check=(mod,events)=>k==='acceptedBeforeDown'?mod.requireCommit({value:'en-GB',focus:true,events},'en-GB','en-US',0):mod.requireBaseline({value:'en-US',focus:true,events});\n check(prev,ev); assert.throws(()=>check(cur,ev));\n assert.throws(()=>check(cur,ev.map(e=>({...e,...own}))));\n}\nconst handlers={},field={isConnected:true,tagName:'SELECT',value:'en-US',options:options.map(o=>({value:o.value,textContent:o.label}))};\nconst doc={activeElement:field,hasFocus:()=>true,querySelector:()=>field,querySelectorAll:()=>[field],forms:[{}],scripts:[],documentElement:{outerHTML:'fixture'}};\nlet win={addEventListener:(k,fn)=>handlers[k]=fn};\nfunction setup(){field.value='en-US';vm.runInNewContext('('+cur.observeControl.toString()+')()',{document:doc,window:win,navigator:{platform:'MacIntel'},location:{href:'about:blank'}})}\nfunction emit(type,v){field.value=v;handlers[type]({target:field,isTrusted:true,...(type.startsWith('key')?{key:'ArrowUp',code:'ArrowUp'}:{})})}\nconst read=()=>JSON.parse(JSON.stringify(win.__macSelectControl.read()));\nsetup();for(let i=0;i<2;i++){emit('keydown','en-US');emit('keyup','en-US')}\ncur.requireState(read(),options);cur.requireBaseline(read());\nlet mutants=0;setup();\nfor(const [from,to] of [['en-US','en-GB'],['en-GB','nl-NL']]){\n const offset=read().events.length;\n emit('keydown',from); for(const t of ['input','change','keyup'])emit(t,to);\n const s=read(),test=events=>cur.requireCommit({...s,events},to,from,offset);\n cur.requireState(s,options);test(s.events);\n for(let i=offset;i<s.events.length;i++){\n for(const prop of ['trusted','connected','documentFocus','ownTarget','targetConnected','targetFocused','focus','value','shift','ctrl','alt','meta']){\n const e=structuredClone(s.events);e[i][prop]=prop==='value'?'de-DE':!e[i][prop];assert.throws(()=>test(e));mutants++}\n const e=structuredClone(s.events);e.splice(i,1);assert.throws(()=>test(e));mutants++;\n const dup=structuredClone(s.events);dup.splice(i,0,dup[i]);assert.throws(()=>test(dup));mutants++;\n }}\nconsole.log(JSON.stringify({unchanged,mutants,originalCounterexamples:2,alsoRejectedWithNewFlags:true,observerPositive:['baseline','en-US to en-GB','en-GB to nl-NL']}))",
+  "replay": "Run probeSource as peer.mjs alongside current runtime files with prior control.mjs in parent directory. Parent model.json maps acceptedBeforeDown and acceptedBaselineExcursion to the recorded event arrays from the previous review.",
+  "decision": "Both original counterexamples accepted by 87ea and refused by fb0a even with all three new target flags true. Actual observer in a synthetic VM accepted A and both B transitions. Each B event tested with incorrect trust, focus, connection, value or modifiers, omission and duplication. All 112 refused. Remaining eleven exports identical by function source. No further blocking findings for this narrow change.",
+  "limits": "Models supply trust and focus flags. No real Mac events, browser, application, CI, host or dispatch. Actual event ordering and cleanup remain unverified on Mac. Old failures retained. No permission for application testing or release inferred."
+}
