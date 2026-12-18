@@ -63,7 +63,7 @@ const direct = import.meta.glob<{ default: Bundel }>(
 );
 // Alleen de aangeboden talen (INTERFACETALEN in talen.ts); voorbereide talen komen niet in de bundel.
 const lui = import.meta.glob<{ default: Bundel }>([
-  "./locales/{de,fr,es,it,pt-BR,zh-CN}/*.json",
+  "./locales/{de,fr,es,it,pt-BR,zh-CN,lo}/*.json",
 ]);
 
 /** Vertalingen die al geladen zijn, per taal en namespace. */
