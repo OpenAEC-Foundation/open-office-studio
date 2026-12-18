@@ -1,3 +1,6 @@
+import { mkdtempSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { strToU8, zipSync } from "fflate";
 import initSqlJs, { type SqlJsStatic } from "sql.js";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -102,6 +105,42 @@ describe("gekoppeld bestand in de werkkopie", () => {
     SQL = await initSqlJs();
   });
   const csv = (tekst: string) => leesGekoppeld(strToU8(tekst), { soort: "csv", scheiding: "", kop: true })!;
+
+  it("houdt CSV-codes en opeenvolgende lange ID’s exact na SQLite-export en heropenen", async () => {
+    const w = nieuweWerkkopie(SQL, "Codes");
+    const tabel = csv([
+      "Code;ArtikelID;Gemengd;Aantal;Prijs",
+      "00123;9007199254740992;42;2;1,25",
+      "456;9007199254740993;A7;3;2,50",
+      "9;-9007199254740993;B8;-4;0,25",
+      "7;42;C;5;1,75",
+    ].join("\n"));
+    await laadInWerkkopie(w, "Artikelen", tabel);
+    const bytes = await w.exporteer();
+    await w.sluit();
+    const map = mkdtempSync(join(tmpdir(), "csv-import-"));
+    const pad = join(map, "codes.sqlite");
+    let gelezen: Uint8Array;
+    try {
+      writeFileSync(pad, bytes);
+      gelezen = readFileSync(pad);
+    } finally {
+      rmSync(pad, { force: true });
+      rmdirSync(map);
+    }
+    const terug = laadWerkkopie(SQL, gelezen);
+    try {
+      expect((await terug.query("SELECT Code, ArtikelID, Gemengd, Aantal, Prijs FROM Artikelen ORDER BY Aantal")).rijen).toEqual([
+        ["9", "-9007199254740993", "B8", -4, 0.25],
+        ["00123", "9007199254740992", "42", 2, 1.25],
+        ["456", "9007199254740993", "A7", 3, 2.5],
+        ["7", "42", "C", 5, 1.75],
+      ]);
+      expect((await terug.tabellen())[0].velden.map((v) => v.soort)).toEqual(["tekst", "tekst", "tekst", "geheel", "getal"]);
+    } finally {
+      await terug.sluit();
+    }
+  });
 
   it("laadt de rijen, vervangt ze bij vernieuwen en bouwt de tabel opnieuw bij andere velden", async () => {
     const w = nieuweWerkkopie(SQL, "Koppeltest");
