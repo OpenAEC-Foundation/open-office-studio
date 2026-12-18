@@ -1,0 +1,129 @@
+{
+  "status": "CONTROL_FAILED_B_FIRST_PAIR",
+  "scope": "Mac headless Chromium synthetic SELECT only. APP used solely for read-only Git source checks.",
+  "run": 50274660963,
+  "attempt": 1,
+  "job": 155065426953,
+  "artifact": 17215404215,
+  "hashes": {
+    "original-proof.zip": "3e02bab528e8c210376d6981c8b5b2dfd68825e68526f082450f7e0ea46dc883",
+    "members.json": "1fa9feedbdcc664c4a604c7546490409901faff05ac734d28fe752ee42b98c01",
+    "artifact.json": "2399d93153cbdcb806edcba38c083390a8b8b35eed94be3aec3fbe32df967d41",
+    "job.json": "8caf2135221d90221c5caa37f63549e9e166200c03e2bb6b102a698d900f0271",
+    "run.json": "0ce0d53771baba6af66fa743005b529a07f6ad56a3c08397ada2c47ff997f6ff",
+    "intent.json": "5621156c7a7bafa7a3d5bf4bcbdb65874208c3f9d0da85e80dd4f22974157e87",
+    "binding.json": "062e2cf7c4035e39f23632d828243718be8c3bf9cea2921c521f78151a9a2b0e"
+  },
+  "membersVerified": 37,
+  "source": {
+    "qa": "ed0427a2eedc7965ae442e7085aeda0cdcc7f8c8",
+    "tree": "32fbec7568425740a6ff8b312147a8f8bb0d4b55",
+    "module": "fb0aa8d635f98e4a82928c12efe68f4a0cdace4d",
+    "consumer": "f1ae5ed1915fd4c2f36330dab4ba436b59018ca2c75edc7b6c9c03ae0fa4ba85",
+    "peer": "cc6068d28596302c57129a192d3d52421b17b1a18f3ba095b4c5d42973fc8b99",
+    "parentPeer": "a409167ffc129afcbe165233db8ad2eab03260fb06ff74800fd875c0e566e0ff",
+    "manifest": "3dfde20e48d36edab6ec94f7be8426070cba6f64e0c398876d4bc9f065196eb7",
+    "entries": 123,
+    "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+    "fullInputs": 6920,
+    "baselineEqualsBeforeAndAfter": true,
+    "fixture": "a03c67af4813c32746343a94677319ec1146237caea0c659b5d8955ac0b500d6",
+    "requestSHA256": "60ee591a16b96e7543337dd5d9eb2884e8168818adccc890a4593d2f752ce6fc",
+    "nonce": "d36c10f839f793aefd9107230bcd861f",
+    "requestMatchesRootAndIntent": true
+  },
+  "tooling": {
+    "core": "1.62.1",
+    "hashesMatchPins": 10,
+    "lock": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+    "browser": "151.0.7922.34",
+    "identity": "Both tooling reports agree. Reaching A implies browserType object equality and connected check passed in pinned source. No independent browser executable hash. Final post-success verifier not reached.",
+    "preflight": "20/20"
+  },
+  "arms": {
+    "A": "BASELINE_NONCOMMIT_REPRODUCED. Pointerdown before focus, click focused. Two trusted Playwright ArrowUp keydown/keyup pairs, en-US throughout.",
+    "B": "FAIL at requireCommit 157 via line 261. First pair only. Both sends resolved, target about:blank. Down commands empty array, up omits commands. Trusted ArrowUp keydown then keyup on focused own connected SELECT, en-US throughout. Failure snapshot same. No en-GB transition.",
+    "packets": [
+      {
+        "method": "Input.dispatchKeyEvent",
+        "params": {
+          "type": "rawKeyDown",
+          "modifiers": 0,
+          "windowsVirtualKeyCode": 38,
+          "code": "ArrowUp",
+          "key": "ArrowUp",
+          "text": "",
+          "unmodifiedText": "",
+          "autoRepeat": false,
+          "location": 0,
+          "isKeypad": false,
+          "commands": []
+        },
+        "attemptedAt": 1797589205366,
+        "resolved": true
+      },
+      {
+        "method": "Input.dispatchKeyEvent",
+        "params": {
+          "type": "keyUp",
+          "modifiers": 0,
+          "key": "ArrowUp",
+          "windowsVirtualKeyCode": 38,
+          "code": "ArrowUp",
+          "location": 0
+        },
+        "attemptedAt": 1797589205369,
+        "resolved": true
+      }
+    ],
+    "both": "Exactly ten matching options, zero dropped events/errors. No ctrl/alt/shift/meta, input, change, submit or Enter in observed key sequences. Listener does not record defaultPrevented. Protocol resolution does not prove selection/default action.",
+    "notRun": [
+      "B second pair toward nl-NL",
+      "Enter alternative",
+      "APP route",
+      "native editor"
+    ]
+  },
+  "timing": {
+    "firstStep": 1797589125434,
+    "supervisorStart": 1797589201822,
+    "supervisorEnd": 1797589206893,
+    "elapsedMs": 5071,
+    "workEnd": 1797591225434,
+    "cleanupEnd": 1797591525434,
+    "uploadEnd": 1797591705434,
+    "jobEnd": "2026-12-18T10:20:17Z",
+    "assessment": "Original 35+5+3 clock met. Entire supervised round below 570s work allowance. No child deadline timestamp inferred."
+  },
+  "cleanup": {
+    "consumer": {
+      "closed": true,
+      "resources": [
+        {
+          "kind": "context",
+          "closed": true
+        },
+        {
+          "kind": "context",
+          "closed": true
+        },
+        {
+          "kind": "session",
+          "closed": true
+        }
+      ],
+      "unresolved": [],
+      "errors": []
+    },
+    "parent": {
+      "contexts": true,
+      "browser": true
+    },
+    "ownedExit": 1,
+    "timeout": false,
+    "network": "No HTTP or WS attempts observed. Parent denied list empty. Service workers blocked by source. No system-wide egress assertion.",
+    "noApp": "Synthetic about:blank only, no server, build or application route. noAppLoaded remains PENDING_QUALIFICATION on failure."
+  },
+  "limitations": "No product cause or Mac application acceptance. Prior failures remain. No replay, new browser, host, GET, or alternative experiment."
+}
