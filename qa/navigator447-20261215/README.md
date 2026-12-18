@@ -162,3 +162,8 @@ De bewaarde R3 Linux/macOS-proeven bereiken Enter, huidige BRAVO en echte Q-invo
 `TabBalk.tsx` bindt de daadwerkelijke naam via `titel(tabblad)` aan precies één directe `span.office-tabnaam`; de dirtymelding staat in een afzonderlijke sibling. V2 gebruikt alleen die zichtbare unieke naamspan met exacte tekst, zonder suffixstrippen of alternatieve naamfallback. Raw tabtekst en dirtyklasse blijven apart behouden. Het oorspronkelijke verbod op een dirty beginbaseline en alle negen getoetste downstreamfuncties zijn bytegelijk aan d711. Verkeerde naam ondanks matching rawtekst, ontbrekende/dubbele/verborgen/andersoortige naamspan en een suffix in de naamspan blijven weigeren. Een dirtytab-positief test uitsluitend de gescheiden bronvelden.
 
 De actuele observer/sourcechecks: 38 PASS; bestaande request/XML/bronchecks: 22 PASS. Dit zijn pure bron-/synthetische controles, geen nieuwe browserproef. Requests blijven uit; vandaag geen nieuwe host. De integratiechat laat de opvolgfreeze reviewen. De oorspronkelijke datumklok blijft hard en geeft geen automatische hervatting op een latere dag.
+
+
+## Actuele runtimehervatting18december
+
+De eerdere datum-/reviewpassages zijn historische voorbereiding. Actuele datumdelta en bewijs: `docs/tests/navigator447-runtime-20261218/`. Functionele c65/c65review en9b5SSR blijven behouden. Parent bindt exactAPP747f/treec7bc, kiest absolute work/cleanupklokken en roept dezelfde `runNavigator447`-interface aan. Harde stop18dec15:30CET, afbouw15:10, bewijs/cleanup15:20. Consumer én kwalificatieworker delen diezelfde bovengrens; default blijft DISABLED, geen automatische herstart. Rootreview/hostallocation staan apart.447 en448 moeten afzonderlijk kunnen eindigen zonder elkaars uitvoering over te slaan.

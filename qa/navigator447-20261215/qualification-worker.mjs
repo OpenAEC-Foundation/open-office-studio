@@ -14,7 +14,7 @@ const job = JSON.parse(jobBytes);
 assert.equal(job.kind, "NAVIGATOR447_READ_ONLY_QUALIFICATION");
 assert.ok(
   Number.isFinite(job.workUntil) &&
-    job.workUntil <= Date.parse("2026-12-15T14:00:00Z"),
+    job.workUntil <= Date.parse("2026-12-18T14:30:00Z"),
   "Unknown parent work clock",
 );
 const remaining = () => {

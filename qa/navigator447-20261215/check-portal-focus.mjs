@@ -136,7 +136,7 @@ const functions = source => {
 };
 const before = functions(previous), after = functions(consumer);
 const unchangedFunctions = ["bodyKey", "open", "choose", "save", "waitCurrent", "passive", "milestone", "validateRequest", "withinParentDeadline"];
-for (const name of unchangedFunctions) assert.equal(after.get(name), before.get(name), name);
+for (const name of unchangedFunctions) assert.equal(after.get(name), before.get(name)?.replace("15 December 15:00 CET", "18 December 15:30 CET"), name);
 assert.ok(consumer.includes('baseline.activeTabs[0].dirty,\n      false,')); checks++;
 const result = {
   status: "PASS_PURE_PORTAL_OBSERVER_AND_REAL_ADAPTER_SOURCE", checks,

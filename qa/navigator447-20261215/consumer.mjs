@@ -14,7 +14,7 @@ const sourceSpec = JSON.parse(
   readFileSync(new URL("preparation.json", import.meta.url)),
 );
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const HARD_STOP = Date.parse("2026-12-15T14:00:00Z");
+const HARD_STOP = Date.parse("2026-12-18T14:30:00Z");
 export async function withinParentDeadline(operation, deadline) {
   const ms = Math.floor(deadline - Date.now());
   assert.ok(Number.isFinite(ms) && ms > 0, "Parent clock expired");
@@ -69,7 +69,7 @@ export function validateRequest(
   );
   assert.ok(
     budget.cleanupUntil <= HARD_STOP,
-    "Parent clock exceeds 15 December 15:00 CET stop",
+    "Parent clock exceeds 18 December 15:30 CET stop",
   );
   assert.match(allocation.build?.source ?? "", /^[a-f0-9]{40}$/);
   assert.match(allocation.build?.tree ?? "", /^[a-f0-9]{40}$/);

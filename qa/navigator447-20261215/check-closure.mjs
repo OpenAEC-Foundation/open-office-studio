@@ -252,7 +252,7 @@ const originalConsumer = execFileSync(
     "-c",
     `safe.directory=${root}`,
     "show",
-    `${source}:qa/navigator447-20261215/consumer.mjs`,
+    `9b5f288e3d452a53739413570dbdf2f2b7975707:qa/navigator447-20261215/consumer.mjs`,
   ],
   { timeout: 5000, windowsHide: true },
 );

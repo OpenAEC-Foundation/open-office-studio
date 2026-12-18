@@ -43,7 +43,7 @@ assert.deepEqual(
   { status: "DISABLED", browserStarted: false },
 );
 checks++;
-const now = Date.parse("2026-12-15T08:00:00Z");
+const now = Date.parse("2026-12-18T08:00:00Z");
 const valid = {
   url: "http://127.0.0.1:1420/",
   fixture: { path: "own.docx", sha256: spec.sha256 },
@@ -99,7 +99,7 @@ refuse((r) => {
   r.budget.cleanupUntil = now;
 });
 refuse((r) => {
-  r.budget.cleanupUntil = Date.parse("2026-12-15T14:00:00.001Z");
+  r.budget.cleanupUntil = Date.parse("2026-12-18T14:30:00.001Z");
 });
 refuse((r) => {
   r.allocation.build.source = "unpinned";

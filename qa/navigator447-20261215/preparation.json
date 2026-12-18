@@ -133,12 +133,20 @@
     "whole-app performance",
     "native Windows/Linux/macOS acceptance"
   ],
-  "hardStopUTC": "2026-12-15T14:00:00Z",
-  "windDownCET": "14:40",
-  "evidenceCleanupCET": "14:50",
+  "hardStopUTC": "2026-12-18T14:30:00Z",
+  "windDownCET": "15:10",
+  "evidenceCleanupCET": "15:20",
   "autoResume": false,
-  "qualificationWorkerSha256": "1bf82406f7121e20d7b5fcd39b8a53cd24cbe8ae307c38cfff3f0d99f401848d",
-  "closureForReview": {
+  "qualificationWorkerSha256": "2856a0643e7cb4a17c57ec08dbdc39b16ec000a9a91c45a404e1b9f499a1b7be",
+  "validatorBinding": "Actual allocation app helper canonical LF source pin, exact raw-byte snapshot loaded in an owned deadline-supervised Node child; QA sibling is not used",
+  "qualificationClock": "Original workUntil, parent hard child timeout, synchronous commands clipped to remaining work minus 100ms; no new work clock",
+  "historicalRuntimeBoundary": {
+    "hardStopUTC": "2026-12-15T14:00:00Z",
+    "windDownCET": "14:40",
+    "evidenceCleanupCET": "14:50",
+    "baseline": "9b5f288e3d452a53739413570dbdf2f2b7975707"
+  },
+  "historicalClosureForReview": {
     "commit": "3e7bb5ba5659cedf941ac1b10f83828e3cf4cae7",
     "receiptSha256": "ff8c6306355fd70c5f2fae4f129d884e66d87814c76afbef5ae88a6e16d50eb9",
     "findings": [
@@ -147,6 +155,17 @@
     ],
     "status": "DELTA_REVIEW_PENDING"
   },
-  "validatorBinding": "Actual allocation app helper canonical LF source pin, exact raw-byte snapshot loaded in an owned deadline-supervised Node child; QA sibling is not used",
-  "qualificationClock": "Original workUntil, parent hard child timeout, synchronous commands clipped to remaining work minus 100ms; no new work clock"
+  "runtimeResume": {
+    "date": "2026-12-18",
+    "baseline": "9b5f288e3d452a53739413570dbdf2f2b7975707",
+    "functionalReviewCommit": "e787e610e6acc270b4feaeb69978be213515244e",
+    "functionalReviewReceiptSha256": "9937b2feded742dcc2cce3a337a5d04248390bd841e25f9a0ec8d15bbfa0e9b1",
+    "runtimeReview": "PENDING_ROOT_DELTA_REVIEW",
+    "requiredParentAppSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "requiredParentAppTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+    "interface": "runNavigator447({browser,url,fixture,output,budget,allocation})",
+    "callerOwns": "browser/frontend/build/absolute clocks/host allocation; root only",
+    "caseIsolation": "447 and448 must execute independently in parent, no short-circuit on consumer failure",
+    "executionEnabled": false
+  }
 }
