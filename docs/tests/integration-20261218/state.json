@@ -80,9 +80,16 @@
       "scope": "447448 independent3OSx2cases",
       "source": "6dedc77d68fae0c930520f77dec2168073ed4d99",
       "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
-      "status": "COMPLETED_FAIL: navigator4473OS2routesSUCCESS; spreadsheet448WindowsLinux2routesSUCCESS; Macroot newlocale-arm timeout, hostedNOTRUN; independent audits pending",
+      "status": "INDEPENDENTLY_AUDITED:4473OS2routesPASS18DOCX;448WindowsLinux2routesPASS60XLSX, Macoriginalroot2cases10XLSXPASS+newarmFAIL beforelocale-onlyoutput;nohostedMac",
       "issuedAtUTC": "2026-12-18T08:43:09Z",
       "stopAtUTC": "2026-12-18T09:31:09Z"
+    },
+    {
+      "id": 50264074143,
+      "job": 155029617219,
+      "scope": "448 Mac-only passive diagnostic",
+      "qa": "b1e3d12f6a0bd6784e17fa8de848f34ea346a781",
+      "status": "RUNNING; source-specific fresh root allocation"
     }
   ],
   "proof435": {
@@ -94,7 +101,7 @@
   },
   "linuxA2": "e1d26d9a/a6330d39 audit preserves priorfailure/causeunknown and diagnosticerrors; no productpatch",
   "automaticResume": false,
-  "updatedAtUTC": "2026-12-18T08:56:08.830Z",
+  "updatedAtUTC": "2026-12-18T09:16:14.120Z",
   "proof435R2": {
     "artifact": 17208348323,
     "sha256": "918dd52a2f1ddd19a9313de79b2f2dd8ce71d7eeb1daf219debbccdd71f84b87",
@@ -124,11 +131,18 @@
     "cache": ".local/integration-20261218/linux-a2-allocation1"
   },
   "plannedMac448": {
-    "status": "SOURCE_PREPARATION_ONLY_DISABLED",
+    "status": "RUNNING_ONE_MAC_ONLY_JOB",
+    "qa": "b1e3d12f6a0bd6784e17fa8de848f34ea346a781",
     "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
-    "consumerOwner": "01a1bf9c-8020-7953-84ff-ac467a399694",
-    "parentOwner": "/root/odf434_subset_review",
-    "scope": "passive key/select/form/dialog/failure trace; no added inter-key RPC, same inputs/criteria/timeout; oneMac448-only job after exactsource+review+freshallocation",
-    "dispatch": false
+    "consumer": "c6e18772afb2b562958d830f0b35d887b4df84ce",
+    "consumerPeer": "0536e20e4dddb4ee1a9f99fe516ca1c7ebe5c060",
+    "parentPeer": "6ba3baa7ed98f4def04c732e4047db0c4ffe6f5a",
+    "scope": "passive key/select/form/dialog/failure trace; no added inter-key RPC, same inputs/criteria/timeout",
+    "run": 50264074143,
+    "job": 155029617219,
+    "issuedAtUTC": "2026-12-18T09:13:25Z",
+    "stopAtUTC": "2026-12-18T10:01:25Z",
+    "rootCache": ".local/integration-20261218/feature448-mac-diagnostic-allocation1",
+    "automaticRetry": false
   }
 }
