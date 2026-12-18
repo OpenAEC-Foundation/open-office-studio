@@ -307,6 +307,8 @@ export interface Bewerking {
   afspraken: Afspraak[];
   /** Bij een verplaatsing naar een andere serveragenda (#96): de agenda waar het item heen gaat. Weghalen wacht tot het daar staat. */
   naar?: string;
+  /** Een lokale wijziging die bij opnieuw verbinden botste. Niet opnieuw versturen. */
+  conflict?: true;
 }
 
 const uidVan = (a: Afspraak) => a.id.split("#")[0];
@@ -442,15 +444,40 @@ export function bewaarWachtrij(kalender: string, rij: Bewerking[]): boolean {
 /**
  * Zet een wijziging in de wachtrij. Per item telt alleen de laatste wijziging,
  * met de versie en het nieuw-zijn van de eerste: dat is wat de server nog heeft.
- * Een nieuw item dat weer weg is, hoeft nooit naar de server.
+ * Een nieuw item of lokale conflictversie weghalen vereist geen serververzoek.
  */
 export function inWachtrij(rij: Bewerking[], b: Bewerking): Bewerking[] {
   const eerste = rij.find((x) => x.uid === b.uid);
   const rest = rij.filter((x) => x.uid !== b.uid);
   if (!eerste) return [...rest, b];
-  if (eerste.nieuw && b.soort === "wis") return rest;
+  if ((eerste.nieuw || eerste.conflict) && b.soort === "wis") return rest;
   const { etag: _etag, ...zonder } = b;
-  return [...rest, { ...zonder, href: eerste.href, nieuw: eerste.nieuw, ...(eerste.etag ? { etag: eerste.etag } : {}) }];
+  return [...rest, { ...zonder, ...(eerste.conflict ? { conflict: true as const } : {}), href: eerste.href, nieuw: eerste.nieuw, ...(eerste.etag ? { etag: eerste.etag } : {}) }];
+}
+
+/**
+ * Verstuur wachtende items op volgorde. Laat de lokale versie bij een conflict
+ * ook na herstart voorrang houden, zonder andere items te blokkeren.
+ * lees() geeft de actieve rij in het geheugen, met dezelfde itemreferenties.
+ */
+export async function verwerkWachtrij(
+  lees: () => Bewerking[],
+  bewaar: (rij: Bewerking[]) => void,
+  verstuur: (b: Bewerking) => Promise<"gelukt" | "conflict" | "netwerk" | "fout">,
+): Promise<boolean> {
+  for (const b of lees()) {
+    if (b.conflict || !lees().includes(b)) continue;
+    const uitkomst = await verstuur(b);
+    if (uitkomst === "netwerk") return false;
+    const rij = lees();
+    if (!rij.includes(b)) continue; // Intussen ontkoppeld.
+    if (uitkomst === "conflict" && b.soort === "zet") {
+      bewaar(rij.map((x) => x === b ? { ...b, conflict: true } : x));
+    } else {
+      bewaar(rij.filter((x) => x !== b));
+    }
+  }
+  return true;
 }
 
 /** Wat de server heeft, met daaroverheen de wijzigingen die nog in de wachtrij staan: ophalen overschrijft die niet. */
@@ -603,6 +630,7 @@ export type Schrijfuitkomst = { soort: "gelukt"; etag?: string } | { soort: "con
  * server heeft een andere versie. Iets weghalen dat al weg is, is gelukt.
  */
 export async function schrijf(stuur: Stuur, account: CaldavAccount, b: Bewerking, zone?: string | null): Promise<Schrijfuitkomst> {
+  if (b.conflict) return { soort: "conflict" };
   // Alleen een sterke ETag identificeert de daadwerkelijk geopende versie.
   const aanmaken = b.nieuw && b.soort === "zet";
   if (!aanmaken && (!b.etag || !/^"[^"\x00-\x20\x7f]*"$/.test(b.etag))) return { soort: "conflict" };

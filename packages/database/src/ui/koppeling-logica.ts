@@ -4,8 +4,8 @@
  * zetten. Naar het bestand wordt nooit geschreven.
  */
 import i18next from "i18next";
-import { WerkkopieFout, type BestandKoppeling, type VeldSchema, type Veldsoort, type Waarde, type Werkkopie } from "../werkkopie/contract.ts";
-import { kiesScheiding, ontleedCsv, rijenNaarTabel, veldnamen, type CsvTabel } from "./csv-import.ts";
+import { WerkkopieFout, type BestandKoppeling, type TabelSchema, type VeldSchema, type Veldsoort, type Waarde, type Werkkopie } from "../werkkopie/contract.ts";
+import { isLangeCsvCode, kiesScheiding, ontleedCsv, rijenNaarTabel, veldnamen, type CsvTabel } from "./csv-import.ts";
 import { leesXlsx, type XlsxCel } from "./xlsx-lezen.ts";
 
 export type KoppelInstellingen = Pick<BestandKoppeling, "soort" | "scheiding" | "kop" | "blad">;
@@ -56,6 +56,18 @@ export function leesGekoppeld(bytes: Uint8Array, instellingen: KoppelInstellinge
   return rijenNaarTabel(ontleedCsv(tekst, instellingen.scheiding || kiesScheiding(tekst)), instellingen.kop, leeg);
 }
 
+async function heeftIndexOfRelatie(werkkopie: Werkkopie, tabel: TabelSchema): Promise<boolean> {
+  if (tabel.velden.some((v) => v.primair)) return true;
+  const naam = tabel.naam.toLowerCase();
+  if ((await werkkopie.relaties()).some((r) => r.tabel.toLowerCase() === naam || r.naarTabel.toLowerCase() === naam)) return true;
+  // VeldSchema.index toont geen samengestelde indexen. Controleer ook native foreign keys.
+  const resultaat = await werkkopie.query(
+    "SELECT 1 FROM pragma_index_list(?) UNION ALL SELECT 1 FROM pragma_foreign_key_list(?) LIMIT 1",
+    { dialect: "sqlite", parameters: [tabel.naam, tabel.naam] },
+  );
+  return resultaat.rijen.length > 0;
+}
+
 /**
  * Zet de ingelezen rijen in de tabel van de werkkopie, in één transactie. Bij
  * gelijke velden worden alleen de rijen vervangen (relaties en indexen blijven);
@@ -67,6 +79,22 @@ export async function laadInWerkkopie(werkkopie: Werkkopie, naam: string, tabel:
     !!bestaand &&
     bestaand.velden.length === tabel.velden.length &&
     bestaand.velden.every((v, i) => v.naam === tabel.velden[i].naam && v.soort === tabel.velden[i].soort);
+  // Een lange code kan het veldtype wijzigen zonder dat de CSV-kop verandert.
+  // De gebruikelijke heraanmaak zou ook indexen en relaties op andere velden wissen.
+  if (bestaand && !gelijk && koppeling?.soort === "csv") {
+    const numeriek = new Set(bestaand.velden
+      .filter((v) => ["geheel", "getal", "valuta", "autonummer"].includes(v.soort))
+      .map((v) => v.naam.toLowerCase()));
+    const code = tabel.velden.find((v, i) =>
+      (v.soort === "tekst" || v.soort === "memo") &&
+      numeriek.has(v.naam.toLowerCase()) &&
+      tabel.rijen.some((rij) => isLangeCsvCode(rij[i])));
+    if (code && (await heeftIndexOfRelatie(werkkopie, bestaand))) {
+      throw new WerkkopieFout("beperking", i18next.t("database:studio.errors.csvCodeSchema", {
+        table: bestaand.naam, field: code.naam,
+      }));
+    }
+  }
   await werkkopie.begin();
   try {
     if (bestaand && gelijk) {

@@ -1,3 +1,6 @@
+import { mkdtempSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { strToU8, zipSync } from "fflate";
 import initSqlJs, { type SqlJsStatic } from "sql.js";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -102,6 +105,111 @@ describe("gekoppeld bestand in de werkkopie", () => {
     SQL = await initSqlJs();
   });
   const csv = (tekst: string) => leesGekoppeld(strToU8(tekst), { soort: "csv", scheiding: "", kop: true })!;
+
+  it("houdt CSV-codes en opeenvolgende lange ID’s exact na SQLite-export en heropenen", async () => {
+    const w = nieuweWerkkopie(SQL, "Codes");
+    const tabel = csv([
+      "Code;ArtikelID;Gemengd;Aantal;Prijs",
+      "00123;9007199254740992;42;2;1,25",
+      "456;9007199254740993;A7;3;2,50",
+      "9;-9007199254740993;B8;-4;0,25",
+      "7;42;C;5;1,75",
+    ].join("\n"));
+    await laadInWerkkopie(w, "Artikelen", tabel);
+    const bytes = await w.exporteer();
+    await w.sluit();
+    const map = mkdtempSync(join(tmpdir(), "csv-import-"));
+    const pad = join(map, "codes.sqlite");
+    let gelezen: Uint8Array;
+    try {
+      writeFileSync(pad, bytes);
+      gelezen = readFileSync(pad);
+    } finally {
+      rmSync(pad, { force: true });
+      rmdirSync(map);
+    }
+    const terug = laadWerkkopie(SQL, gelezen);
+    try {
+      expect((await terug.query("SELECT Code, ArtikelID, Gemengd, Aantal, Prijs FROM Artikelen ORDER BY Aantal")).rijen).toEqual([
+        ["9", "-9007199254740993", "B8", -4, 0.25],
+        ["00123", "9007199254740992", "42", 2, 1.25],
+        ["456", "9007199254740993", "A7", 3, 2.5],
+        ["7", "42", "C", 5, 1.75],
+      ]);
+      expect((await terug.tabellen())[0].velden.map((v) => v.soort)).toEqual(["tekst", "tekst", "tekst", "geheel", "getal"]);
+    } finally {
+      await terug.sluit();
+    }
+  });
+
+  const gekoppeld: BestandKoppeling = {
+    id: "codes", naam: "Artikelen", bestand: "codes.csv", soort: "csv", scheiding: ";", kop: true, ververst: "2026-12-17",
+  };
+  const vernieuwd = { ...gekoppeld, ververst: "2026-12-18" };
+  const langeCode = csv("Code;Groep\n1234567890123456;1");
+
+  it.each(["index", "samengestelde index", "relatie", "inkomende relatie", "index en vreemde sleutel"])(
+    "behoudt %s, rijen en koppeling als een lange CSV-code tekst vereist",
+    async (geval) => {
+      const w = nieuweWerkkopie(SQL, "Codes");
+      const oud = geval === "samengestelde index" ? "42,5" : "42";
+      await laadInWerkkopie(w, "Artikelen", csv(`Code;Groep\n${oud};1`), gekoppeld);
+      await w.maakTabel({ naam: "Groepen", velden: [{ naam: "ID", soort: "geheel", primair: true }] });
+      await w.voegToe("Groepen", { ID: 1 });
+      if (geval.includes("index")) {
+        const velden = geval === "samengestelde index" ? "Code, Groep" : "Code";
+        await w.query(`CREATE INDEX idxCode ON Artikelen (${velden})`, { dialect: "sqlite" });
+      }
+      if (geval === "inkomende relatie") {
+        await w.maakRelatie({ tabel: "Groepen", velden: ["ID"], naarTabel: "Artikelen", naarVelden: ["Groep"], integriteit: false });
+      } else if (geval === "relatie" || geval === "index en vreemde sleutel") {
+        await w.maakRelatie({
+          tabel: "Artikelen", velden: ["Groep"], naarTabel: "Groepen", naarVelden: ["ID"], integriteit: geval !== "relatie",
+        });
+      }
+      const schema = async (db: typeof w) => (await db.query(
+        "SELECT type, name, sql FROM sqlite_master WHERE tbl_name = 'Artikelen' ORDER BY name", { dialect: "sqlite" },
+      )).rijen;
+      const origineel = await schema(w);
+      const relaties = await w.relaties();
+      await expect(laadInWerkkopie(w, "Artikelen", langeCode, vernieuwd)).rejects.toMatchObject({
+        code: "beperking", message: expect.stringMatching(/Artikelen.*Code.*tekst/),
+      });
+      const terug = laadWerkkopie(SQL, await w.exporteer());
+      await w.sluit();
+      try {
+        expect(await schema(terug)).toEqual(origineel);
+        expect(await terug.relaties()).toEqual(relaties);
+        expect(await terug.koppelingen()).toEqual([gekoppeld]);
+        expect((await terug.query("SELECT Code, Groep FROM Artikelen")).rijen).toEqual([[oud === "42" ? 42 : 42.5, 1]]);
+        expect((await terug.query("SELECT ID FROM Groepen")).rijen).toEqual([[1]]);
+      } finally {
+        await terug.sluit();
+      }
+    },
+  );
+
+  it("beschermt ook een SQLite-verwijzing zonder afzonderlijke relatiemetadata", async () => {
+    const w = nieuweWerkkopie(SQL, "Codes");
+    await w.query("CREATE TABLE Groepen (ID INTEGER PRIMARY KEY)", { dialect: "sqlite" });
+    await w.query("CREATE TABLE Artikelen (Code INT, Groep INT REFERENCES Groepen (ID))", { dialect: "sqlite" });
+    await w.bewaarKoppelingen([gekoppeld]);
+    expect(await w.relaties()).toEqual([]);
+    await expect(laadInWerkkopie(w, "Artikelen", langeCode, vernieuwd)).rejects.toMatchObject({ code: "beperking" });
+    await w.sluit();
+  });
+
+  it("ververst naar tekst zonder afhankelijkheden en daarna met een index bij gelijk schema", async () => {
+    const w = nieuweWerkkopie(SQL, "Codes");
+    await laadInWerkkopie(w, "Artikelen", csv("Code;Groep\n42;1"), gekoppeld);
+    await laadInWerkkopie(w, "Artikelen", langeCode, vernieuwd);
+    expect((await w.query("SELECT Code FROM Artikelen")).rijen).toEqual([["1234567890123456"]]);
+    await w.query("CREATE INDEX idxCode ON Artikelen (Code)", { dialect: "sqlite" });
+    await laadInWerkkopie(w, "Artikelen", csv("Code;Groep\n9007199254740993;1"), vernieuwd);
+    expect((await w.query("SELECT Code FROM Artikelen")).rijen).toEqual([["9007199254740993"]]);
+    expect(await w.koppelingen()).toEqual([vernieuwd]);
+    await w.sluit();
+  });
 
   it("laadt de rijen, vervangt ze bij vernieuwen en bouwt de tabel opnieuw bij andere velden", async () => {
     const w = nieuweWerkkopie(SQL, "Koppeltest");
