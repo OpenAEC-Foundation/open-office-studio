@@ -94,3 +94,40 @@ export function summarize(scroll) {
     over50ms: frames.filter((ms) => ms > 50).length,
   };
 }
+
+// Same stable target as office-tab-focus.yml, using the existing deadline and
+// supervisor. Record actual rustc version, cargo and installed target in stdout.
+export const toolchain = "stable";
+export async function prepareRust(run) {
+  const target = "wasm32-unknown-unknown";
+  await run("rust-setup", "rustup", [
+    "toolchain",
+    "install",
+    toolchain,
+    "--profile",
+    "minimal",
+    "--target",
+    target,
+    "--no-self-update",
+  ]);
+  const installed = await run("rust-targets", "rustup", [
+    "target",
+    "list",
+    "--installed",
+    "--toolchain",
+    toolchain,
+  ]);
+  assert(
+    installed.split(/\r?\n/).includes(target),
+    "Missing spelling WASM target",
+  );
+  const compiler = await run("rust-version", "rustc", ["-vV"]);
+  assert.match(compiler, /^release: \d+\.\d+\.\d+$/m, "Stable rustc required");
+  assert.match(
+    compiler,
+    /^host: x86_64-unknown-linux-gnu$/m,
+    "Unexpected rustc host",
+  );
+  const cargo = await run("cargo-version", "cargo", ["--version"]);
+  assert.match(cargo, /^cargo \d+\.\d+\.\d+ /, "Stable cargo required");
+}

@@ -3,7 +3,7 @@ import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { authorize } from "./authority.mjs";
-import { available, read } from "./checks.mjs";
+import { available, read, prepareRust, toolchain } from "./checks.mjs";
 import { superviseOwnCommand } from "./own-command.mjs";
 
 const cwd = process.cwd(),
@@ -42,8 +42,12 @@ async function run(label, command, args, measurement = false) {
     command,
     args,
     cwd,
-    env: { ...env, OFFICE_TEST_SOURCE: r.appSource },
-    metadata: { ...meta, label, availableKiB: available() },
+    env: {
+      ...env,
+      OFFICE_TEST_SOURCE: r.appSource,
+      RUSTUP_TOOLCHAIN: toolchain,
+    },
+    metadata: { ...meta, label, toolchain, availableKiB: available() },
     receiptPath: resolve(evidence, label + ".json"),
     deadlineEpochMs: measurement ? clock.cleanupEnd - 10000 : clock.workEnd,
     cleanupReserveMs: 10000,
@@ -57,8 +61,10 @@ async function run(label, command, args, measurement = false) {
     throw Error(label + ": " + state.status);
   }
   assert(state.ownedRootExitObserved && !state.timedOut && !state.signal);
+  return readFileSync(resolve(evidence, label + ".json.stdout"), "utf8");
 }
 await run("contracts", "node", ["--test", ".local/qa/contract.test.mjs"]);
+await prepareRust(run);
 await run("dependencies", "pnpm", [
   "install",
   "--frozen-lockfile",

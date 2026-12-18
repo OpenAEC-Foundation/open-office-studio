@@ -3,7 +3,15 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { authorize } from "./authority.mjs";
-import { available, fixture, sha, validateEdit, summarize } from "./checks.mjs";
+import {
+  available,
+  fixture,
+  sha,
+  validateEdit,
+  summarize,
+  prepareRust,
+  toolchain,
+} from "./checks.mjs";
 
 const read = (path) =>
   readFileSync(new URL(path, import.meta.url), "utf8").replaceAll("\r\n", "\n");
@@ -355,4 +363,59 @@ test("expired before browser context and cap never renews", async () => {
     /Absolute input deadline/,
   );
   assert.deepEqual(actions, []);
+});
+
+const stable = {
+  "rust-targets": "wasm32-unknown-unknown\nx86_64-unknown-linux-gnu\n",
+  "rust-version":
+    "rustc 1.99.0 (test)\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\n",
+  "cargo-version": "cargo 1.99.0 (test)\n",
+};
+test("supervised stable setup checks the exact target before the stock frontend", async () => {
+  const calls = [];
+  await prepareRust(async (label, command, args) => {
+    calls.push([command, ...args].join(" "));
+    return stable[label];
+  });
+  assert.equal(toolchain, "stable");
+  assert.deepEqual(calls, [
+    "rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown --no-self-update",
+    "rustup target list --installed --toolchain stable",
+    "rustc -vV",
+    "cargo --version",
+  ]);
+  const entry = read("./entry.mjs");
+  assert(entry.includes("RUSTUP_TOOLCHAIN: toolchain"));
+  const at = entry.indexOf("await prepareRust(run)");
+  assert(at > 0 && at < entry.indexOf('await run("frontend"'));
+});
+for (const [label, value] of [
+  ["rust-targets", "wasm32-unknown-unknown-extra\nx86_64-unknown-linux-gnu\n"],
+  ["rust-targets", "x86_64-unknown-linux-gnu\n"],
+  [
+    "rust-version",
+    stable["rust-version"].replace(
+      "release: 1.99.0",
+      "release: 1.99.0-nightly",
+    ),
+  ],
+  ["rust-version", stable["rust-version"].replace("x86_64", "aarch64")],
+  ["cargo-version", "cargo 1.99.0-nightly (test)"],
+]) {
+  test("reject " + label + " " + JSON.stringify(value), async () => {
+    await assert.rejects(
+      prepareRust(async (name) => (name === label ? value : stable[name])),
+    );
+  });
+}
+test("setup failure or supervisor timeout blocks all later commands", async () => {
+  const calls = [];
+  await assert.rejects(
+    prepareRust(async (name) => {
+      calls.push(name);
+      throw Error("TIMEOUT");
+    }),
+    /TIMEOUT/,
+  );
+  assert.deepEqual(calls, ["rust-setup"]);
 });
