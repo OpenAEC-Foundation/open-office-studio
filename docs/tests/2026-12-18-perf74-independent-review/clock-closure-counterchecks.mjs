@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {execFileSync,spawnSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+const PIN='92c9fabb5af9fff08d784867017c80c5ae55fde2',OLD='0159ee962f9b00b13f60eabf8dcb70f04d37e5bb',out=path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/,'$1'));
+const git=(...args)=>execFileSync('git',args),sha=b=>createHash('sha256').update(b).digest('hex');
+assert.deepEqual(git('diff','--name-only',OLD,PIN).toString().trim().split('\n'),['qa/perf74-20261218/contract.test.mjs','qa/perf74-20261218/measure.mjs']);
+const inventory=JSON.parse(fs.readFileSync(new URL('./source-inventory.json',import.meta.url)));for(const f of inventory.files.filter(f=>!['qa/perf74-20261218/contract.test.mjs','qa/perf74-20261218/measure.mjs'].includes(f.file)))assert.equal(sha(git('show',PIN+':'+f.file)),f.sha256);
+const source=git('show',PIN+':qa/perf74-20261218/measure.mjs').toString();
+const helper=source.slice(source.indexOf('function inputBudget('),source.indexOf('async function newDocument('));
+const edit=source.slice(source.indexOf('async function edit('),source.indexOf('async function persist('));
+let now=1000;const workEnd=1010,ledger=[];const field={async click(){now=1011;ledger.push({action:'prior pointer resolved',at:now,browserClose:'requested-but-pending'});},async evaluate(){return true;}};
+const page={locator(selector){if(selector.includes('office-tab'))return{async count(){return 0;}};if(selector.includes('xlsx-scroll'))return{async waitFor(){}};return field;},keyboard:{async press(key){ledger.push({action:'keyboard.press',key,at:now,late:now>=workEnd});throw Error('MUST_NOT_CALL');}}};
+const context=vm.createContext({assert,performance:{now:()=>now},report:{edits:[]},grid:'[data-testid="xlsx-scroll"]',formula:'[data-testid="xlsx-formula-input"]',cell:async()=>{},save(){},Date:{now:()=>now},clock:{workEnd},expired:false});
+const actual=vm.runInContext(helper+edit+'\nedit',context);await assert.rejects(actual(page,1000,'1','7401','2'),/Absolute input deadline/);assert.equal(ledger.filter(x=>x.action==='keyboard.press').length,0);
+const base=path.resolve('.local/perf74-review-pinned-92c9');for(const {file} of inventory.files){const p=path.join(base,file);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,git('show',PIN+':'+file));}
+const child=spawnSync(process.execPath,['--test','--test-reporter=tap','qa/perf74-20261218/contract.test.mjs'],{cwd:base,encoding:'buffer'});fs.writeFileSync(new URL('./clock-closure-controls.tap',import.meta.url),child.stdout);assert.equal(child.status,0,child.stderr.toString()+child.stdout.toString());assert.match(child.stdout.toString(),/# tests 40\r?\n/);assert.match(child.stdout.toString(),/# pass 40\r?\n/);
+const result={status:'PASS_SOURCE_CLOCK_DELTA_WITH_RUNTIME_LIMITS',pin:PIN,tree:git('rev-parse',PIN+'^{tree}').toString().trim(),oldPin:OLD,changedOnly:['measure.mjs','contract.test.mjs'],originalCounterexampleNowRejected:true,workEnd,ledger,lateKeyboardCalls:0,pureChecks:{passed:40,failed:0,skipped:0,tapSHA256:sha(child.stdout)},moduleSHA256:sha(Buffer.from(source)),scope:'Exact actual function + original workEnd. No browser/host/input executed. Original0159CHANGES_REQUIRED remains historical.'};fs.writeFileSync(new URL('./clock-closure-counterchecks.json',import.meta.url),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

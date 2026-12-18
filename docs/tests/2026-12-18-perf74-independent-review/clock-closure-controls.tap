@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: exact workflow and first-step code
+ok 1 - exact workflow and first-step code
+  ---
+  duration_ms: 16.2959
+  type: 'test'
+  ...
+# Subtest: queue consumed from one immutable 35-minute budget
+ok 2 - queue consumed from one immutable 35-minute budget
+  ---
+  duration_ms: 20.995
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_SHA
+ok 3 - wrong GITHUB_SHA
+  ---
+  duration_ms: 0.7864
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_ACTOR
+ok 4 - wrong GITHUB_ACTOR
+  ---
+  duration_ms: 0.3633
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_TRIGGERING_ACTOR
+ok 5 - wrong GITHUB_TRIGGERING_ACTOR
+  ---
+  duration_ms: 0.3026
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_REF
+ok 6 - wrong GITHUB_REF
+  ---
+  duration_ms: 0.2729
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_RUN_ATTEMPT
+ok 7 - wrong GITHUB_RUN_ATTEMPT
+  ---
+  duration_ms: 0.2815
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_EVENT_NAME
+ok 8 - wrong GITHUB_EVENT_NAME
+  ---
+  duration_ms: 0.2938
+  type: 'test'
+  ...
+# Subtest: wrong RUNNER_OS
+ok 9 - wrong RUNNER_OS
+  ---
+  duration_ms: 0.3747
+  type: 'test'
+  ...
+# Subtest: wrong PERF_HASH
+ok 10 - wrong PERF_HASH
+  ---
+  duration_ms: 0.3747
+  type: 'test'
+  ...
+# Subtest: reject {"main":true}
+ok 11 - reject {"main":true}
+  ---
+  duration_ms: 0.5024
+  type: 'test'
+  ...
+# Subtest: reject {"native":true}
+ok 12 - reject {"native":true}
+  ---
+  duration_ms: 0.2827
+  type: 'test'
+  ...
+# Subtest: reject {"publication":true}
+ok 13 - reject {"publication":true}
+  ---
+  duration_ms: 0.1728
+  type: 'test'
+  ...
+# Subtest: reject {"executionApproved":"true"}
+ok 14 - reject {"executionApproved":"true"}
+  ---
+  duration_ms: 0.1792
+  type: 'test'
+  ...
+# Subtest: reject {"appSource":"0000000000000000000000000000000000000000"}
+ok 15 - reject {"appSource":"0000000000000000000000000000000000000000"}
+  ---
+  duration_ms: 0.2265
+  type: 'test'
+  ...
+# Subtest: reject {"qaTree":null}
+ok 16 - reject {"qaTree":null}
+  ---
+  duration_ms: 4.5742
+  type: 'test'
+  ...
+# Subtest: reject {"nonce":0}
+ok 17 - reject {"nonce":0}
+  ---
+  duration_ms: 0.6307
+  type: 'test'
+  ...
+# Subtest: reject {"reviewSha256":null}
+ok 18 - reject {"reviewSha256":null}
+  ---
+  duration_ms: 0.4267
+  type: 'test'
+  ...
+# Subtest: reject {"inputStopAtUTC":"2026-12-18T10:29:01Z"}
+ok 19 - reject {"inputStopAtUTC":"2026-12-18T10:29:01Z"}
+  ---
+  duration_ms: 0.3292
+  type: 'test'
+  ...
+# Subtest: reject {"stopAtUTC":"2026-12-18T10:35:01Z"}
+ok 20 - reject {"stopAtUTC":"2026-12-18T10:35:01Z"}
+  ---
+  duration_ms: 0.2752
+  type: 'test'
+  ...
+# Subtest: whole UTC allocation must fit before winddown
+ok 21 - whole UTC allocation must fit before winddown
+  ---
+  duration_ms: 0.4553
+  type: 'test'
+  ...
+# Subtest: headroom includes host, parent and namespaced cgroup root
+ok 22 - headroom includes host, parent and namespaced cgroup root
+  ---
+  duration_ms: 2.002
+  type: 'test'
+  ...
+# Subtest: v1 memory cgroup and unconstrained host v2 root
+ok 23 - v1 memory cgroup and unconstrained host v2 root
+  ---
+  duration_ms: 0.4425
+  type: 'test'
+  ...
+# Subtest: reject partial or altered fixture
+ok 24 - reject partial or altered fixture
+  ---
+  duration_ms: 0.5862
+  type: 'test'
+  ...
+# Subtest: keystrokes alone never prove a committed edit
+ok 25 - keystrokes alone never prove a committed edit
+  ---
+  duration_ms: 0.7351
+  type: 'test'
+  ...
+# Subtest: twelve completed alternating wheel motions require moving row headers
+ok 26 - twelve completed alternating wheel motions require moving row headers
+  ---
+  duration_ms: 1.8667
+  type: 'test'
+  ...
+# Subtest: late init blocks next newDocument input
+ok 27 - late init blocks next newDocument input
+  ---
+  duration_ms: 8.5878
+  type: 'test'
+  ...
+# Subtest: late attached blocks next newDocument input
+ok 28 - late attached blocks next newDocument input
+  ---
+  duration_ms: 8.1619
+  type: 'test'
+  ...
+# Subtest: late clean blocks next edit input
+ok 29 - late clean blocks next edit input
+  ---
+  duration_ms: 3.5116
+  type: 'test'
+  ...
+# Subtest: late focused blocks next edit input
+ok 30 - late focused blocks next edit input
+  ---
+  duration_ms: 10.2536
+  type: 'test'
+  ...
+# Subtest: late Control+a blocks next edit input
+ok 31 - late Control+a blocks next edit input
+  ---
+  duration_ms: 3.1469
+  type: 'test'
+  ...
+# Subtest: late 1 blocks next edit input
+ok 32 - late 1 blocks next edit input
+  ---
+  duration_ms: 2.8442
+  type: 'test'
+  ...
+# Subtest: late typed-focus blocks next edit input
+ok 33 - late typed-focus blocks next edit input
+  ---
+  duration_ms: 2.2913
+  type: 'test'
+  ...
+# Subtest: late away blocks next edit input
+ok 34 - late away blocks next edit input
+  ---
+  duration_ms: 2.6422
+  type: 'test'
+  ...
+# Subtest: late fill blocks next edit input
+ok 35 - late fill blocks next edit input
+  ---
+  duration_ms: 2.4254
+  type: 'test'
+  ...
+# Subtest: late Control+s blocks next persist input
+ok 36 - late Control+s blocks next persist input
+  ---
+  duration_ms: 2.5319
+  type: 'test'
+  ...
+# Subtest: late box blocks next scroll input
+ok 37 - late box blocks next scroll input
+  ---
+  duration_ms: 2.411
+  type: 'test'
+  ...
+# Subtest: late snapshot blocks next scroll input
+ok 38 - late snapshot blocks next scroll input
+  ---
+  duration_ms: 2.2112
+  type: 'test'
+  ...
+# Subtest: delayed download resolution cannot issue saveAs after expiry
+ok 39 - delayed download resolution cannot issue saveAs after expiry
+  ---
+  duration_ms: 2.3794
+  type: 'test'
+  ...
+# Subtest: expired before browser context and cap never renews
+ok 40 - expired before browser context and cap never renews
+  ---
+  duration_ms: 2.4471
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 347.6098
