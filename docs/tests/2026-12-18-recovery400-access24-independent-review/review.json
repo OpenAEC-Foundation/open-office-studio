@@ -1,0 +1,148 @@
+{
+  "status": "SOURCE_REVIEW_PASS_WITH_WINDOWS_AUTOMATED_RESULTS_AND_OPEN_PLATFORM_GAPS",
+  "date": "2026-12-18",
+  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "issue400": {
+    "head": "df2906bcaae6334bb56f4cc86e231f65ea7da9da",
+    "tree": "254f1280b6989894d1caf274a2dac4b7dfe0921a",
+    "delta": [
+      "src/tekst/herstel-na-weigering-engine.test.ts"
+    ],
+    "productChange": false,
+    "checks": [
+      "Independent actual targeted Vitest execution:1 PASS,0FAIL; real patched production edit/layout WASM with same module instance and fresh SDK sessions.",
+      "Independent pnpm exec tsc --noEmit: exit0, empty retained log.",
+      "Synthetic SDT IDs1..28, guard maximum27; public bereidOpenen must reject with InhoudsbesturingTeDiep cause; rejected bytes never go to openDocx.",
+      "Session1 unsaved prefix survives refusal/session2 creation; Undo/Redo in session1 keeps session2 contents; saved main-story XML checked for each and both independently reopened as fresh sessions.",
+      "Converter spy is unused; SDK and package/import functions are not mocked."
+    ],
+    "limitations": [
+      "This composes the import guard and real SDK directly; it does not exercise tab/workbestand state, dirty indicators, an active editor, focus or visible actionable refusal.",
+      "Only session1 Undo/Redo is asserted; session2 remains unchanged during those operations. No symmetric session2 history assertion is claimed.",
+      "Actual saved XML assertions run in the test; no original saved DOCX payloads retained for a second independent byte-level XML audit.",
+      "No engine backport/product fix or original deeply nested engine opening is claimed; refusal intentionally prevents that call."
+    ],
+    "sourcePins": {
+      "src/tekst/herstel-na-weigering-engine.test.ts": {
+        "gitBlob": "efbd671890a6a5051d51574c093df181275866af",
+        "bytes": 3268,
+        "sha256": "9d6cc369dc968d9fe595223101a7c219922e6e3c171f27ef4949a63d79327d78"
+      },
+      "scripts/tekstkern-proef.ts": {
+        "gitBlob": "353f913d1e066ab09dc9d9e0cab2735285204d3a",
+        "bytes": 2271,
+        "sha256": "2aa1925751f3d10b9944d2ee950246a9041e7ce53e0b57f3edf2b655ced1fdc8"
+      },
+      "scripts/tekstengine-compatibiliteit.ts": {
+        "gitBlob": "b161b5efff5b90fc3950635be1f557711d012197",
+        "bytes": 27674,
+        "sha256": "e20a86d5eb0a1fde6ad59002ad6a12f4504dd385e69e485c5d8460b58f28e8b0"
+      },
+      "src/import/openen.ts": {
+        "gitBlob": "b383beb10ce641f7c4d50c2b0c5cf46e7784b2b9",
+        "bytes": 19093,
+        "sha256": "dde747fab5a6078a026878b126f297d07b09c1be6eb210e68c94bf652f2741ef"
+      },
+      "src/pakketcontrole.ts": {
+        "gitBlob": "1b240268a40f0f6722c568e7e758b1de539d6825",
+        "bytes": 15388,
+        "sha256": "94ff782f2a9b760ebb159efe22e79e6fe30d46d1837ce43a3a5e0cb8a184c631"
+      },
+      "src/tekst/pagina/ooxml.ts": {
+        "gitBlob": "1ed682b58e8f7cf8adc18cea508cc817a4b45159",
+        "bytes": 25361,
+        "sha256": "153be39ff6fad54e6c5888b31d3a03044b355c68784236b41ff793aa78abb1a3"
+      },
+      "public/templates/nieuw.docx": {
+        "gitBlob": "c3302b800e96c6d96f75f589d010409c434c7720",
+        "bytes": 36568,
+        "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74"
+      },
+      "vendor/tekstengine/docx_edit_bg.wasm": {
+        "gitBlob": "1c4eb897bb67e5022a5c0a7f79223e567426ff9b",
+        "bytes": 24563803,
+        "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1"
+      },
+      "vendor/tekstengine/docx_layout_bg.wasm": {
+        "gitBlob": "152e1c7c5bf8cfb6a18962b47f8dd29ce13feb03",
+        "bytes": 4373500,
+        "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81"
+      },
+      "package.json": {
+        "gitBlob": "1f29bdfaf2a42d218e5714f20d44e75b42f764e1",
+        "bytes": 3108,
+        "sha256": "ca69ebc0b448f5e203d8e20fd8cf027333cdc4cedf45a58279ea2eb4b5c94a4c"
+      },
+      "pnpm-lock.yaml": {
+        "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+        "bytes": 123574,
+        "sha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+      },
+      ".github/workflows/desktop.yml": {
+        "gitBlob": "c623733a035ca45116973a477cbfa9f7e70784b7",
+        "bytes": 12395,
+        "sha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c"
+      }
+    }
+  },
+  "issue24": {
+    "head": "c96bd53da1543a444f426f4bdf24ada82f457e45",
+    "tree": "9df18e4de8965cf51e52eccb0f595343a4032ee6",
+    "delta": [
+      "src/HerstelDialoog.tsx",
+      "src/HerstelDialoog.test.tsx"
+    ],
+    "checks": [
+      "Independent actual targeted Vitest execution:9 PASS,0FAIL across current INTERFACETALEN. This is the new file only, not a relabel of the author reported13 total checks.",
+      "Two standard aria-label attributes now include translated visible action plus item.naam. React escapes the filename; ampersand filename is covered.",
+      "Click callbacks/arguments, disabled conditions, visible labels, discard action, modal semantics, focus logic and tab order remain source-equal.",
+      "Existing translations reused; no locale fallback or platform-specific APIs added."
+    ],
+    "limitations": [
+      "Static React SSR markup tests verify declared names, not an actual screen-reader announcement or computed accessibility tree.",
+      "No NVDA/VoiceOver/browser/GUI/click/focus test or complete issue24 signoff.",
+      "Equal filenames still give equal accessible names; this intentionally does not disambiguate duplicate document names.",
+      "Author TSC is reported; independent TSC in this review is on issue400 only. Combined-candidate type/platform checks remain open."
+    ],
+    "sourcePins": {
+      "src/HerstelDialoog.tsx": {
+        "gitBlob": "a34033a9c16db89494114e9a5087d50931c306d7",
+        "bytes": 3891,
+        "sha256": "3ff28440d2cf9ea18fbb336d8c2846035755063a01a6191719e8428dbcba065c"
+      },
+      "src/HerstelDialoog.test.tsx": {
+        "gitBlob": "85036c86bc1684cedc29992b40d34f21271e29e6",
+        "bytes": 2024,
+        "sha256": "33f874b736014d58d638a1df22629a3e1f31380b0135333a88ab6292348882ba"
+      },
+      "src/i18n/talen.ts": {
+        "gitBlob": "ce3b61b5bf36132cc3ba6090fbd2badda130915e",
+        "bytes": 5523,
+        "sha256": "df95d4caec478931778ce19f1a0a7536f9c7ce016c122c603748bea944bf947d"
+      },
+      "package.json": {
+        "gitBlob": "1f29bdfaf2a42d218e5714f20d44e75b42f764e1",
+        "bytes": 3108,
+        "sha256": "ca69ebc0b448f5e203d8e20fd8cf027333cdc4cedf45a58279ea2eb4b5c94a4c"
+      },
+      "pnpm-lock.yaml": {
+        "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+        "bytes": 123574,
+        "sha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+      }
+    }
+  },
+  "linuxFeasibility": {
+    "status": "SOURCE_FEASIBLE_NOT_EXECUTED",
+    "reason": "Existing helper uses Node fs/path/fileURL, a private copied module graph and vendored WASM. Main already uses this helper in other engine tests. No Windows-specific import or executable added; desktop.yml runs pnpm test on ubuntu-22.04/Node22. Local review used Windows Node24.24.0/Vitest3.2.7.",
+    "remaining": "Root-controlled Linux run on exact integrated candidate;15s timeout and environment must actually pass, no assumed timing or Linux PASS."
+  },
+  "environmentOverrides": {
+    "OOS_NOOT_WASM": null,
+    "OOS_NOOT_LAYOUT_WASM": null
+  },
+  "integrationRecommendation": "Keep PR453 issue66 immutable. These two source-independent recovery changes can be reviewed as a separate narrow recovery candidate (and root-authorized74 separately qualified). Standalone400 draft also makes sense if24 is not selected. No PR creation/toggle or combination performed by reviewer.",
+  "findings": [],
+  "authorization": "Source review only. No app build, host, GUI, CI dispatch, main merge, issue change or publication.",
+  "cleanup": "All executed commands exited; test-owned sessions destroy in finally and helper removes its private copied module directory. No browser/driver/capture/app launched."
+}
