@@ -1,0 +1,65 @@
+{
+  "decision": "CHANGES_REQUIRED_BEFORE_MAC_ALLOCATION",
+  "issue": 448,
+  "head": "0f834ef9d3072307f7cf35aff69cae5bac2e9215",
+  "tree": "037fd7fd7cf2a6af06b93a94078c3dd82c1f5746",
+  "scope": "Synthetic SELECT only. No application, host, CI, browser or network trial.",
+  "control": "fb0aa8d635f98e4a82928c12efe68f4a0cdace4d",
+  "peer": "cc6068d28596302c57129a192d3d52421b17b1a18f3ba095b4c5d42973fc8b99",
+  "hashes": {
+    "manifest.json": "b281c860648c62871707371a27d87dbca80755e35385a2b09ea20f46b313c5cd",
+    "select-control-final-binding.json": "f2936907f412f50189c7827b11afccdfc0ffc547fa64d76f2b624f538607c7be",
+    "select-control.checks.mjs": "7dfd9b99b3a5f2f8be1f3c57bf6f63ad5239987c5714eaf01854f47314b1b555",
+    "select-control.mjs": "d1de303ab1d29fa7a1e147f4e2c65fb4ff0ca701c755562f9efcd1008e2f6fb7",
+    "authority.mjs": "e2c2214e6357ffc03945b385db90524bf3ebe0d6689290f260788a628d2e127d",
+    "network.mjs": "b27d06965dd325fdb61e0891b9c5bd0dbe4a75503dbe34fde025ba5cbe902705",
+    "round-entry.mjs": "606527f083be82e154c48bd0f5238242996e4c38333f6d66d642add465054351"
+  },
+  "finding": {
+    "file": "qa/feature-round-20261218/select-control.checks.mjs:24",
+    "effect": "Mandatory control-checks will reject the correct URL on POSIX before control-browser-install or A/B. The model constructs a file URL by prefixing three slashes to a path already starting with slash. Windows drive paths conceal the mismatch.",
+    "repro": "import {pathToFileURL} from 'node:url';import path from 'node:path';let p=path.posix.join('/qualified/core','index.mjs');console.log(pathToFileURL(p,{windows:false}).href,new URL('file:///'+p).href)",
+    "actual": "file:///qualified/core/index.mjs",
+    "expectedByTest": "file:////qualified/core/index.mjs",
+    "fix": "Compare with pathToFileURL(path.join(qualified, \"index.mjs\")).href and guard the POSIX case. Keep order assertions and all runtime checks. Re-pin before allocation."
+  },
+  "checks": {
+    "platform": "Windows",
+    "node": "v24.24.0",
+    "tapSHA256": "a33c17b564f5f2ae84185aa76f0f0b4829bdd2cf4e2ea0e8ae535fe8748ba61e",
+    "ownerChecks": "19 passed, no skips. Canonical Git checkout bytes in local scratch with installed dependency resolution from enclosing worktree.",
+    "manifestInputsVerified": 122,
+    "controlGitTreeIdenticalFiles": 15,
+    "treeOrder": [
+      "unchanged",
+      "APP changes",
+      "QA changes"
+    ],
+    "independent": {
+      "trees": [
+        6920,
+        7,
+        123
+      ],
+      "verifiedFiles": 10,
+      "version": "1.62.1",
+      "lock": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "appFiles": 3,
+      "badImports": 0,
+      "authorityNegatives": 11,
+      "toolsNegatives": 3,
+      "payloadNegatives": 6,
+      "pathAndClockNegatives": 2,
+      "work": 570000,
+      "cleanup": 30000
+    },
+    "peerProbe": "import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import {execFileSync} from 'node:child_process';\nimport {authorize,sha256,PRIVATE_REF} from './qa/feature-round-20261218/authority.mjs';\nimport {tree,qualifyTrees,QA_BASE,BASE,assertConsumerBindings} from './qa/feature-round-20261218/source.mjs';\nimport {controlBudget,controlAllocation,qualifyControlTools,qualifyControl} from './qa/feature-round-20261218/select-control.mjs';\nconst read=p=>fs.readFileSync(p),json=p=>JSON.parse(read(p)),f='qa/feature-round-20261218/',b=json(f+'bindings.json'),binding=b.control,qaRoot=process.cwd(),appRoot=path.resolve('../..','..','..'),output=path.join(qaRoot,'case');\nconst request={...json(f+'request.disabled.json'),executionApproved:true,qaSource:'0f834ef9d3072307f7cf35aff69cae5bac2e9215',qaTree:'037fd7fd7cf2a6af06b93a94078c3dd82c1f5746',manifestSha256:sha256(read(f+'manifest.json')),nonce:'a'.repeat(32),consumer447ReviewSha256:b.consumers.navigator447.reviewSha256,consumer448ReviewSha256:b.consumers.spreadsheet448.reviewSha256,issuedAtUTC:'2026-12-18T10:00:00Z',startNotAfterUTC:'2026-12-18T10:05:00Z',inputStopAtUTC:'2026-12-18T10:35:00Z',stopAtUTC:'2026-12-18T10:43:00Z'};\nconst now=Date.parse(request.issuedAtUTC),env={CI:'true',GITHUB_ACTIONS:'true',GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_RUN_ATTEMPT:'1',FEATURE_CASE_KIND:'macSelectControl',FEATURE_PURPOSE:request.purpose,GITHUB_JOB:'feature-private',GITHUB_RUN_ID:'123',GITHUB_ACTOR:'jungle-diff',GITHUB_TRIGGERING_ACTOR:'jungle-diff',GITHUB_REPOSITORY:'OpenAEC-Foundation/open-office-studio',RUNNER_OS:'macOS',GITHUB_REF:PRIVATE_REF,GITHUB_SHA:request.qaSource,GITHUB_WORKFLOW_SHA:request.qaSource,GITHUB_WORKFLOW_REF:'OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@'+PRIVATE_REF};\nfunction gate(p={},e={}){const raw=Buffer.from(JSON.stringify({...request,...p}));return authorize({raw,expectedHash:sha256(raw),env:{...env,...e},now})}\nconst plan=gate();for(const p of [{caseKind:'spreadsheet448'},{purpose:'feature448-mac-diagnostic'},{issuedAtUTC:'2026-12-19T10:00:00Z'},{executionApproved:false},{routeMinutes:10},{controlReviewSha256:'0'.repeat(64)},{extra:true}])assert.throws(()=>gate(p));\nfor(const e of [{GITHUB_REF:'refs/heads/main'},{GITHUB_REPOSITORY:'other'},{RUNNER_OS:'Linux'},{GITHUB_RUN_ATTEMPT:'2'}])assert.throws(()=>gate({},e));\nconst trees=qualifyTrees(...[BASE,request.appSource,request.qaSource].map(ref=>tree(path.resolve('../../..'),ref)),json(f+'app-inputs.json').changes,tree(path.resolve('../../..'),QA_BASE));\nassertConsumerBindings(b,request,read);qualifyControl(binding,read(binding.module),read(binding.retainedReview),request);\nconst imported=await import('./'+binding.module),pins=json(binding.pinsPath);\nlet badImports=0;\nfor(const options of [{qaRoot:path.resolve('../../..')},{qaRoot,resolveEntry:()=>path.resolve('/nonexistent/elsewhere/no.cjs')},{qaRoot,pins:{...pins,playwrightCore:{...pins.playwrightCore,'index.mjs':'0'.repeat(64)}}}])await assert.rejects(qualifyControlTools({imported,pins,...options,importCore(){badImports++;throw Error('unexpected')}}));\nassert.equal(badImports,0);\nconst {tooling,tools}=await qualifyControlTools({imported,pins,qaRoot});\nassert.equal(tools.chromium,(await import(pathToFileURL(path.join(tooling.coreRoot,'index.mjs')))).chromium);\nconst clock=Date.now;Date.now=()=>now;\ntry{\nconst budget=controlBudget(plan,now),args={binding,appRoot:path.resolve('../../..'),qaRoot,output,tooling,budget,platform:'darwin',nonce:request.nonce},allocation=controlAllocation(args);\nassert.equal(allocation.repositoryRoot,path.resolve('../../..'));assert.equal(allocation.lockPath,path.join(qaRoot,'pnpm-lock.yaml'));assert.equal(allocation.playwrightCoreRoot,tooling.coreRoot);\nassert.equal(allocation.manifestSHA256,sha256(read(path.join(path.dirname(binding.module),'files.json'))));\nfor(const [file,hash] of Object.entries(pins.appFiles))assert.equal(sha256(execFileSync('git',['show',pins.app+':'+file],{cwd:allocation.repositoryRoot})),hash);\nconst check=(patch={})=>imported.qualify({allocation:{...allocation,...patch},budget,output},now,'darwin');check();\nfor(const patch of [{scope:'other'},{authorized:false},{output:qaRoot},{platform:'win32'},{stopAtUTC:request.stopAtUTC},{manifestSHA256:null}])assert.throws(()=>check(patch));\nassert.throws(()=>controlBudget(plan,plan.workEndMs-610000));assert.throws(()=>controlAllocation({...args,binding:{...binding,lockPath:'../pnpm-lock.yaml'}}));\nconsole.log(JSON.stringify({trees:[trees.unchanged,trees.appChanges.length,trees.qaChanges.length],verifiedFiles:Object.keys(tooling.hashes).length,version:tooling.version,lock:tooling.lockSHA256,appFiles:Object.keys(pins.appFiles).length,badImports,authorityNegatives:11,toolsNegatives:3,payloadNegatives:6,pathAndClockNegatives:2,work:budget.workDeadlineMs-now,cleanup:budget.cleanupDeadlineMs-budget.workDeadlineMs}));\n}finally{Date.now=clock}\n",
+    "method": "Use scratch at .local/review448/parent with canonical controller, lock and manifest inputs under repository. Real verifier and Playwright core import without launch. Authority env and clock are test values only. Git tree and APP blobs from object database, not two CI checkouts. Initial scratch tree lookup returned empty under nested cwd, corrected to use repository root."
+  },
+  "review": [
+    "Original first step 35+5+3, nested 570+30 seconds with additional 10s reserve. Round supervisor retains absolute workEnd. Templates off. Single macSelectControl path, no app install, Vite, server or app cases.",
+    "Controller verifies source, module and retained review before import. Actual core hashes and QA lock checked before runtime Chromium import and launch. Separate QA checks load yaml from utilsBundle and installation uses CLI. No claim that all setup processes are import-free.",
+    "HTTP origin null, WS closes and SW block before page. Pending contexts tracked, late close, child sessions and primary errors retained, parent browser close or cleanup failure. No runtime guarantee of OS process cleanup.",
+    "No change to the original app failure or prior peer decisions. POSIX reproduction uses Node path conversion, not actual Mac execution."
+  ]
+}
