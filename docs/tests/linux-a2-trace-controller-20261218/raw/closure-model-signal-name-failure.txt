@@ -1,0 +1,17 @@
+..........E...
+======================================================================
+ERROR: test_pidfd_open_esrch_continues_other_member_kill_and_final_scan (__main__.Checks.test_pidfd_open_esrch_continues_other_member_kill_and_final_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\linux-a2-trace-controller-20261218\open-office-studio\qa\linux-a2-20261218\checks.py", line 95, in test_pidfd_open_esrch_continues_other_member_kill_and_final_scan
+    result=controller.close_scope("token")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.codex\worktrees\linux-a2-trace-controller-20261218\open-office-studio\qa\linux-a2-20261218\controller.py", line 70, in close_scope
+    signal.pidfd_send_signal(fd,sig);events.append({**row,"signal":sig.name})
+                                                                   ^^^^^^^^
+AttributeError: 'int' object has no attribute 'name'
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.070s
+
+FAILED (errors=1)

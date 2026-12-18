@@ -1,0 +1,66 @@
+{
+  "schema": "linux-a2-cleanup-esrch-closure-v1",
+  "base": "abf719586c985650e59b9285870737788a18ccd0",
+  "status": "SOURCE_CLOSURE_PENDING_PEER_REVIEW",
+  "finding": "An owned PID may exit between snapshot and pidfd_open; ESRCH previously aborted all later members and the final scan.",
+  "delta": "pidfd_open is inside ProcessLookupError handler; already-exited event retains PID/birth/session and stage; other members, second signal round and final scan continue. Identity/unknown-member/non-ESRCH guards remain fail-closed.",
+  "checks": {
+    "currentActualFunctionPureMethods": 14,
+    "baselineTargetedActualFunction": "EXPECTED_RED ProcessLookupError on first member",
+    "positive": "Two members: own101 ESRCH, own102 TERM then KILL, mandatory empty final scan",
+    "negatives": [
+      "Changed birth prevents signal",
+      "Unknown session member prevents cleanup authority",
+      "PermissionError is not swallowed",
+      "Final nonempty scan causes command failure",
+      "Original functional error remains primary over cleanup failure"
+    ]
+  },
+  "peerReproSha256": "251a3c21115e263887c75582896e82d857763278015b57ec34fec98be27bfbb0",
+  "runtimeExecuted": false,
+  "actualSignals": 0,
+  "limits": [
+    "Mocked /proc/pidfd only; no actual Linux execution",
+    "Runtime pidfd/apt/WebKit/asset-read/lifecycle remain OPEN",
+    "Original abf source finding and baseline failure retained"
+  ],
+  "rawControls": [
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/closure-baseline-red.txt",
+      "sha256": "314cd69149be927045e0ee30506c5df4d248b59e72fed7840897cd6d9c021a4a"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/closure-model-signal-name-failure.txt",
+      "sha256": "5a0b6485b18fd1dbf72862f0c0c1dff881c0e3553f5b8affeb276dcb69987e9b"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/peer-esrch-repro.json",
+      "sha256": "251a3c21115e263887c75582896e82d857763278015b57ec34fec98be27bfbb0"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/public-module-js-syntax.txt",
+      "sha256": "fef69bb12c1b6b5cdd6f5302b090aa526ccade6a20a9c15c49b0cf241174556a"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/pure-controls.txt",
+      "sha256": "cdb39d06989bb2ee3580cde726eb76dedb26b477d6cb9936a1df3d370784a45a"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/python-compile.txt",
+      "sha256": "9bc618b084ba6395d8c556656b0e1919d9f818ac2f5a9a572e216c99b494d837"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/windows-model-sigkill-failure.txt",
+      "sha256": "13d034efa24068e404962c3831ea799674d6d4256ada697735f4a855d83eb1fd"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/workflow-controls.txt",
+      "sha256": "30f6c669700107a6eae7b885f514e6f3348ef9f1fd2a829a0a8e5fd7ffee4c3f"
+    }
+  ],
+  "peerReview": {
+    "commit": "5cdd6558",
+    "reviewSha256": "a408ba6d73b56160359c47b24349c26dc733a3d3aeb03b0ac5d46c4764433b9c",
+    "finding": "CHANGES_REQUIRED on frozen abf71958; unchanged historical evidence"
+  }
+}

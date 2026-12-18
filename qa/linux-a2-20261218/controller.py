@@ -61,13 +61,17 @@ def close_scope(token):
  assert hasattr(os,"pidfd_open") and hasattr(signal,"pidfd_send_signal")
  for sig in [signal.SIGTERM,signal.SIGKILL]:
   for row in scoped(token):
-   fd=os.pidfd_open(row["pid"])
+   fd=None;stage="pidfd-open"
    try:
+    fd=os.pidfd_open(row["pid"])
     current=next((x for x in scoped(token)if x["pid"]==row["pid"]),None)
     assert current==row,"Identity changed before owned cleanup"
+    stage="pidfd-signal"
     signal.pidfd_send_signal(fd,sig);events.append({**row,"signal":sig.name})
-   except ProcessLookupError:pass
-   finally:os.close(fd)
+   except ProcessLookupError:
+    events.append({**row,"signal":sig.name,"outcome":"already-exited","stage":stage})
+   finally:
+    if fd is not None:os.close(fd)
   time.sleep(.25)
  return {"signals":events,"remaining":scoped(token)}
 def command(kind,args,p,cwd=APP_ROOT,output=None):

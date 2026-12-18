@@ -1,0 +1,28 @@
+Frozen old controller SHA256 de418ecfa1f88beb4d8bd586a5bd488586670d8a752ca243d6399851e69fb0bc
+EXPECTED_BASELINE_RED: old abf71958 exits before second member and final scan; no OS/process/signal used
+test_pidfd_open_esrch_continues_other_member_kill_and_final_scan (checks.Checks.test_pidfd_open_esrch_continues_other_member_kill_and_final_scan) ... ERROR
+
+======================================================================
+ERROR: test_pidfd_open_esrch_continues_other_member_kill_and_final_scan (checks.Checks.test_pidfd_open_esrch_continues_other_member_kill_and_final_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\linux-a2-trace-controller-20261218\open-office-studio\qa\linux-a2-20261218\checks.py", line 98, in test_pidfd_open_esrch_continues_other_member_kill_and_final_scan
+    result=controller.close_scope("token")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen-abf71958-controller>", line 64, in close_scope
+    fd=os.pidfd_open(row["pid"])
+       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\unittest\mock.py", line 1202, in _execute_mock_call
+    raise result
+ProcessLookupError: [Errno 3] exited
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (errors=1)

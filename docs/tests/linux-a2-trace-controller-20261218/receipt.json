@@ -27,7 +27,7 @@
     "entrySha256": "0c7665c0ede05dd2360dd203e92ca0ce9688116f5df67d7130947d769e82fadc"
   },
   "checks": {
-    "pureModelMethods": 11,
+    "pureModelMethods": 14,
     "result": "PASS",
     "applicationCasesExecuted": 0,
     "archiveDownloads": 0,
@@ -49,20 +49,32 @@
   "sourceManifest": {
     "path": "qa/linux-a2-20261218/manifest.json",
     "inputs": 12,
-    "sha256": "6eb7404c15bfe3ab4347cf061368c78f4e670b42bf46a38fc0bf5fd656092e59"
+    "sha256": "06d46014201ab6e8c1c117a6d289adea0c322766d92a3065a23c72b478433070"
   },
   "rawControls": [
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/closure-baseline-red.txt",
+      "sha256": "314cd69149be927045e0ee30506c5df4d248b59e72fed7840897cd6d9c021a4a"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/closure-model-signal-name-failure.txt",
+      "sha256": "5a0b6485b18fd1dbf72862f0c0c1dff881c0e3553f5b8affeb276dcb69987e9b"
+    },
+    {
+      "path": "docs/tests/linux-a2-trace-controller-20261218/raw/peer-esrch-repro.json",
+      "sha256": "251a3c21115e263887c75582896e82d857763278015b57ec34fec98be27bfbb0"
+    },
     {
       "path": "docs/tests/linux-a2-trace-controller-20261218/raw/public-module-js-syntax.txt",
       "sha256": "fef69bb12c1b6b5cdd6f5302b090aa526ccade6a20a9c15c49b0cf241174556a"
     },
     {
       "path": "docs/tests/linux-a2-trace-controller-20261218/raw/pure-controls.txt",
-      "sha256": "64d19b7cd9e917df12a92d5a5b285d55ed77177eeaa06c5cd59ace93090253e5"
+      "sha256": "cdb39d06989bb2ee3580cde726eb76dedb26b477d6cb9936a1df3d370784a45a"
     },
     {
       "path": "docs/tests/linux-a2-trace-controller-20261218/raw/python-compile.txt",
-      "sha256": "1e7d7730b98086d19e09e28c390b8126ac20acc311405ed4bc91dac5cb7674d1"
+      "sha256": "9bc618b084ba6395d8c556656b0e1919d9f818ac2f5a9a572e216c99b494d837"
     },
     {
       "path": "docs/tests/linux-a2-trace-controller-20261218/raw/windows-model-sigkill-failure.txt",
@@ -72,5 +84,6 @@
       "path": "docs/tests/linux-a2-trace-controller-20261218/raw/workflow-controls.txt",
       "sha256": "30f6c669700107a6eae7b885f514e6f3348ef9f1fd2a829a0a8e5fd7ffee4c3f"
     }
-  ]
+  ],
+  "cleanupClosure": "docs/tests/linux-a2-trace-controller-20261218/cleanup-closure.json"
 }

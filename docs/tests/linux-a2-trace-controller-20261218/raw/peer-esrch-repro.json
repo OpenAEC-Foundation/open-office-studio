@@ -1,0 +1,15 @@
+{
+  "scope": "actual close_scope, only mocks; no OS/proc/signal execution",
+  "error": {
+    "type": "ProcessLookupError",
+    "message": "101 exited normally"
+  },
+  "pidfdOpenCalls": [
+    [
+      101
+    ]
+  ],
+  "signalCalls": 0,
+  "secondOwnedPIDAttempted": false,
+  "finding": "Normal ESRCH during pidfd_open aborts whole cleanup, skips remaining own child and KILL/recheck pass"
+}
