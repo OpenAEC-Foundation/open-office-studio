@@ -1,0 +1,124 @@
+{
+  "result": "SOURCEPASS_WITH_LIMITS",
+  "scope": "Independent source/model review of three new test-only follow-ups; outside frozen PR455 intake. No product re-review or application/platform acceptance.",
+  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "commits": [
+    {
+      "issue": 91,
+      "commit": "edc002ef42c53cf47b6a7337fea6958c623b716a",
+      "parent": "4d742cd1e52b5415359b283d5419e1f5488043a6",
+      "tree": "7b531c66194656984ad1f324e2a74401a1ab7e89"
+    },
+    {
+      "issue": 103,
+      "commit": "79fa80f4adeaadcc1eb93a9cba083e7a51995c4f",
+      "parent": "15fb56715310682b50861b0bf4180c24a5a36de8",
+      "tree": "501fb2a18cdb032809a242855044b0dfa0e4d312"
+    },
+    {
+      "issue": 394,
+      "commit": "fcfdd6906e4c45fa3570d1da0bdee3776b78e231",
+      "parent": "afaa9a6ad0b2f6784366bbaf3963816eda257647",
+      "tree": "78dcb20e33844dcab208728155fa3ff612454151"
+    }
+  ],
+  "materialFindings": [],
+  "cases": [
+    {
+      "issue": 91,
+      "result": "SOURCEPASS_WITH_LIMITS",
+      "meaningfulNewCoverage": [
+        "A real sql.js workcopy is exported, closed and reopened before refresh; index_list verifies unique/origin/partial and index_xinfo checks field order, DESC and NOCASE.",
+        "Successful same-TEXT-schema refresh allows either component alone to repeat and retains the exact three expected rows, refreshed link metadata and compound index, immediately and after reopening.",
+        "A second identical pair raises the actual SQLite UNIQUE constraint; assertions require the previous rows/link/index immediately and after export/reopen. The new attempted row is absent, so a partially committed refresh would fail."
+      ],
+      "unchangedPriorChecks": "54 added lines; no existing test lines removed. Product code is exactly parent4d742cd1, already independently reviewed at441ccda0.",
+      "limits": [
+        "Export/reopen here uses SQLite bytes in memory, not a physical crash or OS app restart.",
+        "NOCASE is checked structurally via actual pragma metadata; the numeric-code fixture does not separately exercise alphabetic case-fold collisions. No broader collation behavioral claim.",
+        "This adds rollback/index regression coverage; it is not evidence that the earlier bdc2ee09 data/index/FK-loss candidate was safe."
+      ]
+    },
+    {
+      "issue": 103,
+      "result": "SOURCEPASS_WITH_LIMITS",
+      "meaningfulNewCoverage": [
+        "Temporary on-disk files implement persisted localStorage keys. Fresh SSR Agenda renders allocate new React refs and reload stored appointments/accounts/queue; only disk state and synthetic server state cross the restart boundary.",
+        "A412 on A plus a network error on B leaves original A ETag/local payload/conflict and pending B. Fresh render must display conflict+pending status; next refresh sends only B with originalv1, preserves server A and writes B once. Exact REPORT/PUT sequence is asserted.",
+        "The mock server accepts PUT but its response is held. The durable pre-response directory is copied while the queue still holds originalv1; the first instance then completes before a fresh instance uses only that snapshot. Its conditional retry gets412, leaves the local change as conflict and produces exactly one successful server write."
+      ],
+      "unchangedPriorChecks": "Only one new test file and documentation. No prior tests or product source changed. Agenda refresh uses real queue/storage/iCalendar/sync functions; only host hook and shell transport are mocked.",
+      "limits": [
+        "Fresh SSR render in the same Node process, not actual process termination, browser localStorage durability/crash atomicity or automatic mount effects. Documentation states this.",
+        "The first instance is intentionally completed before snapshot replay; no concurrent-window or live-network behavior is established.",
+        "File-backed localStorage is an adapter; transport and synthetic server are mocks. No live CalDAV or native UI acceptance."
+      ]
+    },
+    {
+      "issue": 394,
+      "result": "SOURCEPASS_WITH_LIMITS",
+      "meaningfulNewCoverage": [
+        "The same provider loses its receiver and receives close with an empty delivery queue; send refuses while disconnected. Actual provider synced is false and missed online edits are asserted before reconnection.",
+        "A and B edit online while C optionally edits offline at a distinct position. Reconnection is only receiver re-add plus open on the same provider: no replacement session or loadState repairs its state.",
+        "After delivery A/B/C exact text matches, A and C state-vector deltas prove reciprocal convergence. A and C each independently save DOCX; each output is opened into a new private session without initial shared update and must contain all contributions exactly once. Intermediate B export is separately reopened and must omit the offline edit."
+      ],
+      "unchangedPriorChecks": "Prior A/B late-join try-body and all its assertions are byte-exact. Shared helper extraction preserves finally destruction. Default bezorg() still requires every provider synced; explicit offline arm requires only that one false and retains error/1000-frame limits.",
+      "limits": [
+        "Local in-memory relay and actual SDK sessions; no real browser/server/transport loss or network timing.",
+        "Fresh saved-byte reopen is not filesystem durability or app lifecycle. No assertions about full document part preservation, formatting, tables or same-position concurrent edit ordering.",
+        "No product changes; observed author17-pass result is not newly executed by this reviewer."
+      ]
+    }
+  ],
+  "executedByReviewer": {
+    "type": "Git source inventory and targeted static/model assertions only",
+    "checks": [
+      {
+        "name": "91 exact test/doc-only file allowlist and empty production delta",
+        "result": "PASS"
+      },
+      {
+        "name": "103 exact test/doc-only file allowlist and empty production delta",
+        "result": "PASS"
+      },
+      {
+        "name": "394 exact test/doc-only file allowlist and empty production delta",
+        "result": "PASS"
+      },
+      {
+        "name": "394 prior late-join test try-body, including all assertions, byte-exact after helper extraction",
+        "result": "PASS",
+        "bodySha256": "986e6ec738483006828e5fab7335a92d9a029a485bda5491c47b80dffd35ff18"
+      },
+      {
+        "name": "394 relay default synced condition equivalent: without explicit offline provider, all actual providers must remain synced; intentional offline case must be false",
+        "result": "PASS",
+        "kind": "source/logic inspection"
+      },
+      {
+        "name": "91 follow-up only adds54 lines; existing assertions untouched",
+        "result": "PASS"
+      }
+    ],
+    "runtimeTestsRerun": false,
+    "reason": "No unresolved runtime/test-semantics question justified repeating already-reported targeted runs; no broad270/TSC repeat."
+  },
+  "authorReportsNotIndependentExecution": {
+    "91": "28/28 CSV+link tests, TSC and diff check PASS per commit text",
+    "103": "2 new tests and TSC PASS per restart.md",
+    "394": "17 samen tests, TSC0 per herverbinden.json; actual report SHA retained in that author document"
+  },
+  "previousEvidenceReused": {
+    "91": "441ccda001c1151c891e1e7fcc0826affe4fe5be; receipt62108dec63dd884dbfe1999bd53db6b4d5c6b8f7ff46f8322378d5aaf02009fb; product parent4d742 unchanged",
+    "otherProductReviews": "Root-provided completed product audits remain separate; this review only verifies no product delta from each exact parent."
+  },
+  "boundaries": {
+    "frozenPR455Changed": false,
+    "productModified": false,
+    "testCodeModified": false,
+    "CIHostBuildDownloadGUIUsed": false,
+    "mainTagPublication": false,
+    "ownWorktreeRetained": true,
+    "activeOwnProcesses": false
+  }
+}

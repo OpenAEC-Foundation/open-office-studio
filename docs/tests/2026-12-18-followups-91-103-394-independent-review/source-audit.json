@@ -1,0 +1,93 @@
+{
+  "reviewBase": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "inputs": [
+    {
+      "issue": 91,
+      "candidate": "edc002ef42c53cf47b6a7337fea6958c623b716a",
+      "parent": "4d742cd1e52b5415359b283d5419e1f5488043a6",
+      "tree": "7b531c66194656984ad1f324e2a74401a1ab7e89",
+      "exactChangedInputs": [
+        {
+          "path": "packages/database/src/ui/koppeling-logica.test.ts",
+          "blob": "224b3245cd8c287c5b384a1eaa31716166713d36",
+          "bytes": 17495,
+          "sha256": "203c0c7b2337830ce9067748b4204bd39020d88caffb72a7fb7419dca0554f5a"
+        }
+      ],
+      "productionDelta": [],
+      "deltaSha256": "cc67cf7abebfd7b511eb6c46ca01dadb0ff7f508c8f7ddc35b92338c06620ad4"
+    },
+    {
+      "issue": 103,
+      "candidate": "79fa80f4adeaadcc1eb93a9cba083e7a51995c4f",
+      "parent": "15fb56715310682b50861b0bf4180c24a5a36de8",
+      "tree": "501fb2a18cdb032809a242855044b0dfa0e4d312",
+      "exactChangedInputs": [
+        {
+          "path": "docs/tests/calendar103-20261218/restart.md",
+          "blob": "a42326d4df7878d134a0f684ea458221fcf05c4a",
+          "bytes": 1989,
+          "sha256": "370339fc11b84ea2e059f85201ac9f9c93a1b6cae7630ddd26f3b8edd6831330"
+        },
+        {
+          "path": "packages/email/src/agenda/caldav-herstart.test.tsx",
+          "blob": "c56c76ac29f422fe764ad8e1fbdd44c6a2222063",
+          "bytes": 7703,
+          "sha256": "48edf9c5d234915b1c966c3d226f21afc90365a8601fb4f4c33236165f67abea"
+        }
+      ],
+      "productionDelta": [],
+      "deltaSha256": "81a1091428849bb40a6703543d6b0bad5296345c3eaeff6b9267107a7c922dc3"
+    },
+    {
+      "issue": 394,
+      "candidate": "fcfdd6906e4c45fa3570d1da0bdee3776b78e231",
+      "parent": "afaa9a6ad0b2f6784366bbaf3963816eda257647",
+      "tree": "78dcb20e33844dcab208728155fa3ff612454151",
+      "exactChangedInputs": [
+        {
+          "path": "docs/tests/docx394-20261218/herverbinden.json",
+          "blob": "ebf98f0566213562cb87c9ddbaea8ccb75e9d463",
+          "bytes": 1860,
+          "sha256": "a5d58f047e6183d1a1f9303983ef4c53e8fe6bb193e0df9f983c09b47256eada"
+        },
+        {
+          "path": "src/samen/docx-late-deelnemer.test.ts",
+          "blob": "42acd9a12ecef777d86ee6e0f874fd67f14f2a91",
+          "bytes": 7153,
+          "sha256": "5f39039fb8ddfc1b3a435fddf95807b6b25deef980c94558eaa8a52fa9cc4db5"
+        }
+      ],
+      "productionDelta": [],
+      "deltaSha256": "a1e041cae15d5d46c4715d2c59ab0725b8d068bc0cd3f5bf1b63bbf3934008b7"
+    }
+  ],
+  "actualStaticChecks": [
+    {
+      "name": "91 exact test/doc-only file allowlist and empty production delta",
+      "result": "PASS"
+    },
+    {
+      "name": "103 exact test/doc-only file allowlist and empty production delta",
+      "result": "PASS"
+    },
+    {
+      "name": "394 exact test/doc-only file allowlist and empty production delta",
+      "result": "PASS"
+    },
+    {
+      "name": "394 prior late-join test try-body, including all assertions, byte-exact after helper extraction",
+      "result": "PASS",
+      "bodySha256": "986e6ec738483006828e5fab7335a92d9a029a485bda5491c47b80dffd35ff18"
+    },
+    {
+      "name": "394 relay default synced condition equivalent: without explicit offline provider, all actual providers must remain synced; intentional offline case must be false",
+      "result": "PASS",
+      "kind": "source/logic inspection"
+    },
+    {
+      "name": "91 follow-up only adds54 lines; existing assertions untouched",
+      "result": "PASS"
+    }
+  ]
+}

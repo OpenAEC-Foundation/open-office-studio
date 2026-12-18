@@ -1,0 +1,170 @@
+diff --git a/docs/tests/docx394-20261218/herverbinden.json b/docs/tests/docx394-20261218/herverbinden.json
+new file mode 100644
+index 00000000..ebf98f05
+--- /dev/null
++++ b/docs/tests/docx394-20261218/herverbinden.json
+@@ -0,0 +1,35 @@
++{
++  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
++  "previous": "afaa9a6ad0b2f6784366bbaf3963816eda257647",
++  "platform": "win32",
++  "node": "v24.24.0",
++  "sdk": "@betteroffice/docx 0.5.1",
++  "commands": [
++    "pnpm install --frozen-lockfile --offline --ignore-scripts",
++    "node node_modules/vitest/vitest.mjs run src/samen --reporter=json --outputFile=.local/docx394-reconnect/vitest.json",
++    "node node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false"
++  ],
++  "tscExit": 0,
++  "passed": 17,
++  "failed": 0,
++  "vitestSha256": "d66c23664abc3cf1d25f40e344575196cd52bfb346065b8c75f6fb3c050c0b1b",
++  "testSha256": "5f39039fb8ddfc1b3a435fddf95807b6b25deef980c94558eaa8a52fa9cc4db5",
++  "fixtureSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
++  "cases": [
++    {
++      "title": "herstelt dezelfde DOCX-sessie na twee externe edits, met offline edit: false (#394)",
++      "status": "passed"
++    },
++    {
++      "title": "herstelt dezelfde DOCX-sessie na twee externe edits, met offline edit: true (#394)",
++      "status": "passed"
++    }
++  ],
++  "checks": [
++    "C verliest de verbinding via close met lege wachtrij. A en B wijzigen achtereenvolgens de tekst. Alleen in de tweede variant voegt C offline tekst vooraan toe.",
++    "C mist aantoonbaar de online updates. De tussentijdse DOCX van B bevat alleen de online tekst.",
++    "Na open op dezelfde provider hebben A, B en C exact dezelfde verwachte alinea. A en C missen over en weer geen updates.",
++    "Zowel C als A slaat op. Beide DOCX-bestanden zijn zonder gedeelde toestand opnieuw geopend en bevatten elke bijdrage exact eenmaal."
++  ],
++  "limits": "Lokale geheugenrelay met echte DOCX-engine en providers. Geen echte werkplek, browser, native bediening, serveropslag, pakketverlies tijdens overdracht of conflicten op dezelfde tekstpositie getest."
++}
+diff --git a/src/samen/docx-late-deelnemer.test.ts b/src/samen/docx-late-deelnemer.test.ts
+index 0c19e7f2..42acd9a1 100644
+--- a/src/samen/docx-late-deelnemer.test.ts
++++ b/src/samen/docx-late-deelnemer.test.ts
+@@ -21,6 +21,7 @@ function kamer() {
+       connect() { ontvang({ type: "open" }); },
+       disconnect() {},
+       send(data) {
++        if (!ontvangers.has(ontvang)) return false;
+         for (const ander of ontvangers) {
+           if (ander === ontvang) continue;
+           const kopie = data.slice();
+@@ -32,15 +33,29 @@ function kamer() {
+     providers.push(provider);
+     provider.onError(fout => fouten.push(fout));
+     provider.connect();
++    return {
++      provider,
++      verbreek() {
++        expect(wachtrij).toHaveLength(0);
++        expect(ontvangers.delete(ontvang)).toBe(true);
++        ontvang({ type: "close" });
++        expect(provider.synced).toBe(false);
++      },
++      herstel() {
++        expect(wachtrij).toHaveLength(0);
++        ontvangers.add(ontvang);
++        ontvang({ type: "open" });
++      },
++    };
+   }
+-  function bezorg() {
++  function bezorg(offline?: CollaborationProvider) {
+     let aantal = 0;
+     while (wachtrij.length) {
+       if (++aantal > 1000) throw new Error("De relay blijft berichten rondsturen");
+       wachtrij.shift()!();
+     }
+     expect(fouten).toEqual([]);
+-    expect(providers.every(p => p.synced)).toBe(true);
++    for (const provider of providers) expect(provider.synced).toBe(provider !== offline);
+   }
+   return { verbind, bezorg, stop: () => providers.forEach(p => p.destroy()) };
+ }
+@@ -51,7 +66,7 @@ function voegToe(sessie: YrsSession, toevoeging: string) {
+   sessie.insertText({ story: "body", paraId, offset: text.length }, toevoeging);
+ }
+ 
+-it.each(["A", "B"])("geeft een late derde deelnemer beide DOCX-bewerkingen exact eenmaal na opslaan door %s (#394)", async auteur => {
++function maakSessieGroep() {
+   const relay = kamer();
+   const sessies: YrsSession[] = [];
+   async function open(bytes: Uint8Array, initialUpdate?: Uint8Array) {
+@@ -62,6 +77,17 @@ it.each(["A", "B"])("geeft een late derde deelnemer beide DOCX-bewerkingen exact
+     if (initialUpdate) sessie.loadState(initialUpdate);
+     return sessie;
+   }
++  return {
++    relay, open,
++    stop() {
++      relay.stop();
++      for (const sessie of sessies) sessie.destroy();
++    },
++  };
++}
++
++it.each(["A", "B"])("geeft een late derde deelnemer beide DOCX-bewerkingen exact eenmaal na opslaan door %s (#394)", async auteur => {
++  const { relay, open, stop } = maakSessieGroep();
+   try {
+     const bron = readFileSync("public/templates/nieuw.docx");
+     const a = await open(bron);
+@@ -97,7 +123,55 @@ it.each(["A", "B"])("geeft een late derde deelnemer beide DOCX-bewerkingen exact
+     expect(a.encodeStateAsUpdate(los.encodeStateVector()))
+       .not.toEqual(a.encodeStateAsUpdate(a.encodeStateVector()));
+   } finally {
+-    relay.stop();
+-    for (const sessie of sessies) sessie.destroy();
++    stop();
++  }
++});
++
++it.each([false, true])("herstelt dezelfde DOCX-sessie na twee externe edits, met offline edit: %s (#394)", async lokaal => {
++  const { relay, open, stop } = maakSessieGroep();
++  try {
++    const bron = readFileSync("public/templates/nieuw.docx");
++    const a = await open(bron);
++    voegToe(a, "Basis.");
++    const b = await open(bron, a.encodeStateAsUpdate());
++    const c = await open(bron, a.encodeStateAsUpdate());
++    relay.verbind(a);
++    relay.verbind(b);
++    const verbinding = relay.verbind(c);
++    relay.bezorg();
++    for (const sessie of [a, b, c]) expect(tekst(sessie)).toEqual(["Basis."]);
++
++    verbinding.verbreek();
++    voegToe(a, " Eerste.");
++    relay.bezorg(verbinding.provider);
++    expect(tekst(b)).toEqual(["Basis. Eerste."]);
++    // Vooraan om de volgorde van gelijktijdige invoer op dezelfde positie buiten deze test te houden.
++    if (lokaal) c.insertText({ story: "body", paraId: c.paragraphs("body")[0].paraId, offset: 0 }, "Offline. ");
++    voegToe(b, " Tweede.");
++    relay.bezorg(verbinding.provider);
++    const voorvoegsel = lokaal ? "Offline. " : "";
++    const online = "Basis. Eerste. Tweede.";
++    expect(tekst(c)).toEqual([voorvoegsel + "Basis."]);
++    for (const sessie of [a, b]) expect(tekst(sessie)).toEqual([online]);
++    expect(a.encodeStateAsUpdate(c.encodeStateVector()))
++      .not.toEqual(a.encodeStateAsUpdate(a.encodeStateVector()));
++    const tussentijds = (await saveYrsDocx(b)).bytes;
++    expect(tekst(await open(tussentijds))).toEqual([online]);
++
++    // Geen nieuwe sessie of loadState: alleen de bestaande provider heropent.
++    verbinding.herstel();
++    relay.bezorg();
++    const verwacht = [voorvoegsel + online];
++    for (const sessie of [a, b, c]) expect(tekst(sessie)).toEqual(verwacht);
++    for (const [van, naar] of [[a, c], [c, a]]) {
++      expect(van.encodeStateAsUpdate(naar.encodeStateVector()))
++        .toEqual(van.encodeStateAsUpdate(van.encodeStateVector()));
++    }
++    for (const sessie of [c, a]) {
++      const opgeslagen = (await saveYrsDocx(sessie)).bytes;
++      expect(tekst(await open(opgeslagen))).toEqual(verwacht);
++    }
++  } finally {
++    stop();
+   }
+ });
