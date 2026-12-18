@@ -72,6 +72,34 @@ describe("functienamen in formules", () => {
 });
 
 describe("inventarisatie bij openen", () => {
+  it("slaat lege en gewone cellen over zonder signalen van andere bladen te verliezen", () => {
+    const controle = inventariseerRekenblad(werkboek({
+      Leeg: '<row><c r="A1"/><c r="B1"></c></row>',
+      Data: '<row><c><v>12</v></c><c t="s"><v>0</v></c></row>',
+      Fout: "<row><c r='Z42' t = 'e'><v>#N/A</v></c></row>",
+    }, { calcPr: '<calcPr calcMode="manual"/>' }));
+    expect(controle.cellen).toEqual([]);
+    expect(controle.foutcellen).toEqual({ "#N/A": ["Fout!Z42"] });
+    expect(controle.handmatigRekenen).toBe(true);
+  });
+
+  it("herkent ook alleen een formule met namespaceprefix zonder adres of cache", () => {
+    const controle = inventariseerRekenblad(werkboek({
+      Blad: `<row xmlns:x="${MAIN}"><x:c><x:f>IRR(B1)</x:f></x:c></row>`,
+    }));
+    expect(controle.formules).toBe(1);
+    expect(controle.onbekendeFuncties).toEqual({ IRR: ["Blad!?"] });
+    expect(controle.zonderUitkomst).toEqual(["Blad!?"]);
+  });
+
+  it("behoudt een formule met een foutwaarde als enige signaal op het blad", () => {
+    const controle = inventariseerRekenblad(werkboek({
+      Blad: '<c r="A1" t="e"><f>1/0</f><v>#DIV/0!</v></c>',
+    }));
+    expect(controle.cellen[0].opgeslagen).toEqual({ kind: "error", value: "#DIV/0!" });
+    expect(controle.foutcellen).toEqual({ "#DIV/0!": ["Blad!A1"] });
+  });
+
   it("vergelijkt geen gedeelde tekstindex of ongeldige cache met een bewerkte waarde", () => {
     const controle = inventariseerRekenblad(werkboek({
       Blad: '<c r="A1" t="s"><f>"Prijs"</f><v>0</v></c>' +
