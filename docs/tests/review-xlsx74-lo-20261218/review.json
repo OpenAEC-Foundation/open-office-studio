@@ -1,0 +1,81 @@
+{
+  "schema": "xlsx74-lao-independent-combination-review-v1",
+  "status": "PASS_SOURCE_AND_AUTOMATED_COMBINATION_WITH_LIMITS",
+  "base": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+  "sourceLeaves": [
+    "e98f67a4519435155a0c9d0be85c35c0d1a24fe8",
+    "5cfd87f5cd5185153ff36617a4390dbd9e71ed9d"
+  ],
+  "testedCombinedTree": "b0f505585b836827ececb95dc2a39e96e3679362",
+  "method": "Exact17Git-blobs copied into isolated fresh ab7c worktree; no author product changes; independent extra test outside combined source tree. Source overlay restored before docs-onlycommit.",
+  "findings": [],
+  "sourceConclusions": [
+    "All original rejection limits remain64MiB per part,256MiB total and10000parts; duplicate/path/nesting/format guards retain old source behavior",
+    "Cumulative/count guards remain before per-part classification; errors for nonXLSX/cumulative/count stay generic",
+    "Only XLSX per-part failure is typed; lower-level message preserved, public bereidOpenen localizes it and preserves cause",
+    "Part identity is limited to exact bounded ASCII sheet[1-9] plus at most6extra digits.xml under xl/worksheets; other names are represented only by ZIP ordinal; cause retains only sanitized basename/ordinal/declaredbytecount",
+    "Real selected Lo bundles are included by the existing lazy loader, not bypassed by English fallback; native language/font/UI presentation not evaluated"
+  ],
+  "checks": {
+    "total": 78,
+    "passed": 78,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      {
+        "file": "src/pakketcontrole.test.ts",
+        "tests": 23,
+        "passed": 23
+      },
+      {
+        "file": "src/i18n/i18n.test.ts",
+        "tests": 26,
+        "passed": 26
+      },
+      {
+        "file": "src/import/review74-lo-independent.test.ts",
+        "tests": 9,
+        "passed": 9
+      },
+      {
+        "file": "src/import/werkmapgrootte.test.ts",
+        "tests": 20,
+        "passed": 20
+      }
+    ],
+    "rawSha256": "5214d333a1c417e682fe039180ab5c5d851c617be7eaa9d6ff8b39b1a5a120df",
+    "independentCases": 9,
+    "independentSourceSHA256": "3494ed27c20e35beee9ae024afb6438049f0f4106dcc4a0bf23271f1723dd868",
+    "controls": [
+      "64MiB media boundary and1byteover; other authored size/language cases",
+      "Exact256MiB declared aggregate accepted,1byteover rejected; no large allocation",
+      "10000ZIPmembers accepted,10001rejected using small directory fixtures",
+      "Fiveunrecognized/privatepartnamevariants plus trailing-newline nonstandard worksheetpath use ordinal and no rawname",
+      "Actualpublic bereidOpenen creates exact new Lo message from real loaded Lo importbundle, with local number formatting and no English fallback/placeholders",
+      "Existing complete pakketcontrole/werkmapgrootte/i18n targetedsuites run in same combinedsource"
+    ]
+  },
+  "oldLimits": "Resource-limit tests modify declared central-directory lengths of tiny otherwise bounded fixtures, as the existing suite does. They test admission without allocating64/256MiB or claiming decompression fidelity.",
+  "dependencies": {
+    "install": "NOT_RUN; existing exact package/lock dependencies reused through own temporary node_modules junction",
+    "packageAndLockVendorWorkflowChanged": false
+  },
+  "execution": {
+    "kind": "Windows Node/Vitest automatic only",
+    "GUI": false,
+    "browser": false,
+    "host": false,
+    "CI": false,
+    "download": false,
+    "appBuild": false,
+    "main": false,
+    "publication": false
+  },
+  "limits": [
+    "No native app/browser/error-dialog pixel/font proof or fresh production package",
+    "No3Mcell opening, lifted resource caps, memory/performance improvement or oldR2runtimecause proof",
+    "Lao test verifies actual bundle selection/string interpolation, not independent linguistic/typographic review",
+    "No fullTSC/broadtest rerun; focused78controls only",
+    "Independent test is review-only and is not proposed as a product/source modification"
+  ]
+}
