@@ -1,0 +1,54 @@
+{
+  "status": "PASS_SOURCE_CALLER_AND_MODELS_ONLY",
+  "issue": 448,
+  "reviewed": "ed0427a2eedc7965ae442e7085aeda0cdcc7f8c8",
+  "tree": "32fbec7568425740a6ff8b312147a8f8bb0d4b55",
+  "previous": {
+    "head": "0f834ef9d3072307f7cf35aff69cae5bac2e9215",
+    "decision": "CHANGES_REQUIRED_BEFORE_MAC_ALLOCATION",
+    "receipt": "868776c334f7a789b5693090c219dc0ebb952eeaefadbe3d67397c7531d025b3"
+  },
+  "delta": {
+    "qa/feature-round-20261218/manifest.json": "3dfde20e48d36edab6ec94f7be8426070cba6f64e0c398876d4bc9f065196eb7",
+    "qa/feature-round-20261218/select-control-url-closure.json": "6108f8625e5d6d41568c6bcce04022c3e8b88003164fdf271345689c22558bbc",
+    "qa/feature-round-20261218/select-control.checks.mjs": "e8b3a57dd7977584f50f1ea8068610e221f83adb214631eaa14384315fdd76b1"
+  },
+  "proof": {
+    "repro": "import {pathToFileURL} from 'node:url';import path from 'node:path';let p=path.posix.join('/qualified/core','index.mjs');console.log(pathToFileURL(p,{windows:false}).href,new URL('file:///'+p).href)",
+    "actualPOSIX": "file:///qualified/core/index.mjs",
+    "oldWrong": "file:////qualified/core/index.mjs",
+    "change": "Only line 24 expectation changed in prior checks. Extra test asserts literal POSIX output and rejects old concatenation. Native Windows path conversion tested separately.",
+    "platform": "Windows",
+    "node": "v24.24.0",
+    "suite": "20 passed, 0 failures, 0 skipped",
+    "tap": "b4c1bd95ee7e8331b5d4bf8e9bb5c55749587ec8636259aee9c479dd22185697",
+    "canonicalManifestInputs": 123,
+    "verifiedModuleTree": "fb0aa8d635f98e4a82928c12efe68f4a0cdace4d",
+    "caller": {
+      "trees": [
+        6920,
+        7,
+        124
+      ],
+      "verifiedFiles": 10,
+      "version": "1.62.1",
+      "lock": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "appFiles": 3,
+      "badImports": 0,
+      "authorityNegatives": 11,
+      "toolsNegatives": 3,
+      "payloadNegatives": 6,
+      "pathAndClockNegatives": 2,
+      "work": 570000,
+      "cleanup": 30000
+    },
+    "probeSource": "import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import {execFileSync} from 'node:child_process';\nimport {authorize,sha256,PRIVATE_REF} from './qa/feature-round-20261218/authority.mjs';\nimport {tree,qualifyTrees,QA_BASE,BASE,assertConsumerBindings} from './qa/feature-round-20261218/source.mjs';\nimport {controlBudget,controlAllocation,qualifyControlTools,qualifyControl} from './qa/feature-round-20261218/select-control.mjs';\nconst read=p=>fs.readFileSync(p),json=p=>JSON.parse(read(p)),f='qa/feature-round-20261218/',b=json(f+'bindings.json'),binding=b.control,qaRoot=process.cwd(),appRoot=path.resolve('../..','..','..'),output=path.join(qaRoot,'case');\nconst request={...json(f+'request.disabled.json'),executionApproved:true,qaSource:'ed0427a2eedc7965ae442e7085aeda0cdcc7f8c8',qaTree:'32fbec7568425740a6ff8b312147a8f8bb0d4b55',manifestSha256:sha256(read(f+'manifest.json')),nonce:'a'.repeat(32),consumer447ReviewSha256:b.consumers.navigator447.reviewSha256,consumer448ReviewSha256:b.consumers.spreadsheet448.reviewSha256,issuedAtUTC:'2026-12-18T10:00:00Z',startNotAfterUTC:'2026-12-18T10:05:00Z',inputStopAtUTC:'2026-12-18T10:35:00Z',stopAtUTC:'2026-12-18T10:43:00Z'};\nconst now=Date.parse(request.issuedAtUTC),env={CI:'true',GITHUB_ACTIONS:'true',GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_RUN_ATTEMPT:'1',FEATURE_CASE_KIND:'macSelectControl',FEATURE_PURPOSE:request.purpose,GITHUB_JOB:'feature-private',GITHUB_RUN_ID:'123',GITHUB_ACTOR:'jungle-diff',GITHUB_TRIGGERING_ACTOR:'jungle-diff',GITHUB_REPOSITORY:'OpenAEC-Foundation/open-office-studio',RUNNER_OS:'macOS',GITHUB_REF:PRIVATE_REF,GITHUB_SHA:request.qaSource,GITHUB_WORKFLOW_SHA:request.qaSource,GITHUB_WORKFLOW_REF:'OpenAEC-Foundation/open-office-studio/.github/workflows/office-tab-focus.yml@'+PRIVATE_REF};\nfunction gate(p={},e={}){const raw=Buffer.from(JSON.stringify({...request,...p}));return authorize({raw,expectedHash:sha256(raw),env:{...env,...e},now})}\nconst plan=gate();for(const p of [{caseKind:'spreadsheet448'},{purpose:'feature448-mac-diagnostic'},{issuedAtUTC:'2026-12-19T10:00:00Z'},{executionApproved:false},{routeMinutes:10},{controlReviewSha256:'0'.repeat(64)},{extra:true}])assert.throws(()=>gate(p));\nfor(const e of [{GITHUB_REF:'refs/heads/main'},{GITHUB_REPOSITORY:'other'},{RUNNER_OS:'Linux'},{GITHUB_RUN_ATTEMPT:'2'}])assert.throws(()=>gate({},e));\nconst trees=qualifyTrees(...[BASE,request.appSource,request.qaSource].map(ref=>tree(path.resolve('../../..'),ref)),json(f+'app-inputs.json').changes,tree(path.resolve('../../..'),QA_BASE));\nassertConsumerBindings(b,request,read);qualifyControl(binding,read(binding.module),read(binding.retainedReview),request);\nconst imported=await import('./'+binding.module),pins=json(binding.pinsPath);\nlet badImports=0;\nfor(const options of [{qaRoot:path.resolve('../../..')},{qaRoot,resolveEntry:()=>path.resolve('/nonexistent/elsewhere/no.cjs')},{qaRoot,pins:{...pins,playwrightCore:{...pins.playwrightCore,'index.mjs':'0'.repeat(64)}}}])await assert.rejects(qualifyControlTools({imported,pins,...options,importCore(){badImports++;throw Error('unexpected')}}));\nassert.equal(badImports,0);\nconst {tooling,tools}=await qualifyControlTools({imported,pins,qaRoot});\nassert.equal(tools.chromium,(await import(pathToFileURL(path.join(tooling.coreRoot,'index.mjs')))).chromium);\nconst clock=Date.now;Date.now=()=>now;\ntry{\nconst budget=controlBudget(plan,now),args={binding,appRoot:path.resolve('../../..'),qaRoot,output,tooling,budget,platform:'darwin',nonce:request.nonce},allocation=controlAllocation(args);\nassert.equal(allocation.repositoryRoot,path.resolve('../../..'));assert.equal(allocation.lockPath,path.join(qaRoot,'pnpm-lock.yaml'));assert.equal(allocation.playwrightCoreRoot,tooling.coreRoot);\nassert.equal(allocation.manifestSHA256,sha256(read(path.join(path.dirname(binding.module),'files.json'))));\nfor(const [file,hash] of Object.entries(pins.appFiles))assert.equal(sha256(execFileSync('git',['show',pins.app+':'+file],{cwd:allocation.repositoryRoot})),hash);\nconst check=(patch={})=>imported.qualify({allocation:{...allocation,...patch},budget,output},now,'darwin');check();\nfor(const patch of [{scope:'other'},{authorized:false},{output:qaRoot},{platform:'win32'},{stopAtUTC:request.stopAtUTC},{manifestSHA256:null}])assert.throws(()=>check(patch));\nassert.throws(()=>controlBudget(plan,plan.workEndMs-610000));assert.throws(()=>controlAllocation({...args,binding:{...binding,lockPath:'../pnpm-lock.yaml'}}));\nconsole.log(JSON.stringify({trees:[trees.unchanged,trees.appChanges.length,trees.qaChanges.length],verifiedFiles:Object.keys(tooling.hashes).length,version:tooling.version,lock:tooling.lockSHA256,appFiles:Object.keys(pins.appFiles).length,badImports,authorityNegatives:11,toolsNegatives:3,payloadNegatives:6,pathAndClockNegatives:2,work:budget.workDeadlineMs-now,cleanup:budget.cleanupDeadlineMs-budget.workDeadlineMs}));\n}finally{Date.now=clock}\n",
+    "method": "Use scratch at .local/review448/parent with canonical controller, lock and manifest inputs under repository. Real verifier and Playwright core import without launch. Authority env and clock are test values only. Git tree and APP blobs from object database, not two CI checkouts.",
+    "treeOrder": [
+      "unchanged",
+      "APP changes",
+      "QA changes"
+    ]
+  },
+  "limits": "Same workflow, authority, controller, fb0a module and APP as prior review. Real core verification and import only. Model authorization and clock, no actual workflow approval. No Mac, browser launch, CI, application route or product verdict. Fresh allocation remains with integration."
+}
