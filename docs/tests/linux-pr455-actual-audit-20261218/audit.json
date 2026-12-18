@@ -1,0 +1,469 @@
+{
+  "status": "PASS_BOUNDED_INSTALLED_LINUX_WITH_ARTIFACT_AND_LIFECYCLE_LIMITS",
+  "application": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
+  "tree": "d91e43dff35b04a0759bb191b3f0677f30c88a24",
+  "version": "2026.51.1",
+  "run": {
+    "id": 50278434894,
+    "event": "pull_request",
+    "cachedStatus": "completed",
+    "cachedConclusion": "success",
+    "job": 155078247767,
+    "jobStatus": "completed",
+    "jobConclusion": "success",
+    "started": "2026-12-18T10:42:09Z",
+    "completed": "2026-12-18T11:08:16Z"
+  },
+  "archives": [
+    {
+      "artifact": 17219548790,
+      "bytes": 1214084,
+      "sha256": "ca18db5c5d5df77ebff380ca939e296f6a8f4a7c30fc3ddee164b3b47ec08ccd",
+      "members": 30,
+      "crcSizeSHA": "PASS",
+      "metadataSource": {
+        "id": 50278434894,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "codex/data-integrity-candidate-20261218",
+        "head_sha": "d6a62af3178713b9f14b39aa796d7ba6758e222d"
+      }
+    },
+    {
+      "artifact": 17220113539,
+      "bytes": 694,
+      "sha256": "5351dcb5960a300cd440f7cb7776ac5c112accbbe548a247e8ea548502ab570b",
+      "members": 1,
+      "crcSizeSHA": "PASS",
+      "metadataSource": {
+        "id": 50278434894,
+        "repository_id": 1427673882,
+        "head_repository_id": 1427673882,
+        "head_branch": "codex/data-integrity-candidate-20261218",
+        "head_sha": "d6a62af3178713b9f14b39aa796d7ba6758e222d"
+      }
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "scripts/proef-native-linux-basis.mjs",
+      "bytes": 14471,
+      "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868"
+    },
+    {
+      "path": "scripts/proef-native-editorbatch.py",
+      "bytes": 28234,
+      "sha256": "beed456446a145529bb1080c9ed3f3e6b4f52a549fb01bf9716fd59910a22071"
+    },
+    {
+      "path": "scripts/proef-office-mcp.py",
+      "bytes": 3211,
+      "sha256": "b771520cefcff5ce6b72864320cb39c1a56631a6b10b7b8a6a10de74349daada"
+    },
+    {
+      "path": ".github/workflows/desktop.yml",
+      "bytes": 12395,
+      "sha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c"
+    },
+    {
+      "path": "public/mcp-tools.json",
+      "bytes": 6235,
+      "sha256": "9ce5c56a48bce2ed2a4d882eb2eaf39666fa454cfbb388102f2626a85c7eeeda"
+    },
+    {
+      "path": "public/templates/nieuw.docx",
+      "bytes": 36568,
+      "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74"
+    },
+    {
+      "path": "package.json",
+      "bytes": 3108,
+      "sha256": "ca69ebc0b448f5e203d8e20fd8cf027333cdc4cedf45a58279ea2eb4b5c94a4c"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 123574,
+      "sha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    }
+  ],
+  "writer": {
+    "savedBytes": 36901,
+    "sha256": "5c6fd30ebf1986be9d7f25af5f9b722592e19eb7f74ac903dc8530c168d4f697",
+    "parts": 17,
+    "xmlParts": 16,
+    "paragraphs": [
+      "NATIVE_LINUX_SAVED_MARKER Synthetic native Linux document."
+    ],
+    "independentXML": "PASS",
+    "nativeReport": {
+      "sourceCommit": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
+      "harnessCommit": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
+      "harnessSha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868",
+      "sourceTree": "d91e43dff35b04a0759bb191b3f0677f30c88a24",
+      "platform": "Linux x64 / Xvfb / installed Tauri WebKitGTK",
+      "scope": "One synthetic Writer keyboard/save/full-process-reopen round trip",
+      "status": "passed",
+      "checks": [
+        "Real installed DEB opens a native Writer document",
+        "Actual keyboard edit and Ctrl+S persist exactly one marker",
+        "Application process fully exits after saving",
+        "Fresh native process reopens unchanged saved DOCX and Find returns the marker"
+      ],
+      "limits": [
+        "Writer only; no general Spreadsheet/Presentation or complete native issue acceptance",
+        "Virtual X11 display and software graphics, not physical hardware",
+        "DEB only; AppImage native operation is not certified"
+      ],
+      "package": {
+        "path": "/home/runner/work/open-office-studio/open-office-studio/src-tauri/target/release/bundle/deb/Open Office Studio_2026.51.1_amd64.deb",
+        "sha256": "94f1469f9269dc4e2fc5c8a7aa29f03e689d228f6c25052be2bf5afc7e2f01a3"
+      },
+      "packagedExecutableSha256": "69d5e629d31416a6893dedf861cb19a0797b59cce499a5c566d3cf9ae0f233cd",
+      "rawBuildExecutableSha256": "1ebcbc9a459896b9c6f7939ac94d7044d67e057ece8fafe5a432d507b3c14e62",
+      "executableSha256": "69d5e629d31416a6893dedf861cb19a0797b59cce499a5c566d3cf9ae0f233cd",
+      "runtime": {
+        "node": "v22.24.0",
+        "graphics": {
+          "GDK_BACKEND": "x11",
+          "LIBGL_ALWAYS_SOFTWARE": "1",
+          "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
+          "WEBKIT_DISABLE_COMPOSITING_MODE": null
+        },
+        "driver": "tauri-driver v2.1.0:",
+        "driverPath": "/home/runner/.cargo/bin/tauri-driver",
+        "driverSha256": "25301bc3c91501d10a20485be1c9570b543c6671a4c70b6642b4963ea7041889",
+        "webkitPackages": "libwebkit2gtk-4.1-0:amd64\t2.50.4-0ubuntu0.22.04.1\nwebkit2gtk-driver\t2.50.4-0ubuntu0.22.04.1"
+      },
+      "originalTemplateSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+      "inputSha256": "a4ee383f165e464519e71226fbeb1a54f3149cbf30ef3b6b640acff5db3cc2dd",
+      "beforeSave": {
+        "saveDisabled": false,
+        "keyboard": [
+          {
+            "code": "ControlLeft",
+            "prevented": false,
+            "ctrl": true,
+            "shift": false,
+            "target": "TEXTAREA",
+            "type": "keydown",
+            "key": "Control",
+            "meta": false
+          },
+          {
+            "code": "Home",
+            "prevented": false,
+            "ctrl": true,
+            "shift": false,
+            "target": "TEXTAREA",
+            "type": "keydown",
+            "key": "Home",
+            "meta": false
+          },
+          {
+            "code": "Home",
+            "prevented": false,
+            "ctrl": true,
+            "shift": false,
+            "target": "TEXTAREA",
+            "type": "keyup",
+            "key": "Home",
+            "meta": false
+          },
+          {
+            "code": "ControlLeft",
+            "prevented": false,
+            "ctrl": false,
+            "shift": false,
+            "target": "TEXTAREA",
+            "type": "keyup",
+            "key": "Control",
+            "meta": false
+          },
+          {
+            "code": "KeyS",
+            "prevented": false,
+            "ctrl": false,
+            "shift": false,
+            "target": "TEXTAREA",
+            "type": "keydown",
+            "key": "S",
+            "meta": false
+          },
+          {
+            "code": "KeyS",
+            "prevented": false,
+            "ctrl": false,
+            "shift": false,
+            "target": "TEXTAREA",
+            "type": "keyup",
+            "key": "S",
+            "meta": false
+          }
+        ],
+        "focused": "TEXTAREA"
+      },
+      "savedSha256": "5c6fd30ebf1986be9d7f25af5f9b722592e19eb7f74ac903dc8530c168d4f697",
+      "ownedApplicationClosed": true
+    },
+    "pixelObservation": "Saved marker and original text visible; reopened Find pane shows exactly one result. Viewed original PNGs."
+  },
+  "packageReport": {
+    "platform": "linux",
+    "programma": "open-office-studio",
+    "versie": "2026.51.1",
+    "pakketten": [
+      {
+        "naam": "Open Office Studio_2026.51.1_amd64.deb",
+        "bytes": 74331380,
+        "sha256": "94f1469f9269dc4e2fc5c8a7aa29f03e689d228f6c25052be2bf5afc7e2f01a3",
+        "controles": [
+          "DEB-versie en architectuur",
+          "runtime-afhankelijkheden opgegeven",
+          "ELF x64 en bibliotheken gevonden",
+          "snelkoppeling en pictogram aanwezig",
+          "bestandskoppelingen (MimeType, Exec %F, MIME-pakket)",
+          "zonder geneste LibreOffice-installatie"
+        ]
+      },
+      {
+        "naam": "Open Office Studio_2026.51.1_amd64.AppImage",
+        "bytes": 152328696,
+        "sha256": "04ec29ebd1a8bdf168fbe29d7c711058715d43f8099e08087769324833be6d51",
+        "controles": [
+          "AppImage type 2",
+          "SquashFS volledig uitgepakt",
+          "AppRun uitvoerbaar",
+          "ELF x64 en bibliotheken gevonden",
+          "snelkoppeling en pictogram aanwezig",
+          "zonder geneste LibreOffice-installatie"
+        ]
+      }
+    ],
+    "installatie_en_native_bediening": "niet_gecontroleerd"
+  },
+  "batchRecorded": {
+    "frontend": "/assets/index-A2bL_kFS.js",
+    "programmaSha256": "69d5e629d31416a6893dedf861cb19a0797b59cce499a5c566d3cf9ae0f233cd",
+    "pptx": [
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae",
+      "6995def2651cac0c2dfdfe0f61f96629605bb54339e13c45129dec5a80d572ae"
+    ],
+    "geslaagd": true,
+    "pptxOpslagNaFout": "a32009325abe6807852d010ce7a39cb9cbc84e10b032ef90100e4d90d5ffeabf",
+    "pptxOpslagNaFoutSneltoets": "a32009325abe6807852d010ce7a39cb9cbc84e10b032ef90100e4d90d5ffeabf",
+    "sorteerderEnThema": {
+      "sectie": "Technical review",
+      "thema": "Ocean",
+      "heropend": true
+    },
+    "docx": {
+      "open-eerste": true,
+      "open-seconden": 1.49,
+      "heropen-eerste": true,
+      "heropen-seconden": 0.69
+    },
+    "odt": {
+      "open-eerste": true,
+      "open-seconden": 0.52,
+      "heropen-eerste": true,
+      "heropen-seconden": 0.5
+    },
+    "xlsx": {
+      "laatsteCel": "H20",
+      "rasterHeropend": true
+    }
+  },
+  "batchEvidenceLimits": [
+    "PPTX title-three-rounds including one Undo/Redo recorded plus5 viewed saved-reopen PNGs; no actual saved PPTX files retained for independent XML",
+    "Two save-error/retry cases are injected API failures; no natural save-trigger cause/fix claim",
+    "Section/theme recorded, no retained output PPTX",
+    "Writer DOCX/ODT bodymarkers and lint visible; first/final hashes retained; readable-body timing is not whole-UI-ready or performance benchmark",
+    "Spreadsheet H20 and A1-save/freshopen checks recorded, but no Raster.xlsx or independent A2/input/lifecycle receipts retained; no old747A2 PASS borrowed"
+  ],
+  "mcp": {
+    "step": "success",
+    "logLine": "PASS native stdio manifest, actual Writer edit, search and undo",
+    "source": {
+      "path": "scripts/proef-office-mcp.py",
+      "bytes": 3211,
+      "sha256": "b771520cefcff5ce6b72864320cb39c1a56631a6b10b7b8a6a10de74349daada"
+    },
+    "manifest": {
+      "path": "public/mcp-tools.json",
+      "bytes": 6235,
+      "sha256": "9ce5c56a48bce2ed2a4d882eb2eaf39666fa454cfbb388102f2626a85c7eeeda"
+    },
+    "transcriptRetained": false,
+    "scope": "Recorded installed native stdio initialize/tools-list versus manifest/live insert/read/search/Undo. Independent protocol-response or persisted output audit unavailable."
+  },
+  "images": [
+    {
+      "path": "native-linux-basis/reopened-find.png",
+      "sha256": "f99086282ffdae58763e01452500fc8a3c26a3f53e2ea323ab6b227d256f9115",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-linux-basis/reopened-find.png"
+    },
+    {
+      "path": "native-linux-basis/saved.png",
+      "sha256": "b0ae4713110ed30f947e01a4b7af14de384320eac11bab297ebc193fe84dac3f",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-linux-basis/saved.png"
+    },
+    {
+      "path": "native-editorbatch/dia-0-heropen.png",
+      "sha256": "0bab995742e626caff6a216bc123b37c03d89246110f7472482a3b75d43cd1fe",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-editorbatch/dia-0-heropen.png"
+    },
+    {
+      "path": "native-editorbatch/dia-1-heropen.png",
+      "sha256": "81f0b8f6e37de9fbde77737d6580c4973d464368a8867df6d7779a805f914180",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-editorbatch/dia-1-heropen.png"
+    },
+    {
+      "path": "native-editorbatch/dia-2-heropen.png",
+      "sha256": "884d406781993cf6cf4dd87181c4b7be2026bb45b59c535e54d418741925503c",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-editorbatch/dia-2-heropen.png"
+    },
+    {
+      "path": "native-editorbatch/dia-herstel-heropen.png",
+      "sha256": "bb054cf56f888f5fc3ff6e8b7a37ecbc15c0ec63e6beeb01bf3af04790bccafa",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-editorbatch/dia-herstel-heropen.png"
+    },
+    {
+      "path": "native-editorbatch/dia-herstel-sneltoets-heropen.png",
+      "sha256": "8cd17b9d33205fc208735463c6f474167ed11ab563d297f7f9573889c78a77c5",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-editorbatch/dia-herstel-sneltoets-heropen.png"
+    },
+    {
+      "path": "native-editorbatch/writer-docx-heropen-eerste.png",
+      "sha256": "8a93575285935870c367869f1474f0dd6d759ea2a44cdcf50697ab3022eb7d27",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-editorbatch/writer-docx-heropen-eerste.png"
+    },
+    {
+      "path": "native-editorbatch/writer-docx-heropen.png",
+      "sha256": "8a93575285935870c367869f1474f0dd6d759ea2a44cdcf50697ab3022eb7d27",
+      "directlyViewed": false,
+      "byteEqualToViewed": "native-editorbatch/writer-docx-heropen-eerste.png"
+    },
+    {
+      "path": "native-editorbatch/writer-docx-open-eerste.png",
+      "sha256": "0e678a91f46ad856b590d9e1281171c99b9ce6e9f593b81a4ee5990dcbf6b0dc",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-editorbatch/writer-docx-open-eerste.png"
+    },
+    {
+      "path": "native-editorbatch/writer-docx-open.png",
+      "sha256": "0e678a91f46ad856b590d9e1281171c99b9ce6e9f593b81a4ee5990dcbf6b0dc",
+      "directlyViewed": false,
+      "byteEqualToViewed": "native-editorbatch/writer-docx-open-eerste.png"
+    },
+    {
+      "path": "native-editorbatch/writer-odt-heropen-eerste.png",
+      "sha256": "cc622f5df3c8541877fc65991cc7a4825a7985afaf9787053ea39e4bcba54293",
+      "directlyViewed": true,
+      "byteEqualToViewed": "native-editorbatch/writer-odt-heropen-eerste.png"
+    },
+    {
+      "path": "native-editorbatch/writer-odt-heropen.png",
+      "sha256": "cc622f5df3c8541877fc65991cc7a4825a7985afaf9787053ea39e4bcba54293",
+      "directlyViewed": false,
+      "byteEqualToViewed": "native-editorbatch/writer-odt-heropen-eerste.png"
+    },
+    {
+      "path": "native-editorbatch/writer-odt-open-eerste.png",
+      "sha256": "cc622f5df3c8541877fc65991cc7a4825a7985afaf9787053ea39e4bcba54293",
+      "directlyViewed": false,
+      "byteEqualToViewed": "native-editorbatch/writer-odt-heropen-eerste.png"
+    },
+    {
+      "path": "native-editorbatch/writer-odt-open.png",
+      "sha256": "cc622f5df3c8541877fc65991cc7a4825a7985afaf9787053ea39e4bcba54293",
+      "directlyViewed": false,
+      "byteEqualToViewed": "native-editorbatch/writer-odt-heropen-eerste.png"
+    }
+  ],
+  "jobLog": {
+    "bytes": 723798,
+    "sha256": "f21baebae3e3d51d5a005355577c9786aa0c482ca1030ba86afe39ddc1ac215b",
+    "recordedSuite": "4806 passed /5 skipped; contextual recorded result only"
+  },
+  "lifecycleLimits": [
+    "Writer base: DELETE session then process-absence assertions and distinct-PID source assertion; raw PIDs, wait0/noSignal receipts absent",
+    "Batch: UI-JS close clicks with /proc disappearance, DELETE unwind and WebKit driver terminate; no actual normal process-exit-code ledger",
+    "MCP source attempts wait5s then terminate on timeout; no final explicit exit-code cleanup receipt retained",
+    "ownedApplicationClosed=true retained for Writer base only; no all-system-resource or physical/native-all-controls claim"
+  ],
+  "acceptanceLimits": [
+    "Linux x64 Xvfb/software-graphics DEB subset; AppImage static package checks only",
+    "Build/package hashes are retained witness claims; no local Office/ELF bytes downloaded or independently rehashed",
+    "No native frontend all-asset receipt or current root/hosted browser acceptance implied",
+    "No #24 NVDA, #400 app recovery, #74 whole-app-load acceptance; no earlier-source result borrowed",
+    "No natural save-failure cause/fix claim; recorded injected controls remain distinct",
+    "No new execution/download/GUI/CI/input/main/release by auditor"
+  ],
+  "additionalProvenance": {
+    "event": "pull_request",
+    "actualCheckout": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
+    "implicitMergeShaClaimed": false,
+    "pr": 455,
+    "artifactOwnJobWindows": [
+      {
+        "id": 17219548790,
+        "created": "2026-12-18T11:08:14Z",
+        "withinOwnJobWindow": true
+      },
+      {
+        "id": 17220113539,
+        "created": "2026-12-18T11:06:01Z",
+        "withinOwnJobWindow": true
+      }
+    ],
+    "reusedSourceMethodsOnly": [
+      {
+        "path": "scripts/proef-native-linux-basis.mjs",
+        "byteEqualTo454": true,
+        "sha256": "10be1e73a26e0bbaffabacdb272ca7563c1b9d892df39b203f6e6647dcb50868"
+      },
+      {
+        "path": "scripts/proef-native-editorbatch.py",
+        "byteEqualTo454": true,
+        "sha256": "beed456446a145529bb1080c9ed3f3e6b4f52a549fb01bf9716fd59910a22071"
+      },
+      {
+        "path": "scripts/proef-office-mcp.py",
+        "byteEqualTo454": true,
+        "sha256": "b771520cefcff5ce6b72864320cb39c1a56631a6b10b7b8a6a10de74349daada"
+      },
+      {
+        "path": ".github/workflows/desktop.yml",
+        "byteEqualTo454": true,
+        "sha256": "fb8067e7c7cb750a2a8f8da26cdefe9cc17f73d06ce17453c42767d5591c4a3c"
+      },
+      {
+        "path": "public/mcp-tools.json",
+        "byteEqualTo454": true,
+        "sha256": "9ce5c56a48bce2ed2a4d882eb2eaf39666fa454cfbb388102f2626a85c7eeeda"
+      },
+      {
+        "path": "public/templates/nieuw.docx",
+        "byteEqualTo454": true,
+        "sha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74"
+      }
+    ],
+    "OPC": "PASS all17names/CRC/XML/contenttypes/relationships and exact retained paragraph",
+    "rawLogAcquisition": "First CLI GET rejected ANSI with0B preserved; separate explicit allow-escape-sequences acquisition produced723798B. Not claimed one log GET.",
+    "newFeatureLimits": [
+      "No new91 CSV UI/persistence test",
+      "No103 live-account/real-network acceptance",
+      "No394 real relay or native collaboration acceptance"
+    ],
+    "visualLimits": "Ten unique original PNGs directly viewed; remaining5 are byte-identical aliases. Writer body readability includes loading styles/toolbars, not wholeUI-ready/performance proof."
+  }
+}
