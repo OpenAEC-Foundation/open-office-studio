@@ -1,0 +1,101 @@
+{
+  "schema": "perf74-rust-prerequisite-independent-closure-v1",
+  "status": "PASS_SOURCE_WITH_LIMITS_RUNTIME_NOT_RUN",
+  "qaSource": "932fc9c3f70c8e04dee069e7fd7a4680a43197af",
+  "qaTree": "7482dcdfd013952a2b29fbcb8f74c1e085789611",
+  "previousReviewedQA": "92c9fabb5af9fff08d784867017c80c5ae55fde2",
+  "appSource": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+  "appTree": "16fcefa341cc114e857bb61e312410190cf200dc",
+  "scope": "Only standard stable/spelling wasm32 build prerequisites and source tests; no APP/vendor/core/WASM artifact or workflow changes",
+  "findings": [],
+  "sourceConclusions": [
+    "prepareRust invokes rustup toolchain install stable with minimal profile, wasm32-unknown-unknown and no-self-update under the unchanged owned supervisor",
+    "Installed target must be an exact line; rustc -vV must report stable numeric release and x86_64-unknown-linux-gnu; cargo version must be stable numeric",
+    "Actual entry run() sets RUSTUP_TOOLCHAIN=stable after inherited env spread for EVERY child including Nodefrontend; independent actual-function capture overrode inherited nightly",
+    "Unchanged ordinary writer-proefbuild invokes kopieer-assets with inherited environment; unchanged spelling cargo build explicitly forwards process.env plus CARGO_TARGET_DIR; installed target and checked rustc/cargo are selected through the same stable environment used by frontend",
+    "No --dev bypass, changed vendored kernel, lock, cargo source, patched builder or added build fallback",
+    "Same original first clock, queue, issued+29input/+32cleanup/+35stop, full16min probe floor and per-input clockguard bytes reused unchanged from92c9"
+  ],
+  "tests": {
+    "actualSourceExportPure": {
+      "pass": 47,
+      "fail": 0,
+      "skip": 0,
+      "tapSHA256": "3de4f7bf7ba985afb39f509a3dba826222c4a5ba1061163f12fc2d1fec55ee27"
+    },
+    "actualRunSourceEnvironmentCapture": {
+      "status": "PASS_SOURCE_ENVIRONMENT_CHAIN",
+      "pin": "932fc9c3f70c8e04dee069e7fd7a4680a43197af",
+      "sourceFunctionSHA256": "57e6631534ae618ad61cd98facd5f65629f727528c0752ee497c16f37e53de9a",
+      "modeledInherited": "nightly",
+      "actualRequestMapping": {
+        "command": "node",
+        "args": [
+          "scripts/writer-proefbuild.mjs",
+          "build",
+          ".local/dist74",
+          "/office/"
+        ],
+        "RUSTUP_TOOLCHAIN": "stable",
+        "OFFICE_TEST_SOURCE": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+        "deadlineEpochMs": 1797589740000,
+        "cleanupReserveMs": 10000
+      },
+      "unchangedStockBuilderForwardsEnvironment": true,
+      "unchangedStockSpellingCargoForwardsEnvironment": true,
+      "spellingTarget": "wasm32-unknown-unknown",
+      "limits": "Source function mapping with a captured supervisor spec; no rustup/rustc/cargo/Nodefrontend subprocess was executed. New actual runtime versions and target gate remain unexecuted."
+    },
+    "unchangedInputs": [
+      {
+        "file": ".github/workflows/rekenbladmatrix.yml",
+        "sha256": "7c89d24111372656b886d78be4172f57e831729ed4a75d624b8a8bd15f1d7342"
+      },
+      {
+        "file": "qa/perf74-20261218/.gitattributes",
+        "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+      },
+      {
+        "file": "qa/perf74-20261218/README.md",
+        "sha256": "7a96b4c44693523cf12d6200c6aa7dfa0116fcc2a92cbb89d1db12ec51337631"
+      },
+      {
+        "file": "qa/perf74-20261218/authority.mjs",
+        "sha256": "4265662eb6898475a0989fdf36dbceb91f32e1f27d9cd5dd1e3c0e81f7f65aff"
+      },
+      {
+        "file": "qa/perf74-20261218/measure.mjs",
+        "sha256": "4a1e78a70e48c4dd085a8cd806c20fbf1849e676e665edc8e089f08b0faef18e"
+      },
+      {
+        "file": "qa/perf74-20261218/own-command.mjs",
+        "sha256": "ead46e273d621879060c780fbcba80c0f45c84d4d498c85e6cf147330f7e7613"
+      },
+      {
+        "file": "qa/perf74-20261218/request.disabled.json",
+        "sha256": "ccc94e45596a46ecc87f351d797c278586ab456c00fa1d6e88bae1ea492fc006"
+      }
+    ]
+  },
+  "oldFailure": {
+    "join": "r1-failure-join.json",
+    "sha256": "9b6ff81662a2a3041e6c981e982e73b841c175860c27c655e20e27341bca13ef",
+    "status": "Original50272485071 remains frontendFAIL-beforeUI; no timeout/signal, owned rootexit observed. Exact compiler cause unproven.",
+    "archive": {
+      "artifact": 17215732042,
+      "bytes": 10658,
+      "sha256": "11021736d264dde386ad195ca82839c7b0f3696fee9132d7676f998f36096ba4",
+      "members": 17,
+      "allCRCAndSHA": true
+    }
+  },
+  "limits": [
+    "New prerequisite was not executed in CI by reviewer; no rustup/rustc/cargo/build/browser/GUI/host/GET/main/release action",
+    "Environment-chain countercheck captures the actual source function into a modeled supervisor; it is not actual compiler output",
+    "Stable is a named toolchain, not a fixed compiler version; exact runtime rustc/cargo and target stdout must be retained by next genuine run",
+    "Original R1 generic spelling error does not prove that missing target or old compiler caused it; full deeper diagnostic not retained",
+    "No benchmark usability/time/native PASS, independent full3MoutputXML or actual loaded-WASM response hash inferred",
+    "Existing ordinary normal builder/per-input behavior remains source-qualified only until a fresh exact-source runtime allocation"
+  ],
+  "oldRootDownload": "One cached small17member proof reused; no duplicate download"
+}

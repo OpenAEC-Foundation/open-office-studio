@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: exact workflow and first-step code
+ok 1 - exact workflow and first-step code
+  ---
+  duration_ms: 6.0825
+  type: 'test'
+  ...
+# Subtest: queue consumed from one immutable 35-minute budget
+ok 2 - queue consumed from one immutable 35-minute budget
+  ---
+  duration_ms: 8.2612
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_SHA
+ok 3 - wrong GITHUB_SHA
+  ---
+  duration_ms: 1.8013
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_ACTOR
+ok 4 - wrong GITHUB_ACTOR
+  ---
+  duration_ms: 0.4039
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_TRIGGERING_ACTOR
+ok 5 - wrong GITHUB_TRIGGERING_ACTOR
+  ---
+  duration_ms: 0.2692
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_REF
+ok 6 - wrong GITHUB_REF
+  ---
+  duration_ms: 0.2613
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_RUN_ATTEMPT
+ok 7 - wrong GITHUB_RUN_ATTEMPT
+  ---
+  duration_ms: 0.2897
+  type: 'test'
+  ...
+# Subtest: wrong GITHUB_EVENT_NAME
+ok 8 - wrong GITHUB_EVENT_NAME
+  ---
+  duration_ms: 0.2904
+  type: 'test'
+  ...
+# Subtest: wrong RUNNER_OS
+ok 9 - wrong RUNNER_OS
+  ---
+  duration_ms: 0.3314
+  type: 'test'
+  ...
+# Subtest: wrong PERF_HASH
+ok 10 - wrong PERF_HASH
+  ---
+  duration_ms: 0.3489
+  type: 'test'
+  ...
+# Subtest: reject {"main":true}
+ok 11 - reject {"main":true}
+  ---
+  duration_ms: 0.2939
+  type: 'test'
+  ...
+# Subtest: reject {"native":true}
+ok 12 - reject {"native":true}
+  ---
+  duration_ms: 0.1832
+  type: 'test'
+  ...
+# Subtest: reject {"publication":true}
+ok 13 - reject {"publication":true}
+  ---
+  duration_ms: 0.1499
+  type: 'test'
+  ...
+# Subtest: reject {"executionApproved":"true"}
+ok 14 - reject {"executionApproved":"true"}
+  ---
+  duration_ms: 0.2224
+  type: 'test'
+  ...
+# Subtest: reject {"appSource":"0000000000000000000000000000000000000000"}
+ok 15 - reject {"appSource":"0000000000000000000000000000000000000000"}
+  ---
+  duration_ms: 0.1839
+  type: 'test'
+  ...
+# Subtest: reject {"qaTree":null}
+ok 16 - reject {"qaTree":null}
+  ---
+  duration_ms: 1.5981
+  type: 'test'
+  ...
+# Subtest: reject {"nonce":0}
+ok 17 - reject {"nonce":0}
+  ---
+  duration_ms: 1.5344
+  type: 'test'
+  ...
+# Subtest: reject {"reviewSha256":null}
+ok 18 - reject {"reviewSha256":null}
+  ---
+  duration_ms: 0.3661
+  type: 'test'
+  ...
+# Subtest: reject {"inputStopAtUTC":"2026-12-18T10:29:01Z"}
+ok 19 - reject {"inputStopAtUTC":"2026-12-18T10:29:01Z"}
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  ...
+# Subtest: reject {"stopAtUTC":"2026-12-18T10:35:01Z"}
+ok 20 - reject {"stopAtUTC":"2026-12-18T10:35:01Z"}
+  ---
+  duration_ms: 0.2219
+  type: 'test'
+  ...
+# Subtest: whole UTC allocation must fit before winddown
+ok 21 - whole UTC allocation must fit before winddown
+  ---
+  duration_ms: 0.3576
+  type: 'test'
+  ...
+# Subtest: headroom includes host, parent and namespaced cgroup root
+ok 22 - headroom includes host, parent and namespaced cgroup root
+  ---
+  duration_ms: 1.115
+  type: 'test'
+  ...
+# Subtest: v1 memory cgroup and unconstrained host v2 root
+ok 23 - v1 memory cgroup and unconstrained host v2 root
+  ---
+  duration_ms: 1.222
+  type: 'test'
+  ...
+# Subtest: reject partial or altered fixture
+ok 24 - reject partial or altered fixture
+  ---
+  duration_ms: 0.7198
+  type: 'test'
+  ...
+# Subtest: keystrokes alone never prove a committed edit
+ok 25 - keystrokes alone never prove a committed edit
+  ---
+  duration_ms: 0.6179
+  type: 'test'
+  ...
+# Subtest: twelve completed alternating wheel motions require moving row headers
+ok 26 - twelve completed alternating wheel motions require moving row headers
+  ---
+  duration_ms: 1.2727
+  type: 'test'
+  ...
+# Subtest: late init blocks next newDocument input
+ok 27 - late init blocks next newDocument input
+  ---
+  duration_ms: 4.6385
+  type: 'test'
+  ...
+# Subtest: late attached blocks next newDocument input
+ok 28 - late attached blocks next newDocument input
+  ---
+  duration_ms: 1.6991
+  type: 'test'
+  ...
+# Subtest: late clean blocks next edit input
+ok 29 - late clean blocks next edit input
+  ---
+  duration_ms: 1.6365
+  type: 'test'
+  ...
+# Subtest: late focused blocks next edit input
+ok 30 - late focused blocks next edit input
+  ---
+  duration_ms: 1.5023
+  type: 'test'
+  ...
+# Subtest: late Control+a blocks next edit input
+ok 31 - late Control+a blocks next edit input
+  ---
+  duration_ms: 1.8086
+  type: 'test'
+  ...
+# Subtest: late 1 blocks next edit input
+ok 32 - late 1 blocks next edit input
+  ---
+  duration_ms: 1.5422
+  type: 'test'
+  ...
+# Subtest: late typed-focus blocks next edit input
+ok 33 - late typed-focus blocks next edit input
+  ---
+  duration_ms: 2.9723
+  type: 'test'
+  ...
+# Subtest: late away blocks next edit input
+ok 34 - late away blocks next edit input
+  ---
+  duration_ms: 2.3198
+  type: 'test'
+  ...
+# Subtest: late fill blocks next edit input
+ok 35 - late fill blocks next edit input
+  ---
+  duration_ms: 3.434
+  type: 'test'
+  ...
+# Subtest: late Control+s blocks next persist input
+ok 36 - late Control+s blocks next persist input
+  ---
+  duration_ms: 1.85
+  type: 'test'
+  ...
+# Subtest: late box blocks next scroll input
+ok 37 - late box blocks next scroll input
+  ---
+  duration_ms: 2.0546
+  type: 'test'
+  ...
+# Subtest: late snapshot blocks next scroll input
+ok 38 - late snapshot blocks next scroll input
+  ---
+  duration_ms: 1.8913
+  type: 'test'
+  ...
+# Subtest: delayed download resolution cannot issue saveAs after expiry
+ok 39 - delayed download resolution cannot issue saveAs after expiry
+  ---
+  duration_ms: 1.8007
+  type: 'test'
+  ...
+# Subtest: expired before browser context and cap never renews
+ok 40 - expired before browser context and cap never renews
+  ---
+  duration_ms: 1.5613
+  type: 'test'
+  ...
+# Subtest: supervised stable setup checks the exact target before the stock frontend
+ok 41 - supervised stable setup checks the exact target before the stock frontend
+  ---
+  duration_ms: 1.5042
+  type: 'test'
+  ...
+# Subtest: reject rust-targets "wasm32-unknown-unknown-extra\\nx86_64-unknown-linux-gnu\\n"
+ok 42 - reject rust-targets "wasm32-unknown-unknown-extra\\nx86_64-unknown-linux-gnu\\n"
+  ---
+  duration_ms: 0.1636
+  type: 'test'
+  ...
+# Subtest: reject rust-targets "x86_64-unknown-linux-gnu\\n"
+ok 43 - reject rust-targets "x86_64-unknown-linux-gnu\\n"
+  ---
+  duration_ms: 0.0725
+  type: 'test'
+  ...
+# Subtest: reject rust-version "rustc 1.99.0 (test)\\nhost: x86_64-unknown-linux-gnu\\nrelease: 1.99.0-nightly\\n"
+ok 44 - reject rust-version "rustc 1.99.0 (test)\\nhost: x86_64-unknown-linux-gnu\\nrelease: 1.99.0-nightly\\n"
+  ---
+  duration_ms: 0.1329
+  type: 'test'
+  ...
+# Subtest: reject rust-version "rustc 1.99.0 (test)\\nhost: aarch64-unknown-linux-gnu\\nrelease: 1.99.0\\n"
+ok 45 - reject rust-version "rustc 1.99.0 (test)\\nhost: aarch64-unknown-linux-gnu\\nrelease: 1.99.0\\n"
+  ---
+  duration_ms: 0.1116
+  type: 'test'
+  ...
+# Subtest: reject cargo-version "cargo 1.99.0-nightly (test)"
+ok 46 - reject cargo-version "cargo 1.99.0-nightly (test)"
+  ---
+  duration_ms: 0.1051
+  type: 'test'
+  ...
+# Subtest: setup failure or supervisor timeout blocks all later commands
+ok 47 - setup failure or supervisor timeout blocks all later commands
+  ---
+  duration_ms: 0.2759
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 198.9042
