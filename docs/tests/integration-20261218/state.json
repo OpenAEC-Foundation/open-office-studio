@@ -114,7 +114,7 @@
       "scope": "74 R2 reviewed normal toolchain prerequisite",
       "qa": "932fc9c3f70c8e04dee069e7fd7a4680a43197af",
       "application": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
-      "status": "ACTUAL_FAIL_LARGE_GRID_NOT_VISIBLE_360S; frontend PASS and actual small edit743/save/fresh-reopen743 PASS. Large edit/scroll/save/reopen NOTRUN. Cause unknown; no pageerror is not a failure-DOM witness. Browser/preview closed, owned root exit1 observed, supervisor not timed out. Independent audit pending.",
+      "status": "INDEPENDENTLY_AUDITED_ACTUAL_FAIL_LARGE_GRID_NOT_VISIBLE_360S; frontend PASS and actual small edit743/save/fresh-reopen743 PASS. Large edit/scroll/save/reopen NOTRUN. Cause unknown; no pageerror is not a failure-DOM witness. Browser/preview closed, owned root exit1 observed, supervisor not timed out. Independent audit22218f38 verifies35members/API/source/clocks and preflight OPC/XML.",
       "issuedAtUTC": "2026-12-18T10:31:04Z",
       "inputStopAtUTC": "2026-12-18T11:00:04Z",
       "stopAtUTC": "2026-12-18T11:06:04Z"
@@ -123,7 +123,7 @@
       "id": 50276894523,
       "scope": "455 automatic standard browser three platforms",
       "application": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
-      "status": "IN_PROGRESS at snapshot"
+      "status": "SUCCESS all3OS; three wholeZIPs rootCRC/SHA verified, independent actual audit active"
     },
     {
       "id": 50278434894,
@@ -141,7 +141,7 @@
   },
   "linuxA2": "e1d26d9a/a6330d39 audit preserves priorfailure/causeunknown and diagnosticerrors; no productpatch",
   "automaticResume": false,
-  "updatedAtUTC": "2026-12-18T10:44:03.267Z",
+  "updatedAtUTC": "2026-12-18T10:49:47.531Z",
   "proof435R2": {
     "artifact": 17208348323,
     "sha256": "918dd52a2f1ddd19a9313de79b2f2dd8ce71d7eeb1daf219debbccdd71f84b87",
@@ -190,7 +190,6 @@
     "remaining": "CLOSED: synthetic public-CDP control did not commit first B pair; no working Mac route or product cause established. No more guessed routes/allocations."
   },
   "activeCI": [
-    50276894523,
     50278434894
   ],
   "dataIntegrity": {
@@ -223,5 +222,43 @@
     "sha256": "5c91784b634cbc6c1179b68caccf504b1f2636794cf06b07589fc187af341ed4",
     "members": 35,
     "cache": ".local/integration-20261218/perf74-allocation2"
-  }
+  },
+  "perf74": {
+    "status": "CLOSED_WITH_LARGE_BENCHMARK_NOT_REACHED",
+    "actualAudit": "22218f38d86699c49d2bcce25b16414650b381cc",
+    "actualAuditSHA256": "969791f7bc66021a0a2d1620f117252e4e01956889f185b8fe2f529172dc7cd4",
+    "sourceContract": "0c79ae79dc334bd94e7db46d2699d916e41ec4c6",
+    "fixtureSHA256": "73ca1c568aca5cca41ff71870c75502a3474abcba4d7d33af484583049849df8",
+    "sheetXMLBytes": 85826012,
+    "partLimitBytes": 67108864,
+    "sourceContractResult": "Same exact fixture reconstructed; real controleerPakket and bereidOpenen reject before editor. src bytes equal tested APP5ceb. Browser refusal dialog was not captured; observed browser failure remains360s grid timeout.",
+    "notClaimed": [
+      "large input/edit/scroll/save/reopen",
+      "loaded large-sheet memory",
+      "speedup",
+      "product regression",
+      "direct browser refusal DOM"
+    ],
+    "automaticRetry": false
+  },
+  "nextRoundTests": [
+    {
+      "issue": 91,
+      "commit": "edc002ef42c53cf47b6a7337fea6958c623b716a",
+      "scope": "Composite DESC/NOCASE unique index and rollback after SQLite reopen",
+      "status": "AUTHOR_TARGETED_PASS_INDEPENDENT_SOURCE_REVIEW_ACTIVE_NOT_IN_455"
+    },
+    {
+      "issue": 103,
+      "commit": "79fa80f4adeaadcc1eb93a9cba083e7a51995c4f",
+      "scope": "Real-disk restart through offline412 and missing PUT acknowledgement using mock transport",
+      "status": "AUTHOR_TARGETED_PASS_INDEPENDENT_SOURCE_REVIEW_ACTIVE_NOT_IN_455"
+    },
+    {
+      "issue": 394,
+      "commit": "fcfdd6906e4c45fa3570d1da0bdee3776b78e231",
+      "scope": "Public-provider reconnect with/without offline edit and separate saved-output reopen",
+      "status": "AUTHOR_17TESTS_TSC_PASS_INDEPENDENT_SOURCE_REVIEW_ACTIVE_NOT_IN_455"
+    }
+  ]
 }
