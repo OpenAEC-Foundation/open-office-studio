@@ -1,0 +1,50 @@
+✔ actual observer records pre-event and post-dispatch native state without changing the event (3.6078ms)
+✔ microtask observation does not pretend an unfinished dispatch already ended (1.1727ms)
+✔ actual submit/removal observer preserves the disconnected SELECT and actual focus (1.4337ms)
+✔ actual observer retains keyup and does not invent trust (1.171ms)
+✔ actual observer retains change and does not invent trust (0.8191ms)
+✔ actual observer retains input and does not invent trust (0.8339ms)
+✔ actual observer retains focusin and does not invent trust (0.753ms)
+✔ actual observer retains focusout and does not invent trust (0.8362ms)
+✔ actual observer retains focus and does not invent trust (0.8211ms)
+✔ actual observer retains blur and does not invent trust (0.9487ms)
+✔ actual ledger, error, microtask and DOM caps stay bounded (19.1836ms)
+✔ observer errors and post-dispatch target errors never escape into app events (1.2931ms)
+✔ actual retention journals raw state and requests failure DOM only for failure (0.635ms)
+✔ actual optional diagnostics preserve the original main error: transport (0.345ms)
+✔ actual optional diagnostics preserve the original main error: journal (0.233ms)
+✔ actual optional diagnostics preserve the original main error: observer (0.178ms)
+✔ actual optional diagnostics preserve the original main error: missing (0.1562ms)
+✔ actual optional diagnostics preserve the original main error: aborted (5.6534ms)
+✔ actual optional diagnostics preserve the original main error: expired (0.4192ms)
+✔ actual optional diagnostics preserve the original main error: parent-check (0.2307ms)
+✔ actual diagnostic reads cannot extend original work time or grow unlimited receipts (17.8134ms)
+✖ actual full consumer AST reverts exactly to 7c71 when ONLY diagnostic additions are removed (0.4787ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 171.894
+
+✖ failing tests:
+
+test at qa\spreadsheet448-20261215\diagnostic.checks.mjs:137:1
+✖ actual full consumer AST reverts exactly to 7c71 when ONLY diagnostic additions are removed (0.4787ms)
+  AssertionError [ERR_ASSERTION]: Use the existing pinned project TypeScript; no install
+      at TestContext.<anonymous> (file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/spreadsheet448-20261215/diagnostic.checks.mjs:138:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
