@@ -216,7 +216,9 @@ export function decodeerEntiteiten(tekst: string) {
           return "\ufffd";
         return String.fromCodePoint(code);
       }
-      return ENTITEITEN[naam] ?? ENTITEITEN[naam.toLowerCase()] ?? volledig;
+      if (Object.hasOwn(ENTITEITEN, naam)) return ENTITEITEN[naam];
+      const klein = naam.toLowerCase();
+      return Object.hasOwn(ENTITEITEN, klein) ? ENTITEITEN[klein] : volledig;
     },
   );
 }

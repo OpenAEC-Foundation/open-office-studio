@@ -93,7 +93,8 @@ function ontcijfer(tekst: string): string {
         ? String.fromCodePoint(code)
         : geheel;
     }
-    return ENTITEITEN[naam.toLowerCase()] ?? geheel;
+    const sleutel = naam.toLowerCase();
+    return Object.hasOwn(ENTITEITEN, sleutel) ? ENTITEITEN[sleutel] : geheel;
   });
 }
 
