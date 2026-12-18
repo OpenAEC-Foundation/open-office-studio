@@ -1,0 +1,33 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Set the pinned Q4 dependency root for pure driver controls
+    at file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/spreadsheet448-20261215/review.checks.mjs:13:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+✖ qa\spreadsheet448-20261215\review.checks.mjs (93.3977ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.83
+
+✖ failing tests:
+
+test at qa\spreadsheet448-20261215\review.checks.mjs:1:1
+✖ qa\spreadsheet448-20261215\review.checks.mjs (93.3977ms)
+  'test failed'
