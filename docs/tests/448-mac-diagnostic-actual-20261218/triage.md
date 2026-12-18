@@ -71,3 +71,22 @@ the expected region. Any future pre-Enter verification changes the original
 three-call diagnostic sequence and therefore needs a new exact review/freeze;
 the diagnostic child and both old FAILs stay immutable. There is no execution
 allocation or implementation authority in this proposal.
+
+## Final bounded public-contract check
+
+The existing QA lock binds Playwright/core 1.62.1. The locally installed 1.62.1
+public type documentation was read without installation, network or execution;
+its package/type/QA-lock hashes are recorded in `contract-limit.json`. The one
+assessed route is the already-used public `keyboard.press`: its contract provides
+key down/up dispatch. It does not promise that this Mac native SELECT commits an
+option from those events. The actual probe demonstrates that distinction. The
+separate `selectOption` API directly selects options and triggers input/change;
+substituting it would change the agreed real-key/trusted-change acceptance route.
+
+No alternative real-user Mac SELECT interaction is qualified by this bounded
+source/contract evidence. This does **not** assert that no such route can ever
+work. Final status of the additional Mac locale-only continuation is
+**DELIVERY_NOT_QUALIFIED**. The first ten outputs and original-case PASS subsets
+remain; the overall Mac FAIL, unknown underlying native-control cause, unchanged
+nl-NL acceptance criteria and lack of new allocation remain explicit. No further
+driver, fallback, product issue or test run is introduced.

@@ -1,0 +1,28 @@
+{
+  "status": "ADDITIONAL_MAC_LOCALE_ARM_DELIVERY_NOT_QUALIFIED",
+  "qa": "b1e3d12f6a0bd6784e17fa8de848f34ea346a781",
+  "consumer": "c6e18772afb2b562958d830f0b35d887b4df84ce",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "inspectedContract": "Only the existing locked Playwright keyboard.press route; no alternative route asserted",
+  "playwrightCoreVersion": "1.62.1",
+  "localPackageJsonSHA256": "07c47543631fef9508760365dee9fbe958c562093ec8d122543949ed231f233f",
+  "localPublicTypesSHA256": "6c688250f2b7061cec3a17ab8797671137b653f8c4e81a6df3190cb112a7579a",
+  "qaLockSHA256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+  "publicTypeLines": {
+    "keyboardPress": {
+      "start": 21546,
+      "end": 21596
+    },
+    "selectOption": {
+      "start": 16194,
+      "end": 16224
+    }
+  },
+  "scope": "Read existing locally installed public type documentation; no full npm integrity reaudit or runtime assertion",
+  "result": "keyboard.press promises key down/up dispatch, not native SELECT option commit on Mac. Existing actual events prove key delivery only. The direct selectOption API explicitly selects options/fires input-change and does not preserve the agreed real-key/trusted-change acceptance route. No replacement native route qualified.",
+  "oldFailures": "PRESERVED",
+  "productCause": "UNPROVEN",
+  "additionalLocaleOnlySaveFreshReopenInput": "NOT_ACCEPTED_ON_MAC",
+  "runtimeOrConsumerChange": false,
+  "newHostGETBuildGUI": false
+}
