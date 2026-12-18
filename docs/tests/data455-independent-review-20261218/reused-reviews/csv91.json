@@ -1,0 +1,64 @@
+{
+  "issue": 91,
+  "result": "SOURCEPASS_WITH_LIMITS",
+  "candidate": "4d742cd1e52b5415359b283d5419e1f5488043a6",
+  "tree": "0bb34d82dda760365dbfde6346afc10c2a2a9390",
+  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "fullBaseToCandidateReviewed": true,
+  "productFilesModifiedByReviewer": false,
+  "findings": [],
+  "review": [
+    "Full parser/inference change from base, including bdc2ee09 and protection child, inspected; not a leaf-only review.",
+    "Any trimmed optional-sign ASCII integer of >=16 digits forces complete column to TEXT (MEMO above 255), preserving original cell text; 15-digit integers, decimal/locale and exponent controls retain existing numeric policy.",
+    "Protected linked CSV numeric-to-TEXT/MEMO conversion of a same-named column checks primary keys, all indexes (including unrelated/compound/expression), relationship metadata and native outgoing foreign keys before begin. Valid incoming native FK dependencies necessarily join the referenced primary/unique index checked here.",
+    "Both actual DatabaseStudio callers pass the link; shared ververs is used by automatic/manual refresh. This is source qualification, not UI execution.",
+    "Existing transaction/rollback and same-TEXT-schema refresh paths retain rows/schema/link metadata in independent storage controls; no broad schema-migration guarantee."
+  ],
+  "actualChecks": [
+    {
+      "name": "unchanged candidate production CSV+link test suites",
+      "passed": 27,
+      "files": 2,
+      "raw": "raw/production-targeted.txt"
+    },
+    {
+      "name": "independent source/real sql.js SQLite storage controls",
+      "passed": 15,
+      "raw": "raw/independent-final.txt",
+      "ledger": "sqljs-evidence.json"
+    },
+    {
+      "name": "independent Python sqlite3 read-only on actual persisted files",
+      "passed": true,
+      "files": 24,
+      "guardedWholeByteIdenticalPairs": 9,
+      "allSemanticEqualPairs": 11,
+      "raw": "python-sqlite-audit.json"
+    },
+    {
+      "name": "nine locale errors with actual table/field placeholders",
+      "passed": true,
+      "raw": "source-binding.json"
+    }
+  ],
+  "retainedReviewFailure": {
+    "raw": "raw/independent-sqljs.txt",
+    "firstResult": "12 PASS / 2 FAIL",
+    "qualification": "Extra same-schema UNIQUE rollback assertion overrequired whole-file equality. Actual semantic state was already equal. Actual differences were only offsets27/95; ordinary production transaction rollback without CSV refresh reproduces both header deltas. Final test separately requires exact semantic rollback and baseline offset equality. Secondary evidence-ledger failure resulted from the first assertion. Nine new pre-mutation guarded cases retained whole-file equality in both runs.",
+    "rawDiagnostic": "raw/rollback-byte-diagnostic.json",
+    "notClaimedProductFailure": true
+  },
+  "authorReportedNotIndependentlyRepeated": {
+    "tests": "63 PASS / 3 existing missing Access/VBA corpus SKIP",
+    "tsc": "PASS",
+    "i18n": "9 locales PASS / 23 other language warnings"
+  },
+  "limits": [
+    "Windows Node test process with actual sql.js wasm SQLite; Python SQLite independent disk reader. No native app, browser UI, Linux/macOS runtime, package or CI execution.",
+    "No whole-application TSC rerun; author report retained separately.",
+    "Scope is unseparated signed whole CSV IDs >=16digits and specific same-name linked numeric migration. Scientific notation/grouped decimals, XLSX, renamed-field/general migrations and recovery of previously rounded IDs are not newly guaranteed.",
+    "Tests use synthetic data only. No external files or actual user databases touched.",
+    "Safe unindexed table recreation remains existing policy; protected dependencies refuse and require import as new table.",
+    "No main, product edit, issue mutation, GUI, recording, installation, download or shared dependency mutation. All test worker sessions completed; own worktree retained for review."
+  ]
+}

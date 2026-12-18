@@ -1,0 +1,149 @@
+{
+  "schema": "data455-independent-integration-review-v1",
+  "status": "PASS_SOURCE_AND_TARGETED_NODE_WASM_WITH_LIMITS",
+  "candidate": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
+  "tree": "d91e43dff35b04a0759bb191b3f0677f30c88a24",
+  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "findings": [],
+  "source": {
+    "selectedInputs": 47,
+    "allExactLeafSHAAndCanonicalBytes": true,
+    "production": "Only4CSV/CalDAVimplementationfiles and18matching locale files; DOCX394/chart66 test/evidence additions only",
+    "packageLockVendorPatchWorkflowUnchanged": true,
+    "docsOnlySinceTestedParent": [
+      "docs/tests/data-integrity-candidate-20261218/.gitattributes",
+      "docs/tests/data-integrity-candidate-20261218/README.md",
+      "docs/tests/data-integrity-candidate-20261218/qualification.json",
+      "docs/tests/data-integrity-candidate-20261218/raw/i18n.log",
+      "docs/tests/data-integrity-candidate-20261218/raw/install.log",
+      "docs/tests/data-integrity-candidate-20261218/raw/targeted.json",
+      "docs/tests/data-integrity-candidate-20261218/raw/targeted.log",
+      "docs/tests/data-integrity-candidate-20261218/raw/tsc.log"
+    ],
+    "implementationAndTestBlobsEqualRoot270TestPoint": true,
+    "criticalPublicRouteBindings": [
+      {
+        "file": "src/samen/docx-late-deelnemer.test.ts",
+        "gitBlob": "0c19e7f29061e9bf9e28ad3e660d85f28a36175e",
+        "sha256": "c4f706c7b000b35d4724d757e9652ea4b219a1dafec1402f284e89218430c756"
+      },
+      {
+        "file": "src/grafieken/app-bewaarroute.test.ts",
+        "gitBlob": "ecab92d2739f0ec34eba62ddaaf44026317921b5",
+        "sha256": "5ef8c2965ec83e31b7c0f0c2ae2208f9afe5886be991a46c6290557f950b4c38"
+      },
+      {
+        "file": "src/editors.tsx",
+        "gitBlob": "0d801e7e529c1882b5620943dd537907b3a11388",
+        "sha256": "2c2371643e04fe5525e3d7bb58743ec8c2d445b92131766632231c7475490caa"
+      },
+      {
+        "file": "src/import/openen.ts",
+        "gitBlob": "b383beb10ce641f7c4d50c2b0c5cf46e7784b2b9",
+        "sha256": "dde747fab5a6078a026878b126f297d07b09c1be6eb210e68c94bf652f2741ef"
+      },
+      {
+        "file": "src/lint/rekenblad-filter.ts",
+        "gitBlob": "5443cc00e314a229f091f2d156813ec9ee8df97b",
+        "sha256": "b54b67da3beccd50fdb8e7a4ec0b3be1ae318060cf89aeb50f70a90e628f7ab1"
+      },
+      {
+        "file": "src/rekenblad/kern-testopzet.ts",
+        "gitBlob": "860301b2feee6d9b1a9e64a58851a30e9c9cdded",
+        "sha256": "f94278d59eb8de1264db7dc791c30226a5bed239267df2038ded2141f9410672"
+      },
+      {
+        "file": "src/tekst/gedeeld/kern-testopzet.ts",
+        "gitBlob": "4948213a0a641df9a12d3fdc38ef5e9de73398c2",
+        "sha256": "d972afd4f488959ea1218043ad1ed5affe7c88813148fffa09a77622672905fa"
+      }
+    ],
+    "localAppKernelFiles": [
+      {
+        "file": "vendor/rekenbladengine/xlsx_wasm_bg.wasm",
+        "sha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec"
+      },
+      {
+        "file": "vendor/tekstengine/docx_edit_bg.wasm",
+        "sha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1"
+      },
+      {
+        "file": "vendor/tekstengine/docx_layout_bg.wasm",
+        "sha256": "f561f484eae3b4a02f39fb3df7b389c7ca15ba30625a414ab1cd6572dbfdfc81"
+      }
+    ],
+    "kernelOverrideVariablesAbsent": [
+      "OOS_REKENBLAD_WASM",
+      "OOS_NOOT_WASM",
+      "OOS_NOOT_LAYOUT_WASM"
+    ]
+  },
+  "reuse": {
+    "csv91": {
+      "review": "441ccda001c1151c891e1e7fcc0826affe4fe5be",
+      "receiptSHA256": "62108dec63dd884dbfe1999bd53db6b4d5c6b8f7ff46f8322378d5aaf02009fb",
+      "selectedCompleteLeaf": "4d742cd1e52b5415359b283d5419e1f5488043a6"
+    },
+    "calendar103": {
+      "review": "05710927fa131e4031d3849f1c0ad15a29db6d40",
+      "receiptSHA256": "1bcc7235a8fa871955551abf7cd365d8a4332f55af3d06d721d73a4b94889b4f",
+      "selectedEvidenceLeaf": "15fb56715310682b50861b0bf4180c24a5a36de8",
+      "reviewedImplementation": "8745b3d17dd3bdd655683373375e4c41861072ee"
+    }
+  },
+  "newTestReview": {
+    "docx394": [
+      "Genuine public createYrsSession/openDocx/loadState/saveYrsDocx and CollaborationProvider/createDirectCollaborationReplica; in-memory transport is explicit and delivers real ordered provider frames, not fake session state",
+      "Late participant initialized from actual saved DOCX plus shared CRDT update; vector-difference assertions distinguish independently reopened plain DOCX from shared CRDT membership before relay",
+      "BothA/Bsaves, convergent text/no duplication and independent reopening covered; provider.destroy/session.destroy in finally; author negative removal of initialUpdate retained as author-reported, not independently rerun"
+    ],
+    "chart66": [
+      "Genuine bereidOpenen refuses converter; byte preprocessors/source loaders match bounded ordinary XLSX editor path; actual werkboekBytes wrapper calls real public handle.save",
+      "No fabricated private-map state. Actual drawing loader returns0chartobjects by design; no claimed UI/version/pending-input guard",
+      "Literal cell/formula/cache + series/category/name/reference/dualaxes/trend/unknownXML preservation on actual saved and fresh-handle-resaved bytes, retained before assertions",
+      "Strict independent Python CRC/XML/OPC graph +10mutation oracle on both retained and own newly generated3XLSXsets; added strict Relationships/Types root namespace validation across6packages"
+    ]
+  },
+  "checks": {
+    "targetedIndependent": {
+      "docx394": 2,
+      "chart66": 1,
+      "failedFinal": 0,
+      "skipped": 0
+    },
+    "initialReviewerSetupFailure": {
+      "report": "data455-targeted.json",
+      "docxPassed": 2,
+      "chartFailure": "ENOENT own output parent directory absent before test mkdir; fixture generation/route not reached",
+      "corrected": "Own output parent exists; reran only chart66,1PASS. No candidate code change."
+    },
+    "independentPython": {
+      "packages": 6,
+      "partsPerPackage": 13,
+      "allCRCAndXML": true,
+      "rootNamespaceAndTargetGraph": true,
+      "mutationControlsRejected": 20
+    },
+    "rootCombinationReused": {
+      "tests": 270,
+      "passed": 270,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rootReportedTSC": "0, reused; not rerun by reviewer",
+    "rootI18n": "9languages/23baseline warnings, reused; not rerun by reviewer"
+  },
+  "limits": [
+    "Source review and local Windows Node/WASM automatic tests only; Linux/macOS/native package/browser checks pending on finalPR455pin",
+    "DOCX local direct public provider/memory relay is not actual worker/host version admission, real workplace/network relay or physical UI",
+    "Chart public save wrapper route does not mount React, flush pending user input, call actual XlsxEditorApi.version guards, render charts or qualify focus/browser/native SaveAs",
+    "No live CalDAV account, cross-window calendar concurrency, native CSV UI, arbitrary linked migration/general schema safety or whole #66/#394closure",
+    "Tests/docs are regression coverage; no new productfix for394or66 claimed",
+    "No codefix/GUI/browser/CI/build/download/issue/PRcomment/main/release action by reviewer; previousPR453/454unchanged"
+  ],
+  "cleanup": {
+    "targetedVitestCommandsExited": true,
+    "ownGUIOrCaptureStarted": false,
+    "sharedProcessesTouched": false
+  }
+}
