@@ -17,6 +17,19 @@ import { chromium } from "playwright";
 import { withWriter363Resources } from "./writer-363-resources.mjs";
 
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const EXPECTED_LABELS = Object.freeze({
+  en: Object.freeze({ tab: "Styles", group: "Styles", pane: "Styles pane",
+    modify: "Modify Style: Normal", newStyle: "New Style…", styleSet: "Style Set…" }),
+  nl: Object.freeze({ tab: "Stijlen", group: "Stijlen", pane: "Stijlenvenster",
+    modify: "Stijl wijzigen: Standaard", newStyle: "Nieuwe stijl…", styleSet: "Stijlset…" }),
+  lo: Object.freeze({ tab: "ສະໄຕລ໌", group: "ຮູບແບບ", pane: "ແຖບຮູບແບບ",
+    modify: "ແກ້ໄຂຮູບແບບ: ເນື້ອຫາປົກກະຕິ", newStyle: "ສ້າງຮູບແບບໃໝ່…", styleSet: "ຊຸດຮູບແບບ…" }),
+});
+/** Fixed labels from each offered probe locale; never retry with another language. */
+export function writer363ExpectedLabels(language) {
+  assert(Object.hasOwn(EXPECTED_LABELS, language), "Unknown Writer363 locale");
+  return EXPECTED_LABELS[language];
+}
 const inside = (parent, child) => {
   const rel = relative(parent, child);
   return (
@@ -133,12 +146,10 @@ async function exerciseLabels({
         buffer: fixture.bytes,
       });
       await page.getByRole("tab", { name: /363 label check.docx/ }).waitFor();
-      const nl = language === "nl",
-        tab = nl ? "Stijlen" : "Styles",
-        pane = nl ? "Stijlenvenster" : "Styles pane";
-      await page.getByRole("tab", { name: tab, exact: true }).click();
+      const labels = writer363ExpectedLabels(language);
+      await page.getByRole("tab", { name: labels.tab, exact: true }).click();
       const paneButton = page.getByRole("button", {
-        name: pane,
+        name: labels.pane,
         exact: true,
         includeHidden: true,
       });
@@ -147,8 +158,7 @@ async function exerciseLabels({
       if (!(await paneButton.isVisible()))
         await group.locator(".ribbon-groep-knop").click();
       await paneButton.waitFor();
-      const modify = nl ? "Stijl wijzigen: Standaard" : "Modify Style: Normal";
-      await group.getByRole("button", { name: modify, exact: true }).waitFor();
+      await group.getByRole("button", { name: labels.modify, exact: true }).waitFor();
       const buttons = await group
         .locator("button.ribbon-actie")
         .evaluateAll((nodes) =>
@@ -162,18 +172,18 @@ async function exerciseLabels({
       assert.equal(buttons.length, 5);
       assert(!JSON.stringify(buttons).includes("styles.manage."));
       assert(buttons.every((b) => b.name?.trim() && b.title?.trim()));
-      assert.equal(await group.getAttribute("aria-label"), tab);
+      assert.equal(await group.getAttribute("aria-label"), labels.group);
       assert(
-        buttons.some((b) => b.name === (nl ? "Nieuwe stijl…" : "New Style…")),
+        buttons.some((b) => b.name === labels.newStyle),
       );
-      assert(buttons.some((b) => b.name === (nl ? "Stijlset…" : "Style Set…")));
-      assert(buttons.some((b) => b.name === modify));
+      assert(buttons.some((b) => b.name === labels.styleSet));
+      assert(buttons.some((b) => b.name === labels.modify));
       assert.deepEqual(errors, []);
       const png = `${language}.png`;
       await page.screenshot({ path: resolve(outDir, png) });
       results.push({
         language,
-        expectedFallback: language === "lo" ? "en" : null,
+        expectedFallback: null,
         group: await group.getAttribute("aria-label"),
         buttons,
         errors,
