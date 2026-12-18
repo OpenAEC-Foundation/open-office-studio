@@ -258,11 +258,17 @@ export function inventariseerRekenblad(bytes: Uint8Array): RekenbladControle {
   return controle;
 }
 
+const FOUTCELTYPE = /\st\s*=\s*(?:"e"|'e')/;
+
 function inventariseerBlad(
   controle: RekenbladControle,
   blad: string,
   xml: string,
 ) {
+  // Alleen formule-elementen (ook met namespaceprefix) en foutcellen tellen mee.
+  // Sla bij bladen zonder beide de afzonderlijke celmatches over.
+  if (!/[<:]f\b/.test(xml) && !FOUTCELTYPE.test(xml)) return;
+
   const gedeeld = new Map<string, string>();
   const volgers: { groep: string; cel: Formulecel }[] = [];
   function controleerFormule(formule: string, plek: string) {
@@ -279,7 +285,7 @@ function inventariseerBlad(
     const f = /<(?:\w+:)?f\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?f>)/.exec(
       binnen,
     );
-    if (!f && !/\st\s*=\s*(?:"e"|'e')/.test(m[1])) continue;
+    if (!f && !FOUTCELTYPE.test(m[1])) continue;
     const a = attributen(m[1]);
     const plek = `${blad}!${a.r ?? "?"}`;
     const v = /<(?:\w+:)?v>([\s\S]*?)<\/(?:\w+:)?v>/.exec(binnen);
