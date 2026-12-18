@@ -304,6 +304,20 @@ describe("uitzonderingen over de klokwissel na opnieuw openen (#94, #98, #101)",
     expect(tekst).not.toContain("EXDATE");
   });
 
+  it("behoudt zonder meegeleverde reeks de oorspronkelijke sleutel van een losse keer", () => {
+    const bron = kalender(
+      "BEGIN:VEVENT", "UID:tijd@test", "RECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000",
+      "DTSTART;VALUE=DATE:20270329", "DTEND;VALUE=DATE:20270330", "END:VEVENT",
+      "BEGIN:VEVENT", "UID:dag@test", "RECURRENCE-ID;VALUE=DATE:20271031",
+      "DTSTART;TZID=Europe/Amsterdam:20271101T120000", "DURATION:PT1H", "END:VEVENT",
+    );
+    for (const los of leesIcs(bron).afspraken) {
+      const tekst = schrijfIcs([los], { zone: "Asia/Tokyo" });
+      expect(leesIcs(tekst).afspraken.map((a) => a.id)).toEqual([los.id]);
+      if (los.heleDag) expect(tekst).toContain("TZID:Asia/Tokyo\r\n");
+    }
+  });
+
   it("verplaatst één hele dag naar een tijdslot zonder de oorspronkelijke hele dag te herstellen", () => {
     const bron = kalender(
       "BEGIN:VEVENT", "UID:dag@test", "DTSTART;VALUE=DATE:20271024", "DTEND;VALUE=DATE:20271025",
