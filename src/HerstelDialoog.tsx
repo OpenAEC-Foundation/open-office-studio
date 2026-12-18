@@ -79,11 +79,16 @@ export function HerstelDialoog({
                 <button
                   disabled={bezig}
                   className="office-dialoogdoorgaan"
+                  aria-label={`${t("recovery.restore")} ${item.naam}`}
                   onClick={() => herstel(item, false)}
                 >
                   {t("recovery.restore")}
                 </button>
-                <button disabled={bezig} onClick={() => herstel(item, true)}>
+                <button
+                  disabled={bezig}
+                  aria-label={`${t("recovery.saveAs")} ${item.naam}`}
+                  onClick={() => herstel(item, true)}
+                >
                   {t("recovery.saveAs")}
                 </button>
                 <button
