@@ -1,0 +1,54 @@
+
+ RUN  v3.2.7 C:/Users/alper/.codex/worktrees/review-csv91-20261218/open-office-studio
+
+ ❯ docs/tests/2026-12-18-csv91-independent-review/independent.test.ts (14 tests | 2 failed) 1921ms
+   ✓ Independent actual CSV inference controls > preserves whole long-ID columns/sign/leadingzero/whitespace and limits; exponent/locale controls remain numeric 17ms
+   ✓ Independent actual CSV inference controls > stores adjacent+signed long IDs and ordinary locale prices exactly through actual SQLite export/fresh re-open  374ms
+   ✓ refuses index-other-field before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 93ms
+   ✓ refuses compound-index before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 77ms
+   ✓ refuses expression-partial-index before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 142ms
+   ✓ refuses outgoing-metadata before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 113ms
+   ✓ refuses outgoing-enforced before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 169ms
+   ✓ refuses incoming-metadata before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 121ms
+   ✓ refuses native-outgoing-no-metadata before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 154ms
+   ✓ refuses native-incoming-unique-cascade before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 133ms
+   ✓ refuses native-incoming-primary-cascade before any real mutation and retains whole SQLite bytes/schema/relations on fresh reopen 101ms
+   ✓ allows unindexed migration then same-text-schema indexed refresh, preserving the index and exact new code 105ms
+   × real UNIQUE insert failure rolls rows/index/link metadata back and never partially refreshes 247ms
+     → expected 'ad349b91a28bff6848a612b8a0edb7e822644…' to be 'c675f8fc9c69a3dec81bb29eb0069e1920fe5…' // Object.is equality
+   × retains independent real-engine evidence ledger 12ms
+     → expected 11 to be 12 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+
+ FAIL  docs/tests/2026-12-18-csv91-independent-review/independent.test.ts > real UNIQUE insert failure rolls rows/index/link metadata back and never partially refreshes
+AssertionError: expected 'ad349b91a28bff6848a612b8a0edb7e822644…' to be 'c675f8fc9c69a3dec81bb29eb0069e1920fe5…' // Object.is equality
+
+Expected: "c675f8fc9c69a3dec81bb29eb0069e1920fe57cc30dcafa9d3670f48415daaf8"
+Received: "ad349b91a28bff6848a612b8a0edb7e82264471089a4d0a98058a464e7271e86"
+
+ ❯ docs/tests/2026-12-18-csv91-independent-review/independent.test.ts:19:735
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  docs/tests/2026-12-18-csv91-independent-review/independent.test.ts > retains independent real-engine evidence ledger
+AssertionError: expected 11 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 11
+
+ ❯ docs/tests/2026-12-18-csv91-independent-review/independent.test.ts:20:88
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  11:02:05
+   Duration  10.02s (transform 3.38s, setup 2.70s, collect 2.82s, tests 1.92s, environment 0ms, prepare 687ms)
+

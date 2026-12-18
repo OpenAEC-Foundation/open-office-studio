@@ -1,0 +1,139 @@
+{
+  "engine": "sql.js actual SQLite, no mocked storage",
+  "sqliteVersion": "3.49.1",
+  "cases": [
+    {
+      "case": "fresh-import",
+      "sha256": "a1d560b2bcaf47e6664ffd0ae8f33cb60cffefc8d534856dee0cec53a16c664f",
+      "rows": [
+        [
+          "9",
+          "-9007199254740993",
+          "text",
+          -4,
+          0.25
+        ],
+        [
+          "00123",
+          "9007199254740992",
+          "text",
+          2,
+          1.25
+        ],
+        [
+          "42",
+          "9007199254740993",
+          "text",
+          3,
+          2.5
+        ]
+      ]
+    },
+    {
+      "case": "index-other-field",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "10deb66d3c99df18b97c1226f878fb4e82b259cef651c51dd3798a801f7c633c",
+      "afterSha256": "10deb66d3c99df18b97c1226f878fb4e82b259cef651c51dd3798a801f7c633c",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "compound-index",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "b7caab78b26bf2363cdb1b88f25e5c432dafe98177fc7c587c5ae09da4eff721",
+      "afterSha256": "b7caab78b26bf2363cdb1b88f25e5c432dafe98177fc7c587c5ae09da4eff721",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "expression-partial-index",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "283f127ff48a35563bcd15cf7531000776313e0fa557d4f19bd456fc093f1d85",
+      "afterSha256": "283f127ff48a35563bcd15cf7531000776313e0fa557d4f19bd456fc093f1d85",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "outgoing-metadata",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "3962ec7e93d1d34ad60c4b5bbc4f66baad306772f1a80500c74105efc16e7271",
+      "afterSha256": "3962ec7e93d1d34ad60c4b5bbc4f66baad306772f1a80500c74105efc16e7271",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "outgoing-enforced",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "1e4d1575a2b5c1e457b97f9e40d35fafe01390a3fd0487ecaf611999c53eb041",
+      "afterSha256": "1e4d1575a2b5c1e457b97f9e40d35fafe01390a3fd0487ecaf611999c53eb041",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "incoming-metadata",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "64aee0617957f5cedf3c2757c5b621982038233fe07eef82dbe7d3fe4a730eab",
+      "afterSha256": "64aee0617957f5cedf3c2757c5b621982038233fe07eef82dbe7d3fe4a730eab",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "native-outgoing-no-metadata",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "cdb662e76a65c53ecbc3eb204934984efa3ec00a58582a5d19907198dfdfeac4",
+      "afterSha256": "cdb662e76a65c53ecbc3eb204934984efa3ec00a58582a5d19907198dfdfeac4",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "native-incoming-unique-cascade",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "ec71d4b662f4826a0e83ec05348a915a15ce46813a2148c89ceeb1a7da7b65d0",
+      "afterSha256": "ec71d4b662f4826a0e83ec05348a915a15ce46813a2148c89ceeb1a7da7b65d0",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "native-incoming-primary-cascade",
+      "refused": true,
+      "mutationCalls": [],
+      "beforeSha256": "82c7976e8d11ba49b489105ba25403f8e3dd807cea4b8572c34a07751c8ac340",
+      "afterSha256": "82c7976e8d11ba49b489105ba25403f8e3dd807cea4b8572c34a07751c8ac340",
+      "byteIdentical": true,
+      "reopenedSemanticEqual": true
+    },
+    {
+      "case": "safe-refresh",
+      "sha256": "3aa4f126ee0f01c5b432d625491a0115f064be6aae7faaec7f4b0a4511ece941",
+      "indexPreserved": true
+    },
+    {
+      "case": "unique-failure",
+      "beforeSha256": "8b7f7f5a06d86b563c0f025f54291ca2fc45572cb406dc70f4b1866805d4af4e",
+      "afterSha256": "6ecbb9450faded645e9dd02e57852b917c38a40e6981e3b92dafdb7bc5aed9d2",
+      "byteIdentical": false,
+      "changedOffsets": [
+        27,
+        95
+      ],
+      "reopenedSemanticEqual": true,
+      "realSqlConstraintFailure": true
+    },
+    {
+      "case": "manual-rollback-baseline",
+      "changedOffsets": [
+        27,
+        95
+      ],
+      "reopenedSemanticEqual": true
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "beforeSize": 57344,
+  "afterSize": 57344,
+  "differentOffsets": [
+    27,
+    95
+  ],
+  "bytes": [
+    {
+      "offset": 27,
+      "before": 13,
+      "after": 14
+    },
+    {
+      "offset": 95,
+      "before": 13,
+      "after": 14
+    }
+  ],
+  "sqlite": {
+    "before": {
+      "integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "schema": [
+        [
+          "index",
+          "idx91",
+          "Artikelen",
+          "CREATE UNIQUE INDEX idx91 ON Artikelen(Code)"
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_meta_1",
+          "_openaec_meta",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_modules_1",
+          "_openaec_modules",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_ontwerpen_1",
+          "_openaec_ontwerpen",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_querys_1",
+          "_openaec_querys",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_relaties_1",
+          "_openaec_relaties",
+          null
+        ],
+        [
+          "table",
+          "Artikelen",
+          "Artikelen",
+          "CREATE TABLE \"Artikelen\" (\"Code\" VARCHAR(255) COLLATE NOCASE CHECK (length(\"Code\") <= 255), \"Groep\" INTEGER)"
+        ],
+        [
+          "table",
+          "_openaec_bijlagen",
+          "_openaec_bijlagen",
+          "CREATE TABLE _openaec_bijlagen (tabel TEXT NOT NULL, rij INTEGER NOT NULL, veld TEXT NOT NULL, naam TEXT, type TEXT, data BLOB)"
+        ],
+        [
+          "table",
+          "_openaec_meta",
+          "_openaec_meta",
+          "CREATE TABLE _openaec_meta (sleutel TEXT PRIMARY KEY, waarde TEXT)"
+        ],
+        [
+          "table",
+          "_openaec_modules",
+          "_openaec_modules",
+          "CREATE TABLE _openaec_modules (naam TEXT PRIMARY KEY COLLATE NOCASE, soort TEXT NOT NULL CHECK (soort IN ('module', 'klasse', 'formulier')), bron TEXT NOT NULL, herkomst TEXT NOT NULL CHECK (herkomst IN ('access', 'werkkopie')), gewijzigd TEXT)"
+        ],
+        [
+          "table",
+          "_openaec_ontwerpen",
+          "_openaec_ontwerpen",
+          "CREATE TABLE _openaec_ontwerpen (soort TEXT NOT NULL CHECK (soort IN ('formulier', 'rapport')), naam TEXT NOT NULL COLLATE NOCASE, bron TEXT NOT NULL, definitie TEXT NOT NULL, PRIMARY KEY (soort, naam))"
+        ],
+        [
+          "table",
+          "_openaec_querys",
+          "_openaec_querys",
+          "CREATE TABLE _openaec_querys (naam TEXT PRIMARY KEY COLLATE NOCASE, sql TEXT NOT NULL, soort TEXT NOT NULL)"
+        ],
+        [
+          "table",
+          "_openaec_relaties",
+          "_openaec_relaties",
+          "CREATE TABLE _openaec_relaties (naam TEXT PRIMARY KEY, tabel TEXT NOT NULL, velden TEXT NOT NULL, naarTabel TEXT NOT NULL, naarVelden TEXT NOT NULL, integriteit INTEGER NOT NULL, toegangIntegriteit INTEGER NOT NULL, trapsBijwerken INTEGER NOT NULL, trapsVerwijderen INTEGER NOT NULL)"
+        ]
+      ],
+      "data": [
+        [
+          "9007199254740992",
+          1
+        ],
+        [
+          "9007199254740993",
+          1
+        ]
+      ],
+      "meta": [
+        [
+          "accesstabellen",
+          "[]"
+        ],
+        [
+          "bronnaam",
+          "Rollback"
+        ],
+        [
+          "koppelingen",
+          "[{\"id\":\"review91\",\"naam\":\"Artikelen\",\"bestand\":\"synthetic.csv\",\"soort\":\"csv\",\"scheiding\":\";\",\"kop\":true,\"ververst\":\"2026-12-17\"}]"
+        ],
+        [
+          "schemaversie",
+          "2"
+        ],
+        [
+          "sha256",
+          ""
+        ],
+        [
+          "tijdstip",
+          "2026-12-18T10:02:15.636Z"
+        ]
+      ]
+    },
+    "after": {
+      "integrity": [
+        [
+          "ok"
+        ]
+      ],
+      "schema": [
+        [
+          "index",
+          "idx91",
+          "Artikelen",
+          "CREATE UNIQUE INDEX idx91 ON Artikelen(Code)"
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_meta_1",
+          "_openaec_meta",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_modules_1",
+          "_openaec_modules",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_ontwerpen_1",
+          "_openaec_ontwerpen",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_querys_1",
+          "_openaec_querys",
+          null
+        ],
+        [
+          "index",
+          "sqlite_autoindex__openaec_relaties_1",
+          "_openaec_relaties",
+          null
+        ],
+        [
+          "table",
+          "Artikelen",
+          "Artikelen",
+          "CREATE TABLE \"Artikelen\" (\"Code\" VARCHAR(255) COLLATE NOCASE CHECK (length(\"Code\") <= 255), \"Groep\" INTEGER)"
+        ],
+        [
+          "table",
+          "_openaec_bijlagen",
+          "_openaec_bijlagen",
+          "CREATE TABLE _openaec_bijlagen (tabel TEXT NOT NULL, rij INTEGER NOT NULL, veld TEXT NOT NULL, naam TEXT, type TEXT, data BLOB)"
+        ],
+        [
+          "table",
+          "_openaec_meta",
+          "_openaec_meta",
+          "CREATE TABLE _openaec_meta (sleutel TEXT PRIMARY KEY, waarde TEXT)"
+        ],
+        [
+          "table",
+          "_openaec_modules",
+          "_openaec_modules",
+          "CREATE TABLE _openaec_modules (naam TEXT PRIMARY KEY COLLATE NOCASE, soort TEXT NOT NULL CHECK (soort IN ('module', 'klasse', 'formulier')), bron TEXT NOT NULL, herkomst TEXT NOT NULL CHECK (herkomst IN ('access', 'werkkopie')), gewijzigd TEXT)"
+        ],
+        [
+          "table",
+          "_openaec_ontwerpen",
+          "_openaec_ontwerpen",
+          "CREATE TABLE _openaec_ontwerpen (soort TEXT NOT NULL CHECK (soort IN ('formulier', 'rapport')), naam TEXT NOT NULL COLLATE NOCASE, bron TEXT NOT NULL, definitie TEXT NOT NULL, PRIMARY KEY (soort, naam))"
+        ],
+        [
+          "table",
+          "_openaec_querys",
+          "_openaec_querys",
+          "CREATE TABLE _openaec_querys (naam TEXT PRIMARY KEY COLLATE NOCASE, sql TEXT NOT NULL, soort TEXT NOT NULL)"
+        ],
+        [
+          "table",
+          "_openaec_relaties",
+          "_openaec_relaties",
+          "CREATE TABLE _openaec_relaties (naam TEXT PRIMARY KEY, tabel TEXT NOT NULL, velden TEXT NOT NULL, naarTabel TEXT NOT NULL, naarVelden TEXT NOT NULL, integriteit INTEGER NOT NULL, toegangIntegriteit INTEGER NOT NULL, trapsBijwerken INTEGER NOT NULL, trapsVerwijderen INTEGER NOT NULL)"
+        ]
+      ],
+      "data": [
+        [
+          "9007199254740992",
+          1
+        ],
+        [
+          "9007199254740993",
+          1
+        ]
+      ],
+      "meta": [
+        [
+          "accesstabellen",
+          "[]"
+        ],
+        [
+          "bronnaam",
+          "Rollback"
+        ],
+        [
+          "koppelingen",
+          "[{\"id\":\"review91\",\"naam\":\"Artikelen\",\"bestand\":\"synthetic.csv\",\"soort\":\"csv\",\"scheiding\":\";\",\"kop\":true,\"ververst\":\"2026-12-17\"}]"
+        ],
+        [
+          "schemaversie",
+          "2"
+        ],
+        [
+          "sha256",
+          ""
+        ],
+        [
+          "tijdstip",
+          "2026-12-18T10:02:15.636Z"
+        ]
+      ]
+    }
+  }
+}

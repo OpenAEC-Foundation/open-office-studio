@@ -1,0 +1,2 @@
+import path from 'node:path';
+export default{cacheDir:path.resolve('.local/review91/vite'),define:{'import.meta.env.VITE_STUDIO_VARIANT':JSON.stringify('office')},test:{environment:'node',maxWorkers:1,setupFiles:['src/i18n/testopzet.ts'],include:['docs/tests/2026-12-18-csv91-independent-review/independent.test.ts','packages/database/src/ui/csv-import.test.ts','packages/database/src/ui/koppeling-logica.test.ts']}};
