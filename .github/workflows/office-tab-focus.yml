@@ -32,16 +32,16 @@ on:
   workflow_dispatch:
     inputs:
       feature_private_qa:
-        description: Private Mac Spreadsheet448 diagnostic only (fresh root allocation required)
+        description: Private Synthetic Mac SELECT control only (fresh root allocation required)
         required: false
         type: boolean
         default: false
       feature_purpose:
-        description: Fixed Mac Spreadsheet448 diagnostic-only purpose
+        description: Fixed Synthetic Mac SELECT control-only purpose
         required: false
         type: choice
-        default: feature448-mac-diagnostic
-        options: [feature448-mac-diagnostic]
+        default: feature448-select-control
+        options: [feature448-select-control]
       feature448_request_base64:
         description: Exact case448 root request base64
         required: false
@@ -147,7 +147,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest]
-        caseKind: [spreadsheet448]
+        caseKind: [macSelectControl]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
@@ -173,10 +173,12 @@ jobs:
           import { createHash } from "node:crypto";
           import { appendFileSync, writeFileSync } from "node:fs";
 
-          export const PRIVATE_REF = "refs/heads/codex/feature448-mac-diagnostic-20261218";
+          export const PRIVATE_REF = "refs/heads/codex/mac-select-control-20261218";
           export const DAY = "2026-12-18";
           export const APP_SOURCE = "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea";
           export const APP_TREE = "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb";
+          export const CONTROL_SHA256=null;
+          export const CONTROL_REVIEW_SHA256=null;
           const minute = 60_000;
           const hex40 = x => typeof x === "string" && /^[a-f0-9]{40}$/.test(x);
           const hex64 = x => typeof x === "string" && /^[a-f0-9]{64}$/.test(x);
@@ -192,18 +194,20 @@ jobs:
             assert(hex64(expectedHash) && sha256(raw) === expectedHash, "Root-issued request bytes differ");
             const r = JSON.parse(raw);
             assert(r && !Array.isArray(r) && typeof r === "object");
-            assert.deepEqual(Object.keys(r).sort(), ["schema","caseKind","purpose","executionApproved","native","buildByConsumer","main","publication","qaRef","appSource","appTree","qaSource","qaTree","nonce","manifestSha256","consumer447Sha256","consumer448Sha256","consumer447ReviewSha256","consumer448ReviewSha256","issuedAtUTC","startNotAfterUTC","stopAtUTC","inputStopAtUTC","workMinutes","cleanupMinutes","uploadMinutes","routeMinutes"].sort(), "Unknown/missing request field");
+            assert.deepEqual(Object.keys(r).sort(), ["schema","controlSha256","controlReviewSha256","caseKind","purpose","executionApproved","native","buildByConsumer","main","publication","qaRef","appSource","appTree","qaSource","qaTree","nonce","manifestSha256","consumer447Sha256","consumer448Sha256","consumer447ReviewSha256","consumer448ReviewSha256","issuedAtUTC","startNotAfterUTC","stopAtUTC","inputStopAtUTC","workMinutes","cleanupMinutes","uploadMinutes","routeMinutes"].sort(), "Unknown/missing request field");
             assert.equal(r.caseKind,env.FEATURE_CASE_KIND);
-            assert.equal(r.purpose, "feature448-mac-diagnostic", "Unknown purpose");
+            assert.equal(r.purpose, "feature448-select-control", "Unknown purpose");
             assert.equal(env.FEATURE_PURPOSE, r.purpose, "Workflow and root request purpose differ");
             assert.equal(r.schema, "feature-round-20261218-v1");
+            assert(hex64(r.controlSha256) && hex64(r.controlReviewSha256),"Pinned control module/review required");
+            assert.equal(r.controlSha256,CONTROL_SHA256,"Control module pin differs/not bound");assert.equal(r.controlReviewSha256,CONTROL_REVIEW_SHA256,"Control peer pin differs/not bound");
             assert.equal(r.executionApproved, true, "Tracked templates grant no authority");
             assert.equal(r.native, false); assert.equal(r.buildByConsumer, false);
             assert.equal(r.main, false); assert.equal(r.publication, false);
             assert.equal(env.CI, "true"); assert.equal(env.GITHUB_ACTIONS, "true");
             assert.equal(env.GITHUB_EVENT_NAME, "workflow_dispatch");
             assert.equal(env.GITHUB_RUN_ATTEMPT, "1");
-            assert.equal(env.FEATURE_CASE_KIND,"spreadsheet448","Diagnostic fixed caseKind");
+            assert.equal(env.FEATURE_CASE_KIND,"macSelectControl","Synthetic control fixed caseKind");
             assert.equal(env.GITHUB_JOB, "feature-private"); assert(/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ID ?? ""));
             assert.equal(env.GITHUB_ACTOR, "jungle-diff"); assert.equal(env.GITHUB_TRIGGERING_ACTOR, "jungle-diff");
             assert.equal(env.GITHUB_REPOSITORY, "OpenAEC-Foundation/open-office-studio");
@@ -287,35 +291,17 @@ jobs:
         timeout-minutes: 2
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
-        timeout-minutes: 2
-        with:
-          python-version: '3.12'
       - uses: pnpm/action-setup@v4
         timeout-minutes: 2
         with:
           version: 11.25.0
-      - name: Recheck original reserve before toolchain setup
-        run: node .local/control/qa/feature-round-20261218/checkpoint.mjs work 1500000
-      - uses: dtolnay/rust-toolchain@stable
-        timeout-minutes: 3
-        with:
-          targets: wasm32-unknown-unknown
-      - name: Install original APP dependencies inside original work clock
-        run: node .local/control/qa/feature-round-20261218/command.mjs app-install .local/app
-      - name: Materialize QA dependencies from that same offline pnpm store
-        run: node .local/control/qa/feature-round-20261218/command.mjs qa-install .local/app
-      - name: Fetch only four pinned preflight source objects into the isolated QA clone
-        run: node .local/control/qa/feature-round-20261218/command.mjs preflight-objects .local/app
-      - name: Require all parent controls on this runner before build or browser input
-        run: node .local/control/qa/feature-round-20261218/command.mjs parent-checks .local/app
-      - name: Install Chromium inside original work clock
-        run: node .local/control/qa/feature-round-20261218/command.mjs browser-install .local/app
-      - name: Build source-bound original APP at root route
-        run: node .local/control/qa/feature-round-20261218/command.mjs build-root .local/app
-      - name: Build source-bound original APP at hosted route
-        run: node .local/control/qa/feature-round-20261218/command.mjs build-hosted .local/app
-      - name: Execute the selected fixed reviewed caseKind on both routes
+      - name: Install only source-pinned QA control dependencies
+        run: node .local/control/qa/feature-round-20261218/command.mjs control-install .local/app
+      - name: Require synthetic-control source and owned-entry checks
+        run: node .local/control/qa/feature-round-20261218/command.mjs control-checks .local/app
+      - name: Install Chromium without APP build or server
+        run: node .local/control/qa/feature-round-20261218/command.mjs control-browser-install .local/app
+      - name: Execute only the reviewed synthetic SELECT control
         run: node .local/control/qa/feature-round-20261218/round-entry.mjs --run .local/app
       - name: Require full upload reserve on the original first-step clock
         if: always() && env.FEATURE_ALLOCATION_FILE != ''
@@ -327,10 +313,12 @@ jobs:
           import { createHash } from "node:crypto";
           import { appendFileSync, writeFileSync } from "node:fs";
 
-          export const PRIVATE_REF = "refs/heads/codex/feature448-mac-diagnostic-20261218";
+          export const PRIVATE_REF = "refs/heads/codex/mac-select-control-20261218";
           export const DAY = "2026-12-18";
           export const APP_SOURCE = "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea";
           export const APP_TREE = "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb";
+          export const CONTROL_SHA256=null;
+          export const CONTROL_REVIEW_SHA256=null;
           const minute = 60_000;
           const hex40 = x => typeof x === "string" && /^[a-f0-9]{40}$/.test(x);
           const hex64 = x => typeof x === "string" && /^[a-f0-9]{64}$/.test(x);
@@ -346,18 +334,20 @@ jobs:
             assert(hex64(expectedHash) && sha256(raw) === expectedHash, "Root-issued request bytes differ");
             const r = JSON.parse(raw);
             assert(r && !Array.isArray(r) && typeof r === "object");
-            assert.deepEqual(Object.keys(r).sort(), ["schema","caseKind","purpose","executionApproved","native","buildByConsumer","main","publication","qaRef","appSource","appTree","qaSource","qaTree","nonce","manifestSha256","consumer447Sha256","consumer448Sha256","consumer447ReviewSha256","consumer448ReviewSha256","issuedAtUTC","startNotAfterUTC","stopAtUTC","inputStopAtUTC","workMinutes","cleanupMinutes","uploadMinutes","routeMinutes"].sort(), "Unknown/missing request field");
+            assert.deepEqual(Object.keys(r).sort(), ["schema","controlSha256","controlReviewSha256","caseKind","purpose","executionApproved","native","buildByConsumer","main","publication","qaRef","appSource","appTree","qaSource","qaTree","nonce","manifestSha256","consumer447Sha256","consumer448Sha256","consumer447ReviewSha256","consumer448ReviewSha256","issuedAtUTC","startNotAfterUTC","stopAtUTC","inputStopAtUTC","workMinutes","cleanupMinutes","uploadMinutes","routeMinutes"].sort(), "Unknown/missing request field");
             assert.equal(r.caseKind,env.FEATURE_CASE_KIND);
-            assert.equal(r.purpose, "feature448-mac-diagnostic", "Unknown purpose");
+            assert.equal(r.purpose, "feature448-select-control", "Unknown purpose");
             assert.equal(env.FEATURE_PURPOSE, r.purpose, "Workflow and root request purpose differ");
             assert.equal(r.schema, "feature-round-20261218-v1");
+            assert(hex64(r.controlSha256) && hex64(r.controlReviewSha256),"Pinned control module/review required");
+            assert.equal(r.controlSha256,CONTROL_SHA256,"Control module pin differs/not bound");assert.equal(r.controlReviewSha256,CONTROL_REVIEW_SHA256,"Control peer pin differs/not bound");
             assert.equal(r.executionApproved, true, "Tracked templates grant no authority");
             assert.equal(r.native, false); assert.equal(r.buildByConsumer, false);
             assert.equal(r.main, false); assert.equal(r.publication, false);
             assert.equal(env.CI, "true"); assert.equal(env.GITHUB_ACTIONS, "true");
             assert.equal(env.GITHUB_EVENT_NAME, "workflow_dispatch");
             assert.equal(env.GITHUB_RUN_ATTEMPT, "1");
-            assert.equal(env.FEATURE_CASE_KIND,"spreadsheet448","Diagnostic fixed caseKind");
+            assert.equal(env.FEATURE_CASE_KIND,"macSelectControl","Synthetic control fixed caseKind");
             assert.equal(env.GITHUB_JOB, "feature-private"); assert(/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ID ?? ""));
             assert.equal(env.GITHUB_ACTOR, "jungle-diff"); assert.equal(env.GITHUB_TRIGGERING_ACTOR, "jungle-diff");
             assert.equal(env.GITHUB_REPOSITORY, "OpenAEC-Foundation/open-office-studio");
@@ -431,7 +421,6 @@ jobs:
         with:
           name: feature-private-20261218-${{ runner.os }}-${{ matrix.caseKind }}
           path: |
-            .local/app/.local/feature-round/
             .local/app/.local/feature-round-dist.build.json
             .local/app/.local/feature-round-dist-hosted.build.json
             .local/control/.local/feature-round-parent/

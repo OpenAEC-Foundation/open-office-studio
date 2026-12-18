@@ -32,7 +32,7 @@ export function qualifySources(appRoot,qaRoot,r,{deadlineEpochMs}={}){
  assert.equal(r.appSource,APP_SOURCE);assert.equal(r.appTree,APP_TREE);
  for(const[root,commit,expectedTree]of[[appRoot,r.appSource,r.appTree],[qaRoot,r.qaSource,r.qaTree]]){assert.equal(cmd(root,'rev-parse','HEAD'),commit);assert.equal(cmd(root,'rev-parse','HEAD^{tree}'),expectedTree);assert.equal(cmd(root,'status','--porcelain'),'','Source checkout must be clean');}
  const canonical=p=>runGit(qaRoot,['show',r.qaSource+':'+p],{deadlineEpochMs});
- const consumerAdmission=JSON.parse(canonical('qa/feature-round-20261218/bindings.json'));assert.equal(consumerAdmission.allocationDay,'2026-12-18');assert.equal(consumerAdmission.purpose,'feature448-mac-diagnostic');assert.equal(consumerAdmission.runtimeReady,true,'Current-day consumer review/intake is not closed');assertConsumerBindings(consumerAdmission,r,canonical);
+ const consumerAdmission=JSON.parse(canonical('qa/feature-round-20261218/bindings.json'));assert.equal(consumerAdmission.allocationDay,'2026-12-18');assert.equal(consumerAdmission.purpose,'feature448-select-control');assert.equal(consumerAdmission.runtimeReady,true,'Current-day consumer review/intake is not closed');assertConsumerBindings(consumerAdmission,r,canonical);
  const pins=JSON.parse(canonical('qa/feature-round-20261218/app-inputs.json'));assert.equal(pins.base,BASE);assert.equal(pins.source,APP_SOURCE);assert.equal(pins.tree,APP_TREE);
  const app=tree(appRoot,r.appSource,deadlineEpochMs),qa=tree(qaRoot,r.qaSource,deadlineEpochMs),result=qualifyTrees(tree(qaRoot,BASE,deadlineEpochMs),app,qa,pins.changes,tree(qaRoot,QA_BASE,deadlineEpochMs));
  const appBlobs=blobs(appRoot,r.appSource,pins.changes.map(e=>e.path),deadlineEpochMs);

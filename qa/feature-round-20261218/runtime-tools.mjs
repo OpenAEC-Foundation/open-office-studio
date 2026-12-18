@@ -20,3 +20,6 @@ export function resourceLedger() {
     attempted: false, created: false, closeAttempted: false, closed: null,
   }]));
 }
+
+/** Same named/default export qualification, without importing or starting Vite. */
+export function resolveControlChromium(playwrightNamespace){const chromium=exportValue(playwrightNamespace,'chromium');assert(chromium.value&&typeof chromium.value.launch==='function','Playwright chromium.launch must be an actual function');return{chromium:chromium.value,exportPath:chromium.path};}

@@ -13,8 +13,8 @@ const alive=pid=>{try{process.kill(pid,0);return true;}catch(e){if(e.code==='ESR
 async function fixture(mode){const tempParent=fs.realpathSync(os.tmpdir()),temp=fs.realpathSync(fs.mkdtempSync(path.join(tempParent,'feature-round-envelope-'))),dir=path.join(temp,'qa/feature-round-20261218');fs.mkdirSync(dir,{recursive:true});let receipt,fixtureError;
  try{
   const body=`import fs from 'node:fs';import path from 'node:path';if(process.env.FEATURE_ROUND_ENTRY_PID!==String(process.ppid))throw Error('wrong owner');if(process.argv[2]!=='--run'||process.argv[3]!==process.cwd())throw Error('wrong fixed args');fs.writeFileSync('phase.json',JSON.stringify({pid:process.pid,parent:process.ppid,mode:${JSON.stringify(mode)}}));console.log(${JSON.stringify(mode)});${mode==='pass'?'process.exit(0);':mode==='exit-failure'?'process.exit(7);':"setInterval(()=>{},1000);await new Promise(()=>{});"}`;
-  fs.writeFileSync(path.join(dir,'run.mjs'),body);
-  const p=plan(Date.now()+7000),spec=roundSpec(temp,temp,p);assert.equal(spec.deadlineEpochMs,p.workEndMs);assert.deepEqual(spec.args,[path.join(dir,'run.mjs'),'--run',temp]);
+  fs.writeFileSync(path.join(dir,'select-control.mjs'),body);
+  const p=plan(Date.now()+7000),spec=roundSpec(temp,temp,p);assert.equal(spec.deadlineEpochMs,p.workEndMs);assert.deepEqual(spec.args,[path.join(dir,'select-control.mjs'),'--run',temp]);
   if(mode==='pass')await superviseRound(temp,temp,p);else await assert.rejects(superviseRound(temp,temp,p));
   receipt=JSON.parse(fs.readFileSync(spec.receiptPath));assert.equal(receipt.deadlineEpochMs,p.workEndMs);assert.equal(receipt.firstStepAtMs,p.firstStepAtMs);assert.equal(receipt.cleanupEndMs,p.cleanupEndMs);assert.equal(receipt.uploadEndMs,p.uploadEndMs);assert.equal(receipt.ownedRootExitObserved,true);assert.equal(alive(receipt.ownedChildPid),false);assert(receipt.finishedEpochMs<p.workEndMs);
   const phase=JSON.parse(fs.readFileSync(path.join(temp,'phase.json')));assert.equal(phase.pid,receipt.ownedChildPid);assert.equal(phase.mode,mode);

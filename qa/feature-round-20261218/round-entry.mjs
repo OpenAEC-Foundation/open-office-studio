@@ -9,10 +9,10 @@ import {superviseOwnCommand} from './own-command.mjs';
 const ownQaRoot=path.resolve(fileURLToPath(new URL('../..',import.meta.url)));
 export function roundSpec(appRoot,qaRoot,plan,env=process.env){
  assert(path.isAbsolute(appRoot)&&path.isAbsolute(qaRoot));assert(Number.isFinite(plan.workEndMs));
- return{command:process.execPath,args:[path.join(qaRoot,'qa/feature-round-20261218/run.mjs'),'--run',appRoot],cwd:appRoot,
+ return{command:process.execPath,args:[path.join(qaRoot,'qa/feature-round-20261218/select-control.mjs'),'--run',appRoot],cwd:appRoot,
   env:{...env,FEATURE_ROUND_ENTRY_PID:String(process.pid)},deadlineEpochMs:plan.workEndMs,
   receiptPath:path.join(qaRoot,'.local/feature-round-parent/round-supervisor.json'),
-  metadata:{kind:'whole-feature-round',caseKind:plan.caseKind,firstStepAtMs:plan.firstStepAtMs,workEndMs:plan.workEndMs,cleanupEndMs:plan.cleanupEndMs,uploadEndMs:plan.uploadEndMs,source:plan.request.appSource,qaSource:plan.request.qaSource,requestSha256:plan.requestSha256}};
+  metadata:{kind:'whole-synthetic-select-control',caseKind:plan.caseKind,firstStepAtMs:plan.firstStepAtMs,workEndMs:plan.workEndMs,cleanupEndMs:plan.cleanupEndMs,uploadEndMs:plan.uploadEndMs,source:plan.request.appSource,qaSource:plan.request.qaSource,requestSha256:plan.requestSha256}};
 }
 export function validateRoundExit(result,plan){
  assert.equal(result.deadlineEpochMs,plan.workEndMs,'Original work deadline must be retained');

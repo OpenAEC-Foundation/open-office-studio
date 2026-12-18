@@ -11,6 +11,9 @@ export function commandSpec(kind, appRoot, qaRoot) {
   // Fixed Bash argv also resolves pnpm's shell shim on Windows; never spawn a .cmd as an executable.
   const pnpm = args => ({ command: "bash", args: ["-e", "-c", "exec pnpm " + args.join(" ")] });
   const choices = {
+    "control-install": {...pnpm(["install","--frozen-lockfile","--ignore-scripts"]),cwd:qaRoot,minimumMs:21*60_000},
+    "control-browser-install": {...pnpm(["exec","playwright","install","--with-deps","chromium"]),cwd:qaRoot,minimumMs:21*60_000},
+    "control-checks": {command:process.execPath,args:["--test","--test-reporter=tap","qa/feature-round-20261218/select-control.checks.mjs","qa/feature-round-20261218/entry.checks.mjs"],cwd:qaRoot,minimumMs:21*60_000},
     "app-install": { ...pnpm(["install", "--frozen-lockfile", "--ignore-scripts"]), cwd: appRoot, minimumMs: 21 * 60_000 },
     "qa-install": { ...pnpm(["install", "--offline", "--frozen-lockfile", "--ignore-scripts"]), cwd: qaRoot, minimumMs: 21 * 60_000 },
     "preflight-objects": { command: "git", args: ["fetch", "--depth=8", "--no-tags", "--no-recurse-submodules", "--no-write-fetch-head", "origin", "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea", "9074b1e686bf1942625378339ba0f49fb80bd31e", "c6e18772afb2b562958d830f0b35d887b4df84ce", "f311b7e5daefca656895304732749cd45d55a25e"], cwd: qaRoot, minimumMs: 21 * 60_000 },
@@ -19,6 +22,7 @@ export function commandSpec(kind, appRoot, qaRoot) {
     "build-root": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/feature-round-dist", "/"], cwd: appRoot, minimumMs: 19.5 * 60_000 },
     "build-hosted": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/feature-round-dist-hosted", "/office/"], cwd: appRoot, minimumMs: 19.5 * 60_000 },
   };
+  assert(["control-install","control-browser-install","control-checks"].includes(kind),"Only synthetic control setup commands permitted");
   assert(Object.hasOwn(choices, kind), "No arbitrary child command"); return choices[kind];
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
