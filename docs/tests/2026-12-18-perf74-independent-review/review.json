@@ -1,0 +1,124 @@
+{
+  "schema": "independent-perf74-source-review-v1",
+  "status": "CHANGES_REQUIRED",
+  "reviewedQA": "0159ee962f9b00b13f60eabf8dcb70f04d37e5bb",
+  "reviewedTree": "c06f26275caa24b62220ffdb5985427e8a6c8435",
+  "app": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+  "appTree": "16fcefa341cc114e857bb61e312410190cf200dc",
+  "findings": [
+    {
+      "id": "PERF74-INPUT-CLOCK-1",
+      "severity": "P1",
+      "file": "qa/perf74-20261218/measure.mjs",
+      "lines": "141-173 (edit),193-195 (persist),230/258 (scroll),103 (upload)",
+      "problem": "An asynchronous browser.close request at workEnd does not gate subsequent input requests. Existing edit() has no deadline admission between awaited focus/click/type and later keys.",
+      "reproduction": "counterchecks.mjs executes exact pinned edit() function. A modeled prior field.click resolves at1011 with workEnd1010 while browser close is pending; next actual function invocation is keyboard.press(Control+a) at1011.",
+      "required": "One unchanged original clock must be checked before every input and after each preceding await; bound or clip outstanding input transport as supported, preserve hard supervisor cleanup and no retries. Add actual-function negative for prior-action overrun resulting in zero subsequent keys."
+    }
+  ],
+  "checks": {
+    "authorPure": {
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "source": "Exact Git-exported0159 source, no shared mutable author checkout",
+      "tap": "author-controls-independent.tap",
+      "sha256": "95b56ab009aa72cbbb3df1a975ebcd48720553f63440e74c18efc4e48d915149"
+    },
+    "independentCounterexamples": {
+      "clockGapReproduced": true,
+      "file": "counterchecks.json",
+      "sha256": "569af334151f39613c256608768743f2ecc4e53c9548167c0fe9521c75c061cf"
+    },
+    "normalMatrixBodyPreservedExceptPrivatePurposeIf": true,
+    "ownControllerGitBlob": "8801413734e2a82f64bd02cae9a550aaccd3a443",
+    "appProductDiff": "NONE; QA source pin is APP plus workflow/new QA files only"
+  },
+  "reviewCoverage": [
+    "Full10-file candidate diff vsAPP",
+    "Genuine workflow actor/ref/attempt/current date/request hash/nonce and exact APP/QA source/tree gates",
+    "Queue deducted from original issued+29input/+32cleanup/+35upload, no timer reset",
+    "8GiB MemAvailable and all visible v1/v2 memory-cgroup ancestor headroom checks before heavy phases",
+    "Fresh hosted ordinary builder with canonical receipt verification before/after; pinned spreadsheet compatibility checks enforce WASM imports/exports and source/vendor hash roles during build",
+    "Real upload/UI formula edit/Enter/wheel/Save download/fresh-context cell readback, not private app setters",
+    "Owned supervisor guards setup/build/measurement and retains stdout/stderr/exit/timeout witnesses; timeout/forced cleanup remains FAIL",
+    "Sampled process RSS and rAF cadence appropriately documented as proxies, not total memory/FPS/paint latency"
+  ],
+  "limits": [
+    "No host/browser/build/GUI/OS clipboard/native/platform performance execution by reviewer",
+    "26 pure tests and source review do not establish benchmark usability or a product #74 fix",
+    "Fresh-context saved readback checks editedA1 only; large saved output bytes are excluded from upload and no independent full3Mcell outputXML oracle is supplied",
+    "Build inventory before/after is a source/output binding, not a separately retained actual loaded-WASM response hash claim",
+    "HTTP origin filtering is retained but blocked attempts are not a PASS rejection predicate; no WebSocket interception is present. No zero-egress claim is established",
+    "reviewSha256 is supplied by the coordinator in a source-exact root request, not pinned in authority to a reviewed receipt literal",
+    "Only0159 is reviewed here; later author changes are unreviewed and this receipt must not be used as their approval"
+  ],
+  "appInputs": [
+    {
+      "file": "scripts/writer-proefbuild.mjs",
+      "bytes": 6576,
+      "sha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4",
+      "gitBlob": "42d336df534ada0d531d6e9e1cd5b4a06bb2bc98"
+    },
+    {
+      "file": "scripts/maak-rekenbladprestatie.py",
+      "bytes": 2460,
+      "sha256": "4f9256445b40b91971a5e5a86a3b49535dc9df22901ed18cc21c233c06ca0b52",
+      "gitBlob": "b0c2205557b3b1358984afb3cd86cc9b9dd7bd07"
+    },
+    {
+      "file": "scripts/rekenbladengine-compatibiliteit.ts",
+      "bytes": 9923,
+      "sha256": "f21dbd241697181f41eee9bffc09b8fe6d9d62c1452bfbab4daeee13199425d3",
+      "gitBlob": "3f9b12229992440d533c9740a092afc65b986b46"
+    },
+    {
+      "file": "scripts/controleer-hosted.mjs",
+      "bytes": 2070,
+      "sha256": "c2715ab98daa25f266a2b9f1698d3281c001fc99860800f3d170dd247eece644",
+      "gitBlob": "46fec8fbc52f94b594bcd5677cd64baceecdc584"
+    },
+    {
+      "file": "src/rekenblad/kern.ts",
+      "bytes": 98,
+      "sha256": "b581a06c5d9abc70d6aed2c17a90c74fd724ca617116cc41e7690d89b01b6ea5",
+      "gitBlob": "6d825cb8c8c65ef8774182dc1c00d2c1c53a3354"
+    },
+    {
+      "file": "src/RekenbladKoppen.tsx",
+      "bytes": 20639,
+      "sha256": "b084d5c6c53dabeb729fd712c1fc4c8ceba03f072bc4480ff12e2704ef3931d4",
+      "gitBlob": "8b8ed88ac5690f04d544b1801dd8fd1f17972e15"
+    },
+    {
+      "file": "src/lint/rekenblad.tsx",
+      "bytes": 39254,
+      "sha256": "1590be11ebe28923fb80fae71b8d0a248dbf1c55b2854d8a4d54f12421694654",
+      "gitBlob": "cafaf94d5da28fa308f6501d2e82933e293570a5"
+    },
+    {
+      "file": "vite.config.ts",
+      "bytes": 4255,
+      "sha256": "bb610fb8bd547c8e76690ec5c6c8d6efe39c6a701d66211a88f7fbb1463663b3",
+      "gitBlob": "1f94da42c560f974230e9b534695df3de80c123d"
+    },
+    {
+      "file": "package.json",
+      "bytes": 3108,
+      "sha256": "ca69ebc0b448f5e203d8e20fd8cf027333cdc4cedf45a58279ea2eb4b5c94a4c",
+      "gitBlob": "1f29bdfaf2a42d218e5714f20d44e75b42f764e1"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "bytes": 123574,
+      "sha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d"
+    },
+    {
+      "file": "patches/rekenbladengine-lange-ketens.json",
+      "bytes": 7337,
+      "sha256": "b90193f4faa06534bba941952903c960cdd7ac84cfdf7aab19892898af5be318",
+      "gitBlob": "b1c33b0779b9abb8b7def6c00c44e87ec3a4dab8"
+    }
+  ]
+}
