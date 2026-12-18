@@ -1,0 +1,48 @@
+{
+  "status": "PASS_SOURCE_ESRCH_CLOSURE_WITH_RUNTIME_LIMITS",
+  "source": "cc20f5496c7ce261b10f0e56624df833043eceac",
+  "tree": "3e3c46e661a40b328ce0627b0579a2ff18f4112d",
+  "baseline": "abf719586c985650e59b9285870737788a18ccd0",
+  "baselineVerdict": "CHANGES_REQUIRED remains retained, never relabelled",
+  "closedFinding": "A2-CLEANUP-ESRCH-1",
+  "manifestSha256": "06d46014201ab6e8c1c117a6d289adea0c322766d92a3065a23c72b478433070",
+  "manifestEntries": 12,
+  "authorClosureSha256": "22226feca24c95dc279f4f1633325f6845378259c7e5637d241eba18ef0201fc",
+  "actualIndependentControls": {
+    "methods": 14,
+    "pass": 14,
+    "fail": 0,
+    "OSSignalsOrProcesses": 0,
+    "positive": "Snapshot101+102; pidfd_open101 ESRCH retained with originalidentity/stage;102 TERM thenKILL;5th empty scan required;2 real-model fdclose calls.",
+    "negatives": "Changedbirth nosignal; unknownmember noauthority; PermissionError not swallowed; nonempty finalscan failscommand; original functional error remains primary."
+  },
+  "sourceDelta": "pidfd_open moved inside narrow ProcessLookupError handler; already-exited event retains PID/birth/session/signal/stage. No general OSError catch. Openedfd closed in finally only when nonNone.",
+  "exactUnchangedCriticalPaths": [
+    ".github/workflows/native-linux-353.yml",
+    "qa/linux-a2-20261218/contract.py",
+    "qa/linux-a2-20261218/entry.py",
+    "qa/linux-a2-20261218/native.py",
+    "qa/linux-a2-20261218/raster.py",
+    "qa/linux-a2-20261218/raster-source.json",
+    "qa/linux-a2-20261218/browser-receipt.json",
+    "qa/linux-a2-20261218/request.disabled.json"
+  ],
+  "reuse": "Prior bounded abf review reused for immutable workflow/request/package/clock/native/passive-module/Raster definitions. Only exact disappearance-at-open finding closed; this is not universal cleanup or Linux runtime proof.",
+  "runtimeLimits": [
+    "No actual Linux pidfd/sudo/apt/driver/publicmodule/lifecycle/Enter/save/reopen/cleanup execution.",
+    "Identity changes or unqualified visibility still failclosed; no signal authority widened.",
+    "All live package/ELF/module/source/phasefloors and full38minute authority gates remain required.",
+    "No host/CI/GUI/download/build/main/publication by reviewer. Root alone decides fresh allocation."
+  ],
+  "runtimeGo": false,
+  "workflowInterface": {
+    "path": ".github/workflows/native-linux-353.yml",
+    "job": "a2",
+    "inputs": [
+      "a2_request",
+      "a2_sha256"
+    ],
+    "schema": "linux-a2-trace-20261218-v1",
+    "ref": "refs/heads/codex/linux-a2-trace-controller-20261218"
+  }
+}
