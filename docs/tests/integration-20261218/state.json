@@ -129,7 +129,7 @@
       "id": 50278434894,
       "scope": "455 normal ready-for-review desktop three platforms",
       "application": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
-      "status": "IN_PROGRESS at snapshot; one normal run after source review, no manual duplicate"
+      "status": "SUCCESS_ALL_3OS; independent Mac/Linux bounded native evidence qualified; Windows package-report only. Strict Mac signature FAIL and native feature gaps retained."
     }
   ],
   "proof435": {
@@ -141,7 +141,7 @@
   },
   "linuxA2": "e1d26d9a/a6330d39 audit preserves priorfailure/causeunknown and diagnosticerrors; no productpatch",
   "automaticResume": false,
-  "updatedAtUTC": "2026-12-18T10:52:41.658Z",
+  "updatedAtUTC": "2026-12-18T11:14:24.991Z",
   "proof435R2": {
     "artifact": 17208348323,
     "sha256": "918dd52a2f1ddd19a9313de79b2f2dd8ce71d7eeb1daf219debbccdd71f84b87",
@@ -189,11 +189,9 @@
     "evidence": "52failureRows/0dropped/pending/errors; trusted ArrowUp2+Enter on focusedSELECT with observedenUS/no inputchange; FORMsubmit then dialogremoval; no finaldefaultaction or productcause claim",
     "remaining": "CLOSED: synthetic public-CDP control did not commit first B pair; no working Mac route or product cause established. No more guessed routes/allocations."
   },
-  "activeCI": [
-    50278434894
-  ],
+  "activeCI": [],
   "dataIntegrity": {
-    "status": "REVIEW_READY_NORMAL_THREE_PLATFORM_CHECKS_IN_PROGRESS",
+    "status": "REVIEW_READY_STANDARD_CHECKS_PASS_WITH_LIMITS_NOT_MERGED",
     "branch": "codex/data-integrity-candidate-20261218",
     "source": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
     "tree": "d91e43dff35b04a0759bb191b3f0677f30c88a24",
@@ -204,11 +202,58 @@
       66
     ],
     "tests": "270 selected combination tests PASS/0skip; nonincremental TSC PASS; nine active language checks PASS; unchanged baseline warnings retained",
-    "limits": "No live CalDAV account/cross-window conflict, real UI pending-input, native interaction, production relay or whole-issue closure. Later three follow-up tests excluded from frozen candidate.",
+    "limits": "Windows installer/native interaction NOT_CHECKED. Mac bounded open/render only; strict CI linker signature FAIL, no normal CmdQ/editSave/saved-newPID. Linux retained Writer DOCX/10uniquePNGs/actual batch log qualified within missing batch outputs and wait0/noSignal limits. No live CalDAV account/cross-window, CSV UI, production relay or whole-issue closure borrowed.",
     "finalSourceReview": "966f31a0bdbb95f4ab89009b983a13f482b8bcaa",
     "finalSourceReceiptSHA256": "a0a06b99f431a9e3aeff20d0570ab1398ad7001992dfa53cd3e6e5668068df2d",
     "browserActualAudit": "242f6a632e538fdc1461052eb1c644c39d29ed96",
-    "browserActualAuditSHA256": "a21fa78dba1b9999da84aad3ca4d5b986f86cda01575d65ec87211731113b583"
+    "browserActualAuditSHA256": "a21fa78dba1b9999da84aad3ca4d5b986f86cda01575d65ec87211731113b583",
+    "finalNativeAudits": {
+      "macOS": "efb2e29a360743450ee19b623dc5b3660012258e",
+      "linux": "071838141a0605c6fa77ed06e59e4cfd70f1d959",
+      "windowsReport": "docs/tests/integration-20261218/windows455-package-report-review.json"
+    },
+    "nativeProofArtifacts": [
+      {
+        "artifact": 17218638476,
+        "name": "pakketcontrole-Windows",
+        "bytes": 540,
+        "sha256": "4f1587ab3694aa8e12e39683081252ea2929b325de2217a4b65dd40a80c0b414",
+        "digest": "sha256:4f1587ab3694aa8e12e39683081252ea2929b325de2217a4b65dd40a80c0b414",
+        "members": 1,
+        "job": 155078247436,
+        "jobConclusion": "success"
+      },
+      {
+        "artifact": 17219503252,
+        "name": "pakketcontrole-macOS",
+        "bytes": 1217922,
+        "sha256": "a4ccfc4a6cdca605c56077c3473ab0571a88bb7d0796940baf4de93f5dfe4928",
+        "digest": "sha256:a4ccfc4a6cdca605c56077c3473ab0571a88bb7d0796940baf4de93f5dfe4928",
+        "members": 26,
+        "job": 155078248095,
+        "jobConclusion": "success"
+      },
+      {
+        "artifact": 17220113539,
+        "name": "pakketcontrole-Linux",
+        "bytes": 694,
+        "sha256": "5351dcb5960a300cd440f7cb7776ac5c112accbbe548a247e8ea548502ab570b",
+        "digest": "sha256:5351dcb5960a300cd440f7cb7776ac5c112accbbe548a247e8ea548502ab570b",
+        "members": 1,
+        "job": 155078247767,
+        "jobConclusion": "success"
+      },
+      {
+        "artifact": 17219548790,
+        "name": "native-linux-writer-roundtrip",
+        "bytes": 1214084,
+        "sha256": "ca18db5c5d5df77ebff380ca939e296f6a8f4a7c30fc3ddee164b3b47ec08ccd",
+        "digest": "sha256:ca18db5c5d5df77ebff380ca939e296f6a8f4a7c30fc3ddee164b3b47ec08ccd",
+        "members": 30,
+        "job": 155078247767,
+        "jobConclusion": "success"
+      }
+    ]
   },
   "macSelectControl": {
     "artifact": 17215404215,
@@ -265,5 +310,16 @@
       "status": "AUTHOR_TARGETED_PASS_INDEPENDENT_SOURCE_MODEL_PASS_WITH_LIMITS_NOT_IN_455",
       "independentSourceReview": "f7ec79cca4679b7a13fe3f94e90229656ed4aab8"
     }
-  ]
+  ],
+  "executionStatus": "SAFE_STOPPED_NO_AUTOMATIC_RESUME",
+  "closedAtUTC": "2026-12-18T11:14:24.991Z",
+  "cleanup": {
+    "localGUIStarted": false,
+    "captureRuntimeStarted": false,
+    "allOwnedCIRunsCompleted": true,
+    "localTestBrowserOrServerStartedByRoot": false,
+    "auditorsReportOwnProcessesFinished": true,
+    "sharedProcessesTouched": false,
+    "legacyEvidenceRetained": true
+  }
 }
