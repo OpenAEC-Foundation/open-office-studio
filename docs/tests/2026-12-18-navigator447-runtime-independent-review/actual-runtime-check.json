@@ -1,0 +1,100 @@
+{
+  "status": "PASS_RUNTIME_DATE_AND_SOURCE_CLOSURE",
+  "checks": 14,
+  "source": {
+    "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+    "cwd": "C:\\Users\\alper\\.codex\\worktrees\\performance-audit-20261215\\open-office-studio",
+    "outDir": "dist",
+    "receiptPath": "receipt.json"
+  },
+  "hardStopUTC": "2026-12-18T14:30:00.000Z",
+  "sources": [
+    {
+      "path": "src/tekst/navigator/engine.ts",
+      "sha256": "201309d4fff0e5d424dccba43f45670db23b9d76e05bd2bf9d12a66778fc9229"
+    },
+    {
+      "path": "src/tekst/navigator/Navigator.tsx",
+      "sha256": "a76a9ee4b2683a786b5f64880796db9969832403263fe72863a1bcb2dbe4e497"
+    },
+    {
+      "path": "src/tekst/navigator/navigator.css",
+      "sha256": "553e0840ebd7439bfab7f737e70fe540f7c5358c048571e642001472b4ad84f5"
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "sha256": "db51ffefdd413cdb29535a4f21d9575102a80ae0ca510988e0c6dd9425896db0"
+    },
+    {
+      "path": "src/lint/tekst-opdrachten.tsx",
+      "sha256": "7888ea362fc3d81bff0a7fcf52be0a2715755026759c4340400ce0be75ab0425"
+    },
+    {
+      "path": "src/lint/tekst.tsx",
+      "sha256": "2f4afafda750e805960ef4093e8201b875413f1489ee8b99aa875e1037d65094"
+    },
+    {
+      "path": "src/tekst/zoeken/ganaar.ts",
+      "sha256": "8961e3fcd79e7eea1435bdd38d3c2c5c491b67ddb760e27e3cdb2ee922a2e8df"
+    },
+    {
+      "path": "src/tekst/zoeken/ZoekPaneel.tsx",
+      "sha256": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0"
+    },
+    {
+      "path": "src/lint/sneltoetsen.ts",
+      "sha256": "abc2676d00787c1af4ae47a5c4defd5aa9317609e8ca309939d05902c209a7a6"
+    },
+    {
+      "path": "src/tekst/bewerken/TekstBewerken.tsx",
+      "sha256": "220f8425801a6b376e36f1b98476554f14ceb2019375f5ba146b2fdde7ae48ea"
+    },
+    {
+      "path": "scripts/tekstnavigatie-compatibiliteit.ts",
+      "sha256": "0f91f5edbf41e97ce9b8cfdd62c3e8edfe35ae404f3c91724c5665b43375effa"
+    },
+    {
+      "path": "src/i18n/locales/en/ribbon.json",
+      "sha256": "08080634bea464281fc5dc4aab903c363dfb78ffd776be47000d9ceabb836c35"
+    },
+    {
+      "path": "src/i18n/locales/en/writer.json",
+      "sha256": "9fdaf8f3eb5e02d5a6ef177cf38d7aa41894f7408cd9c8ca6f4229a360a6ce7d"
+    },
+    {
+      "path": "src/i18n/locales/en/backstage.json",
+      "sha256": "919dd85b31396cf7817f2962bb9e2d75630df15640f272ad80ab720311318086"
+    },
+    {
+      "path": "scripts/writer-proefbuild.mjs",
+      "sha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4"
+    },
+    {
+      "path": "src/TabBalk.tsx",
+      "sha256": "48199321beaecb1a26f6c89990d4224f4d48bf9e73d6433c8ac782838313f45c"
+    },
+    {
+      "path": "src/Ribbon.tsx",
+      "sha256": "18f62df19b4c30b2a65b4d7b028216c32af055353314d527fe34ca26763ed051"
+    },
+    {
+      "path": "src/openaec-lint/Lint.tsx",
+      "sha256": "2f0b62a1fc33a37f863f3aeb74eadcf3632695ff98990d61cca148e3a7982226"
+    },
+    {
+      "path": "src/OpslaanAlsDialoog.tsx",
+      "sha256": "64673350de62c548ab1ab1df7069147e4e8e3a3314d2a5f05e0476b80886bbc9"
+    }
+  ],
+  "consumerSha256": "4b473f779b2cfe851b6d69a044aad8d8e0da271525636dcec8855f41f0439102",
+  "workerSha256": "2856a0643e7cb4a17c57ec08dbdc39b16ec000a9a91c45a404e1b9f499a1b7be",
+  "interface": "runNavigator447({browser,url,fixture,output,budget,allocation})",
+  "functionalDelta": "NONE: full consumer differs only in hard-stop literal/error date; full worker differs only in hard-stop literal",
+  "browserStarted": false,
+  "limits": [
+    "Preparation-only; no browser/bodyedit/save acceptance",
+    "Parent must retain work/cleanup clocks and independently execute 447/448 even if one fails",
+    "No automatic resumption after 18 December stop"
+  ]
+}
