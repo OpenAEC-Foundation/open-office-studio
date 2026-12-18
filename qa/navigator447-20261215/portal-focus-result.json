@@ -1,0 +1,61 @@
+{
+  "status": "PASS_PURE_PORTAL_OBSERVER_AND_REAL_ADAPTER_SOURCE",
+  "checks": 38,
+  "negativeCases": [
+    "button retains focus",
+    "duplicate input including hidden stale portal",
+    "no input",
+    "wrong document despite matching raw tabtext",
+    "duplicate active tab",
+    "hidden active tab",
+    "wrong owner document",
+    "disconnected input",
+    "wrong portal root",
+    "not textarea",
+    "wrong test id",
+    "wrong story",
+    "wrong accessible name",
+    "readonly",
+    "disabled",
+    "no rect",
+    "inert or hidden",
+    "display none",
+    "visibility hidden",
+    "no Writer",
+    "two Writers",
+    "no visible canvas",
+    "no Navigator",
+    "two Navigators",
+    "modal",
+    "missing direct filename",
+    "duplicate direct filename",
+    "hidden filename",
+    "non-span filename",
+    "suffix lookalike is not exact filename"
+  ],
+  "sdk": {
+    "version": "0.5.1",
+    "indexSha256": "d17b7a630163623e99d73b8c4b3678397ec0598e332237df1e4737767799e58d",
+    "transformedSha256": "61cba6e5ccb39148a0aaa4f44bd39ea9d5fddc81b501e707f243cc2d1868eb70",
+    "textarea": "jsx(\"textarea\",{ref:j,className:\"paged-editor__yrs-input paged-editor__hidden-pm ProseMirror\",\"data-testid\":\"yrs-input\",\"data-yrs-story\":d,\"aria-label\":\"Document input\"",
+    "portal": "return typeof document<\"u\"&&document.body?createPortal(Nr,document.body):Nr"
+  },
+  "consumerSha256": "4b473f779b2cfe851b6d69a044aad8d8e0da271525636dcec8855f41f0439102",
+  "enabledBrowserRuns": 0,
+  "unchangedFunctions": [
+    "bodyKey",
+    "open",
+    "choose",
+    "save",
+    "waitCurrent",
+    "passive",
+    "milestone",
+    "validateRequest",
+    "withinParentDeadline"
+  ],
+  "limits": [
+    "Synthetic DOM records test the exact serialized observer; no live focus receiver or Enter success established",
+    "Ownership only qualified for one visible Writer and one active document in a fresh context",
+    "No old run result relabeled; old phase snapshot precedes Enter"
+  ]
+}

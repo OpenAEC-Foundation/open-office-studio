@@ -1,0 +1,171 @@
+{
+  "issue": 447,
+  "status": "REAL_HEADING_FIXTURE_QUALIFIED_UI_CONSUMER_DISABLED",
+  "consumerImplemented": true,
+  "executionEnabled": false,
+  "requestedInterface": "runNavigator447({browser,url,fixture,output,budget,allocation})",
+  "productCommit": "f8687bf94a09c60413b452e642af52d51a36728a",
+  "basis": "90a4be4bc2dd8c58cb066f2ac27b70d7f8dbfd9e",
+  "sourceFiles": [
+    {
+      "path": "src/tekst/navigator/engine.ts",
+      "sha256": "201309d4fff0e5d424dccba43f45670db23b9d76e05bd2bf9d12a66778fc9229"
+    },
+    {
+      "path": "src/tekst/navigator/Navigator.tsx",
+      "sha256": "a76a9ee4b2683a786b5f64880796db9969832403263fe72863a1bcb2dbe4e497"
+    },
+    {
+      "path": "src/tekst/navigator/navigator.css",
+      "sha256": "553e0840ebd7439bfab7f737e70fe540f7c5358c048571e642001472b4ad84f5"
+    },
+    {
+      "path": "src/OfficeStudio.tsx",
+      "sha256": "db51ffefdd413cdb29535a4f21d9575102a80ae0ca510988e0c6dd9425896db0"
+    },
+    {
+      "path": "src/lint/tekst-opdrachten.tsx",
+      "sha256": "7888ea362fc3d81bff0a7fcf52be0a2715755026759c4340400ce0be75ab0425"
+    },
+    {
+      "path": "src/lint/tekst.tsx",
+      "sha256": "2f4afafda750e805960ef4093e8201b875413f1489ee8b99aa875e1037d65094"
+    },
+    {
+      "path": "src/tekst/zoeken/ganaar.ts",
+      "sha256": "8961e3fcd79e7eea1435bdd38d3c2c5c491b67ddb760e27e3cdb2ee922a2e8df"
+    },
+    {
+      "path": "src/tekst/zoeken/ZoekPaneel.tsx",
+      "sha256": "cbe9adf3c4532bd6c05a222e8f6d1de40bd1b25be14355c462b09d2e168ec1c0"
+    },
+    {
+      "path": "src/lint/sneltoetsen.ts",
+      "sha256": "abc2676d00787c1af4ae47a5c4defd5aa9317609e8ca309939d05902c209a7a6"
+    },
+    {
+      "path": "src/tekst/bewerken/TekstBewerken.tsx",
+      "sha256": "220f8425801a6b376e36f1b98476554f14ceb2019375f5ba146b2fdde7ae48ea"
+    },
+    {
+      "path": "scripts/tekstnavigatie-compatibiliteit.ts",
+      "sha256": "0f91f5edbf41e97ce9b8cfdd62c3e8edfe35ae404f3c91724c5665b43375effa"
+    },
+    {
+      "path": "src/i18n/locales/en/ribbon.json",
+      "sha256": "08080634bea464281fc5dc4aab903c363dfb78ffd776be47000d9ceabb836c35"
+    },
+    {
+      "path": "src/i18n/locales/en/writer.json",
+      "sha256": "9fdaf8f3eb5e02d5a6ef177cf38d7aa41894f7408cd9c8ca6f4229a360a6ce7d"
+    },
+    {
+      "path": "src/i18n/locales/en/backstage.json",
+      "sha256": "919dd85b31396cf7817f2962bb9e2d75630df15640f272ad80ab720311318086"
+    },
+    {
+      "path": "scripts/writer-proefbuild.mjs",
+      "sha256": "473a26b8d77df82ad547cbe52fae355abb6ef2f5fb6e0498922b0af40914afe4"
+    },
+    {
+      "path": "src/TabBalk.tsx",
+      "sha256": "48199321beaecb1a26f6c89990d4224f4d48bf9e73d6433c8ac782838313f45c"
+    },
+    {
+      "path": "src/Ribbon.tsx",
+      "sha256": "18f62df19b4c30b2a65b4d7b028216c32af055353314d527fe34ca26763ed051"
+    },
+    {
+      "path": "src/openaec-lint/Lint.tsx",
+      "sha256": "2f0b62a1fc33a37f863f3aeb74eadcf3632695ff98990d61cca148e3a7982226"
+    },
+    {
+      "path": "src/OpslaanAlsDialoog.tsx",
+      "sha256": "64673350de62c548ab1ab1df7069147e4e8e3a3314d2a5f05e0476b80886bbc9"
+    }
+  ],
+  "existingFixtures": [
+    {
+      "path": "docs/tests/performance-audit-20261215/fixtures/synthetic-600.docx",
+      "paragraphs": 600,
+      "sha256": "002a5c93cdf1c3d71cb34fa3e82b2ea582c208014e0490201c3f922e2927a972"
+    },
+    {
+      "path": "docs/tests/performance-audit-20261215/fixtures/synthetic-3000.docx",
+      "paragraphs": 3000,
+      "sha256": "90f2cc52b22ea5c38244a0d64adb4117238fd9408942af5b30ad81910ba49f2a"
+    }
+  ],
+  "editWasmSha256": "1db32dd84eeae175faba0d3c8cf7b417548bcabb9eff658b4c12161a70336ae1",
+  "routes": [
+    "/",
+    "/office/"
+  ],
+  "workClock": "Parent work and cleanup clock; no new clock or allocation created",
+  "UIAndPlatformStatus": "NOTRUN",
+  "newBuildBrowserHostDownloadOrMainWrite": false,
+  "limits": [
+    "Original 600/3000 benchmark fixtures still have zero actual headings",
+    "New three-heading fixture qualified only with offline real-engine reads; browser case NOTRUN",
+    "No arbitrary viewport-point oracle is used or claimed",
+    "Source scroll callback and original engine tests unchanged"
+  ],
+  "qualifiedFixture": {
+    "path": "qa/navigator447-20261215/fixtures/three-headings.docx",
+    "sha256": "278ace9f78143dc951dc3b8b247549be8635b8c7af1c6731cace0e23db5f1eab",
+    "actualNativeHeadings": 3,
+    "nativeQualification": "qa/navigator447-20261215/fixture-native-qualification.json"
+  },
+  "limitedCase": [
+    "public Navigator button",
+    "real label click and Enter",
+    "actual focused document input",
+    "one-key heading edit",
+    "current marker readback",
+    "Undo/Redo visible heading",
+    "platform document start/end",
+    "real Save/Save As download",
+    "independent full DOCX paragraph/heading oracle",
+    "fresh context reopen and save/readback"
+  ],
+  "notQualified": [
+    "arbitrary Wheel/viewport-point acceptance",
+    "whole-app performance",
+    "native Windows/Linux/macOS acceptance"
+  ],
+  "hardStopUTC": "2026-12-18T14:30:00Z",
+  "windDownCET": "15:10",
+  "evidenceCleanupCET": "15:20",
+  "autoResume": false,
+  "qualificationWorkerSha256": "2856a0643e7cb4a17c57ec08dbdc39b16ec000a9a91c45a404e1b9f499a1b7be",
+  "validatorBinding": "Actual allocation app helper canonical LF source pin, exact raw-byte snapshot loaded in an owned deadline-supervised Node child; QA sibling is not used",
+  "qualificationClock": "Original workUntil, parent hard child timeout, synchronous commands clipped to remaining work minus 100ms; no new work clock",
+  "historicalRuntimeBoundary": {
+    "hardStopUTC": "2026-12-15T14:00:00Z",
+    "windDownCET": "14:40",
+    "evidenceCleanupCET": "14:50",
+    "baseline": "9b5f288e3d452a53739413570dbdf2f2b7975707"
+  },
+  "historicalClosureForReview": {
+    "commit": "3e7bb5ba5659cedf941ac1b10f83828e3cf4cae7",
+    "receiptSha256": "ff8c6306355fd70c5f2fae4f129d884e66d87814c76afbef5ae88a6e16d50eb9",
+    "findings": [
+      "R447-1",
+      "R447-2"
+    ],
+    "status": "DELTA_REVIEW_PENDING"
+  },
+  "runtimeResume": {
+    "date": "2026-12-18",
+    "baseline": "9b5f288e3d452a53739413570dbdf2f2b7975707",
+    "functionalReviewCommit": "e787e610e6acc270b4feaeb69978be213515244e",
+    "functionalReviewReceiptSha256": "9937b2feded742dcc2cce3a337a5d04248390bd841e25f9a0ec8d15bbfa0e9b1",
+    "runtimeReview": "PENDING_ROOT_DELTA_REVIEW",
+    "requiredParentAppSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "requiredParentAppTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+    "interface": "runNavigator447({browser,url,fixture,output,budget,allocation})",
+    "callerOwns": "browser/frontend/build/absolute clocks/host allocation; root only",
+    "caseIsolation": "447 and448 must execute independently in parent, no short-circuit on consumer failure",
+    "executionEnabled": false
+  }
+}

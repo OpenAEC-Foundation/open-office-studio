@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: import/default-disabled rejects before context or output creation
+ok 1 - import/default-disabled rejects before context or output creation
+  ---
+  duration_ms: 5.5422
+  type: 'test'
+  ...
+# Subtest: exact supported route /
+ok 2 - exact supported route /
+  ---
+  duration_ms: 0.4679
+  type: 'test'
+  ...
+# Subtest: exact supported route /office/
+ok 3 - exact supported route /office/
+  ---
+  duration_ms: 0.3614
+  type: 'test'
+  ...
+# Subtest: reject unauthorized
+ok 4 - reject unauthorized
+  ---
+  duration_ms: 0.4473
+  type: 'test'
+  ...
+# Subtest: reject wrong scope
+ok 5 - reject wrong scope
+  ---
+  duration_ms: 1.5083
+  type: 'test'
+  ...
+# Subtest: reject external origin
+ok 6 - reject external origin
+  ---
+  duration_ms: 0.249
+  type: 'test'
+  ...
+# Subtest: reject unsupported route
+ok 7 - reject unsupported route
+  ---
+  duration_ms: 4.632
+  type: 'test'
+  ...
+# Subtest: reject changed URL
+ok 8 - reject changed URL
+  ---
+  duration_ms: 0.2526
+  type: 'test'
+  ...
+# Subtest: reject wrong output
+ok 9 - reject wrong output
+  ---
+  duration_ms: 0.5617
+  type: 'test'
+  ...
+# Subtest: reject bad source
+ok 10 - reject bad source
+  ---
+  duration_ms: 0.3976
+  type: 'test'
+  ...
+# Subtest: reject bad QA inventory
+ok 11 - reject bad QA inventory
+  ---
+  duration_ms: 0.235
+  type: 'test'
+  ...
+# Subtest: reject expired work
+ok 12 - reject expired work
+  ---
+  duration_ms: 0.5241
+  type: 'test'
+  ...
+# Subtest: reject reset/extended reserve
+ok 13 - reject reset/extended reserve
+  ---
+  duration_ms: 0.1714
+  type: 'test'
+  ...
+# Subtest: reject unknown platform
+ok 14 - reject unknown platform
+  ---
+  duration_ms: 0.2124
+  type: 'test'
+  ...
+# Subtest: reject aborted
+ok 15 - reject aborted
+  ---
+  duration_ms: 0.333
+  type: 'test'
+  ...
+# Subtest: actual Q4 commands plus fill: darwin
+ok 16 - actual Q4 commands plus fill: darwin
+  ---
+  duration_ms: 0.1704
+  type: 'test'
+  ...
+# Subtest: actual Q4 commands plus fill: linux
+ok 17 - actual Q4 commands plus fill: linux
+  ---
+  duration_ms: 0.0464
+  type: 'test'
+  ...
+# Subtest: actual Q4 commands plus fill: win32
+ok 18 - actual Q4 commands plus fill: win32
+  ---
+  duration_ms: 0.0399
+  type: 'test'
+  ...
+# Subtest: parent abort/deadline never invokes a transport
+ok 19 - parent abort/deadline never invokes a transport
+  ---
+  duration_ms: 0.237
+  type: 'test'
+  ...
+# Subtest: in-flight helper cannot extend the parent deadline
+ok 20 - in-flight helper cannot extend the parent deadline
+  ---
+  duration_ms: 18.1416
+  type: 'test'
+  ...
+# Subtest: retain actual file and first ledger before an oracle FAIL
+ok 21 - retain actual file and first ledger before an oracle FAIL
+  ---
+  duration_ms: 10.7921
+  type: 'test'
+  ...
+# Subtest: reused Q4 WebSocket deny guard never connects
+ok 22 - reused Q4 WebSocket deny guard never connects
+  ---
+  duration_ms: 0.4834
+  type: 'test'
+  ...
+# Subtest: complete actual 7.8MB Git object hashes; old 1MiB-cap mutant is rejected
+ok 23 - complete actual 7.8MB Git object hashes; old 1MiB-cap mutant is rejected
+  ---
+  duration_ms: 358.992
+  type: 'test'
+  ...
+# Subtest: qualified actual validator rejects missing dist; unqualified sibling is never imported/called
+ok 24 - qualified actual validator rejects missing dist; unqualified sibling is never imported/called
+  ---
+  duration_ms: 129.8452
+  type: 'test'
+  ...
+# Subtest: tampering the actually selected validator rejects before any module code is imported
+ok 25 - tampering the actually selected validator rejects before any module code is imported
+  ---
+  duration_ms: 30.7789
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 750.4785
