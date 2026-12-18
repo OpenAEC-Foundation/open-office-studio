@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-18T08:32:09.028Z",
+  "status": "AUDITED_REAL_FAILURE_FOREIGN_ROOT_AT_INITIAL_CLICK_POINT",
+  "source": "55944b6442c90074f53e9c02659993582a575710",
+  "qa": "0ecf4ea6f99dd746d003a39711dfe88da81c5897",
+  "run": 50257068434,
+  "attempt": 1,
+  "job": 155006232339,
+  "artifact": 17208348323,
+  "archiveSha256": "918dd52a2f1ddd19a9313de79b2f2dd8ce71d7eeb1daf219debbccdd71f84b87",
+  "members": [
+    {
+      "name": "failure.png",
+      "bytes": 66888,
+      "sha256": "42df56fe53e154947b2a07489bad0415314663b6d7e0409ac0723f5b2cdde04d"
+    },
+    {
+      "name": "native-0-1-preflight.json",
+      "bytes": 8917,
+      "sha256": "279b30638f9c204d9895662c3e8177acd57cbd420183774312dfcd453ed971cc"
+    },
+    {
+      "name": "native-0-0-prepare.json",
+      "bytes": 8826,
+      "sha256": "e9fcacd6581ecb06c0cc6cfdc01680bcba7cf87fc155dc6f449b6166a64abb3d"
+    },
+    {
+      "name": "native-1-0-prepare.json",
+      "bytes": 9394,
+      "sha256": "cfb721743542172a9869d61f439e1cb119176246d33474b670aec5d618a70c78"
+    },
+    {
+      "name": "outer-supervisor.json",
+      "bytes": 578,
+      "sha256": "a5a57600940fe5984b01ecb580cdb2255808435b0823e150ee7ff904584d9de0"
+    },
+    {
+      "name": "outer-supervisor.json.stderr",
+      "bytes": 887,
+      "sha256": "6f1cd59f9fc9eac853030448792bfffd495ca1851b30c1aa640ba4e6dce32867"
+    },
+    {
+      "name": "outer-supervisor.json.stdout",
+      "bytes": 6555,
+      "sha256": "47066f3e01f71f0ac96432d9dd20b4ebabe9949ab0c60135a67829126dad6ceb"
+    },
+    {
+      "name": "parent-cleanup.json",
+      "bytes": 127,
+      "sha256": "e08afea8f236c5ab500fc2aec82dfb1edb8bbf69b5311275a2132baf03b13a3e"
+    },
+    {
+      "name": "preflight.docx",
+      "bytes": 36625,
+      "sha256": "7c7ec040e0556c45327a177458c0b960c4dfb0d8cd6150fe3db5b5523bc2b915"
+    },
+    {
+      "name": "preflight.png",
+      "bytes": 74097,
+      "sha256": "d58e3cd612cfe8b4d22c1fdd4e000ff027850e7a28dacf9cc3944d937ea92e5a"
+    },
+    {
+      "name": "qa-inputs.json",
+      "bytes": 6926,
+      "sha256": "3f65d1d2c138f702ab7ca52ac68bcfa38a02bdf260192f999cbea9bc74e1254d"
+    },
+    {
+      "name": "report.json",
+      "bytes": 24964,
+      "sha256": "89c761161a6711d542b194f154b2a2951e933e1fd48e9d12100a824302517ee5"
+    },
+    {
+      "name": "supervisor.json",
+      "bytes": 699,
+      "sha256": "8027b1b246ee19b5f0abfab22085047b03cc54cbcb5a3d3f63301c2cf007341b"
+    },
+    {
+      "name": "supervisor.json.stderr",
+      "bytes": 1200,
+      "sha256": "a53c93b1ff105f591954c8d9081ee48edcf005729c20540aea277dee95d6da9a"
+    },
+    {
+      "name": "supervisor.json.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "qaInputCount": 26,
+  "preflight": {
+    "text": "PREFLIGHT 435",
+    "characters": 13,
+    "docxSha256": "7c7ec040e0556c45327a177458c0b960c4dfb0d8cd6150fe3db5b5523bc2b915",
+    "xml": "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>\n<w:document xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:mo=\"http://schemas.microsoft.com/office/mac/office/2008/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:mv=\"urn:schemas-microsoft-com:mac:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\" mc:Ignorable=\"w14 wp14\"><w:body><w:p><w:r><w:t>PREFLIGHT 435</w:t></w:r></w:p><w:sectPr w:rsidR=\"00FC693F\" w:rsidRPr=\"0006063C\" w:rsidSect=\"00034616\"><w:pgSz w:w=\"12240\" w:h=\"15840\"/><w:pgMar w:top=\"1440\" w:right=\"1800\" w:bottom=\"1440\" w:left=\"1800\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/><w:cols w:space=\"720\"/><w:docGrid w:linePitch=\"360\"/></w:sectPr></w:body></w:document>",
+    "nativeCount": 26,
+    "firstNormalExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "processes": [
+    {
+      "pid": 3976,
+      "exe": "D:\\a\\_temp\\writer435-50257068434\\installed\\open-office-studio.exe",
+      "hash": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+      "startedAt": 1797582550112,
+      "windowsHide": false,
+      "stdout": "",
+      "stderr": "",
+      "identity": {
+        "pid": 3976,
+        "bytes": 85124608,
+        "version": "2026.50.1",
+        "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+        "signature": "NotSigned",
+        "birth": "2026-12-18T08:29:10.0226839Z",
+        "path": "D:\\a\\_temp\\writer435-50257068434\\installed\\open-office-studio.exe"
+      },
+      "canvasPoint": {
+        "x": 315,
+        "y": 352,
+        "width": 1028,
+        "height": 779
+      },
+      "nativeReceipts": [
+        "native-0-0-prepare.json",
+        "native-0-1-preflight.json"
+      ],
+      "nativeHwnd": 131470,
+      "focus": {
+        "tag": "TEXTAREA",
+        "body": true,
+        "story": "body",
+        "readOnly": false,
+        "documentHasFocus": true
+      },
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "at": 1797582561547
+      },
+      "normalExit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "pid": 9704,
+      "exe": "D:\\a\\_temp\\writer435-50257068434\\installed\\open-office-studio.exe",
+      "hash": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+      "startedAt": 1797582562397,
+      "windowsHide": false,
+      "stdout": "",
+      "stderr": "",
+      "identity": {
+        "signature": "NotSigned",
+        "version": "2026.50.1",
+        "sha256": "317671ee383cf3cf42a2bd7e4ec39ad38241fce9df417db905771ab2b8927428",
+        "path": "D:\\a\\_temp\\writer435-50257068434\\installed\\open-office-studio.exe",
+        "pid": 9704,
+        "bytes": 85124608,
+        "birth": "2026-12-18T08:29:22.3164735Z"
+      },
+      "canvasPoint": {
+        "x": 315,
+        "y": 328,
+        "width": 1028,
+        "height": 779
+      },
+      "nativeReceipts": [
+        "native-1-0-prepare.json"
+      ],
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "at": 1797582567178
+      }
+    }
+  ],
+  "failedPreparation": {
+    "softwareGenerated": true,
+    "pressedKeysBefore": [],
+    "finishedAt": 1797582566796,
+    "beforeIdentity": {
+      "birth": "2026-12-18T08:29:22.3164735Z",
+      "path": "D:\\a\\_temp\\writer435-50257068434\\installed\\open-office-studio.exe",
+      "pid": 9704
+    },
+    "phase": "prepare",
+    "status": "failed",
+    "observationBefore": {
+      "pid": 9704,
+      "visibleOwned": [
+        917886,
+        197156,
+        852542
+      ],
+      "qualifiedTargets": [
+        917886
+      ],
+      "windows": [
+        {
+          "hwnd": 917886,
+          "owner": 0,
+          "root": 917886,
+          "pid": 9704,
+          "thread": 9268,
+          "visible": true,
+          "enabled": true,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 1044,
+          "bottom": 788,
+          "caption": "writer435.docx — Open Office Studio (Text)",
+          "className": "Tauri Window"
+        },
+        {
+          "hwnd": 197156,
+          "owner": 0,
+          "root": 197156,
+          "pid": 9704,
+          "thread": 9268,
+          "visible": true,
+          "enabled": true,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 16,
+          "bottom": 16,
+          "caption": "org.openaec.office-studio-siw",
+          "className": "org.openaec.office-studio-sic"
+        },
+        {
+          "hwnd": 852542,
+          "owner": 0,
+          "root": 852542,
+          "pid": 9704,
+          "thread": 9268,
+          "visible": true,
+          "enabled": true,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 16,
+          "bottom": 16,
+          "caption": "",
+          "className": "Tao Thread Event Target"
+        },
+        {
+          "hwnd": 197162,
+          "owner": 917886,
+          "root": 197162,
+          "pid": 9704,
+          "thread": 9268,
+          "visible": false,
+          "enabled": false,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "caption": "Default IME",
+          "className": "IME"
+        },
+        {
+          "hwnd": 655940,
+          "owner": 197162,
+          "root": 655940,
+          "pid": 9704,
+          "thread": 9268,
+          "visible": false,
+          "enabled": false,
+          "minimized": false,
+          "rectRead": true,
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "caption": "MSCTFIME UI",
+          "className": "MSCTFIME UI"
+        }
+      ],
+      "hwnd": 917886,
+      "foreground": 131418,
+      "focusedRoot": 917886,
+      "foregroundPid": 9852,
+      "visible": true,
+      "enabled": true,
+      "minimized": false,
+      "guiInfoRead": true
+    },
+    "preparation": {
+      "postIdentity": {
+        "birth": "2026-12-18T08:29:22.3164735Z",
+        "path": "D:\\a\\_temp\\writer435-50257068434\\installed\\open-office-studio.exe",
+        "pid": 9704
+      },
+      "apartment": "MTA",
+      "exceptionHResult": -2146233088,
+      "requestIdentity": {
+        "birth": "2026-12-18T08:29:22.3164735Z",
+        "path": "D:\\a\\_temp\\writer435-50257068434\\installed\\open-office-studio.exe",
+        "pid": 9704
+      },
+      "focusRequested": true,
+      "click": {
+        "x": 315,
+        "y": 328,
+        "width": 1028,
+        "height": 779,
+        "clientWidth": 1028,
+        "clientHeight": 779,
+        "dpi": 96,
+        "inserted": 0,
+        "cleanupInserted": 0,
+        "screen": {
+          "x": 323,
+          "y": 329
+        },
+        "cursor": {
+          "x": 0,
+          "y": 0
+        },
+        "hitRoot": 131418,
+        "secondRoot": 0
+      },
+      "after": {
+        "pid": 9704,
+        "visibleOwned": [
+          917886,
+          197156,
+          852542
+        ],
+        "qualifiedTargets": [
+          917886
+        ],
+        "windows": [
+          {
+            "hwnd": 917886,
+            "owner": 0,
+            "root": 917886,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": true,
+            "enabled": true,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 1044,
+            "bottom": 788,
+            "caption": "writer435.docx — Open Office Studio (Text)",
+            "className": "Tauri Window"
+          },
+          {
+            "hwnd": 197156,
+            "owner": 0,
+            "root": 197156,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": true,
+            "enabled": true,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 16,
+            "bottom": 16,
+            "caption": "org.openaec.office-studio-siw",
+            "className": "org.openaec.office-studio-sic"
+          },
+          {
+            "hwnd": 852542,
+            "owner": 0,
+            "root": 852542,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": true,
+            "enabled": true,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 16,
+            "bottom": 16,
+            "caption": "",
+            "className": "Tao Thread Event Target"
+          },
+          {
+            "hwnd": 197162,
+            "owner": 917886,
+            "root": 197162,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": false,
+            "enabled": false,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "caption": "Default IME",
+            "className": "IME"
+          },
+          {
+            "hwnd": 655940,
+            "owner": 197162,
+            "root": 655940,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": false,
+            "enabled": false,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "caption": "MSCTFIME UI",
+            "className": "MSCTFIME UI"
+          }
+        ],
+        "hwnd": 917886,
+        "foreground": 131418,
+        "focusedRoot": 917886,
+        "foregroundPid": 9852,
+        "visible": true,
+        "enabled": true,
+        "minimized": false,
+        "guiInfoRead": true
+      },
+      "before": {
+        "pid": 9704,
+        "visibleOwned": [
+          917886,
+          197156,
+          852542
+        ],
+        "qualifiedTargets": [
+          917886
+        ],
+        "windows": [
+          {
+            "hwnd": 917886,
+            "owner": 0,
+            "root": 917886,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": true,
+            "enabled": true,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 1044,
+            "bottom": 788,
+            "caption": "writer435.docx — Open Office Studio (Text)",
+            "className": "Tauri Window"
+          },
+          {
+            "hwnd": 197156,
+            "owner": 0,
+            "root": 197156,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": true,
+            "enabled": true,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 16,
+            "bottom": 16,
+            "caption": "org.openaec.office-studio-siw",
+            "className": "org.openaec.office-studio-sic"
+          },
+          {
+            "hwnd": 852542,
+            "owner": 0,
+            "root": 852542,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": true,
+            "enabled": true,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 16,
+            "bottom": 16,
+            "caption": "",
+            "className": "Tao Thread Event Target"
+          },
+          {
+            "hwnd": 197162,
+            "owner": 917886,
+            "root": 197162,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": false,
+            "enabled": false,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "caption": "Default IME",
+            "className": "IME"
+          },
+          {
+            "hwnd": 655940,
+            "owner": 197162,
+            "root": 655940,
+            "pid": 9704,
+            "thread": 9268,
+            "visible": false,
+            "enabled": false,
+            "minimized": false,
+            "rectRead": true,
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "caption": "MSCTFIME UI",
+            "className": "MSCTFIME UI"
+          }
+        ],
+        "hwnd": 917886,
+        "foreground": 131418,
+        "focusedRoot": 917886,
+        "foregroundPid": 9852,
+        "visible": true,
+        "enabled": true,
+        "minimized": false,
+        "guiInfoRead": true
+      }
+    },
+    "physicalHID": false,
+    "startedAt": 1797582566121,
+    "beforeActionIdentity": {
+      "birth": "2026-12-18T08:29:22.3164735Z",
+      "path": "D:\\a\\_temp\\writer435-50257068434\\installed\\open-office-studio.exe",
+      "pid": 9704
+    },
+    "error": "Exception calling \"Click\" with \"3\" argument(s): \"Unqualified client point or obscured window\""
+  },
+  "supervisors": [
+    {
+      "name": "supervisor.json",
+      "source": "55944b6442c90074f53e9c02659993582a575710",
+      "tree": "daa88666552ce6194da294643d77d0e9c0b1616a",
+      "qa": "0ecf4ea6f99dd746d003a39711dfe88da81c5897",
+      "nonce": "a121fabf21822db104901dedf6358762c15a67ed62e6bed7018ede2df1e348f2",
+      "status": "FAIL",
+      "supervisorPid": 6968,
+      "deadlineEpochMs": 1797584412658,
+      "startedEpochMs": 1797582538136,
+      "ownedChildPid": 7712,
+      "timedOut": false,
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "ownedRootExitObserved": true,
+      "finishedEpochMs": 1797582571459,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "a53c93b1ff105f591954c8d9081ee48edcf005729c20540aea277dee95d6da9a"
+    },
+    {
+      "name": "outer-supervisor.json",
+      "scope": "pnpm + public contracts + native in one absolute clock",
+      "qa": "0ecf4ea6f99dd746d003a39711dfe88da81c5897",
+      "status": "FAIL",
+      "supervisorPid": 6576,
+      "deadlineEpochMs": 1797584292658,
+      "startedEpochMs": 1797582524563,
+      "ownedChildPid": 564,
+      "timedOut": false,
+      "exitCode": 1,
+      "signal": null,
+      "error": null,
+      "ownedRootExitObserved": true,
+      "finishedEpochMs": 1797582571578,
+      "stdoutSha256": "47066f3e01f71f0ac96432d9dd20b4ebabe9949ab0c60135a67829126dad6ceb",
+      "stderrSha256": "6f1cd59f9fc9eac853030448792bfffd495ca1851b30c1aa640ba4e6dce32867"
+    }
+  ],
+  "parentCleanup": {
+    "forcedPids": [],
+    "policyRestoreCompleted": true,
+    "errors": [],
+    "finishedAt": "2026-12-18T08:29:32.0896696Z"
+  },
+  "observations": [
+    "DOM/editor point was retained; nativeDPI96 and client/viewport equality passed",
+    "ClientToScreen mapped315,328 to323,329; first physical root131418 differs from qualified own root917886",
+    "The hit root equals the recorded foreground root, whose PID9852 is foreign to own9704",
+    "ValidatePoint stopped before cursor placement, secondhit or SendInput: cursor0/secondRoot0/inserted0 are unfilled defaults, not failed runtime returns",
+    "No click down/up occurred on this failing path, so no partialmouse-release cleanup was reached",
+    "Exact13-char preflight save and firstnormalclose passed; newPID rendered saved text but failed preparation",
+    "Canonical clipboard/paste/25DOCX/history/mainreopen NOTRUN"
+  ],
+  "limits": [
+    "ForeignforegroundPID9852 and window131418 are not further described; no claim about their identity/intent or why the mapped point hit them",
+    "DOM precondition derives from successful frozen consumer codepath; no independent post-helper DOM hit snapshot was captured",
+    "Visible rendered content does not prove nativeforeground or complete reopen acceptance",
+    "No product formatting/save regression, arbitrary DPI or physical-HID claim",
+    "Cleanup receipts are owned process/browser/policy returns, not global process/COM inventory or temporaryinstall deletion"
+  ],
+  "cleanup": {
+    "reviewerLocalGUI": false,
+    "reviewerClipboard": false,
+    "reviewerCapture": false,
+    "reviewerHost": false,
+    "reviewerPackageDownloads": 0,
+    "reviewerDriverEdits": 0
+  }
+}
