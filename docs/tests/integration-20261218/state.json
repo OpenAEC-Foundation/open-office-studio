@@ -23,11 +23,13 @@
   "intake": {
     "447": "9074b1e686bf1942625378339ba0f49fb80bd31e",
     "448": "7c71b0d87c62daefede8c407f7c762f4c751aaf7",
-    "parent": "310ea91c; author preparing final consumer/review bindings; runtimeReady=false until final leaf and peer closure",
+    "parent": "6dedc77d68fae0c930520f77dec2168073ed4d99",
     "66PR": 453,
     "recoveryLoadPR": 454,
     "447Review": "6ec7dece6a82bc1bc1340c917e94f8138d1f7bce",
-    "448Review": "610d43cacfd57bd1bbfbb8463a126aa0bdf16850"
+    "448Review": "610d43cacfd57bd1bbfbb8463a126aa0bdf16850",
+    "parentReview": "497d23280996c3927d4353484e26d5ed46d6fab8",
+    "parentReviewSHA256": "333ee8d769c5a794f0184727e52eafd3c87150b8130374496352e6509c817352"
   },
   "sources": {
     "browserAcceptanceAPP": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
@@ -48,7 +50,7 @@
     {
       "id": 50256014944,
       "scope": "454 standard three-platform browser",
-      "status": "RUNNING"
+      "status": "SUCCESS all3OS; independent offline audit deee6a13/efc55f88"
     },
     {
       "id": 50257068434,
@@ -60,6 +62,27 @@
       "id": 50255904880,
       "scope": "454 automatic spreadsheet matrix",
       "status": "SUCCESS"
+    },
+    {
+      "id": 50258127826,
+      "job": 155009740037,
+      "scope": "435 c5c2 owned-window-order",
+      "status": "AUDITED_FAIL_FOREIGN_HIT_AFTER_ACCEPTED_OWN_ORDER_REQUEST; canonical NOTRUN; further experiments on same boundary stopped"
+    },
+    {
+      "id": 50258558705,
+      "job": 155011196374,
+      "scope": "LinuxA2 cc20 no-build original747",
+      "status": "JOB_SUCCESS; independent actual audit pending, passive diagnosticComplete=false/errors retained; no old-failure cause/fix claim"
+    },
+    {
+      "id": 50259328069,
+      "scope": "447448 independent3OSx2cases",
+      "source": "6dedc77d68fae0c930520f77dec2168073ed4d99",
+      "application": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "status": "RUNNING six independent jobs",
+      "issuedAtUTC": "2026-12-18T08:43:09Z",
+      "stopAtUTC": "2026-12-18T09:31:09Z"
     }
   ],
   "proof435": {
@@ -69,9 +92,9 @@
     "members": 15,
     "cache": ".local/integration-20261218/writer435-allocation1"
   },
-  "linuxA2": "abf719586c985650e59b9285870737788a18ccd0 blocked by independently reproduced pidfd_open ESRCH cleanup race; same author narrow closure; no allocation",
+  "linuxA2": "cc20 narrow cleanup closure peer48f001cf/source PASS, exact official747 package verified on isolated host, coreRasterPASS; actual audit odf pending diagnostics/XML/cleanup limits",
   "automaticResume": false,
-  "updatedAtUTC": "2026-12-18T08:34:05.054Z",
+  "updatedAtUTC": "2026-12-18T08:45:19.381Z",
   "proof435R2": {
     "artifact": 17208348323,
     "sha256": "918dd52a2f1ddd19a9313de79b2f2dd8ce71d7eeb1daf219debbccdd71f84b87",
@@ -82,8 +105,22 @@
     "auditSHA256": "2bc4b9838b0b252370f0506013232aded5b04bfab2ce924f40d680dcd1688d5f"
   },
   "next435": {
-    "source": "c5c2319ec4d2d0de5739255f58724da19afca59c",
-    "status": "PENDING_PEER_REVIEW; no allocation",
-    "changes": "one owned non-topmost HWND_TOP before existing native hit tests"
+    "status": "STOPPED same native foreground/hit boundary; no automatic retry",
+    "audit": "70d63af1115552f7fd464e6d0f7cc4545d96a346",
+    "auditSHA256": "a4e67f317fe95123a1776e39050e87bfc5733275ffc09c6c4ada3afa6d0c9fbe"
+  },
+  "proof435R3": {
+    "artifact": 17208844911,
+    "bytes": 182038,
+    "sha256": "6f2932ebe7a801d69597bc03d750ec29762b2bb7d2a7de0b9525be4a4fda7de3",
+    "members": 15,
+    "cache": ".local/integration-20261218/writer435-allocation3"
+  },
+  "proofLinuxA2": {
+    "artifact": 17210120355,
+    "bytes": 1119860,
+    "sha256": "f1336864d5ec5f027787d1e254eff871d5132d1fa998ee6ae049e8cdb4f41a77",
+    "members": 41,
+    "cache": ".local/integration-20261218/linux-a2-allocation1"
   }
 }
