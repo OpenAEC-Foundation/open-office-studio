@@ -1,0 +1,72 @@
+{
+  "status": "AUTHOR_NARROW_CLOSURE_PASS_AWAITING_SAME_ASTRA_REVIEW_RUNTIME_NOTRUN",
+  "createdUTC": "2026-12-18T09:54:33.023234+00:00",
+  "issue": 448,
+  "reviewBase": "87ea83a10f121b5d7125757a3509a16479c569a2",
+  "findings": [
+    "A accepted enUS/enGB/enGB/enUS key values without input/change",
+    "B accepted input/change target value before keydown already at target"
+  ],
+  "actualPreviousFunctionsAcceptedBothCountermodels": true,
+  "actualClosureFunctionsRejectBothCountermodels": true,
+  "ARequirement": "All four native own connected/focused ArrowUp key observations must remain en-US; no input/change",
+  "BRequirement": "Exactly keydown(previous) -> input(target) -> change(target) -> keyup(target), same owned focused connected SELECT, stable focus/context, no modifiers/extra events",
+  "passiveMetadataOnlyAdded": [
+    "ownTarget",
+    "targetConnected",
+    "targetFocused"
+  ],
+  "optionLabelProvenance": "contexts[ordinal=7].localeDiagnostics[1].observation.dom.rememberedSelect",
+  "unchanged": [
+    "10 values/English labels",
+    "APP source hashes",
+    "10 Playwright module/type hashes",
+    "lock e33a6acf from QA b1e3",
+    "fixture HTML",
+    "default-disabled request",
+    "neutral packet parameters",
+    "A/B input actions",
+    "all clocks",
+    "module identity gate",
+    "late resource cleanup",
+    "primary error preservation"
+  ],
+  "allOtherExportedFunctionsEqualPriorSource": 11,
+  "checks": {
+    "pass": 58,
+    "fail": 0,
+    "syntax": "PASS",
+    "baselineControlsRetained": 45,
+    "newControls": 13,
+    "kind": "PURE_ACTUAL_FUNCTIONS_WITH_FAKES_NOT_BROWSER_ACCEPTANCE"
+  },
+  "manifestSHA256": "d87e833cebb028c07911f3e8e0aefe0b835a274c7d7b681f82b660c43a65cb08",
+  "runtimeInventory": {
+    "control.mjs": "f1ae5ed1915fd4c2f36330dab4ba436b59018ca2c75edc7b6c9c03ae0fa4ba85",
+    "fixture.html": "a03c67af4813c32746343a94677319ec1146237caea0c659b5d8955ac0b500d6",
+    "pins.json": "4f60ffb7bafc65faee853f1f5dfeaaf6fdacb4c57d343bd0127738fc2a7ef639",
+    "request.disabled.json": "5a6b118779f2b158d1cc4ea4bfb8fe0e18e36b0514e0ee7830f6214682a518ef"
+  },
+  "closureControlLogSHA256": "5dfea282c5096d2bc42811f0f134509e91a36f76983b4326c678d2445a7af624",
+  "defaultAuthorized": false,
+  "execution": {
+    "browser": false,
+    "CI": false,
+    "GET": false,
+    "host": false,
+    "app": false,
+    "GUI": false,
+    "clipboard": false,
+    "capture": false,
+    "build": false
+  },
+  "oldMacFailures": "PRESERVED",
+  "reviewAuthority": "Source review requested; no run/APP-route authority",
+  "stopPolicy": {
+    "date": "2026-12-18",
+    "windDownCET": "15:10",
+    "proofCleanupCET": "15:20",
+    "hardStopCET": "15:30",
+    "autoResume": false
+  }
+}

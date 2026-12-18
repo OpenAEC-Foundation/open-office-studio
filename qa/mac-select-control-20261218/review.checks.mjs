@@ -4,9 +4,12 @@ import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
+import * as current from './control.mjs';
 import { qualify, neutralPackets, sendNeutralPair, Owned, finish, bounded, observeControl,
   requireState, requireBaseline, requireCommit, retainFailure, verifyToolBytes, runMacSelectControl, physicalPointer } from './control.mjs';
 const HERE=dirname(fileURLToPath(import.meta.url));
@@ -51,7 +54,9 @@ test('expired or aborted transport cannot send a packet',async()=>{
 
 function state(){return {url:'about:blank',scripts:0,formCount:1,fieldCount:1,root:true,connected:true,
   htmlTruncated:false,optionCount:10,dropped:0,errors:[],options:pins.options,platform:'MacIntel',documentFocus:true,focus:true,value:'en-US',events:[]};}
-const key=(type,value='en-US')=>({type,key:'ArrowUp',trusted:true,target:'SELECT',focus:true,connected:true,value});
+const key=(type,value='en-US')=>({type,key:type==='keydown'||type==='keyup'?'ArrowUp':'',
+  code:type==='keydown'||type==='keyup'?'ArrowUp':'',trusted:true,target:'SELECT',ownTarget:true,
+  targetConnected:true,targetFocused:true,focus:true,connected:true,documentFocus:true,url:'about:blank',value});
 test('actual baseline requires exact native noncommit instead of promoting a successful normal SELECT',()=>{
   const s=state();s.events=['keydown','keyup','keydown','keyup'].map(t=>key(t));requireState(s,pins.options);requireBaseline(s);
   for(const mutate of [s=>s.value='nl-NL',s=>s.events.push({type:'change'}),s=>s.events[0].trusted=false,s=>s.events[0].target='BODY',s=>s.focus=false]){
@@ -87,6 +92,7 @@ test('actual passive observer caps state and never dispatches, selects or preven
   let s=window.__macSelectControl.read();assert.equal(s.events.length,96);assert.equal(s.dropped,904);
   assert.equal(s.events[0].key.length,32);assert.equal(s.html.length,65536);assert.equal(s.htmlTruncated,true);
   assert.equal(field.value,'en-US');
+  assert.equal(s.events[0].ownTarget,true);assert.equal(s.events[0].targetConnected,true);assert.equal(s.events[0].targetFocused,true);
 });
 
 for(const mode of ['pass','overlay','multiple','disabled','moving','intercepted'])
@@ -147,7 +153,8 @@ test('actual fixed public-module/lock hashes qualify, tampering rejects before a
   const actual=await verifyToolBytes(process.env.OOS448_CORE_ROOT,process.env.OOS448_LOCK_PATH,pins);
   assert.equal(actual.version,'1.62.1');assert.equal(Object.keys(actual.hashes).length,10);
   const dir=await mkdtemp(join(tmpdir(),'mac-select-control-'));
-  t.after(()=>rm(dir,{recursive:true,force:true}));
+  t.after(()=>{assert.equal(dirname(resolve(dir)),resolve(tmpdir()));assert.ok(basename(dir).startsWith('mac-select-control-'));
+    return rm(dir,{recursive:true,force:true});});
   await writeFile(join(dir,'index.js'),'throw Error("UNQUALIFIED_IMPORT_MUST_NOT_RUN")');
   await assert.rejects(verifyToolBytes(dir,process.env.OOS448_LOCK_PATH,pins),/index.js/);
 });
@@ -157,4 +164,48 @@ test('runtime inventory and fixed fixture contain no app URL/script/inline handl
   const html=await readFile(join(HERE,'fixture.html'),'utf8');
   assert.equal((html.match(/<option /g)??[]).length,10);assert.ok(!/<script|\bon\w+=|https?:|<iframe/i.test(html));
   assert.equal((html.match(/selected=""/g)??[]).length,1);assert.match(html,/value="en-US" selected=""/);
+});
+
+async function oldProofFunctions(t) {
+  const dir=await mkdtemp(join(tmpdir(),'mac-select-prior-'));
+  t.after(()=>{assert.equal(dirname(resolve(dir)),resolve(tmpdir()));assert.ok(basename(dir).startsWith('mac-select-prior-'));
+    return rm(dir,{recursive:true,force:true});});
+  const source=execFileSync('git',['show','87ea83a10f121b5d7125757a3509a16479c569a2:qa/mac-select-control-20261218/control.mjs']);
+  const file=join(dir,'prior.mjs');await writeFile(file,source);return import(pathToFileURL(file).href);
+}
+test('Astra exact A countermodel accepted by actual 87ea and rejected by actual closure',async t=>{
+  const prior=await oldProofFunctions(t),s=state();
+  s.events=['en-US','en-GB','en-GB','en-US'].map((value,i)=>key(i%2?'keyup':'keydown',value));
+  assert.doesNotThrow(()=>prior.requireBaseline(s));
+  assert.throws(()=>requireBaseline(s));
+});
+test('Astra exact B pre-key input/change countermodel accepted by actual 87ea and rejected by closure',async t=>{
+  const prior=await oldProofFunctions(t),s=state();s.value='en-GB';
+  s.events=['input','change','keydown','keyup'].map(type=>key(type,'en-GB'));
+  assert.doesNotThrow(()=>prior.requireCommit(s,'en-GB','en-US',0));
+  assert.throws(()=>requireCommit(s,'en-GB','en-US',0));
+});
+for(const [name,mutate] of [
+  ['wrong previous keydown',s=>s.events[0].value='en-GB'],
+  ['change before input',s=>[s.events[1],s.events[2]]=[s.events[2],s.events[1]]],
+  ['extra intervening value',s=>s.events.splice(2,0,key('input','nl-NL'))],
+  ['extra pointer',s=>s.events.splice(2,0,key('click','en-GB'))],
+  ['foreign SELECT same tag',s=>s.events[1].ownTarget=false],
+  ['target disconnected',s=>s.events[1].targetConnected=false],
+  ['target not focused',s=>s.events[1].targetFocused=false],
+  ['document blurred',s=>s.events[1].documentFocus=false],
+  ['context changed',s=>s.events[1].url='about:blank#changed'],
+])test('strict B causal proof rejects '+name,()=>{
+  const s=state();s.value='en-GB';s.events=[key('keydown'),key('input','en-GB'),key('change','en-GB'),key('keyup','en-GB')];
+  mutate(s);assert.throws(()=>requireCommit(s,'en-GB','en-US',0));
+});
+test('second strict B pair accepts only enGB keydown to nlNL exact transition',()=>{
+  const s=state();s.value='nl-NL';s.events=[key('keydown','en-GB'),key('input','nl-NL'),key('change','nl-NL'),key('keyup','nl-NL')];
+  requireCommit(s,'nl-NL','en-GB',0);assert.throws(()=>requireCommit(s,'nl-NL','en-US',0));
+});
+test('all other actual exported runtime functions remain byte-equivalent to 87ea',async t=>{
+  const prior=await oldProofFunctions(t);
+  assert.deepEqual(Object.keys(current),Object.keys(prior));
+  for(const name of Object.keys(current))if(!['observeControl','requireBaseline','requireCommit'].includes(name))
+    assert.equal(current[name].toString(),prior[name].toString(),name);
 });
