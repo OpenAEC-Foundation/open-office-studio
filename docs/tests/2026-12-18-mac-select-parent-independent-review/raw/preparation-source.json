@@ -1,0 +1,24 @@
+{
+  "status": "PREPARATION_READ_ONLY_FINAL_MODULE_AND_PEER_PENDING_NO_SOURCEPASS",
+  "head": "44d310f47de54b325eba22b968100186e2ec934b",
+  "tree": "edf86d57d3a6e7d42c48a508da1b2bc8d5087916",
+  "base": "b1e3d12f6a0bd6784e17fa8de848f34ea346a781",
+  "manifest": {
+    "entries": 103,
+    "sha256": "843e84985481879a517bf4151fcbf3f22153d0945cff1596732368f39fe69ea1",
+    "canonicalGitBytesVerified": true
+  },
+  "unchangedPrimitives": [
+    "own-command.mjs",
+    "network.mjs",
+    "plan.mjs",
+    "qualify.mjs",
+    "checkpoint.mjs",
+    "app-inputs.json"
+  ],
+  "independentPureMethods": 4,
+  "findingsAtThisPreparation": [],
+  "gates": "control/module/peer constants null, control.ready/runtimeReady false; no execution request qualifies",
+  "cleanupSourceReview": "Own browser/context creation tracked; deny-before-returning context; bounded all-pending/context/browser close in finally; first error object retained; missing/late cleanup turns statusFAIL. Actual asynchronous lifecycle NOTRUN.",
+  "remaining": "Final immutable module+peer/result/allocation/allowed-source-prefix binding and final parent source review required. No interimPASS or runtimeGO."
+}
