@@ -9,7 +9,11 @@ import { useTranslation } from "react-i18next";
 import type { PptxEditorApi } from "@betteroffice/pptx-react";
 import { GalleryVerticalEnd, Paintbrush, Palette } from "lucide-react";
 import { RibbonFout } from "../Ribbon";
-import { useEditorApi } from "../lint/editorApi";
+import {
+  meldWijziging,
+  useEditorApi,
+  useEditorZichtbaar,
+} from "../lint/editorApi";
 import { DiaKnop, huidigeIndex } from "../lint/presentatie-acties";
 import { Dialoog } from "../werkruimte/Dialoog";
 import { diaKeuze } from "./voetteksten";
@@ -46,6 +50,8 @@ import {
   THEMAS,
   valideerThema,
   verwijderLayout,
+  enkeleLayoutMetGeschiedenis,
+  wijzigEnkeleLayout,
   type Achtergrond,
   type OntwerpInfo,
   type Thema,
@@ -110,12 +116,28 @@ export function DiaOntwerp() {
   const { t } = useTranslation("presentation"),
     { presentatie: api, herlaad } = useEditorApi();
   const meld = useContext(RibbonFout);
+  const zichtbaar = useEditorZichtbaar();
+  const actueel = useRef({ api, zichtbaar, gemonteerd: true });
+  actueel.current = { api, zichtbaar, gemonteerd: true };
+  const layoutBezig = useRef(false);
+  useEffect(() => {
+    actueel.current.gemonteerd = true;
+    return () => {
+      actueel.current.gemonteerd = false;
+    };
+  }, []);
   const bewerkbaar = useSyncExternalStore(
     (l) => api?.commands.subscribe(l) ?? (() => {}),
     () => api?.commands.getState("insertSlide").enabled ?? false,
   );
   const [begin, setBegin] = useState<Begin | null>(null),
     [laden, setLaden] = useState(false);
+  const huidigVenster = useRef<Begin | null>(begin);
+  huidigVenster.current = begin;
+  function sluitVenster() {
+    huidigVenster.current = null;
+    setBegin(null);
+  }
   const fout = (e: unknown) =>
     e instanceof OntwerpFout
       ? t(`design.errors.${e.code}`)
@@ -130,7 +152,7 @@ export function DiaOntwerp() {
           modus === "themes"
             ? leesOntwerpMetThema(bytes, index)
             : { info: leesOntwerp(bytes) };
-      setBegin({
+      const geopend: Begin = {
         api,
         modus,
         ...actueel,
@@ -138,7 +160,9 @@ export function DiaOntwerp() {
         index,
         selectie: leesWeergave(herlaad).selectie,
         versie: api.handle.version(),
-      });
+      };
+      huidigVenster.current = geopend;
+      setBegin(geopend);
     } catch (e) {
       meld(fout(e));
     } finally {
@@ -165,8 +189,36 @@ export function DiaOntwerp() {
       {begin && begin.api === api && (
         <OntwerpVenster
           begin={begin}
-          sluit={() => setBegin(null)}
+          sluit={sluitVenster}
           fout={fout}
+          enkeleLayout={async (selectie, layout) => {
+            if (layoutBezig.current || !api) throw new OntwerpFout("missing");
+            layoutBezig.current = true;
+            try {
+              const gewijzigd = await wijzigEnkeleLayout(
+                api,
+                {
+                  selectie,
+                  layout,
+                  reset: false,
+                  versie: begin.versie,
+                  dias: begin.info.dias,
+                },
+                () =>
+                  actueel.current.gemonteerd &&
+                  actueel.current.zichtbaar &&
+                  actueel.current.api === api &&
+                  huidigVenster.current === begin,
+              );
+              if (gewijzigd) {
+                api.refresh();
+                meldWijziging(api.handle);
+              }
+              sluitVenster();
+            } finally {
+              layoutBezig.current = false;
+            }
+          }}
           opslaan={async (werk) => {
             if (
               !api ||
@@ -179,7 +231,7 @@ export function DiaOntwerp() {
             if (api.handle.version() !== begin.versie)
               throw new OntwerpFout("missing");
             const nieuw = werk(bytes);
-            setBegin(null);
+            sluitVenster();
             herlaad.vervang(nieuw, { dia: begin.index });
           }}
         />
@@ -193,11 +245,13 @@ function OntwerpVenster({
   sluit,
   opslaan,
   fout,
+  enkeleLayout,
 }: {
   begin: Begin;
   sluit: () => void;
   opslaan: (werk: (bytes: Uint8Array) => Uint8Array) => Promise<void>;
   fout: (e: unknown) => string;
+  enkeleLayout: (selectie: number[], layout: string) => Promise<void>;
 }) {
   const { t } = useTranslation("presentation"),
     { herlaad } = useEditorApi();
@@ -267,6 +321,23 @@ function OntwerpVenster({
       .finally(() => setBezig(false));
   }
   function toepassen() {
+    if (modus === "layouts") {
+      let gekozen: number[];
+      try {
+        gekozen = selectie();
+      } catch (e) {
+        setMelding(fout(e));
+        return;
+      }
+      if (enkeleLayoutMetGeschiedenis(gekozen, reset)) {
+        setBezig(true);
+        setMelding("");
+        void enkeleLayout(gekozen, deel)
+          .catch((e) => setMelding(fout(e)))
+          .finally(() => setBezig(false));
+        return;
+      }
+    }
     uitvoeren((bytes) => {
       if (modus === "layouts")
         return pasLayoutToe(bytes, selectie(), deel, reset);
@@ -444,6 +515,14 @@ function OntwerpVenster({
   );
   const beeldFout = (e: unknown) =>
     e instanceof OntwerpFout ? fout(e) : t(`pictures.errors.${e instanceof AfbeeldingFout ? e.code : "invalid"}`);
+  let liveLayout = false;
+  if (modus === "layouts" && layout) {
+    try {
+      liveLayout = enkeleLayoutMetGeschiedenis(selectie(), reset);
+    } catch {
+      /* Ongeldige reeks blijft op de gewaarschuwde route. */
+    }
+  }
   if (beelden.length) return (
     <BeeldVenster
       begin={{ afbeeldingen: beelden, keuze: beelden[0].id }}
@@ -479,7 +558,7 @@ function OntwerpVenster({
       }
     >
       <fieldset disabled={bezig}>
-        <p>{t("design.reload")}</p>
+        <p>{t(liveLayout ? "design.singleLayoutHistory" : "design.reload")}</p>
         {(modus !== "background" || bgDoel === "slides") && (
           <div className="ontwerp-doel">
             <label>
