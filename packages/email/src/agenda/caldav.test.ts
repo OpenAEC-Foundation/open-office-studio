@@ -23,6 +23,7 @@ import {
   syncBewerkingen,
   bewaarWachtrij,
   inWachtrij,
+  verwerkWachtrij,
   leesWachtrij,
   metWachtrij,
   terugNaVerplaatsing,
@@ -481,6 +482,81 @@ describe("CalDAV: wachtrij voor als de server weg is (#103)", () => {
     // Een nieuw item dat weer weg is, hoeft niet naar de server.
     const nieuw = inWachtrij([], zet("Nieuw", { nieuw: true, etag: undefined }));
     expect(inWachtrij(nieuw, { ...zet(""), soort: "wis", afspraken: [] })).toEqual([]);
+  });
+
+  it("bewaart de offline wijziging bij 412 en verstuurt het conflict ook na herladen niet opnieuw", async () => {
+    const uid = "a@test";
+    const origineel = afspraak(uid, { kalender: werk.id, titel: "Eerst", bron: { href, etag: '"v1"' } });
+    const lokaal = { ...origineel, titel: "Lokaal" };
+    const [bewerking] = syncBewerkingen([origineel], [lokaal], [werk]);
+    const serverItem = { href, etag: '"v2"', ics: ics(uid, "Server") };
+    const kalender = { ...werk, caldav: { ...werk.caldav!, onderdelen: ["VEVENT" as const] } };
+    const { stuur, gevraagd } = server({
+      [`REPORT ${werk.caldav!.href}`]: antwoord(207, report([serverItem])),
+      [`PUT ${href}`]: antwoord(412),
+    });
+    const offline = vi.fn(async () => { throw "netwerk"; });
+    await expect(schrijf(offline, account, bewerking)).rejects.toBe("netwerk");
+    expect(bewaarWachtrij(werk.id, inWachtrij([], bewerking))).toBe(true);
+
+    let lijst = [lokaal];
+    for (let keer = 0; keer < 2; keer++) {
+      let rij = leesWachtrij(werk.id);
+      const inhoud = await haalAfspraken(stuur, account, kalender, { van: new Date("2026-12-01"), tot: new Date("2027-01-01") });
+      expect(inhoud.afspraken[0]).toMatchObject({ titel: "Server", bron: { etag: '"v2"' } });
+      lijst = verversKalender(lijst, werk.id, inhoud, rij);
+      expect(lijst).toEqual([lokaal]);
+      const online = await verwerkWachtrij(() => rij, (rest) => {
+        rij = rest;
+        expect(bewaarWachtrij(werk.id, rest)).toBe(true);
+      }, async (b) => (await schrijf(stuur, account, b)).soort);
+      expect(online).toBe(true);
+      expect(leesWachtrij(werk.id)).toEqual([{ ...bewerking, conflict: true }]);
+    }
+    // Ook een rechtstreekse schrijfpoging van het bewaarde conflict gaat niet naar de server.
+    expect(await schrijf(stuur, account, leesWachtrij(werk.id)[0])).toEqual({ soort: "conflict" });
+    expect(gevraagd.map((v) => v.methode)).toEqual(["REPORT", "PUT", "REPORT"]);
+    expect(gevraagd[1]).toMatchObject({ url: href, alsGelijk: '"v1"' });
+    expect(gevraagd[1].alsNieuw).toBeUndefined();
+    expect(gevraagd[1].inhoud).toContain("SUMMARY:Lokaal");
+  });
+
+  it("synchroniseert andere items eenmaal en laat ook een bewerkt conflict lokaal", async () => {
+    const conflict = zet("Lokaal", { conflict: true });
+    const aangepast = inWachtrij([conflict], zet("Aangepast", { etag: '"v2"' }));
+    expect(aangepast).toEqual([zet("Aangepast", { conflict: true })]);
+    const ander = zet("Tweede", { uid: "b@test", href: href.replace("a.ics", "b.ics"), afspraken: [afspraak("b@test")] });
+    const { stuur, gevraagd } = server({ [`PUT ${ander.href}`]: antwoord(204, "", { etag: '"v2"' }) });
+    let rij = [...aangepast, ander];
+    const sync = () => verwerkWachtrij(() => rij, (rest) => { rij = rest; }, async (b) => (await schrijf(stuur, account, b)).soort);
+    expect(await sync()).toBe(true);
+    expect(await sync()).toBe(true);
+    expect(rij).toEqual(aangepast);
+    expect(gevraagd).toHaveLength(1);
+    expect(gevraagd[0]).toMatchObject({ methode: "PUT", url: ander.href, alsGelijk: '"v1"' });
+    // Verwijderen van de lokale conflictversie mag geen DELETE op de server worden.
+    expect(inWachtrij(rij, { ...zet(""), soort: "wis", afspraken: [] })).toEqual([]);
+  });
+
+  it("zet na ontkoppeling tijdens de eerste PUT geen conflict terug en schrijft niet verder", async () => {
+    let rij = [zet("Lokaal"), zet("Tweede", { uid: "b@test" })];
+    const bewaar = vi.fn();
+    const verstuur = vi.fn(async () => {
+      rij = [];
+      return "conflict" as const;
+    });
+    await verwerkWachtrij(() => rij, bewaar, verstuur);
+    expect(verstuur).toHaveBeenCalledTimes(1);
+    expect(bewaar).not.toHaveBeenCalled();
+  });
+
+  it("laat bij nieuwe netwerkuitval de hele resterende rij staan", async () => {
+    const rij = [zet("Lokaal"), zet("Tweede", { uid: "b@test" })];
+    const bewaar = vi.fn();
+    const verstuur = vi.fn(async () => "netwerk" as const);
+    expect(await verwerkWachtrij(() => rij, bewaar, verstuur)).toBe(false);
+    expect(verstuur).toHaveBeenCalledTimes(1);
+    expect(bewaar).not.toHaveBeenCalled();
   });
 
   it("laat ophalen een wijziging in de wachtrij niet overschrijven", () => {
