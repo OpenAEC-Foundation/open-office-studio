@@ -17,3 +17,11 @@ On the base, both reads showed Server and an empty queue. The app issued a warni
 - pnpm exec vitest run packages/email/src/agenda --maxWorkers=3 --minWorkers=1 passed 227 tests in 19 files, including 48 in caldav.test.ts. Four added tests exercise the production functions with injected responses, including reload, repeated sync, direct resend protection, independent successful replay, local edits, disconnect and renewed network failure.
 - pnpm exec tsc --noEmit passed. pnpm run i18n:check passed for nine supported languages with 23 warnings about other locale directories. git diff --check passed.
 - No live transport, account, renderer, browser or packaged application was used. Linux was unavailable locally (WSL not installed). No Linux, macOS or CI runs were started here. No claim about JMAP, conflict resolution UI, or completion of all #103 requirements.
+
+## Concurrent refresh and edit
+
+One additional Windows Vitest probe passed against 8745b3d1 using the same source-body approach. It included the actual inRij promise chain, naarServer.current, voerOpVolgordeUit, voerUit, haalKalender and leegWachtrij. The injected transport held the first conditional PUT open with a deferred promise. While it was pending, the probe submitted a new edit to the same UID through naarServer.current and scheduled a second refresh via inRij. After one event-loop turn only the initial REPORT and PUT had reached the transport and the original queue entry was still persisted.
+
+After release the recorded order was REPORT v1, PUT Lokaal If-Match v1, PUT Later If-Match v2, REPORT v3. Peak simultaneous PUT count was one. The mock returned 412 for stale preconditions, which never occurred. The final visible title was Later with v3, the queue was empty and there were no warnings.
+
+Manual refresh, opening, periodic refresh, period changes, initial connection and edit/undo all enter the same inRij chain per mounted Agenda. Error refreshes run within the scheduled operation, with queued errors refreshed after processing. This check covers one component instance only. It does not assert coordination between independent windows, remounts or direct concurrent calls to the helper outside the app.
