@@ -1,0 +1,186 @@
+{
+  "status": "PASS",
+  "oracle": "Python stdlib zipfile + ElementTree, no app/vendor parsers",
+  "files": {
+    "source.xlsx": {
+      "bytes": 7829,
+      "sha256": "a1c35be3e42fcb65720ae49d127b32118b796d090d5a11bea2daa0ecd0a1532c"
+    },
+    "saved.xlsx": {
+      "bytes": 7904,
+      "sha256": "de3610d059ffb5b65c4afa1268a701af2f4250db50b490412f2c98d0c3f9ed97"
+    },
+    "fresh-resaved.xlsx": {
+      "bytes": 7904,
+      "sha256": "de3610d059ffb5b65c4afa1268a701af2f4250db50b490412f2c98d0c3f9ed97"
+    }
+  },
+  "checks": {
+    "saved.xlsx": {
+      "series": [
+        {
+          "refs": [
+            "'Blad 1'!$B$1",
+            "'Blad 1'!$A$2:$A$4",
+            "'Blad 1'!$B$2:$B$4"
+          ],
+          "names": [
+            "Hout"
+          ],
+          "categories": [
+            "Jan",
+            "2030",
+            "Mar"
+          ],
+          "values": [
+            77.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "refs": [
+            "'Blad 1'!$C$1",
+            "'Blad 1'!$A$2:$A$4",
+            "'Blad 1'!$C$2:$C$4"
+          ],
+          "names": [
+            "Prijs"
+          ],
+          "categories": [
+            "Jan",
+            "2030",
+            "Mar"
+          ],
+          "values": [
+            1200.0,
+            28.0,
+            1600.0
+          ]
+        }
+      ],
+      "secondaryAxes": [
+        [
+          "500100001",
+          "500100002"
+        ],
+        [
+          "500100003",
+          "500100004"
+        ]
+      ],
+      "trendlineCount": 1,
+      "unknownXmlPreserved": true,
+      "unchangedParts": 10
+    },
+    "fresh-resaved.xlsx": {
+      "series": [
+        {
+          "refs": [
+            "'Blad 1'!$B$1",
+            "'Blad 1'!$A$2:$A$4",
+            "'Blad 1'!$B$2:$B$4"
+          ],
+          "names": [
+            "Hout"
+          ],
+          "categories": [
+            "Jan",
+            "2030",
+            "Mar"
+          ],
+          "values": [
+            77.0,
+            14.0,
+            16.0
+          ]
+        },
+        {
+          "refs": [
+            "'Blad 1'!$C$1",
+            "'Blad 1'!$A$2:$A$4",
+            "'Blad 1'!$C$2:$C$4"
+          ],
+          "names": [
+            "Prijs"
+          ],
+          "categories": [
+            "Jan",
+            "2030",
+            "Mar"
+          ],
+          "values": [
+            1200.0,
+            28.0,
+            1600.0
+          ]
+        }
+      ],
+      "secondaryAxes": [
+        [
+          "500100001",
+          "500100002"
+        ],
+        [
+          "500100003",
+          "500100004"
+        ]
+      ],
+      "trendlineCount": 1,
+      "unknownXmlPreserved": true,
+      "unchangedParts": 10
+    }
+  },
+  "resavedAllPartsByteIdentical": true,
+  "mutants": [
+    {
+      "case": "stale-value-cache",
+      "rejected": true,
+      "alteredPartSha256": "fd15442fe56c536249ff6e39211f6882ec3accc91f819dce8b9531cdaf99d221"
+    },
+    {
+      "case": "wrong-series-ref",
+      "rejected": true,
+      "alteredPartSha256": "8d607c4448dabf2970359237a70e03beca755c339c4fe992f0a168e04e240f1f"
+    },
+    {
+      "case": "wrong-cache-index",
+      "rejected": true,
+      "alteredPartSha256": "b320fc43bcad3acf68bd0263a903a5ad918b64df06dc37cb0e978511536d8e9f"
+    },
+    {
+      "case": "wrong-secondary-axis",
+      "rejected": true,
+      "alteredPartSha256": "9aa025359fcebe3d6fe367a63ca6be66079334d0d171c8ca47c28468eab52d03"
+    },
+    {
+      "case": "changed-trendline",
+      "rejected": true,
+      "alteredPartSha256": "7fe5e7acddd18d6e2ded1f80732f31970977721c0511c200ff666424cb532b0d"
+    },
+    {
+      "case": "unknown-attribute-loss",
+      "rejected": true,
+      "alteredPartSha256": "6115ce71c4585542af1afddd9b508fdabcffb12cc96fea5edf9fdbb1a89984df"
+    },
+    {
+      "case": "unknown-chart-attribute",
+      "rejected": true,
+      "alteredPartSha256": "5fe46e1f49fa4edd44558910a67359f47c69aca1b3d030267c4f8874c78bd02b"
+    },
+    {
+      "case": "wrong-formula-cache",
+      "rejected": true,
+      "alteredPartSha256": "b8b3c21cc4a5c9c83516e40769ce76f14839728182ff10ef5c2cf5001d6b8280"
+    },
+    {
+      "case": "unrelated-cell-change",
+      "rejected": true,
+      "alteredPartSha256": "b4e46b327d519ebeeb5f0bf081b846f0f5a7eb364ca4cebe855768e9f9a9ed24"
+    },
+    {
+      "case": "drawing-relationship-part-change",
+      "rejected": true
+    }
+  ]
+}
