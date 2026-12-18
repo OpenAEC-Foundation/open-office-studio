@@ -1,0 +1,110 @@
+{
+  "status": "AUTHOR_PASS_DIAGNOSTIC_ONLY_RUNTIME_NOTRUN",
+  "createdUTC": "2026-12-18T09:01:34.305983+00:00",
+  "issue": 448,
+  "base": "a9337773fedec1c8f8c2de41c70fdc8424494042",
+  "consumerBaseline": "7c71b0d87c62daefede8c407f7c762f4c751aaf7",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "interface": "runSpreadsheet448({browser,url,fixture,output,budget,allocation})",
+  "qaManifestSHA256": "76633c237d69bcc96a1dbe238cec9445bfcdb40bb9f89a9b6556b909a8ea9887",
+  "runtimeInventory": {
+    "consumer.mjs": "fa946b488c4c3b816c1fdb2035f1f40e5dd5adfaf1b3ca9696a89ee1d9f235ca",
+    "oracle.py": "c65446b607a1b10ea1f77a290b090bdd56e0b8041e235a1916435b885f080b06",
+    "source-pins.json": "f7c79f72fe64a2f5e8a3a083945b22bdc53368a3cab34207a07940e595712c58",
+    "fixture.json": "adcf83621ab1dfd0f1ce51d7c33172599c0e595dd14bdefee84ac5c64ed2ff0c",
+    "request.disabled.json": "410f007549c5274417ebd141a4116bafae7f257d0fb884bd1eefc917845badb6",
+    "fixtures/en-US.xlsx": "a51e763053fb208dcecfad371e788de98948639a2bf812b75979436145b4bf45",
+    "fixtures/nl-NL.xlsx": "dce3e3767d1464ac21d2745f0dbfd315e8e10a1ebb6884b08af0b0a20dcf164a"
+  },
+  "productPins": "UNCHANGED_11",
+  "q4Closure": "UNCHANGED_4",
+  "unchangedBaselineFiles": [
+    "oracle.py",
+    "source-pins.json",
+    "fixture.json",
+    "request.disabled.json",
+    "fixtures/en-US.xlsx",
+    "fixtures/nl-NL.xlsx",
+    "review.checks.mjs",
+    "review_oracle.py"
+  ],
+  "checks": {
+    "diagnosticActualFunctionAndAST": {
+      "pass": 22,
+      "fail": 0
+    },
+    "priorControls": {
+      "pass": 47,
+      "fail": 0
+    },
+    "syntax": "PASS",
+    "fullConsumerFunctionalAST": "IDENTICAL_TO_7c71_AFTER_ONLY_DECLARED_DIAGNOSTIC_ADDITIONS_REMOVED",
+    "ASTRejectedMutants": [
+      "changed key array",
+      "8s changed to 16s",
+      "additional await inside three-key loop"
+    ]
+  },
+  "pureASTCompiler": {
+    "version": "5.9.3",
+    "SHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "runtimeDependency": false
+  },
+  "caps": {
+    "rows": 96,
+    "pendingMicrotasks": 96,
+    "errorStrings": 8,
+    "errorStringChars": 512,
+    "diagnosticReceiptsPerContext": 4,
+    "readPlusJournalMaxMs": 750,
+    "clock": "MIN_750MS_AND_ORIGINAL_WORK_DEADLINE",
+    "failureDOM": {
+      "dialogCount": 2,
+      "charsPerDialog": 16384,
+      "rememberedSELECTChars": 4096,
+      "activeElementChars": 2048,
+      "bodyTailChars": 8192,
+      "Q4LastEvents": 96
+    }
+  },
+  "platformGate": "process.platform === 'darwin' && name === 'QA448-locale-only.xlsx'",
+  "flow": "passive init before app -> same keys without intervening new RPC -> bounded post-key raw state -> original post-key assertion -> bounded failure DOM before cleanup if needed",
+  "limits": [
+    "No functional workaround or product change",
+    "Original Mod1/pointer/ArrowUp/ArrowUp/Enter/locale/8s unchanged",
+    "Microtask dispatchEnded is actual eventPhase==0, never assumed",
+    "Observer/transport/journal errors retain original main failure and mark diagnostics unavailable",
+    "No old FAIL or XML expectation changed",
+    "Root sole assembler/allocator; fresh Mac-only execution requires review/allocation"
+  ],
+  "defaultAuthorized": false,
+  "oldFailure": {
+    "run": 50259328069,
+    "artifact": 17210021958,
+    "status": "PRESERVED_FAIL",
+    "auditCommit": "a9337773fedec1c8f8c2de41c70fdc8424494042",
+    "retainedOriginalXLSX": 10
+  },
+  "newExecution": {
+    "browser": false,
+    "GUI": false,
+    "clipboard": false,
+    "host": false,
+    "CI": false,
+    "GET": false,
+    "build": false
+  },
+  "stopPolicy": {
+    "date": "2026-12-18",
+    "windDownCET": "15:10",
+    "proofCleanupCET": "15:20",
+    "hardStopCET": "15:30",
+    "autoResume": false
+  },
+  "evidence": {
+    "controls.tap": "f2d1e62f2a4be5a689fe551df72f2ad59e3eeb331b7967756fd0357624c49251",
+    "prior-controls.tap": "61a487bc2a235e3ed694d43217efce400eb0d9845477ed0469e5c0ffec50d239",
+    ".gitattributes": "4570a2cf86298e200ba945747d80887ce2ad18af9f96b7e6b33087f15f5f6887"
+  }
+}

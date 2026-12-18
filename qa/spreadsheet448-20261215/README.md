@@ -192,3 +192,51 @@ promote it to a UI pass. The new native SELECT route has not been exercised on
 any browser/platform. Both `/` and `/office/` and Windows/Linux/macOS native
 acceptance remain NOT RUN here. `review-20261218/receipt.json` records actual
 pure/source checks separately from historical 15 December evidence.
+
+## Mac diagnostic child — no workaround or execution authority
+
+The original allocation-1 Mac FAIL and 10 correct XLSX files remain qualified in
+`docs/tests/448-allocation1-20261218/`. This child observes the boundary without
+changing Mod+1, the guarded pointer, the **exact ArrowUp → ArrowUp → Enter loop**,
+the expected locale, the 8-second locator timeout, XML criteria or parent clock.
+It does not fix a product or assert that Enter submitted the form.
+
+Only a darwin `QA448-locale-only.xlsx` context receives the passive init observer,
+before app scripts and before the original input. Window-capture listeners read
+keydown/up, change, input, submit and focus/blur events. Mutation observation
+records exact dialog appearance/removal. Each record includes real `isTrusted`
+(null for mutations), connected/current SELECT/value/focus, dialog count, active
+element and source-qualified tab/pane context. A microtask records another actual
+state with `eventPhase`/`dispatchEnded`; it is not assumed to be post-dispatch if
+the event still has a nonzero phase. A direct buffer/current-state read happens
+after all three existing key transports. **No new await, RPC or wait is inserted
+between those three calls.**
+
+The ledger holds at most 96 rows/pending microtasks, eight clipped error strings;
+overflow is explicit. Failure DOM is limited to two 16 KiB dialog excerpts,
+4 KiB remembered SELECT, 2 KiB active element and 8 KiB body tail. Q4's existing
+last 96 event records are included on failure. No product getter/model setter,
+focus, dispatch, clipboard or extra pointer/key action is used.
+
+The optional post-key and failure reads each have a 750 ms maximum **inside** the
+original work deadline, including their journal operation; neither gets cleanup
+time or resets the work clock. Failure observation happens before context
+cleanup. Missing observer, DOM/transport/read/journal errors or an expired parent
+clock produce explicit UNAVAILABLE diagnostics and preserve the original main
+failure. Recorded diagnostics are not a functional PASS or native acceptance.
+Owned context close disposes its listeners/observer; no timer, browser, server or
+host is created by the consumer.
+
+Default request remains false/null. Root owns any fresh reviewed Mac-only
+allocation/parent assembly on the same APP747f; this branch starts no job. The
+API, runtime folder and original Q4 dependency closure are unchanged.
+Pure actual-function/AST checks can run with existing project dependencies:
+
+```sh
+OOS448_TYPESCRIPT=/absolute/existing/node_modules/typescript/lib/typescript.js node --test qa/spreadsheet448-20261215/diagnostic.checks.mjs
+```
+
+The AST control restores *only* declared diagnostic additions and requires the
+entire remaining consumer AST to equal 7c71, rejecting changed key sequence and
+timeout mutants. Fake-DOM tests exercise the actual observer/retention functions;
+they do not prove any Mac/browser event outcome. Runtime remains NOT RUN here.
