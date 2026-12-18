@@ -5,7 +5,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {commandSpec} from './command.mjs';
 const require=createRequire(import.meta.url);
-test('CI preflight is the exact full27-test TAP command with original21min floor and QA cwd',()=>{
+test('CI preflight is the exact full28-test TAP command with original21min floor and QA cwd',()=>{
  const spec=commandSpec('parent-checks','/fixed-app','/fixed-qa');assert.equal(spec.command,process.execPath);assert.equal(spec.cwd,'/fixed-qa');assert.equal(spec.minimumMs,21*60000);
  assert.deepEqual(spec.args,['--test','--test-reporter=tap','qa/feature-round-20261218/contract.checks.mjs','qa/feature-round-20261218/build-options.checks.mjs','qa/feature-round-20261218/entry.checks.mjs','qa/feature-round-20261218/independence.checks.mjs']);
  const source=fs.readFileSync(new URL('./command.mjs',import.meta.url),'utf8');assert(source.includes('deadlineEpochMs: plan.workEndMs'));assert(source.includes('`${kind}-supervisor.json`'));assert(source.includes('assert.equal(result.status, "PASS")'));

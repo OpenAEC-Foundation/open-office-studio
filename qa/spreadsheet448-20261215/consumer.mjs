@@ -66,7 +66,52 @@ export function qualify({ url, output, budget, allocation }, now = Date.now()) {
 
 export function commands448(driver, platform) {
   const keys = driver.platformCommands(platform);
-  return { ...keys, fill: `${platform === 'darwin' ? 'Meta' : 'Control'}+Enter` };
+  const mod = platform === 'darwin' ? 'Meta' : 'Control';
+  return { ...keys, fill: `${mod}+Enter`, formatCells: `${mod}+1` };
+}
+
+/** Ordinary UI only. Initial en-US is the third source-pinned option; nl-NL is first. */
+export async function changeWorkbookLocale(page, driver, keys, call) {
+  await call(() => page.keyboard.press(keys.formatCells));
+  const dialog = page.getByRole('dialog', { name: 'Format Cells › Number', exact: true });
+  await call(() => dialog.waitFor({ state: 'visible' }));
+  // The implicit label also contains all option text: qualify its source label, then its SELECT.
+  const field = dialog.locator('label').filter({ hasText: 'Workbook locale' }).locator('select');
+  assert.equal(await call(() => field.inputValue()), 'en-US');
+  assert.deepEqual(await call(() => field.locator('option').evaluateAll(nodes => nodes.map(n => n.value))),
+    ['nl-NL', 'en-GB', 'en-US', 'de-DE', 'fr-FR', 'es-ES', 'it-IT', 'pt-BR', 'zh-CN', 'lo-LA']);
+  await call(() => driver.clickOnce(page, field));
+  assert.equal(await call(() => field.evaluate(e => document.activeElement === e && document.hasFocus())), true);
+  for (const command of ['ArrowUp', 'ArrowUp', 'Enter']) await call(() => page.keyboard.press(command));
+  assert.equal(await call(() => field.inputValue()), 'nl-NL');
+  const changes = await call(() => page.evaluate(() => window.__qa448.localeChanges));
+  assert.ok(changes.length > 0);
+  assert.ok(changes.every(e => e.trusted && e.focused && e.intended));
+  assert.equal(changes.at(-1).value, 'nl-NL');
+  // The dialog loads its preview kernel asynchronously. Wait read-only within the parent clock.
+  await call(() => page.waitForFunction(() => {
+    const dialogs = [...document.querySelectorAll('[role=dialog]')].filter(d =>
+      d.querySelector('h2')?.textContent === 'Format Cells › Number');
+    const buttons = dialogs.length === 1 ? dialogs[0].querySelectorAll('button[type=submit]') : [];
+    return buttons.length === 1 && buttons[0].isConnected && !buttons[0].disabled;
+  }));
+  await call(() => driver.clickOnce(page, dialog.getByRole('button', { name: 'OK', exact: true })));
+  await call(() => dialog.waitFor({ state: 'hidden' }));
+  return changes;
+}
+
+/** Close first, reopen exactly the retained locale-only bytes, and reject reused contexts. */
+export async function reopenLocaleOnly(previous, saved, close, openSaved) {
+  await close();
+  assert.equal(previous.row.closed, true);
+  const bytes = await readFile(saved.file);
+  assert.equal(hash(bytes), saved.sha256, 'Locale-only saved bytes changed before reopen');
+  const next = await openSaved(bytes);
+  assert.notEqual(next.ctx, previous.ctx, 'Locale-only file must reopen in a fresh context');
+  assert.equal(next.row.inputSha256, saved.sha256);
+  assert.ok(next.row.ordinal > previous.row.ordinal);
+  return { previousOrdinal: previous.row.ordinal, ordinal: next.row.ordinal,
+    inputSha256: next.row.inputSha256, closedBeforeReopen: true };
 }
 
 /** Every transport/helper call shares the original work deadline; no per-case reset. */
@@ -98,7 +143,17 @@ export async function retainDownload(download, file, report, journal, checkConte
 }
 
 function observe448() {
-  window.__qa448 = { enters: [] };
+  window.__qa448 = { enters: [], localeChanges: [] };
+  window.addEventListener('change', e => {
+    if (e.target?.tagName !== 'SELECT') return;
+    const intended = [...document.querySelectorAll('label')].filter(l =>
+      l.textContent.includes('Workbook locale') && l.contains(e.target));
+    if (intended.length === 1) window.__qa448.localeChanges.push({
+      trusted: e.isTrusted, focused: document.activeElement === e.target,
+      intended: e.target.closest('[role=dialog]')?.querySelector('h2')?.textContent === 'Format Cells › Number',
+      value: e.target.value,
+    });
+  }, true);
   // Read-only observation before the app's window-capture shortcut handler.
   window.addEventListener('keydown', e => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) window.__qa448.enters.push({
@@ -171,7 +226,8 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
           acceptDownloads: true, viewport: { width: 1440, height: 1000 } }));
         pendingContexts.push(creating); return creating;
       });
-      const row = { name, fresh: true, closed: false }; contexts.push({ ctx, row }); report.contexts.push(row);
+      const row = { name, fresh: true, closed: false, inputSha256: hash(bytes), inputBytes: bytes.length,
+        ordinal: contexts.length + 1 }; contexts.push({ ctx, row }); report.contexts.push(row);
       ctx.setDefaultTimeout(Math.max(1, Math.min(8000, budget.workDeadlineMs - Date.now())));
       await call(() => driver.blockWebSockets(ctx, report.webSockets));
       await call(() => ctx.addInitScript(driver.abortClipboard));
@@ -201,6 +257,7 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
       active.row.trace = await call(() => active.page.evaluate(() => ({
         events: window.__pasteQA.events, calls: window.__pasteQA.calls,
         guardIntact: window.__pasteQA.guardIntact(), enters: window.__qa448.enters,
+        localeChanges: window.__qa448.localeChanges,
       })));
       assert.equal(active.row.trace.guardIntact, true); assert.deepEqual(active.row.trace.calls, []);
       await call(() => active.ctx.close()); active.row.closed = true; await journal();
@@ -215,9 +272,9 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
       await call(() => page.keyboard.press(command));
     }
     let index = 0;
-    async function save(region, stage) {
+    async function save(region, stage, label = stage) {
       const { download, saveRoute } = await call(() => driver.downloadForSave(active.page, keys, check));
-      const file = join(output, `${region}-${++index}-${stage}.xlsx`);
+      const file = join(output, `${region}-${++index}-${label}.xlsx`);
       const row = await call(() => retainDownload(download, file, report, journal, async () => {
         const result = execFileSync(allocation.python, [join(HERE, 'oracle.py'),
           join(allocation.q4Root, 'qa/paste-special-20261210/oracle.py'), file,
@@ -237,9 +294,7 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
     await navigate('N1', ['N1']);
     assert.equal(await call(() => active.page.locator('[data-testid=xlsx-formula-input]').inputValue()), 'PASTE_PREFLIGHT');
     await save('en-US', 'preflight'); await closeCurrent(); report.preflight = true; await journal();
-    for (const region of ['en-US', 'nl-NL']) {
-      const row = { region, pass: false }; report.cases.push(row);
-      await open(fixtureBytes[region], `QA448-${region}.xlsx`);
+    async function fillAndHistory(region, row) {
       await navigate('A1:A2', ['A1', 'A2']); await typeField('1.234', keys.fill);
       row.enters = await call(() => active.page.evaluate(() => window.__qa448.enters));
       assert.deepEqual(row.enters, [{ trusted: true, ctrl: process.platform !== 'darwin',
@@ -256,6 +311,22 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
       assert.equal(await call(() => active.page.locator('[data-testid=xlsx-formula-input]').inputValue()), '=$A$1+B1');
       await save(region, 'final'); await closeCurrent(); row.pass = true; await journal();
     }
+    for (const region of ['en-US', 'nl-NL']) {
+      const row = { kind: 'original-locale', region, pass: false }; report.cases.push(row);
+      await open(fixtureBytes[region], `QA448-${region}.xlsx`);
+      await fillAndHistory(region, row);
+    }
+    // Close the locale-only file before any further cell input; reopen its actual saved bytes.
+    const continuation = { kind: 'locale-only-save-fresh-reopen-input', from: 'en-US', region: 'nl-NL', pass: false };
+    report.cases.push(continuation);
+    await open(fixtureBytes['en-US'], 'QA448-locale-only.xlsx');
+    await navigate('A1:A2', ['A1', 'A2']);
+    continuation.changes = await changeWorkbookLocale(active.page, driver, keys, call);
+    continuation.localeOnly = await save('nl-NL', 'baseline', 'locale-only');
+    continuation.reopen = await reopenLocaleOnly(active, continuation.localeOnly, closeCurrent,
+      bytes => open(bytes, 'QA448-locale-only.xlsx'));
+    await journal();
+    await fillAndHistory('nl-NL', continuation);
     assert.deepEqual(await call(() => verifyBuildReceipt(buildOptions)), build);
     for (const [file, digest] of Object.entries(JSON.parse(manifestBytes)))
       assert.equal(hash(await readFile(join(HERE, file))), digest, 'QA input changed: ' + file);

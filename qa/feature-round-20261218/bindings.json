@@ -9,24 +9,34 @@
       "sha256": "4b473f779b2cfe851b6d69a044aad8d8e0da271525636dcec8855f41f0439102",
       "fixture": "qa/navigator447-20261215/fixtures/three-headings.docx",
       "fixtureSha256": "278ace9f78143dc951dc3b8b247549be8635b8c7af1c6731cace0e23db5f1eab",
-      "review": "BASE_PEER_REVIEW_WITH_NEW_DATE_DELTA_REVIEW_PENDING",
-      "reviewSource": "e787e610e6acc270b4feaeb69978be213515244e",
-      "reviewSha256": "9937b2feded742dcc2cce3a337a5d04248390bd841e25f9a0ec8d15bbfa0e9b1",
-      "authorDateDeltaReceiptSha256": "3058378c394e2c3b1444f88849f72e57ce4f4fa202bd8e75bd6be18ab132bcee"
+      "review": "PASS_SOURCE_WITH_LIMITS_RUNTIME_NOT_RUN",
+      "reviewSource": "6ec7dece6a82bc1bc1340c917e94f8138d1f7bce",
+      "reviewSha256": "26426e90206f4b95ca6135e718c33faa27f825bf27af9117f0bd7c67e0706086",
+      "authorDateDeltaReceiptSha256": "3058378c394e2c3b1444f88849f72e57ce4f4fa202bd8e75bd6be18ab132bcee",
+      "reviewPath": "docs/tests/2026-12-18-navigator447-runtime-independent-review/review.json",
+      "retainedReview": "qa/feature-round-20261218/reviews/navigator447.json"
     },
     "spreadsheet448": {
-      "source": "85d9990509d864e06c482e972c29c7833b77e4ac",
+      "source": "7c71b0d87c62daefede8c407f7c762f4c751aaf7",
       "module": "qa/spreadsheet448-20261215/consumer.mjs",
-      "sha256": "d0c05e3046659d08ea45a06ef26592413732c8e248dd2247c6d8014b6ee0718b",
+      "sha256": "3ef8c9a52d5a768f074b2908a4e702d5738ae4aeafcc5f4c3d97a84850dfe73f",
       "fixture": "qa/spreadsheet448-20261215/fixtures",
-      "manifestSha256": "fd394be5a9ee156615711a729a84bfaeb333235afd2d06980f4ff742ed3c8b3d",
+      "manifestSha256": "b5e2b05b874be9f0da1567f385b2454fed8539211dd53a775baed91ffe49cec0",
       "q4Root": "qa/q4-448-runtime-20261215",
       "q4Source": "f311b7e5daefca656895304732749cd45d55a25e",
-      "review": "PASS_SOURCE_WITH_LIMITS",
-      "reviewSha256": "c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352"
+      "review": "PASS_SOURCE_WITH_LIMITS_RUNTIME_NOT_RUN",
+      "reviewSha256": "30f0d7d285113cc678fd395e5c6a1f9ef60ca64aac015237c998c6fb28070617",
+      "reviewSource": "610d43cacfd57bd1bbfbb8463a126aa0bdf16850",
+      "reviewPath": "docs/tests/2026-12-18-spreadsheet448-consumer-independent-review/review.json",
+      "retainedReview": "qa/feature-round-20261218/reviews/spreadsheet448.json"
     }
   },
   "allocationDay": "2026-12-18",
-  "runtimeReady": false,
-  "pending": "Await both independently reviewed 18 December minimal consumers; old day guards not modified by parent"
+  "runtimeReady": true,
+  "parentPreparationReview": {
+    "source": "2bec5994167a9e4b6c6a1ddabe0207740b1cb582",
+    "path": "docs/tests/2026-12-18-feature447448-parent-independent-review/review.json",
+    "sha": "18b08bbd321ce37e396b0702894760e3591713e2653858774120ddfa144c1b39"
+  },
+  "execution": "Source intake closed; final parent binding review and fresh root allocation required; no runtime PASS implied"
 }

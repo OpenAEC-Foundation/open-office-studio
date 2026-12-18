@@ -58,6 +58,14 @@ class OracleChecks(unittest.TestCase):
                     continue
                 self.assertFalse(result["pass"])
 
+    def test_locale_only_checkpoint_is_not_cell_edit_or_lost_metadata(self):
+        checkpoint = saved("nl-NL", "baseline")
+        self.assertTrue(self.check_bytes(checkpoint, "nl-NL", "baseline")["pass"])
+        # A locale-only checkpoint must retain all original values/styles/formulas.
+        self.assertFalse(self.check_bytes(saved("nl-NL", "final"), "nl-NL", "baseline")["pass"])
+        self.assertFalse(self.check_bytes(saved("en-US", "baseline"), "nl-NL", "baseline")["pass"])
+        self.assertFalse(self.check_bytes(checkpoint, "nl-NL", "final")["pass"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -144,3 +144,51 @@ Unchanged Python/oracle/core output evidence is reused, not rerun or relabelled.
 `review-closure.json` records the finding/closure mapping; the old logs remain
 alongside `review-proof/closure-node-controls.tap`. Same-peer review is pending.
 Default authority stays false/null and no browser/build/host/GUI/CI is started.
+
+## 18 December continuation — disabled, runtime NOT RUN
+
+QA branch starts at main `75cf4eaf6612afc769c03cad7110a9a363c304ca`.
+That main does **not** contain the unmerged #448 handler repair. This is not a
+regression claim: PR450 remained draft. The separate qualified application is
+`747f0bc7244a5d56bdaceaa6374f2b4d4df74eea`; the three original product hashes stay
+unchanged. Eight additional dialog/locale/translation source hashes bind the new
+UI route; those eight files are identical on APP747f and QA_BASE75. A future
+combination must satisfy every pinned file and its own complete build receipt.
+No product changes are made by this branch.
+
+The API and runtime folder remain `runSpreadsheet448({browser,url,fixture,output,
+budget,allocation})` and `qa/spreadsheet448-20261215/`. The parent must invoke this
+consumer independently of #447: a #447 failure is not a reason to skip #448.
+The consumer still stops on its own first failure. No old date/nonce/request is
+reactivated: the parent supplies a fresh explicit allocation, exact source/tree,
+verified receipt and original absolute clock. There is no embedded obsolete date
+gate to relax. Today's parent stop is 15:30 CET (14:30 UTC), with wind-down at
+15:10 and evidence/cleanup at 15:20. Do not start a run whose complete work and
+cleanup budget cannot fit. This authoring task grants no execution authority.
+
+The existing preflight and both original-locale cases are retained. The added
+case runs last and is separately recorded:
+
+1. Open the original en-US fixture, select committed A1:A2, and use real platform
+   Ctrl/Command+1. The source-qualified Format Cells dialog's ordinary Workbook
+   locale SELECT must initially be en-US with the exact ten source options.
+2. Reuse Q4's existing guarded physical pointer. Require actual SELECT focus;
+   two real ArrowUp keys and Enter choose nl-NL. Require the exact value and
+   trusted, focused, intended change events. No selectOption/DOM value setter,
+   fallback selector, clipboard or SDK setter is used. Preview readiness waits
+   read-only within the same parent deadline, then one guarded OK click applies.
+3. Save an actual `locale-only.xlsx`. The unchanged independent XML oracle must
+   prove baseline values/formulas/all style bytes/indices, with nl-NL metadata.
+4. Close that context. Hash the retained file before reopening exactly its bytes
+   in a fresh context. Require different context identity, increasing context
+   ordinal, previous close receipt and matching saved/input SHA. Only then type
+   `1.234` and real modified Enter, then perform the same strict final-value,
+   Undo/baseline, Redo/final and fresh-context final-reopen checks as the old cases.
+
+Saved-output hashes and input hashes expose the lineage; this fills the *planned*
+locale-only-fresh-reopen gap left explicit in persist proof `c08699d6`. That old
+engine proof remains valid within its original boundary; this authoring does not
+promote it to a UI pass. The new native SELECT route has not been exercised on
+any browser/platform. Both `/` and `/office/` and Windows/Linux/macOS native
+acceptance remain NOT RUN here. `review-20261218/receipt.json` records actual
+pure/source checks separately from historical 15 December evidence.

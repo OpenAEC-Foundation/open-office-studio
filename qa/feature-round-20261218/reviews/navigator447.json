@@ -1,0 +1,56 @@
+{
+  "status": "PASS_SOURCE_RUNTIME_DATE_DELTA_ONLY_WITH_FUNCTIONAL_RUNTIME_OPEN",
+  "source": "9074b1e686bf1942625378339ba0f49fb80bd31e",
+  "tree": "710a1157ffcbd1cf59d973c436106732ba272bf3",
+  "baseline": "9b5f288e3d452a53739413570dbdf2f2b7975707",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "consumerSha256": "4b473f779b2cfe851b6d69a044aad8d8e0da271525636dcec8855f41f0439102",
+  "workerSha256": "2856a0643e7cb4a17c57ec08dbdc39b16ec000a9a91c45a404e1b9f499a1b7be",
+  "authorReceiptSha256": "3058378c394e2c3b1444f88849f72e57ce4f4fa202bd8e75bd6be18ab132bcee",
+  "priorFunctionalReview": {
+    "commit": "e787e610e6acc270b4feaeb69978be213515244e",
+    "path": "docs/tests/navigator447-consumer-review-20261215/filename-c65/receipt.json",
+    "sha256": "9937b2feded742dcc2cce3a337a5d04248390bd841e25f9a0ec8d15bbfa0e9b1",
+    "status": "SOURCE_DIRECT_FILENAME_OBSERVER_PASS_WITH_RUNTIME_OPEN__NEXT_RUN_ONLY",
+    "reuse": "Whole baseline consumer equals c65; new consumer differs only in the two stated date/error literals. Prior review is by its original reviewer, not reattributed here."
+  },
+  "independentActualChecks": {
+    "runtimeDateSource": 14,
+    "disabledEntry": "DISABLED/browserStarted false",
+    "requestNegatives": "expired/equal work clock, after-cap, missing/nonfinite cleanup, historical budget refused; both routes accepted with valid synthetic budget",
+    "actualWorkerNegatives": "Fresh Node worker processes refuse after-stop and expired clocks before helper/SDK/browser qualification.",
+    "fullConsumerInverse": "exact baseline after replacing only date/error literals",
+    "fullWorkerInverse": "exact baseline after replacing only cap literal",
+    "canonicalIndices": {
+      "qa/navigator447-20261215/": {
+        "entries": 22,
+        "indexSha256": "b551e630cf917c8a0fe0d67dfa3f8855b53da6b8b52d2c8890c36e75cbd93e6a"
+      },
+      "docs/tests/navigator447-runtime-20261218/": {
+        "entries": 8,
+        "indexSha256": "68daaf64d500ff174b7ffa2ab5268132a019c17f94dec4e1b8e375414cef2e2c"
+      }
+    },
+    "retainedHistoricalClosureZipCRC": "PASS",
+    "retainedHistoricalClosureZipMembers": 79
+  },
+  "clock": {
+    "hardStopUTC": "2026-12-18T14:30:00Z",
+    "workClock": "Original parent workUntil; no reset. Worker sync calls remain clipped by remaining time minus100ms.",
+    "cleanup": "Original parent cleanupUntil<=hardstop; parent supervisor/ownership unchanged.",
+    "windDownUTC": "2026-12-18T14:10:00Z",
+    "evidenceCleanupUTC": "2026-12-18T14:20:00Z"
+  },
+  "functionalDelta": "NONE except exact hard-stop and error-date literals. All source/fixture/OOXML/portal/history/save/reopen/cleanup behavior inherited unchanged.",
+  "manifestAndSource": "All declared QA/docs Gitbyte entries checked; actual new14 checks also recheck declared APP source pins.",
+  "findings": [],
+  "runtimeGo": false,
+  "executionAuthorized": false,
+  "limits": [
+    "Source-only preparation result; no browser/body input/SDK/WASM/frontend/build/host/GUI/CI/download/actual runtime acceptance.",
+    "No broad eight closure/hang models rerun; retained author results are qualified as prior/model evidence only.",
+    "Parent must independently bind APP+QA/current request, preserve absolute clocks and run447 and448 without short-circuiting; this review does not authorize dispatch.",
+    "Old actual failed runs remain failed; no issue closure, main action or publication."
+  ]
+}

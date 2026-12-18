@@ -45,11 +45,11 @@ export function authorize({ raw, expectedHash, env, now = Date.now() }) {
   assert.equal(env.GITHUB_WORKFLOW_REF, `${env.GITHUB_REPOSITORY}/.github/workflows/office-tab-focus.yml@${PRIVATE_REF}`);
   assert(typeof r.nonce === "string" && /^[a-f0-9]{32}$/.test(r.nonce));
   for (const key of ["manifestSha256","consumer447Sha256","consumer448Sha256","consumer447ReviewSha256","consumer448ReviewSha256"]) assert(hex64(r[key]) && !/^0+$/.test(r[key]), "Root must bind exact module/review hashes");
-  assert.equal(r.consumer448ReviewSha256, "c73dbdb519fdd808e95c5791e3074e88d599bd0943bb3e37434767ccc9547352");
-  assert.equal(r.consumer447ReviewSha256, "9937b2feded742dcc2cce3a337a5d04248390bd841e25f9a0ec8d15bbfa0e9b1");
+  assert.equal(r.consumer448ReviewSha256, "30f0d7d285113cc678fd395e5c6a1f9ef60ca64aac015237c998c6fb28070617");
+  assert.equal(r.consumer447ReviewSha256, "26426e90206f4b95ca6135e718c33faa27f825bf27af9117f0bd7c67e0706086");
   assert.equal(r.appSource, APP_SOURCE); assert.equal(r.appTree, APP_TREE);
   assert.equal(r.consumer447Sha256, "4b473f779b2cfe851b6d69a044aad8d8e0da271525636dcec8855f41f0439102");
-  assert.equal(r.consumer448Sha256, "d0c05e3046659d08ea45a06ef26592413732c8e248dd2247c6d8014b6ee0718b");
+  assert.equal(r.consumer448Sha256, "3ef8c9a52d5a768f074b2908a4e702d5738ae4aeafcc5f4c3d97a84850dfe73f");
   assert.equal(r.workMinutes, 35); assert.equal(r.cleanupMinutes, 5); assert.equal(r.uploadMinutes, 3);
   assert.equal(r.routeMinutes, 9.5);
   const issued = utc(r.issuedAtUTC), startNotAfter = utc(r.startNotAfterUTC), stop = utc(r.stopAtUTC), inputStop = utc(r.inputStopAtUTC);

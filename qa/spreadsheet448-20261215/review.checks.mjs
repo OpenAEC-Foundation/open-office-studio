@@ -6,7 +6,9 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { qualify, bounded, commands448, retainDownload, runSpreadsheet448, productGitHash, loadQualifiedQ4 } from './consumer.mjs';
+import { runInNewContext } from 'node:vm';
+import { qualify, bounded, commands448, retainDownload, runSpreadsheet448, productGitHash, loadQualifiedQ4,
+  changeWorkbookLocale, reopenLocaleOnly } from './consumer.mjs';
 
 assert.ok(process.env.OOS448_Q4_ROOT, 'Set the pinned Q4 dependency root for pure driver controls');
 const q4 = await import(pathToFileURL(resolve(process.env.OOS448_Q4_ROOT, 'qa/paste-special-20261210/browser.mjs')).href);
@@ -42,11 +44,13 @@ for (const [label, change] of [
   ['reset/extended reserve', r => r.budget.cleanupDeadlineMs += 600001],
   ['unknown platform', r => r.allocation.platform = 'other'],
   ['aborted', r => r.budget.signal = { aborted: true }],
+  ['obsolete allocation stop', r => r.allocation.stopAtUTC = '2026-12-15T14:00:00Z'],
 ]) test('reject ' + label, () => { const r = request(); change(r); assert.throws(() => qualify(r)); });
 for (const platform of ['darwin', 'linux', 'win32']) test('actual Q4 commands plus fill: ' + platform, () => {
   const k = commands448(q4, platform), mod = platform === 'darwin' ? 'Meta' : 'Control';
   assert.equal(k.fill, mod + '+Enter'); assert.equal(k.selectAll, mod + '+a');
   assert.equal(k.save, mod + '+s'); assert.equal(k.undo, mod + '+z'); assert.equal(k.redo, mod + '+y');
+  assert.equal(k.formatCells, mod + '+1');
 });
 test('parent abort/deadline never invokes a transport', async () => {
   let called = false;
@@ -144,4 +148,99 @@ test('tampering the actually selected validator rejects before any module code i
   await assert.rejects(loadQualifiedQ4(root, pins), /writer-proefbuild/);
   assert.equal(globalThis.__qa448TamperedVerifierLoaded, 0);
   delete globalThis.__qa448TamperedVerifierLoaded;
+});
+
+function localeTransport(change = {}) {
+  const events = [], element = {}, state = { value: 'en-US', focused: true,
+    options: ['nl-NL','en-GB','en-US','de-DE','fr-FR','es-ES','it-IT','pt-BR','zh-CN','lo-LA'],
+    changes: [{ trusted: true, focused: true, intended: true, value: 'nl-NL' }], ...change };
+  const field = { inputValue: async () => state.value,
+    locator: selector => { assert.equal(selector, 'option'); return {
+      evaluateAll: async fn => fn(state.options.map(value => ({ value }))) }; },
+    evaluate: async fn => runInNewContext('(' + fn.toString() + ')(element)', {
+      element, document: { activeElement: state.focused ? element : {}, hasFocus: () => true } }), };
+  const submit = {};
+  const dialog = {
+    waitFor: async ({ state: value }) => { events.push('dialog:' + value); },
+    locator: selector => { assert.equal(selector, 'label'); return {
+      filter: opts => { assert.deepEqual(opts, { hasText: 'Workbook locale' }); return {
+        locator: tag => { assert.equal(tag, 'select'); return field; },
+      }; },
+    }; },
+    getByRole: (role, opts) => { assert.equal(role, 'button'); assert.deepEqual(opts, { name: 'OK', exact: true }); return submit; },
+  };
+  const page = {
+    getByRole: (role, opts) => { assert.equal(role, 'dialog');
+      assert.deepEqual(opts, { name: 'Format Cells › Number', exact: true }); return dialog; },
+    keyboard: { press: async key => { events.push('key:' + key);
+      if (state.throwKey === key) throw Error('INPUT_ERROR');
+      if (key === 'Enter') state.value = state.deliveredValue ?? 'nl-NL'; } },
+    evaluate: async fn => runInNewContext('(' + fn.toString() + ')()', { window: { __qa448: { localeChanges: state.changes } } }),
+    waitForFunction: async fn => {
+      const actual = runInNewContext('(' + fn.toString() + ')()', { document: {
+        querySelectorAll: () => [{ querySelector: () => ({ textContent: 'Format Cells › Number' }),
+          querySelectorAll: () => [{ isConnected: true, disabled: !!state.previewNotReady }] }],
+      } });
+      if (!actual) throw Error('PARENT_BOUNDED_READINESS_TIMEOUT');
+    },
+  };
+  const driver = { clickOnce: async (_p, target) => {
+    events.push(target === field ? 'pointer:locale' : 'pointer:OK');
+    if (state.pointerError) throw Error('POINTER_ERROR');
+  } };
+  return { page, driver, events };
+}
+test('actual locale helper uses one existing pointer contract and platform keys, without setters', async () => {
+  for (const platform of ['darwin', 'linux', 'win32']) {
+    const t = localeTransport(), keys = commands448(q4, platform);
+    await changeWorkbookLocale(t.page, t.driver, keys, fn => fn());
+    assert.deepEqual(t.events, ['key:' + keys.formatCells, 'dialog:visible', 'pointer:locale',
+      'key:ArrowUp', 'key:ArrowUp', 'key:Enter', 'pointer:OK', 'dialog:hidden']);
+  }
+});
+for (const [label, change] of [
+  ['wrong initial locale', { value: 'nl-NL' }], ['changed option order', { options: ['en-US','nl-NL'] }],
+  ['lost SELECT focus', { focused: false }], ['intercepted pointer', { pointerError: true }],
+  ['keyboard error', { throwKey: 'ArrowUp' }], ['partial delivery', { deliveredValue: 'en-GB' }],
+  ['no event', { changes: [] }],
+  ...['trusted','focused','intended'].map(key => [key + ' event false',
+    { changes: [{ trusted: true, focused: true, intended: true, value: 'nl-NL', [key]: false }] }]),
+  ['wrong final event', { changes: [{ trusted: true, focused: true, intended: true, value: 'en-GB' }] }],
+  ['preview never ready', { previewNotReady: true }],
+]) test('locale helper stops without submit/retry: ' + label, async () => {
+  const t = localeTransport(change);
+  await assert.rejects(changeWorkbookLocale(t.page, t.driver, commands448(q4, 'linux'), fn => fn()));
+  assert.equal(t.events.includes('pointer:OK'), false);
+  assert.ok(t.events.filter(e => e === 'pointer:locale').length <= 1);
+  if (change.throwKey) assert.equal(t.events.includes('key:Enter'), false);
+});
+
+test('actual fresh-reopen helper verifies retained bytes and close before new context', async t => {
+  const dir = await temporary(t), file = join(dir, 'locale-only.xlsx'), bytes = Buffer.from('retained-XML-checked-file');
+  await writeFile(file, bytes);
+  const before = { ctx: {}, row: { closed: false, ordinal: 1 } }, calls = [];
+  const result = await reopenLocaleOnly(before, { file, sha256: sha(bytes) }, async () => {
+    calls.push('close'); before.row.closed = true;
+  }, async input => { calls.push('open'); assert.equal(before.row.closed, true); assert.deepEqual(input, bytes);
+    return { ctx: {}, row: { ordinal: 2, inputSha256: sha(input) } }; });
+  assert.deepEqual(calls, ['close','open']); assert.equal(result.closedBeforeReopen, true);
+  assert.equal(result.inputSha256, sha(bytes));
+});
+for (const mode of ['unclosed','close-error','changed-bytes','same-context','wrong-input','old-ordinal'])
+  test('fresh-reopen helper rejects ' + mode, async t => {
+    const dir = await temporary(t), file = join(dir, 'locale-only.xlsx'), bytes = Buffer.from('saved');
+    await writeFile(file, bytes);
+    const before = { ctx: {}, row: { closed: false, ordinal: 1 } }; let opened = 0;
+    await assert.rejects(reopenLocaleOnly(before, { file, sha256: mode === 'changed-bytes' ? 'f'.repeat(64) : sha(bytes) },
+      async () => { if (mode === 'close-error') throw Error('CLOSE_ERROR'); before.row.closed = mode !== 'unclosed'; },
+      async () => { opened++; return { ctx: mode === 'same-context' ? before.ctx : {}, row: {
+        ordinal: mode === 'old-ordinal' ? 1 : 2, inputSha256: mode === 'wrong-input' ? 'f'.repeat(64) : sha(bytes) } }; }));
+    if (['unclosed','close-error','changed-bytes'].includes(mode)) assert.equal(opened, 0);
+  });
+
+test('all eleven actual APP source pins qualify, distinct QA main lacks unmerged handler', () => {
+  for (const [file, digest] of Object.entries(pins.product))
+    assert.equal(productGitHash(pins.uiSource, file, process.cwd(), Date.now() + 5000).sha256, digest, file);
+  assert.notEqual(productGitHash(pins.qaBase, 'src/lint/rekenblad-toetsen.ts', process.cwd(), Date.now() + 5000).sha256,
+    pins.product['src/lint/rekenblad-toetsen.ts']);
 });

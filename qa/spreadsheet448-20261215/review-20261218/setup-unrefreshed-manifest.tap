@@ -1,0 +1,326 @@
+TAP version 13
+# Subtest: import/default-disabled rejects before context or output creation
+ok 1 - import/default-disabled rejects before context or output creation
+  ---
+  duration_ms: 4.7064
+  type: 'test'
+  ...
+# Subtest: exact supported route /
+ok 2 - exact supported route /
+  ---
+  duration_ms: 0.4304
+  type: 'test'
+  ...
+# Subtest: exact supported route /office/
+ok 3 - exact supported route /office/
+  ---
+  duration_ms: 0.2032
+  type: 'test'
+  ...
+# Subtest: reject unauthorized
+ok 4 - reject unauthorized
+  ---
+  duration_ms: 0.3478
+  type: 'test'
+  ...
+# Subtest: reject wrong scope
+ok 5 - reject wrong scope
+  ---
+  duration_ms: 0.3981
+  type: 'test'
+  ...
+# Subtest: reject external origin
+ok 6 - reject external origin
+  ---
+  duration_ms: 0.2544
+  type: 'test'
+  ...
+# Subtest: reject unsupported route
+ok 7 - reject unsupported route
+  ---
+  duration_ms: 4.5109
+  type: 'test'
+  ...
+# Subtest: reject changed URL
+ok 8 - reject changed URL
+  ---
+  duration_ms: 0.2815
+  type: 'test'
+  ...
+# Subtest: reject wrong output
+ok 9 - reject wrong output
+  ---
+  duration_ms: 0.8254
+  type: 'test'
+  ...
+# Subtest: reject bad source
+ok 10 - reject bad source
+  ---
+  duration_ms: 0.3874
+  type: 'test'
+  ...
+# Subtest: reject bad QA inventory
+ok 11 - reject bad QA inventory
+  ---
+  duration_ms: 0.2916
+  type: 'test'
+  ...
+# Subtest: reject expired work
+ok 12 - reject expired work
+  ---
+  duration_ms: 0.6246
+  type: 'test'
+  ...
+# Subtest: reject reset/extended reserve
+ok 13 - reject reset/extended reserve
+  ---
+  duration_ms: 0.1895
+  type: 'test'
+  ...
+# Subtest: reject unknown platform
+ok 14 - reject unknown platform
+  ---
+  duration_ms: 0.2069
+  type: 'test'
+  ...
+# Subtest: reject aborted
+ok 15 - reject aborted
+  ---
+  duration_ms: 0.3684
+  type: 'test'
+  ...
+# Subtest: reject obsolete allocation stop
+ok 16 - reject obsolete allocation stop
+  ---
+  duration_ms: 0.199
+  type: 'test'
+  ...
+# Subtest: actual Q4 commands plus fill: darwin
+ok 17 - actual Q4 commands plus fill: darwin
+  ---
+  duration_ms: 0.1699
+  type: 'test'
+  ...
+# Subtest: actual Q4 commands plus fill: linux
+ok 18 - actual Q4 commands plus fill: linux
+  ---
+  duration_ms: 0.8958
+  type: 'test'
+  ...
+# Subtest: actual Q4 commands plus fill: win32
+ok 19 - actual Q4 commands plus fill: win32
+  ---
+  duration_ms: 0.0502
+  type: 'test'
+  ...
+# Subtest: parent abort/deadline never invokes a transport
+ok 20 - parent abort/deadline never invokes a transport
+  ---
+  duration_ms: 0.2748
+  type: 'test'
+  ...
+# Subtest: in-flight helper cannot extend the parent deadline
+ok 21 - in-flight helper cannot extend the parent deadline
+  ---
+  duration_ms: 17.3479
+  type: 'test'
+  ...
+# Subtest: retain actual file and first ledger before an oracle FAIL
+ok 22 - retain actual file and first ledger before an oracle FAIL
+  ---
+  duration_ms: 8.7585
+  type: 'test'
+  ...
+# Subtest: reused Q4 WebSocket deny guard never connects
+ok 23 - reused Q4 WebSocket deny guard never connects
+  ---
+  duration_ms: 0.5414
+  type: 'test'
+  ...
+# Subtest: complete actual 7.8MB Git object hashes; old 1MiB-cap mutant is rejected
+ok 24 - complete actual 7.8MB Git object hashes; old 1MiB-cap mutant is rejected
+  ---
+  duration_ms: 258.2932
+  type: 'test'
+  ...
+# Subtest: qualified actual validator rejects missing dist; unqualified sibling is never imported/called
+not ok 25 - qualified actual validator rejects missing dist; unqualified sibling is never imported/called
+  ---
+  duration_ms: 92.3713
+  type: 'test'
+  location: 'C:\\Users\\alper\\.codex\\worktrees\\qa448-browser-20261218\\open-office-studio\\qa\\spreadsheet448-20261215\\review.checks.mjs:117:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /ENOENT/. Input:
+    
+    'AssertionError [ERR_ASSERTION]: consumer.mjs\n' +
+      '+ actual - expected\n' +
+      '\n' +
+      "+ '3ef8c9a52d5a768f074b2908a4e702d5738ae4aeafcc5f4c3d97a84850dfe73f'\n" +
+      "- '3291af6397b278a9537a3c0129ae79990e94a028fd725c6165ef118271abf00e'\n"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: |-
+    consumer.mjs
+    + actual - expected
+    
+    + '3ef8c9a52d5a768f074b2908a4e702d5738ae4aeafcc5f4c3d97a84850dfe73f'
+    - '3291af6397b278a9537a3c0129ae79990e94a028fd725c6165ef118271abf00e'
+    
+  stack: |-
+    Module.runSpreadsheet448 (file:///C:/Users/alper/AppData/Local/Temp/qa448-closure-j3aOMO/assembly/qa/spreadsheet448-20261215/consumer.mjs:200:14)
+    async waitForActual (node:assert:646:5)
+    async strict.rejects (node:assert:769:25)
+    async TestContext.<anonymous> (file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/spreadsheet448-20261215/review.checks.mjs:135:3)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/spreadsheet448-20261215/review.checks.mjs:135:3)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: tampering the actually selected validator rejects before any module code is imported
+ok 26 - tampering the actually selected validator rejects before any module code is imported
+  ---
+  duration_ms: 21.6773
+  type: 'test'
+  ...
+# Subtest: actual locale helper uses one existing pointer contract and platform keys, without setters
+ok 27 - actual locale helper uses one existing pointer contract and platform keys, without setters
+  ---
+  duration_ms: 7.1177
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: wrong initial locale
+ok 28 - locale helper stops without submit/retry: wrong initial locale
+  ---
+  duration_ms: 0.3121
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: changed option order
+ok 29 - locale helper stops without submit/retry: changed option order
+  ---
+  duration_ms: 0.6584
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: lost SELECT focus
+ok 30 - locale helper stops without submit/retry: lost SELECT focus
+  ---
+  duration_ms: 0.6786
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: intercepted pointer
+ok 31 - locale helper stops without submit/retry: intercepted pointer
+  ---
+  duration_ms: 0.1371
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: keyboard error
+ok 32 - locale helper stops without submit/retry: keyboard error
+  ---
+  duration_ms: 0.661
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: partial delivery
+ok 33 - locale helper stops without submit/retry: partial delivery
+  ---
+  duration_ms: 0.6859
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: no event
+ok 34 - locale helper stops without submit/retry: no event
+  ---
+  duration_ms: 1.7104
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: trusted event false
+ok 35 - locale helper stops without submit/retry: trusted event false
+  ---
+  duration_ms: 1.9305
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: focused event false
+ok 36 - locale helper stops without submit/retry: focused event false
+  ---
+  duration_ms: 1.2679
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: intended event false
+ok 37 - locale helper stops without submit/retry: intended event false
+  ---
+  duration_ms: 1.7437
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: wrong final event
+ok 38 - locale helper stops without submit/retry: wrong final event
+  ---
+  duration_ms: 1.6751
+  type: 'test'
+  ...
+# Subtest: locale helper stops without submit/retry: preview never ready
+ok 39 - locale helper stops without submit/retry: preview never ready
+  ---
+  duration_ms: 1.722
+  type: 'test'
+  ...
+# Subtest: actual fresh-reopen helper verifies retained bytes and close before new context
+ok 40 - actual fresh-reopen helper verifies retained bytes and close before new context
+  ---
+  duration_ms: 6.3117
+  type: 'test'
+  ...
+# Subtest: fresh-reopen helper rejects unclosed
+ok 41 - fresh-reopen helper rejects unclosed
+  ---
+  duration_ms: 3.5786
+  type: 'test'
+  ...
+# Subtest: fresh-reopen helper rejects close-error
+ok 42 - fresh-reopen helper rejects close-error
+  ---
+  duration_ms: 3.2593
+  type: 'test'
+  ...
+# Subtest: fresh-reopen helper rejects changed-bytes
+ok 43 - fresh-reopen helper rejects changed-bytes
+  ---
+  duration_ms: 4.2349
+  type: 'test'
+  ...
+# Subtest: fresh-reopen helper rejects same-context
+ok 44 - fresh-reopen helper rejects same-context
+  ---
+  duration_ms: 4.1207
+  type: 'test'
+  ...
+# Subtest: fresh-reopen helper rejects wrong-input
+ok 45 - fresh-reopen helper rejects wrong-input
+  ---
+  duration_ms: 4.6162
+  type: 'test'
+  ...
+# Subtest: fresh-reopen helper rejects old-ordinal
+ok 46 - fresh-reopen helper rejects old-ordinal
+  ---
+  duration_ms: 3.8341
+  type: 'test'
+  ...
+# Subtest: all eleven actual APP source pins qualify, distinct QA main lacks unmerged handler
+ok 47 - all eleven actual APP source pins qualify, distinct QA main lacks unmerged handler
+  ---
+  duration_ms: 1007.0548
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 46
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1619.3339

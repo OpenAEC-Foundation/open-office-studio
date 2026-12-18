@@ -1,0 +1,81 @@
+{
+  "status": "AUTHOR_PURE_SOURCE_PASS_RUNTIME_NOTRUN",
+  "createdUTC": "2026-12-18T08:20:20.748746+00:00",
+  "issue": 448,
+  "qaBase": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "qaBaseTree": "e0a95820030b3187374f77d8e128c10fe394c32d",
+  "applicationSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "applicationTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "priorConsumer": "85d9990509d864e06c482e972c29c7833b77e4ac",
+  "retainedProduct": "49c2b35559e1ea9d21d1bfa2cb0d54dfad34cc7d",
+  "priorPersistProof": "c08699d6ffe2d6c2de8922dd7689158650f9600e",
+  "sourceDistinction": "APP747f contains the unmerged 49c2 repair; QA_BASE75 does not. No regression or merge claim.",
+  "interface": "runSpreadsheet448({browser,url,fixture,output,budget,allocation})",
+  "runtimeFolder": "qa/spreadsheet448-20261215",
+  "qaManifestSha256": "b5e2b05b874be9f0da1567f385b2454fed8539211dd53a775baed91ffe49cec0",
+  "productPinCount": 11,
+  "actualAPPProductHashes": "PASS_11",
+  "q4Commit": "f311b7e5daefca656895304732749cd45d55a25e",
+  "q4FileCount": 4,
+  "checks": {
+    "node": {
+      "pass": 47,
+      "fail": 0
+    },
+    "pythonMethods": 3,
+    "oraclePositiveSnapshots": 7,
+    "oracleRejectedMutants": 12,
+    "syntax": "PASS"
+  },
+  "newArm": "en-US fixture -> ordinary Format Cells locale-only nl-NL -> baseline XLSX XML -> close -> fresh context exact saved bytes -> 1.234 Ctrl/Meta+Enter -> final/Undo/Redo/fresh-final XML",
+  "newArmRuntime": "NOTRUN",
+  "bothOriginalLocaleCases": "RETAINED_UNCHANGED_ACCEPTANCE",
+  "historicalByteIdenticalFiles": 18,
+  "historicalInventorySHA256": "f613f39c03b8b3c9d4066d335a751b733bd2844c8dc348d7252f1c90188041c0",
+  "setupFailure": {
+    "file": "setup-unrefreshed-manifest.tap",
+    "cause": "Historical-byte comparison saw checkout CRLF in .gitattributes and stopped before refreshing runtime manifest. Subsequent control correctly rejected stale manifest. Restored untouched files from canonical Git bytes, refreshed manifest, final 47/47 PASS. No app/browser executed."
+  },
+  "defaultAuthorized": false,
+  "routes": {
+    "/": "NOTRUN",
+    "/office/": "NOTRUN"
+  },
+  "native": {
+    "Windows": "NOTRUN",
+    "Linux": "NOTRUN",
+    "macOS": "NOTRUN"
+  },
+  "runtimeLimits": [
+    "Native SELECT key behavior remains untested on each browser/platform",
+    "Parent must invoke 448 independently of 447",
+    "Fresh explicit allocation/build receipt required; no obsolete authority or CI dispatch",
+    "Ten minute maximum original parent clock, no per-case reset, original cleanup reserve",
+    "No new product edits or issue status changes"
+  ],
+  "stopPolicy": {
+    "date": "2026-12-18",
+    "windDownCET": "15:10",
+    "proofCleanupCET": "15:20",
+    "hardStopCET": "15:30",
+    "autoResume": false
+  },
+  "resources": {
+    "browser": false,
+    "GUI": false,
+    "clipboard": false,
+    "capture": false,
+    "server": false,
+    "build": false,
+    "CI": false,
+    "host": false,
+    "downloads": false
+  },
+  "evidence": {
+    "historical-inventory.json": "f613f39c03b8b3c9d4066d335a751b733bd2844c8dc348d7252f1c90188041c0",
+    "node-controls.tap": "0b1984f380553c351ba9089d88f6e92ac6bfaa6cb05148a1bf6e3864d041af18",
+    "oracle-controls.txt": "41d12405e467720a6976611d921d88d5cba6d3b4623f7bdd8dd6afbd30bea611",
+    "setup-unrefreshed-manifest.tap": "a54b483c9897690ebc22be767a2329978dfc7516b0950c220dceb661a826607c",
+    ".gitattributes": "a6939333a62858b732cfbe94acf686fba650478f1f59bbf754e6d22238be364e"
+  }
+}
