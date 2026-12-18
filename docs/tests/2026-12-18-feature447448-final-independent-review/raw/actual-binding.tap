@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: Actual authority admits exactly two independently bound requests across all3OS with original35+5+3 clock
+ok 1 - Actual authority admits exactly two independently bound requests across all3OS with original35+5+3 clock
+  ---
+  duration_ms: 766.1769
+  type: 'test'
+  ...
+# Subtest: Actual authority rejects every stale module/review binding and disabled templates
+ok 2 - Actual authority rejects every stale module/review binding and disabled templates
+  ---
+  duration_ms: 675.2138
+  type: 'test'
+  ...
+# Subtest: Actual source binding rejects changed actual review/module bytes and changed root hashes for either case
+ok 3 - Actual source binding rejects changed actual review/module bytes and changed root hashes for either case
+  ---
+  duration_ms: 1546.2196
+  type: 'test'
+  ...
+# Subtest: Actual runtimeReady=false gate refuses after HEAD/tree/clean checks and before file/build work
+ok 4 - Actual runtimeReady=false gate refuses after HEAD/tree/clean checks and before file/build work
+  ---
+  duration_ms: 110.107
+  type: 'test'
+  ...
+# Subtest: Actual persisted authority cannot reset first-step clock, shorten reserves or outlive day/caps
+ok 5 - Actual persisted authority cannot reset first-step clock, shorten reserves or outlive day/caps
+  ---
+  duration_ms: 93.6248
+  type: 'test'
+  ...
+# Subtest: Workflow has exact authority twice, unchanged independent3OSx2 matrix and compulsory preflight before each build/UI
+ok 6 - Workflow has exact authority twice, unchanged independent3OSx2 matrix and compulsory preflight before each build/UI
+  ---
+  duration_ms: 367.2366
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4004.3576
