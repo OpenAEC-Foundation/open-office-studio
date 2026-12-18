@@ -71,7 +71,7 @@ export function commands448(driver, platform) {
 }
 
 /** Ordinary UI only. Initial en-US is the third source-pinned option; nl-NL is first. */
-export async function changeWorkbookLocale(page, driver, keys, call) {
+export async function changeWorkbookLocale(page, driver, keys, call, diagnostic) {
   await call(() => page.keyboard.press(keys.formatCells));
   const dialog = page.getByRole('dialog', { name: 'Format Cells › Number', exact: true });
   await call(() => dialog.waitFor({ state: 'visible' }));
@@ -83,6 +83,7 @@ export async function changeWorkbookLocale(page, driver, keys, call) {
   await call(() => driver.clickOnce(page, field));
   assert.equal(await call(() => field.evaluate(e => document.activeElement === e && document.hasFocus())), true);
   for (const command of ['ArrowUp', 'ArrowUp', 'Enter']) await call(() => page.keyboard.press(command));
+  if (diagnostic) await diagnostic('after-three-keys');
   assert.equal(await call(() => field.inputValue()), 'nl-NL');
   const changes = await call(() => page.evaluate(() => window.__qa448.localeChanges));
   assert.ok(changes.length > 0);
@@ -164,6 +165,101 @@ function observe448() {
   }, true);
 }
 
+/** Mac-only passive observer, installed before app scripts. Never changes product events/state. */
+export function observeLocaleDiagnostics() {
+  const rows = [], errors = [], cap = 96;
+  let dropped = 0, pending = 0, rememberedDialog, rememberedField, lastConnected;
+  const text = (value, limit = 160) => String(value ?? '').slice(0, limit);
+  const error = e => { if (errors.length < 8) errors.push(text(e?.message ?? e, 512)); };
+  const describe = e => e ? { tag: e.tagName, connected: e.isConnected,
+    focused: document.activeElement === e, value: e.tagName === 'SELECT' ? text(e.value, 32) : null } : null;
+  function snapshot() {
+    const dialogs = [...document.querySelectorAll('[role=dialog]')].filter(d =>
+      d.querySelector('h2')?.textContent === 'Format Cells › Number');
+    const fields = dialogs.flatMap(d => [...d.querySelectorAll('label')].filter(l =>
+      l.textContent.includes('Workbook locale')).flatMap(l => [...l.querySelectorAll('select')]));
+    if (dialogs.length === 1) rememberedDialog = dialogs[0];
+    if (fields.length === 1) rememberedField = fields[0];
+    return { at: performance.now(), url: text(location.href, 256), readyState: document.readyState,
+      documentFocus: document.hasFocus(), dialogCount: dialogs.length, selectCount: fields.length,
+      dialogConnected: rememberedDialog?.isConnected ?? null, select: describe(rememberedField),
+      active: describe(document.activeElement), selectedTab: text(document.querySelector('.office-tab[aria-selected=true]')?.textContent),
+      activePaneCount: document.querySelectorAll('.office-tabpaneel:not([hidden])').length };
+  }
+  function add(phase, meta) {
+    if (rows.length >= cap) { dropped++; return false; }
+    try { rows.push({ phase, ...meta, state: snapshot() }); return true; }
+    catch (e) { error(e); return false; }
+  }
+  function event(e) {
+    try {
+      // Ignore unrelated typing before the ordinary dialog first appears.
+      if (!rememberedDialog && ![...document.querySelectorAll('[role=dialog]')].some(d =>
+        d.querySelector('h2')?.textContent === 'Format Cells › Number')) return;
+      const meta = { type: e.type, trusted: e.isTrusted, key: text(e.key, 32), code: text(e.code, 32),
+        ctrl: !!e.ctrlKey, meta: !!e.metaKey, alt: !!e.altKey, shift: !!e.shiftKey,
+        inputType: text(e.inputType, 48), target: describe(e.target), defaultPrevented: e.defaultPrevented,
+        eventPhase: e.eventPhase, dispatchEnded: e.eventPhase === 0 };
+      if (add('capture', meta) && pending < cap) {
+        pending++;
+        queueMicrotask(() => {
+          pending--;
+          try { add('after-capture-microtask', { ...meta, eventPhase: e.eventPhase, dispatchEnded: e.eventPhase === 0,
+            defaultPrevented: e.defaultPrevented, target: describe(e.target) }); } catch (e) { error(e); }
+        });
+      }
+    } catch (e) { error(e); }
+  }
+  try {
+    for (const type of ['keydown', 'keyup', 'change', 'input', 'submit', 'focusin', 'focusout', 'focus', 'blur'])
+      window.addEventListener(type, event, { capture: true, passive: true });
+    new MutationObserver(() => {
+      try {
+        if (rows.length >= cap) { dropped++; return; }
+        const state = snapshot();
+        if (state.dialogConnected !== lastConnected && state.dialogConnected !== null) {
+          lastConnected = state.dialogConnected;
+          add(state.dialogConnected ? 'dialog-observed' : 'dialog-removal', { type: 'mutation', trusted: null });
+        }
+      } catch (e) { error(e); }
+    }).observe(document, { childList: true, subtree: true });
+  } catch (e) { error(e); }
+  window.__qa448Diagnostic = { read(includeDOM) {
+    let current, dom;
+    try {
+      current = snapshot();
+      if (includeDOM) dom = {
+        dialogs: [...document.querySelectorAll('[role=dialog]')].slice(0, 2).map(d => text(d.outerHTML, 16384)),
+        rememberedSelect: text(rememberedField?.outerHTML, 4096),
+        activeElement: text(document.activeElement?.outerHTML, 2048),
+        bodyTail: text(document.body?.outerHTML?.slice(-8192), 8192),
+      };
+    } catch (e) { error(e); }
+    return { schema: 1, cap, dropped, pending, rows: rows.slice(), errors: errors.slice(), current, dom,
+      q4: includeDOM ? { events: window.__pasteQA?.events?.slice(-96), calls: window.__pasteQA?.calls?.slice(0, 8) } : undefined };
+  } };
+}
+
+/** Optional diagnostics have their own small cap inside the OLD work clock; never mask the main error. */
+export async function retainLocaleDiagnostic(page, row, phase, budget, journal) {
+  row.localeDiagnostics ??= [];
+  if (row.localeDiagnostics.length >= 4) return;
+  const receipt = { phase, status: 'UNAVAILABLE' };
+  row.localeDiagnostics.push(receipt);
+  const deadline = Math.min(budget.workDeadlineMs, Date.now() + 750);
+  const check = () => {
+    budget.check(); assert.ok(!budget.signal?.aborted && Date.now() < budget.workDeadlineMs);
+  };
+  try {
+    receipt.observation = await bounded(() => page.evaluate(includeDOM =>
+      window.__qa448Diagnostic?.read(includeDOM) ?? null, phase === 'failure'),
+    deadline, check);
+    receipt.status = receipt.observation && receipt.observation.errors.length === 0 ? 'RECORDED' : 'UNAVAILABLE';
+  } catch (e) { receipt.error = String(e).slice(0, 512); }
+  try { await bounded(journal, deadline, check); }
+  catch (e) { receipt.status = 'UNAVAILABLE'; receipt.journalError = String(e).slice(0, 512); }
+}
+
 // The same read-only committed mirror contract used by Q4 navigate; never the name-box draft.
 function committedSelection(addresses) {
   const panes = [...document.querySelectorAll('.office-tabpaneel:not([hidden])')];
@@ -192,7 +288,7 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
     assert.equal(report.pageError, undefined);
   }
   const call = action => bounded(action, budget.workDeadlineMs, check);
-  let failure;
+  let failure, active;
   try {
     const manifestBytes = await readFile(join(HERE, 'files.json'));
     assert.equal(hash(manifestBytes), allocation.qaManifestSha256);
@@ -218,7 +314,6 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
       fixtureBytes[region] = await readFile(join(fixture, fixtures[region].file));
       assert.equal(hash(fixtureBytes[region]), fixtures[region].sha256);
     }
-    let active;
     async function open(bytes, name) {
       check();
       const ctx = await call(() => {
@@ -232,6 +327,8 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
       await call(() => driver.blockWebSockets(ctx, report.webSockets));
       await call(() => ctx.addInitScript(driver.abortClipboard));
       await call(() => ctx.addInitScript(observe448));
+      if (process.platform === 'darwin' && name === 'QA448-locale-only.xlsx')
+        await call(() => ctx.addInitScript(observeLocaleDiagnostics));
       await call(() => ctx.route('**/*', route => {
         const target = route.request().url();
         if (target.startsWith(location.origin + '/')) return route.continue();
@@ -321,7 +418,8 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
     report.cases.push(continuation);
     await open(fixtureBytes['en-US'], 'QA448-locale-only.xlsx');
     await navigate('A1:A2', ['A1', 'A2']);
-    continuation.changes = await changeWorkbookLocale(active.page, driver, keys, call);
+    continuation.changes = await changeWorkbookLocale(active.page, driver, keys, call,
+      process.platform === 'darwin' ? phase => retainLocaleDiagnostic(active.page, active.row, phase, budget, journal) : undefined);
     continuation.localeOnly = await save('nl-NL', 'baseline', 'locale-only');
     continuation.reopen = await reopenLocaleOnly(active, continuation.localeOnly, closeCurrent,
       bytes => open(bytes, 'QA448-locale-only.xlsx'));
@@ -337,6 +435,10 @@ export async function runSpreadsheet448({ browser, url, fixture, output, budget,
     report.status = 'PASS_BOUNDED_BROWSER_448';
   } catch (error) {
     failure = error; report.error = String(error.stack || error);
+    if (process.platform === 'darwin' && active?.row.name === 'QA448-locale-only.xlsx' && !active.row.closed)
+      await retainLocaleDiagnostic(active.page, active.row, 'failure', budget, journal).catch(e => {
+        report.diagnosticRetentionError = String(e).slice(0, 512);
+      });
   } finally {
     const errors = [];
     // A timed-out newContext may still resolve. Account for it before claiming cleanup.

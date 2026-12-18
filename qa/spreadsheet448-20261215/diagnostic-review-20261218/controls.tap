@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: actual observer records pre-event and post-dispatch native state without changing the event
+ok 1 - actual observer records pre-event and post-dispatch native state without changing the event
+  ---
+  duration_ms: 1.8158
+  type: 'test'
+  ...
+# Subtest: microtask observation does not pretend an unfinished dispatch already ended
+ok 2 - microtask observation does not pretend an unfinished dispatch already ended
+  ---
+  duration_ms: 0.5732
+  type: 'test'
+  ...
+# Subtest: actual submit/removal observer preserves the disconnected SELECT and actual focus
+ok 3 - actual submit/removal observer preserves the disconnected SELECT and actual focus
+  ---
+  duration_ms: 0.5845
+  type: 'test'
+  ...
+# Subtest: actual observer retains keyup and does not invent trust
+ok 4 - actual observer retains keyup and does not invent trust
+  ---
+  duration_ms: 0.5066
+  type: 'test'
+  ...
+# Subtest: actual observer retains change and does not invent trust
+ok 5 - actual observer retains change and does not invent trust
+  ---
+  duration_ms: 0.4555
+  type: 'test'
+  ...
+# Subtest: actual observer retains input and does not invent trust
+ok 6 - actual observer retains input and does not invent trust
+  ---
+  duration_ms: 0.4995
+  type: 'test'
+  ...
+# Subtest: actual observer retains focusin and does not invent trust
+ok 7 - actual observer retains focusin and does not invent trust
+  ---
+  duration_ms: 0.4622
+  type: 'test'
+  ...
+# Subtest: actual observer retains focusout and does not invent trust
+ok 8 - actual observer retains focusout and does not invent trust
+  ---
+  duration_ms: 0.5049
+  type: 'test'
+  ...
+# Subtest: actual observer retains focus and does not invent trust
+ok 9 - actual observer retains focus and does not invent trust
+  ---
+  duration_ms: 0.514
+  type: 'test'
+  ...
+# Subtest: actual observer retains blur and does not invent trust
+ok 10 - actual observer retains blur and does not invent trust
+  ---
+  duration_ms: 0.5573
+  type: 'test'
+  ...
+# Subtest: actual ledger, error, microtask and DOM caps stay bounded
+ok 11 - actual ledger, error, microtask and DOM caps stay bounded
+  ---
+  duration_ms: 9.1988
+  type: 'test'
+  ...
+# Subtest: observer errors and post-dispatch target errors never escape into app events
+ok 12 - observer errors and post-dispatch target errors never escape into app events
+  ---
+  duration_ms: 0.6124
+  type: 'test'
+  ...
+# Subtest: actual retention journals raw state and requests failure DOM only for failure
+ok 13 - actual retention journals raw state and requests failure DOM only for failure
+  ---
+  duration_ms: 0.3118
+  type: 'test'
+  ...
+# Subtest: actual optional diagnostics preserve the original main error: transport
+ok 14 - actual optional diagnostics preserve the original main error: transport
+  ---
+  duration_ms: 0.1429
+  type: 'test'
+  ...
+# Subtest: actual optional diagnostics preserve the original main error: journal
+ok 15 - actual optional diagnostics preserve the original main error: journal
+  ---
+  duration_ms: 0.1029
+  type: 'test'
+  ...
+# Subtest: actual optional diagnostics preserve the original main error: observer
+ok 16 - actual optional diagnostics preserve the original main error: observer
+  ---
+  duration_ms: 0.0853
+  type: 'test'
+  ...
+# Subtest: actual optional diagnostics preserve the original main error: missing
+ok 17 - actual optional diagnostics preserve the original main error: missing
+  ---
+  duration_ms: 0.0377
+  type: 'test'
+  ...
+# Subtest: actual optional diagnostics preserve the original main error: aborted
+ok 18 - actual optional diagnostics preserve the original main error: aborted
+  ---
+  duration_ms: 2.7079
+  type: 'test'
+  ...
+# Subtest: actual optional diagnostics preserve the original main error: expired
+ok 19 - actual optional diagnostics preserve the original main error: expired
+  ---
+  duration_ms: 0.2289
+  type: 'test'
+  ...
+# Subtest: actual optional diagnostics preserve the original main error: parent-check
+ok 20 - actual optional diagnostics preserve the original main error: parent-check
+  ---
+  duration_ms: 0.061
+  type: 'test'
+  ...
+# Subtest: actual diagnostic reads cannot extend original work time or grow unlimited receipts
+ok 21 - actual diagnostic reads cannot extend original work time or grow unlimited receipts
+  ---
+  duration_ms: 22.1383
+  type: 'test'
+  ...
+# Subtest: actual full consumer AST reverts exactly to 7c71 when ONLY diagnostic additions are removed
+ok 22 - actual full consumer AST reverts exactly to 7c71 when ONLY diagnostic additions are removed
+  ---
+  duration_ms: 231.8031
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 344.28

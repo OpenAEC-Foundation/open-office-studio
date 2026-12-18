@@ -13,7 +13,7 @@ export function commandSpec(kind, appRoot, qaRoot) {
   const choices = {
     "app-install": { ...pnpm(["install", "--frozen-lockfile", "--ignore-scripts"]), cwd: appRoot, minimumMs: 21 * 60_000 },
     "qa-install": { ...pnpm(["install", "--offline", "--frozen-lockfile", "--ignore-scripts"]), cwd: qaRoot, minimumMs: 21 * 60_000 },
-    "preflight-objects": { command: "git", args: ["fetch", "--depth=8", "--no-tags", "--no-recurse-submodules", "--no-write-fetch-head", "origin", "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea", "9074b1e686bf1942625378339ba0f49fb80bd31e", "7c71b0d87c62daefede8c407f7c762f4c751aaf7", "f311b7e5daefca656895304732749cd45d55a25e"], cwd: qaRoot, minimumMs: 21 * 60_000 },
+    "preflight-objects": { command: "git", args: ["fetch", "--depth=8", "--no-tags", "--no-recurse-submodules", "--no-write-fetch-head", "origin", "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea", "9074b1e686bf1942625378339ba0f49fb80bd31e", "c6e18772afb2b562958d830f0b35d887b4df84ce", "f311b7e5daefca656895304732749cd45d55a25e"], cwd: qaRoot, minimumMs: 21 * 60_000 },
     "parent-checks": { command: process.execPath, args: ["--test", "--test-reporter=tap", "qa/feature-round-20261218/contract.checks.mjs", "qa/feature-round-20261218/build-options.checks.mjs", "qa/feature-round-20261218/entry.checks.mjs", "qa/feature-round-20261218/independence.checks.mjs"], cwd: qaRoot, minimumMs: 21 * 60_000 },
     "browser-install": { ...pnpm(["exec", "playwright", "install", "--with-deps", "chromium"]), cwd: appRoot, minimumMs: 21 * 60_000 },
     "build-root": { command: process.execPath, args: ["scripts/writer-proefbuild.mjs", "build", ".local/feature-round-dist", "/"], cwd: appRoot, minimumMs: 19.5 * 60_000 },

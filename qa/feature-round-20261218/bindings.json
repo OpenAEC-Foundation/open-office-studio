@@ -17,27 +17,37 @@
       "retainedReview": "qa/feature-round-20261218/reviews/navigator447.json"
     },
     "spreadsheet448": {
-      "source": "7c71b0d87c62daefede8c407f7c762f4c751aaf7",
+      "source": "c6e18772afb2b562958d830f0b35d887b4df84ce",
       "module": "qa/spreadsheet448-20261215/consumer.mjs",
-      "sha256": "3ef8c9a52d5a768f074b2908a4e702d5738ae4aeafcc5f4c3d97a84850dfe73f",
+      "sha256": "fa946b488c4c3b816c1fdb2035f1f40e5dd5adfaf1b3ca9696a89ee1d9f235ca",
       "fixture": "qa/spreadsheet448-20261215/fixtures",
-      "manifestSha256": "b5e2b05b874be9f0da1567f385b2454fed8539211dd53a775baed91ffe49cec0",
+      "manifestSha256": "76633c237d69bcc96a1dbe238cec9445bfcdb40bb9f89a9b6556b909a8ea9887",
       "q4Root": "qa/q4-448-runtime-20261215",
       "q4Source": "f311b7e5daefca656895304732749cd45d55a25e",
-      "review": "PASS_SOURCE_WITH_LIMITS_RUNTIME_NOT_RUN",
-      "reviewSha256": "30f0d7d285113cc678fd395e5c6a1f9ef60ca64aac015237c998c6fb28070617",
-      "reviewSource": "610d43cacfd57bd1bbfbb8463a126aa0bdf16850",
-      "reviewPath": "docs/tests/2026-12-18-spreadsheet448-consumer-independent-review/review.json",
-      "retainedReview": "qa/feature-round-20261218/reviews/spreadsheet448.json"
+      "review": "PASS_SOURCE_DIAGNOSTIC_DELTA_WITH_RUNTIME_OPEN",
+      "reviewSha256": "54f39714365bc6ba5607a4b00a471fa2b2efe143a2eeec0234362ee66627c982",
+      "reviewSource": "0536e20e4dddb4ee1a9f99fe516ca1c7ebe5c060",
+      "reviewPath": "docs/tests/2026-12-18-mac448-diagnostic-independent-review/review.json",
+      "retainedReview": "qa/feature-round-20261218/reviews/spreadsheet448Diagnostic.json",
+      "authorDiagnosticReceipt": {
+        "path": "qa/spreadsheet448-20261215/diagnostic-review-20261218/receipt.json",
+        "sha256": "720f0ecaf6de46949b820b05d8f87b93fb65b2b3e2df912853d77cb03fc69e30"
+      },
+      "baseReview": {
+        "source": "610d43cacfd57bd1bbfbb8463a126aa0bdf16850",
+        "path": "docs/tests/2026-12-18-spreadsheet448-consumer-independent-review/review.json",
+        "sha256": "30f0d7d285113cc678fd395e5c6a1f9ef60ca64aac015237c998c6fb28070617",
+        "retainedReview": "qa/feature-round-20261218/reviews/spreadsheet448.json",
+        "consumerSource": "7c71b0d87c62daefede8c407f7c762f4c751aaf7"
+      }
     }
   },
   "allocationDay": "2026-12-18",
-  "runtimeReady": false,
+  "runtimeReady": true,
   "parentPreparationReview": {
     "source": "2bec5994167a9e4b6c6a1ddabe0207740b1cb582",
     "path": "docs/tests/2026-12-18-feature447448-parent-independent-review/review.json",
     "sha": "18b08bbd321ce37e396b0702894760e3591713e2653858774120ddfa144c1b39"
   },
-  "execution": "Diagnostic-only source preparation; no runtime/allocation or product acceptance",
-  "pending": "Pinned passive consumer diagnostic child and exact independent review not yet admitted"
+  "execution": "Mac-only diagnostic source intake closed; fresh root allocation and final parent peer closure required. No runtime/product acceptance implied"
 }
