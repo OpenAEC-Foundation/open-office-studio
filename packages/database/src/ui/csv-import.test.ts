@@ -33,6 +33,20 @@ describe("CSV inlezen als tabel", () => {
     expect(leidSoortAf(["x".repeat(300)])).toBe("memo");
   });
 
+  it("bewaart hele codes boven 15 cijfers als tekst zonder gewone getallen te veranderen", () => {
+    expect(leidSoortAf(["999999999999999", "-999999999999999", "0"])).toBe("geheel");
+    expect(leidSoortAf(["1234567890123456", "42"])).toBe("tekst");
+    expect(leidSoortAf(["+1234567890123456"])).toBe("tekst");
+    expect(leidSoortAf(["-1234567890123456"])).toBe("tekst");
+    expect(leidSoortAf(["1,5", "9007199254740993"])).toBe("tekst");
+    expect(leidSoortAf(["1,5", "999999999999999"])).toBe("getal");
+    expect(leidSoortAf(["9".repeat(256)])).toBe("memo");
+    expect(csvNaarTabel('Code;Aantal\n"1234567890123456";1\n42;2')?.rijen).toEqual([
+      ["1234567890123456", 1],
+      ["42", 2],
+    ]);
+  });
+
   it("maakt veldnamen uniek en vult lege koppen", () => {
     expect(veldnamen(["Naam", "naam", "", "Naam"], (n) => `Veld${n}`)).toEqual(["Naam", "naam_2", "Veld3", "Naam_3"]);
   });
