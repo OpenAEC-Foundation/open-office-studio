@@ -1,0 +1,1544 @@
+{
+  "status": "BOUNDED_READ_ONLY_AUDIT",
+  "run": 50259328069,
+  "attempt": 1,
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "tree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "qa": "6dedc77d68fae0c930520f77dec2168073ed4d99",
+  "consumer": "7c71b0d87c62daefede8c407f7c762f4c751aaf7",
+  "loadedConsumerGitBytesEqual": true,
+  "independentXLSXCount": 40,
+  "Linux": "PASS_BOTH_BROWSER_ROUTES_30_XLSX",
+  "Mac": "ORIGINAL_TWO_CASES_PASS_10_XLSX_OVERALL_FAIL",
+  "MacFailureBoundary": "line86 post-key inputValue, after initial en-US/options/pointer/focus checks and ArrowUp/ArrowUp/Enter transport; NOT before locale selection",
+  "MacUnknowns": [
+    "Failed-context trace not retained",
+    "No failed-context DOM/dialog/screenshot/activeElement/select value/key-change events",
+    "Whether dialog closed due implicit form submission or other cause unproved"
+  ],
+  "nativeAcceptance": "NOTRUN",
+  "newExecution": false,
+  "artifacts": [
+    {
+      "artifact": 17210021958,
+      "sha256": "2ea5046337f17318016127fcd4c162552fe5f7d5b05d82d89d1154417d340112",
+      "bytes": 604319,
+      "members": 67,
+      "job": 155013777795,
+      "jobConclusion": "failure",
+      "runRawStatus": "in_progress",
+      "routes": [
+        {
+          "route": "/",
+          "status": "FAIL_OR_NOT_COMPLETED",
+          "independentXMLFiles": 10,
+          "cases": [
+            {
+              "kind": "original-locale",
+              "region": "en-US",
+              "pass": true
+            },
+            {
+              "kind": "original-locale",
+              "region": "nl-NL",
+              "pass": true
+            },
+            {
+              "kind": "locale-only-save-fresh-reopen-input",
+              "region": "nl-NL",
+              "pass": false
+            }
+          ],
+          "contexts": 7,
+          "allContextClosedRecorded": true,
+          "failedContextTraceRetained": false,
+          "egressAttempts": 0,
+          "WSAttempts": 0,
+          "parentCleanupRecorded": {
+            "contexts": true,
+            "browser": true,
+            "server": true
+          },
+          "error": "locator.inputValue: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Format Cells \u203a Number', exact: true }).locator('label').filter({ hasText: 'Workbook locale' }).locator('select')\n\n    at /Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:86:39\n    at /Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:125:78\n    at async bounded (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:124:12)\n    at async changeWorkbookLocale (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:86:16)\n    at async runSpreadsheet448 (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:324:28)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:75:12\n    at async runCaseSequence (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:33:125)\n    at async child (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:65:3)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:115:70"
+        }
+      ],
+      "memberInventory": [
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/report.json",
+          "bytes": 2065,
+          "crc": "c87c3492",
+          "sha256": "b3fd8e6ade15e684fe7548cc6b976a62884b5faf86403b624ccf11a87b6bcc9c"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-1-preflight.xlsx",
+          "bytes": 2431,
+          "crc": "9fd286c1",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/report.json",
+          "bytes": 167894,
+          "crc": "30fc2e25",
+          "sha256": "2e72ca7ad94c09a33799d31f4762cacd6b9194122fd5a05126615f968be90b66"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-2-preflight.xlsx",
+          "bytes": 2431,
+          "crc": "9fd286c1",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-3-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-4-baseline.xlsx",
+          "bytes": 2362,
+          "crc": "6941fc21",
+          "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-5-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-6-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-10-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-7-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-8-baseline.xlsx",
+          "bytes": 2360,
+          "crc": "c934c9c6",
+          "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-9-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/report.json",
+          "bytes": 316789,
+          "crc": "48ddb665",
+          "sha256": "bfa2a7ee650902f018d4b5e90e1892b3bd3ee02faced6f4bee5f5bfc7ebe86d6"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root-child-request.json",
+          "bytes": 637,
+          "crc": "486214af",
+          "sha256": "c6364466275a1cbe6f42e8fd15d314a8019ce438f898e62491a41276ae3b949e"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root-supervisor.json",
+          "bytes": 675,
+          "crc": "3328ea43",
+          "sha256": "ecd3301c73eed31d4fc90f4189d92809fe71d55eddab0115b18e3e6f6ac4f74e"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root-supervisor.json.stdout",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/source-binding.json",
+          "bytes": 1098502,
+          "crc": "2c7657f6",
+          "sha256": "e95dff5eb133ae7a8cee693e79c1396446e02df152a3dd57883d4c980faaaff2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round-dist.build.json",
+          "bytes": 76531,
+          "crc": "f8e69ec4",
+          "sha256": "bb4330f86b3055e6f6557dc4b00788e3cabce8c822c06d22ad5b8ade20bc7b29"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round-dist-hosted.build.json",
+          "bytes": 67173,
+          "crc": "eac7b0fc",
+          "sha256": "56dec17701f999df58c739a704c9aed59a635894e2f95178e938c60aeda0a0f8"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/app-install-supervisor.json",
+          "bytes": 687,
+          "crc": "2b1912df",
+          "sha256": "1862c10bb09dbc70db47059a7a377d8ff10bff68a88fceda66a1500206ea3b1f"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/app-install-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/app-install-supervisor.json.stdout",
+          "bytes": 2183,
+          "crc": "62248630",
+          "sha256": "c49de97af74a958e65ae9a4da36d1015a6eb42e37b96eeb6e3ec4dfc4e8fc71b"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/browser-install-supervisor.json",
+          "bytes": 691,
+          "crc": "11756316",
+          "sha256": "e9fba96f3c93422157a02f6baf0a71d16dab1ebcf80a53b3d59c494f3fc0fe92"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/browser-install-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/browser-install-supervisor.json.stdout",
+          "bytes": 6817,
+          "crc": "532e4714",
+          "sha256": "ae5078ec120dcb8de5832aabd349af94b2fd2ee2b4e5d2b22a8d261f497b3c2d"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-hosted-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-hosted-supervisor.json",
+          "bytes": 688,
+          "crc": "c97e6aee",
+          "sha256": "71ebf8d0b8f7e27a4ccdb4bcf325c37c28540ebde780e060766e97c2df33ee03"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-hosted-supervisor.json.stdout",
+          "bytes": 490,
+          "crc": "7325711f",
+          "sha256": "8c44f8d8f805e8a1ccb99c12ed3d1f95a8dd677ac297311bbeeeaea34a6c0866"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-root-supervisor.json",
+          "bytes": 686,
+          "crc": "4e0c6813",
+          "sha256": "bd71d86bb2b5ad520956b65dd741e76f4c4d5c6eb367b4ee53e75c1fb8343fcf"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-root-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-root-supervisor.json.stdout",
+          "bytes": 377,
+          "crc": "d0b9b32a",
+          "sha256": "6352ca5349b25085376f8006825c494b1a0f474d9c171d82bf02f8532e31d3f8"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-kDCegP/evidence.json",
+          "bytes": 176,
+          "crc": "cd0b7733",
+          "sha256": "5faf12805751b3f5a059a10b58777069b15e9b28ca5fbf8f67f61aae84618ec9"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-kDCegP/phase.json",
+          "bytes": 52,
+          "crc": "537b7d21",
+          "sha256": "1f99f2bc12fca0f9d5f5cbd4ff521328ca54d6203e41fc239023d6c4f7390622"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-kDCegP/stderr.txt",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-kDCegP/stdout.txt",
+          "bytes": 17,
+          "crc": "ddcc15ae",
+          "sha256": "2170f8e9af6335d8b0fbf74d536303517cb6647b2e2a5738828036f7ecd05fdb"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-dlsm7R/evidence.json",
+          "bytes": 177,
+          "crc": "7ce4501c",
+          "sha256": "398298394d4d61a4cd1fef9a44c1c1feeb66cab9535b8497b6761c73b1462bd0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-kDCegP/supervisor.json",
+          "bytes": 946,
+          "crc": "dc22c67c",
+          "sha256": "6619857c9595ed6806b4757ca2987a541abce86e5846813747e9b0356f3f893d"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-dlsm7R/phase.json",
+          "bytes": 53,
+          "crc": "715ec606",
+          "sha256": "dd1770335484a35365eb7b75346b8b2d32ef19abf0e9905bc83b203b4a48637e"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-dlsm7R/stderr.txt",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-dlsm7R/stdout.txt",
+          "bytes": 18,
+          "crc": "b2b2a0dd",
+          "sha256": "c1be93ef9c3a1c07b059b0b30ac321ff6fa92e52136802d79af848cff3bfd3f3"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-dlsm7R/supervisor.json",
+          "bytes": 946,
+          "crc": "0a97a4af",
+          "sha256": "03e3c7a53c829a8106dc2d8bb8d0d8f8dc7f64ece45a5b676f794127436ebd86"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-uHZmFR/evidence.json",
+          "bytes": 172,
+          "crc": "9066b735",
+          "sha256": "26d114410f3031d3c553b21f1bae29153ba62e3f231629b7855cfcda9d887770"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-uHZmFR/phase.json",
+          "bytes": 48,
+          "crc": "a423c350",
+          "sha256": "a5be3b5c711e564f15343a2db5ef9b96c84efe36eb68f70afc9f985364ba0359"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-uHZmFR/stderr.txt",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-uHZmFR/stdout.txt",
+          "bytes": 13,
+          "crc": "22dc80b1",
+          "sha256": "1ebc16a45dc8a5dee697100fdca07366b2f29465ab59a861a17dd7e78beffd97"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-uHZmFR/supervisor.json",
+          "bytes": 821,
+          "crc": "6a73b7a5",
+          "sha256": "bd7fd00f12b6ab021e6a319d95f297647af5f4636851a51edc2adfe15c99e014"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-kQFp24/evidence.json",
+          "bytes": 164,
+          "crc": "fc7a150b",
+          "sha256": "ebd774b260f22d7a1b9d3422673c5670efc0cb1f4717ef04788f1a0656002773"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-kQFp24/phase.json",
+          "bytes": 40,
+          "crc": "a669854c",
+          "sha256": "56b43c2a53bdbe23c2c2152e41448dece4531e34303cca715db723114f649c85"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-kQFp24/stderr.txt",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-kQFp24/stdout.txt",
+          "bytes": 5,
+          "crc": "0e1a9296",
+          "sha256": "9f56e761d79bfdb34304a012586cb04d16b435ef6130091a97702e559260a2f2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-kQFp24/supervisor.json",
+          "bytes": 821,
+          "crc": "f1915de8",
+          "sha256": "ef6669d39717eb0d2ce90f792be5c9125e3aaab47ad4b513e38a14a415501f32"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/initial-source-binding.json",
+          "bytes": 1098502,
+          "crc": "2c7657f6",
+          "sha256": "e95dff5eb133ae7a8cee693e79c1396446e02df152a3dd57883d4c980faaaff2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/parent-checks-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/parent-checks-supervisor.json.stdout",
+          "bytes": 6838,
+          "crc": "9db4d95d",
+          "sha256": "797214bdb42712a6972c445c9844b6985df7fe4cee11e2ad355a3cc4b72884e0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/parent-checks-supervisor.json",
+          "bytes": 689,
+          "crc": "d1cc25ed",
+          "sha256": "6330f72ea5572ad8fa1096d77c467a376c8daacec4b592cea1c7b32a2e0aa6f2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/preflight-objects-supervisor.json",
+          "bytes": 693,
+          "crc": "33403d31",
+          "sha256": "fc5cd4eaf0ff74e774b9fd90ab5ce84ed88786455de2b94235bda6bdeabbade7"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/preflight-objects-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/preflight-objects-supervisor.json.stdout",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/qa-install-supervisor.json",
+          "bytes": 686,
+          "crc": "067d196f",
+          "sha256": "b1bda78b9b4d3c2da87ac840cbbb7d68aa23e8b179b795d706e962a5d4fc7862"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/qa-install-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/qa-install-supervisor.json.stdout",
+          "bytes": 1828,
+          "crc": "9defa68a",
+          "sha256": "010ad0b0fc918a993c235522121bf7c4e76b1089133edc520483c33979fa02c3"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/round-supervisor.json",
+          "bytes": 853,
+          "crc": "0a5e7fdf",
+          "sha256": "adfe0b09915b28ea81b3e60b26bc8b483bebd353d86d7c6ab6a185437d72187b"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/round-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/round-supervisor.json.stdout",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "_temp/feature-round-allocation.json",
+          "bytes": 1780,
+          "crc": "d31d4c0c",
+          "sha256": "890a4ff90c3dc66e106dddc07b564f24b5be94ed87e83076635e3c49337dbd9e"
+        },
+        {
+          "name": "_temp/feature-round-root-request.json",
+          "bytes": 1179,
+          "crc": "0736a24f",
+          "sha256": "135c6044ae16715b07186f7ed6c65a99366c1e3524dd3c2d9eda09276c17825a"
+        }
+      ]
+    },
+    {
+      "artifact": 17210281207,
+      "sha256": "4ac7445fc0e4a1b7f7403a6bf9e4c094f1661f12a70bbcc20090323fbc86f200",
+      "bytes": 731516,
+      "members": 93,
+      "job": 155013777900,
+      "jobConclusion": "success",
+      "runRawStatus": "in_progress",
+      "routes": [
+        {
+          "route": "/office/",
+          "status": "PASS_BOUNDED_BROWSER_448",
+          "independentXMLFiles": 15,
+          "cases": [
+            {
+              "kind": "original-locale",
+              "region": "en-US",
+              "pass": true
+            },
+            {
+              "kind": "original-locale",
+              "region": "nl-NL",
+              "pass": true
+            },
+            {
+              "kind": "locale-only-save-fresh-reopen-input",
+              "region": "nl-NL",
+              "pass": true
+            }
+          ],
+          "contexts": 9,
+          "allContextClosedRecorded": true,
+          "failedContextTraceRetained": true,
+          "egressAttempts": 0,
+          "WSAttempts": 0,
+          "parentCleanupRecorded": {
+            "contexts": true,
+            "browser": true,
+            "server": true
+          },
+          "error": null
+        },
+        {
+          "route": "/",
+          "status": "PASS_BOUNDED_BROWSER_448",
+          "independentXMLFiles": 15,
+          "cases": [
+            {
+              "kind": "original-locale",
+              "region": "en-US",
+              "pass": true
+            },
+            {
+              "kind": "original-locale",
+              "region": "nl-NL",
+              "pass": true
+            },
+            {
+              "kind": "locale-only-save-fresh-reopen-input",
+              "region": "nl-NL",
+              "pass": true
+            }
+          ],
+          "contexts": 9,
+          "allContextClosedRecorded": true,
+          "failedContextTraceRetained": true,
+          "egressAttempts": 0,
+          "WSAttempts": 0,
+          "parentCleanupRecorded": {
+            "contexts": true,
+            "browser": true,
+            "server": true
+          },
+          "error": null
+        }
+      ],
+      "memberInventory": [
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/report.json",
+          "bytes": 767549,
+          "crc": "743bc374",
+          "sha256": "172ad36283bdd7b847f49c9db970d86f0f161a44efce58c34156b0a572bb44d9"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/en-US-1-preflight.xlsx",
+          "bytes": 2431,
+          "crc": "9fd286c1",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/en-US-2-preflight.xlsx",
+          "bytes": 2431,
+          "crc": "9fd286c1",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/en-US-3-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/en-US-4-baseline.xlsx",
+          "bytes": 2362,
+          "crc": "6941fc21",
+          "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/en-US-5-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/en-US-6-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-10-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-11-locale-only.xlsx",
+          "bytes": 2374,
+          "crc": "18eeebca",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-12-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-13-baseline.xlsx",
+          "bytes": 2374,
+          "crc": "18eeebca",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-14-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-15-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-7-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-8-baseline.xlsx",
+          "bytes": 2360,
+          "crc": "c934c9c6",
+          "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/nl-NL-9-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted/spreadsheet448/report.json",
+          "bytes": 483202,
+          "crc": "82c575bb",
+          "sha256": "9644f500b6a1b82b2764f42cfbda479a17f0300937dba9b7611c04fdfa2ce769"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted-child-request.json",
+          "bytes": 659,
+          "crc": "fcd015e7",
+          "sha256": "c31b057ea89fbee8b99c1bcc488211c7c255f84910a775fd2a325e955be73f05"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted-supervisor.json",
+          "bytes": 682,
+          "crc": "f248c1c4",
+          "sha256": "d9998088058d4a512c50f2d4d8e27dfcb1350ce7435048ae535651ec34cab66a"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/hosted-supervisor.json.stdout",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/report.json",
+          "bytes": 2447,
+          "crc": "771c1e9b",
+          "sha256": "8ca47bf54916ec2955a80b84a25f05d5aa02b4bcc9c272cf35747c35baa7b73b"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/report.json",
+          "bytes": 782839,
+          "crc": "6ecba90a",
+          "sha256": "51e0d6c19313d7eec5c0250d0b4b2a23b31c1d044c18693f3b735374909e7d86"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-1-preflight.xlsx",
+          "bytes": 2431,
+          "crc": "9fd286c1",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-2-preflight.xlsx",
+          "bytes": 2431,
+          "crc": "9fd286c1",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-3-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-4-baseline.xlsx",
+          "bytes": 2362,
+          "crc": "6941fc21",
+          "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-5-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/en-US-6-final.xlsx",
+          "bytes": 2399,
+          "crc": "f71d64fa",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-10-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-11-locale-only.xlsx",
+          "bytes": 2374,
+          "crc": "18eeebca",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-12-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-13-baseline.xlsx",
+          "bytes": 2374,
+          "crc": "18eeebca",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-14-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-15-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-7-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-8-baseline.xlsx",
+          "bytes": 2360,
+          "crc": "c934c9c6",
+          "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/nl-NL-9-final.xlsx",
+          "bytes": 2396,
+          "crc": "057682ea",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/report.json",
+          "bytes": 483152,
+          "crc": "bfa7201d",
+          "sha256": "a8a9ef7ed9dd575c4ed13ab2d7795a00a198b17e4e6d9a95b574f819f11c696f"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root-child-request.json",
+          "bytes": 634,
+          "crc": "17353f1f",
+          "sha256": "bd277bece63c1dd8f760845f1c8a60b262dd235710d785a3f7b43568a8e59c26"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root-supervisor.json",
+          "bytes": 675,
+          "crc": "656d78f8",
+          "sha256": "1876ab30aa48508b7d491dbeed79bc9c364fd21f9ec8a20f7a7cb2ce6a39ea8a"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root-supervisor.json.stdout",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round/source-binding.json",
+          "bytes": 1098502,
+          "crc": "2c7657f6",
+          "sha256": "e95dff5eb133ae7a8cee693e79c1396446e02df152a3dd57883d4c980faaaff2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round-dist.build.json",
+          "bytes": 76531,
+          "crc": "57072743",
+          "sha256": "0c794b876724421631734f0c735604c9b7511c71e937097f6fff7e5ada5edf5c"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/app/.local/feature-round-dist-hosted.build.json",
+          "bytes": 67173,
+          "crc": "e69f99a7",
+          "sha256": "bbd88577491649fe45364340280aa9a98122e7a8e018757872c32b080cbffb1b"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/app-install-supervisor.json",
+          "bytes": 687,
+          "crc": "51fb5973",
+          "sha256": "01c33885f63ac972ca4159821698255876c0fab00e6a2bd404755d75685091c2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/app-install-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/app-install-supervisor.json.stdout",
+          "bytes": 1955,
+          "crc": "da070bce",
+          "sha256": "7faf063d8874cbc452c413003fe57bcd8a5e81428e55df6a8b201c6bd09d6335"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/browser-install-supervisor.json",
+          "bytes": 691,
+          "crc": "140e540f",
+          "sha256": "066703604b448b6eeeac05cb09252e24e8f36038edaa5244607d6f82a6338c62"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/browser-install-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/browser-install-supervisor.json.stdout",
+          "bytes": 16973,
+          "crc": "8aca65e0",
+          "sha256": "45dc9d47c5ab56849cd6330fb3c2102f4224199f0f4319ee0ffd777f0c0a6a72"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-hosted-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-hosted-supervisor.json",
+          "bytes": 688,
+          "crc": "5c6db9ec",
+          "sha256": "b24aedcd561a2e3c0b5b9c8835d4a8a50912e186c1046ec8fb37154a7f1b495e"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-hosted-supervisor.json.stdout",
+          "bytes": 490,
+          "crc": "7325711f",
+          "sha256": "8c44f8d8f805e8a1ccb99c12ed3d1f95a8dd677ac297311bbeeeaea34a6c0866"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-root-supervisor.json",
+          "bytes": 686,
+          "crc": "d90b4963",
+          "sha256": "062ad171a30e761d950de6b25d4145eec554e8e7da06ea2be6cb9a0c4a893eb4"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-root-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/build-root-supervisor.json.stdout",
+          "bytes": 377,
+          "crc": "d0b9b32a",
+          "sha256": "6352ca5349b25085376f8006825c494b1a0f474d9c171d82bf02f8532e31d3f8"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-7DMHYe/evidence.json",
+          "bytes": 176,
+          "crc": "cd0b7733",
+          "sha256": "5faf12805751b3f5a059a10b58777069b15e9b28ca5fbf8f67f61aae84618ec9"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-7DMHYe/phase.json",
+          "bytes": 52,
+          "crc": "ccf4509c",
+          "sha256": "9e667753cc81532f4a1ee49809ffca1fbceb13924ee32516f97478310566f690"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-7DMHYe/stderr.txt",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-7DMHYe/stdout.txt",
+          "bytes": 17,
+          "crc": "ddcc15ae",
+          "sha256": "2170f8e9af6335d8b0fbf74d536303517cb6647b2e2a5738828036f7ecd05fdb"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-after-route-wait-7DMHYe/supervisor.json",
+          "bytes": 946,
+          "crc": "89f4eb6b",
+          "sha256": "318176dd2b1969b9b62e5f00f9ebd1f2e9ddc5a3cee90d64daf96e2bd257f3a8"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-H9xSim/evidence.json",
+          "bytes": 177,
+          "crc": "7ce4501c",
+          "sha256": "398298394d4d61a4cd1fef9a44c1c1feeb66cab9535b8497b6761c73b1462bd0"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-H9xSim/phase.json",
+          "bytes": 53,
+          "crc": "0013f69b",
+          "sha256": "e5270f138109e5e9d8fa021265c17c9a0924dca8d66dade4cbc788a823b836e9"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-H9xSim/stderr.txt",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-H9xSim/stdout.txt",
+          "bytes": 18,
+          "crc": "b2b2a0dd",
+          "sha256": "c1be93ef9c3a1c07b059b0b30ac321ff6fa92e52136802d79af848cff3bfd3f3"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-before-route-wait-H9xSim/supervisor.json",
+          "bytes": 946,
+          "crc": "a88b8db8",
+          "sha256": "e0730daf67851ba15b96e645b17d2a50d88b4ce1f0f08c76d840472ef2fab6dd"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-egOqTb/evidence.json",
+          "bytes": 172,
+          "crc": "9066b735",
+          "sha256": "26d114410f3031d3c553b21f1bae29153ba62e3f231629b7855cfcda9d887770"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-egOqTb/phase.json",
+          "bytes": 48,
+          "crc": "4efeaaf6",
+          "sha256": "37d56ba67e169db3ea86b084b703d0fc0463b077de89228e0e1149200a919c26"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-egOqTb/stderr.txt",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-egOqTb/supervisor.json",
+          "bytes": 821,
+          "crc": "1ebeb4c5",
+          "sha256": "13c99dd308b083448b39aed5b7fb2f74928880d2444c2288a10550abbf95af38"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-exit-failure-egOqTb/stdout.txt",
+          "bytes": 13,
+          "crc": "22dc80b1",
+          "sha256": "1ebc16a45dc8a5dee697100fdca07366b2f29465ab59a861a17dd7e78beffd97"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-3ZCflD/evidence.json",
+          "bytes": 164,
+          "crc": "fc7a150b",
+          "sha256": "ebd774b260f22d7a1b9d3422673c5670efc0cb1f4717ef04788f1a0656002773"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-3ZCflD/phase.json",
+          "bytes": 40,
+          "crc": "8081b0a8",
+          "sha256": "1b4dfdce0b364a2673fb7acdc233cf5746e5a5eb5b0e3a7ae8abeb081ea17a54"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-3ZCflD/stderr.txt",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-3ZCflD/stdout.txt",
+          "bytes": 5,
+          "crc": "0e1a9296",
+          "sha256": "9f56e761d79bfdb34304a012586cb04d16b435ef6130091a97702e559260a2f2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/entry-fixture-pass-3ZCflD/supervisor.json",
+          "bytes": 821,
+          "crc": "cb75dbc4",
+          "sha256": "936b857f6c80ea2e8406768a2f092548e3224b0d5b7577a7975dd0015385e7f3"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/initial-source-binding.json",
+          "bytes": 1098502,
+          "crc": "2c7657f6",
+          "sha256": "e95dff5eb133ae7a8cee693e79c1396446e02df152a3dd57883d4c980faaaff2"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/parent-checks-supervisor.json",
+          "bytes": 689,
+          "crc": "b12e4a4d",
+          "sha256": "998be269697a705cfbb91e756b5952bb7f1932aef390499f6662b0ca51e0d201"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/parent-checks-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/parent-checks-supervisor.json.stdout",
+          "bytes": 6841,
+          "crc": "76511f39",
+          "sha256": "9ae4354d58ec916aa2ef9786f89db497ae4444460fec9406ebe266b5b372ba3e"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/preflight-objects-supervisor.json",
+          "bytes": 693,
+          "crc": "98104dea",
+          "sha256": "0e435407c65159a3f9f61bb5e9c66f3c75f8fc7a95f206ab4544959059b15627"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/preflight-objects-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/preflight-objects-supervisor.json.stdout",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/qa-install-supervisor.json",
+          "bytes": 686,
+          "crc": "2654bb58",
+          "sha256": "86491c6002ee89e44fec73fbc9f709a4a3e1b0070be9ac697a6f1f998ebd2633"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/qa-install-supervisor.json.stdout",
+          "bytes": 1714,
+          "crc": "7fd0f436",
+          "sha256": "9cec74feb311532ca82314e0f7822a5b2f8570a36a4de798c3c542a24ae7815f"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/qa-install-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/round-supervisor.json",
+          "bytes": 853,
+          "crc": "e4758ac9",
+          "sha256": "89341ba7c1d736517dad1a87753b0d6ef4da554ffdca546cc7f6559116762ca5"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/round-supervisor.json.stderr",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "open-office-studio/open-office-studio/.local/control/.local/feature-round-parent/round-supervisor.json.stdout",
+          "bytes": 0,
+          "crc": "00000000",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "_temp/feature-round-allocation.json",
+          "bytes": 1780,
+          "crc": "a6fb0050",
+          "sha256": "32b61895d81d703c60b3afb57d119c915d1ffbaeea4183e876d041ab3055bc0c"
+        },
+        {
+          "name": "_temp/feature-round-root-request.json",
+          "bytes": 1179,
+          "crc": "0736a24f",
+          "sha256": "135c6044ae16715b07186f7ed6c65a99366c1e3524dd3c2d9eda09276c17825a"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "en-US-1-preflight.xlsx",
+      "bytes": 2431,
+      "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+      "region": "en-US",
+      "stage": "preflight",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "en-US-2-preflight.xlsx",
+      "bytes": 2431,
+      "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+      "region": "en-US",
+      "stage": "preflight",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "en-US-3-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "en-US-4-baseline.xlsx",
+      "bytes": 2362,
+      "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+      "region": "en-US",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "en-US-5-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "en-US-6-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "nl-NL-7-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "nl-NL-8-baseline.xlsx",
+      "bytes": 2360,
+      "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+      "region": "nl-NL",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "nl-NL-9-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "file": "nl-NL-10-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "en-US-1-preflight.xlsx",
+      "bytes": 2431,
+      "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+      "region": "en-US",
+      "stage": "preflight",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "en-US-2-preflight.xlsx",
+      "bytes": 2431,
+      "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+      "region": "en-US",
+      "stage": "preflight",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "en-US-3-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "en-US-4-baseline.xlsx",
+      "bytes": 2362,
+      "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+      "region": "en-US",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "en-US-5-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "en-US-6-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-7-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-8-baseline.xlsx",
+      "bytes": 2360,
+      "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+      "region": "nl-NL",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-9-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-10-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-11-locale-only.xlsx",
+      "bytes": 2374,
+      "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+      "region": "nl-NL",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-12-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-13-baseline.xlsx",
+      "bytes": 2374,
+      "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+      "region": "nl-NL",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-14-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "file": "nl-NL-15-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "en-US-1-preflight.xlsx",
+      "bytes": 2431,
+      "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+      "region": "en-US",
+      "stage": "preflight",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "en-US-2-preflight.xlsx",
+      "bytes": 2431,
+      "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+      "region": "en-US",
+      "stage": "preflight",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "en-US-3-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "en-US-4-baseline.xlsx",
+      "bytes": 2362,
+      "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+      "region": "en-US",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "en-US-5-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "en-US-6-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-7-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-8-baseline.xlsx",
+      "bytes": 2360,
+      "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+      "region": "nl-NL",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-9-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-10-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-11-locale-only.xlsx",
+      "bytes": 2374,
+      "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+      "region": "nl-NL",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-12-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-13-baseline.xlsx",
+      "bytes": 2374,
+      "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+      "region": "nl-NL",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-14-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "file": "nl-NL-15-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    }
+  ],
+  "createdUTC": "2026-12-18T08:52:52.062543+00:00",
+  "clockAndSupervisor": [
+    {
+      "artifact": 17210021958,
+      "route": "/",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "ownedRootExitObserved": true,
+      "withinOriginalDeadline": true,
+      "durationMs": 35490
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ownedRootExitObserved": true,
+      "withinOriginalDeadline": true,
+      "durationMs": 30711
+    },
+    {
+      "artifact": 17210281207,
+      "route": "/office/",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "ownedRootExitObserved": true,
+      "withinOriginalDeadline": true,
+      "durationMs": 25997
+    }
+  ],
+  "triageSha256": "a1d612ec97624d0aec98872f6511b7d7c91dc218e44c1fafed760d3df424e6c2"
+}
