@@ -111,3 +111,30 @@ runtime criteria were not relaxed. Final results and hashes are in `review/`.
 No host/CI/GET/browser/app/GUI/capture/clipboard work was performed. Root is sole
 allocator. Today's wind-down is 15:10 CET, evidence/cleanup 15:20, hard stop
 15:30; no automatic continuation or execution permission is conveyed by a push.
+
+## Narrow Astra proof-validator closure — runtime still NOT RUN
+
+The 87ea source review found two real false positives despite its 45 passing
+author controls. Actual prior functions accept both review countermodels: A's
+key values en-US → en-GB → en-GB → en-US with no input/change, and B's input/change
+at en-GB *before* keydown already at en-GB. Both countermodels are now explicit
+negative tests, with the original 87ea functions loaded unchanged to demonstrate
+the old acceptance. No host or control input is used for these tests.
+
+A now requires every keydown/up value to remain en-US. B requires exactly
+keydown(previous) → input(target) → change(target) → keyup(target), without extra
+or reordered events. Every event must identify the same actual owned SELECT,
+focused/connected target and field, stable about:blank/document focus and no
+modifiers. Passive event rows now distinguish `ownTarget`, `targetFocused` and
+`targetConnected`; a foreign SELECT's identical tag cannot qualify. Any different
+sequence is FAIL/inconclusive, not permission to load the app or weaken criteria.
+
+The label-provenance JSON path is corrected to actual
+`contexts[ordinal=7].localeDiagnostics[1].observation.dom.rememberedSelect`.
+All ten labels/values, source/tool hashes, fixture, default-disabled request,
+packets, action sequence, clock, module identity binding and cleanup stay the
+same. A direct prior/current function comparison covers every exported function
+other than the two validators and the passive observer. `review/controls.tap`
+and the original receipt remain historical 87ea proof; the new closure log and
+receipt are separate. The same peer must review this immutable delta before any
+separate root allocation.

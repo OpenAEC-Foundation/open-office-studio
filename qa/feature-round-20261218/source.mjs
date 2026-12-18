@@ -24,6 +24,7 @@ export function qualifyTrees(base,application,control,expectedAppChanges,qaBase=
 }
 export function assertTextCheckout(actual,canonical){assert(actual.equals(canonical)||actual.equals(Buffer.from(canonical.toString('utf8').replace(/\r?\n/g,'\r\n'))),'Checkout differs from canonical Git bytes/exact CRLF representation');}
 export function assertConsumerBindings(bindings,r,canonical){
+ const c=bindings.control;assert.equal(c?.ready,true,'Synthetic control source intake not closed');assert.equal(c.sha256,r.controlSha256);assert.equal(c.reviewSha256,r.controlReviewSha256);assert.equal(sha256(canonical(c.module)),c.sha256);assert.equal(sha256(canonical(c.retainedReview)),c.reviewSha256);assert.equal(sha256(canonical(c.module.replace(/control\.mjs$/,'files.json'))),c.manifestSha256);assert.equal(sha256(canonical(c.legacyReview.retainedReview)),c.legacyReview.sha256,'Preserved rejected87 review differs');
  for(const[kind,n]of[['navigator447','447'],['spreadsheet448','448']]){const b=bindings.consumers[kind];assert.equal(b.sha256,r['consumer'+n+'Sha256']);assert.equal(b.reviewSha256,r['consumer'+n+'ReviewSha256']);assert.equal(sha256(canonical(b.module)),b.sha256);assert.equal(sha256(canonical(b.retainedReview)),b.reviewSha256,'Exact independent review bytes required');if(b.baseReview)assert.equal(sha256(canonical(b.baseReview.retainedReview)),b.baseReview.sha256,'Preserved independent base review bytes required');}
 }
 export function qualifySources(appRoot,qaRoot,r,{deadlineEpochMs}={}){

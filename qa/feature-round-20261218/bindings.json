@@ -43,7 +43,7 @@
     }
   },
   "allocationDay": "2026-12-18",
-  "runtimeReady": false,
+  "runtimeReady": true,
   "parentPreparationReview": {
     "source": "2bec5994167a9e4b6c6a1ddabe0207740b1cb582",
     "path": "docs/tests/2026-12-18-feature447448-parent-independent-review/review.json",
@@ -51,20 +51,34 @@
   },
   "execution": "Synthetic static about:blank SELECT control only. APP/source read-only; no Vite build/server/appconsumer/native/product acceptance.",
   "control": {
-    "ready": false,
-    "source": "87ea83a10f121b5d7125757a3509a16479c569a2",
+    "ready": true,
+    "source": "fb0aa8d635f98e4a82928c12efe68f4a0cdace4d",
     "module": "qa/mac-select-control-20261218/control.mjs",
-    "sha256": "97e9ee6f7ddc2a6ce575fd90f5d0683001a303a981f19d69be2b4466072f4db4",
-    "manifestSha256": "c00b997a1c33e12e8d18fad1ecd708602e290510efa7f506e0dd610e00777529",
+    "sha256": "f1ae5ed1915fd4c2f36330dab4ba436b59018ca2c75edc7b6c9c03ae0fa4ba85",
+    "manifestSha256": "d87e833cebb028c07911f3e8e0aefe0b835a274c7d7b681f82b660c43a65cb08",
     "pinsPath": "qa/mac-select-control-20261218/pins.json",
-    "reviewSha256": null,
-    "retainedReview": null,
+    "reviewSha256": "cc6068d28596302c57129a192d3d52421b17b1a18f3ba095b4c5d42973fc8b99",
+    "retainedReview": "qa/feature-round-20261218/reviews/macSelectControl.json",
     "expectedStatus": "PASS_SYNTHETIC_MAC_SELECT_CONTROL_ONLY",
     "authorReceipt": {
       "path": "qa/mac-select-control-20261218/review/receipt.json",
       "sha256": "4e9e0e2d0e1c351fea03003cd2a2e437c43b8f9a2aa83af593fc38277dedf9b3"
     },
-    "lockPath": "pnpm-lock.yaml"
+    "lockPath": "pnpm-lock.yaml",
+    "reviewSource": "eec7fb50005b3ddca2d106401a500ba8d01ee75f",
+    "reviewPath": "docs/tests/mac448-select-independent-20261218/closure.json",
+    "review": "PASS_SOURCE_AND_MODELS_ONLY",
+    "authorClosureReceipt": {
+      "path": "qa/mac-select-control-20261218/review/closure-receipt.json",
+      "sha256": "254f936aafbb7c16bfa2f7cbcc4b8ee7fbeae69d0e1a439fd1d3b99e3d74090a"
+    },
+    "legacyReview": {
+      "source": "eec7fb50005b3ddca2d106401a500ba8d01ee75f",
+      "reviewed": "87ea83a10f121b5d7125757a3509a16479c569a2",
+      "status": "CHANGES_REQUESTED_BEFORE_MAC_CONTROL",
+      "retainedReview": "qa/feature-round-20261218/reviews/macSelectControlLegacy87.json",
+      "sha256": "c67ce43d1ae4a24109c9386deb4cb969ea5e5658227a388ff412a7b6e15f771f"
+    }
   },
-  "pending": "HOLD:87ea independent peer CHANGES_REQUIRED (B pre-key change and A key values without change accepted); successor and exact independent receipt required. No runtime authority."
+  "pending": "Source intake closed only. Root allocation/nonce and independent final parent closure required; all tracked requests executionApproved=false."
 }

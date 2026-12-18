@@ -1,0 +1,198 @@
+{
+  "verdict": "CHANGES_REQUESTED_BEFORE_MAC_CONTROL",
+  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "reviewed": "87ea83a10f121b5d7125757a3509a16479c569a2",
+  "scope": "qa/mac-select-control-20261218",
+  "manifestSHA256": "c00b997a1c33e12e8d18fad1ecd708602e290510efa7f506e0dd610e00777529",
+  "authorReceipt": "4e9e0e2d0e1c351fea03003cd2a2e437c43b8f9a2aa83af593fc38277dedf9b3",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appSourcesVerified": {
+    "src/rekenblad/GetalVenster.tsx": "2907f840cda523cb5a8f61977c77806236f784fdf945aa343149418fa72de906",
+    "src/rekenblad/regiokeuze.ts": "aafdc3c3807b9784362daee1ccaf274a2b6b4229fd1ef81d986d2aeff68e2b31",
+    "src/i18n/locales/en/spreadsheet.json": "565164c47620ee0ec30d1841de6d81ac68ba3656d7bd5b4f924204ec0bd12986"
+  },
+  "toolFiles": {
+    "index.js": "a58fb2cec4293e7dcf73c58a179898a4f3986666451a19da4e731fa3af63265b",
+    "index.mjs": "3d36e2132d3c8b62397d23f0bb4177336aaee503203ae2a2c90fbeb5bf3317dd",
+    "package.json": "07c47543631fef9508760365dee9fbe958c562093ec8d122543949ed231f233f",
+    "lib/bootstrap.js": "4637f4dbfef9cfc01baeb5f5d2cb63fa0901522c96915ea2227290558d27123e",
+    "lib/coreBundle.js": "9393fa79e1c67c74edc26b610d65a4f7ed73d345a762465cc88340a33a2454ac",
+    "lib/utilsBundle.js": "580f571bf063e2256b51b3946a035bc452fc0e22808d5547b198baea39923a32",
+    "lib/serverRegistry.js": "e9db9d4eaa8c3690f700ea3047af7b0b6e0b16937a969589678c51db92272ae9",
+    "lib/package.js": "9f938e1d44a0dd231b1660ca62f7dae964859b79cbdc370b8542c5d375ca3c05",
+    "types/types.d.ts": "6c688250f2b7061cec3a17ab8797671137b653f8c4e81a6df3190cb112a7579a",
+    "types/protocol.d.ts": "b836eed98b79fabb54f1df73252a0ce178b8df4a89794251ade2fa0c5e52b678"
+  },
+  "toolVersion": "1.62.1",
+  "lockSource": "b1e3d12f6a0bd6784e17fa8de848f34ea346a781",
+  "lockSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+  "wrongWorkingLockRejected": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+  "tests": {
+    "command": "node --test review.checks.mjs",
+    "canonicalPassed": 45,
+    "canonicalFailed": 0,
+    "workingLockFailures": 1,
+    "canonicalLogSHA256": "3b92af1c47311b41be765708ba321e45ab59ec8be2c8447154e276c55125710c",
+    "sourceChecksSHA256": "89cc1474f5995170d742c46884f49d8b74026e8104e1f22fb801c2e4c1af7255"
+  },
+  "fixture": {
+    "artifact": 17211871986,
+    "sha256": "7da1c9d80fe8c0320753aee1d7a4856385d6d081d53b20f0798c02f1b170dd89",
+    "member": "open-office-studio/open-office-studio/.local/app/.local/feature-round/root/spreadsheet448/report.json",
+    "path": "contexts[ordinal=7].localeDiagnostics[1].observation.dom.rememberedSelect",
+    "matched": 10,
+    "notes": "Actual option values and English labels match the recorded SELECT. The shortened failure.dom path in pins is inaccurate."
+  },
+  "findings": [
+    {
+      "lines": "control.mjs 152-159,251-253",
+      "issue": "B can accept input and change before keydown. The previous argument only differs from the wanted constant. No transition attributable to ArrowUp is required.",
+      "reproducer": [
+        {
+          "type": "input",
+          "value": "en-GB",
+          "target": "SELECT",
+          "key": "",
+          "code": "",
+          "connected": true,
+          "focus": true,
+          "documentFocus": true,
+          "trusted": true,
+          "url": "about:blank",
+          "ctrl": false,
+          "meta": false,
+          "alt": false,
+          "shift": false
+        },
+        {
+          "type": "change",
+          "value": "en-GB",
+          "target": "SELECT",
+          "key": "",
+          "code": "",
+          "connected": true,
+          "focus": true,
+          "documentFocus": true,
+          "trusted": true,
+          "url": "about:blank",
+          "ctrl": false,
+          "meta": false,
+          "alt": false,
+          "shift": false
+        },
+        {
+          "type": "keydown",
+          "value": "en-GB",
+          "target": "SELECT",
+          "key": "ArrowUp",
+          "code": "ArrowUp",
+          "connected": true,
+          "focus": true,
+          "documentFocus": true,
+          "trusted": true,
+          "url": "about:blank",
+          "ctrl": false,
+          "meta": false,
+          "alt": false,
+          "shift": false
+        },
+        {
+          "type": "keyup",
+          "value": "en-GB",
+          "target": "SELECT",
+          "key": "ArrowUp",
+          "code": "ArrowUp",
+          "connected": true,
+          "focus": true,
+          "documentFocus": true,
+          "trusted": true,
+          "url": "about:blank",
+          "ctrl": false,
+          "meta": false,
+          "alt": false,
+          "shift": false
+        }
+      ],
+      "expected": "Reject if keydown does not start at previous, if input and change do not follow the down in order at the wanted value, or if keyup is not at the wanted value. Reject additional or conflicting transitions."
+    },
+    {
+      "lines": "control.mjs 144-151",
+      "issue": "A accepts a transient selection change visible in the key records when the final value returns to en-US without input or change.",
+      "reproducer": [
+        {
+          "type": "keydown",
+          "value": "en-US",
+          "target": "SELECT",
+          "key": "ArrowUp",
+          "code": "ArrowUp",
+          "connected": true,
+          "focus": true,
+          "documentFocus": true,
+          "trusted": true,
+          "url": "about:blank",
+          "ctrl": false,
+          "meta": false,
+          "alt": false,
+          "shift": false
+        },
+        {
+          "type": "keyup",
+          "value": "en-GB",
+          "target": "SELECT",
+          "key": "ArrowUp",
+          "code": "ArrowUp",
+          "connected": true,
+          "focus": true,
+          "documentFocus": true,
+          "trusted": true,
+          "url": "about:blank",
+          "ctrl": false,
+          "meta": false,
+          "alt": false,
+          "shift": false
+        },
+        {
+          "type": "keydown",
+          "value": "en-GB",
+          "target": "SELECT",
+          "key": "ArrowUp",
+          "code": "ArrowUp",
+          "connected": true,
+          "focus": true,
+          "documentFocus": true,
+          "trusted": true,
+          "url": "about:blank",
+          "ctrl": false,
+          "meta": false,
+          "alt": false,
+          "shift": false
+        },
+        {
+          "type": "keyup",
+          "value": "en-US",
+          "target": "SELECT",
+          "key": "ArrowUp",
+          "code": "ArrowUp",
+          "connected": true,
+          "focus": true,
+          "documentFocus": true,
+          "trusted": true,
+          "url": "about:blank",
+          "ctrl": false,
+          "meta": false,
+          "alt": false,
+          "shift": false
+        }
+      ],
+      "expected": "Require all four key observations to retain en-US, with focus, connected target, document focus and no modifiers."
+    }
+  ],
+  "replay": "Evaluate the two recorded arrays as events on the existing valid state from review.checks.mjs with final values en-GB for B and en-US for A. Call requireState then requireCommit(state, en-GB, en-US, 0) or requireBaseline. Both returned normally on the unchanged module.",
+  "staticReview": [
+    "One fixed about:blank form, no app origin, no Enter, input setter or synthetic DOM dispatch. Normal A precedes B. Neutral packet code 38, commands empty on down, two pairs capped at four records. Playwright core source maps ArrowUp to moveUp on Mac.",
+    "Manifest and three APP Git blobs checked. Ten core file hashes and exact b1e3 lock before dynamic import in consumer, public browserType identity compared to chromium. Parent must qualify its own loaded browser and deadline. Actual module identity was not exercised.",
+    "Original work and cleanup clocks, owned late creations tracked. Rejected close and unresolved resources fail closed. Cleanup and journal failure preserve original Error in tested models. Parent must still close browser and honor thrown errors, including any late journal completion.",
+    "HTTP and WS interception precede page creation, service workers blocked, no external egress test. Buffers for 96 events and eight errors, HTML bound by 65536 JS code units, not bytes in general. Fixed fixture ASCII."
+  ],
+  "limits": "Offline source and models only. No actual Mac CDP, browser, application, CI, host or new download. Counterexamples test verdict logic only. Existing Mac failures and prior spreadsheet evidence unchanged."
+}

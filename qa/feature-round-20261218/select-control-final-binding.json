@@ -1,0 +1,100 @@
+{
+  "schema": "mac-select-control-parent-source-intake-v1",
+  "status": "SOURCE_INTAKE_CLOSED_RUNTIME_NOT_RUN",
+  "parent": "82dc939d779f967c1a81a2bd3c16e87827067d4b",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "control": {
+    "ready": true,
+    "source": "fb0aa8d635f98e4a82928c12efe68f4a0cdace4d",
+    "module": "qa/mac-select-control-20261218/control.mjs",
+    "sha256": "f1ae5ed1915fd4c2f36330dab4ba436b59018ca2c75edc7b6c9c03ae0fa4ba85",
+    "manifestSha256": "d87e833cebb028c07911f3e8e0aefe0b835a274c7d7b681f82b660c43a65cb08",
+    "pinsPath": "qa/mac-select-control-20261218/pins.json",
+    "reviewSha256": "cc6068d28596302c57129a192d3d52421b17b1a18f3ba095b4c5d42973fc8b99",
+    "retainedReview": "qa/feature-round-20261218/reviews/macSelectControl.json",
+    "expectedStatus": "PASS_SYNTHETIC_MAC_SELECT_CONTROL_ONLY",
+    "authorReceipt": {
+      "path": "qa/mac-select-control-20261218/review/receipt.json",
+      "sha256": "4e9e0e2d0e1c351fea03003cd2a2e437c43b8f9a2aa83af593fc38277dedf9b3"
+    },
+    "lockPath": "pnpm-lock.yaml",
+    "reviewSource": "eec7fb50005b3ddca2d106401a500ba8d01ee75f",
+    "reviewPath": "docs/tests/mac448-select-independent-20261218/closure.json",
+    "review": "PASS_SOURCE_AND_MODELS_ONLY",
+    "authorClosureReceipt": {
+      "path": "qa/mac-select-control-20261218/review/closure-receipt.json",
+      "sha256": "254f936aafbb7c16bfa2f7cbcc4b8ee7fbeae69d0e1a439fd1d3b99e3d74090a"
+    },
+    "legacyReview": {
+      "source": "eec7fb50005b3ddca2d106401a500ba8d01ee75f",
+      "reviewed": "87ea83a10f121b5d7125757a3509a16479c569a2",
+      "status": "CHANGES_REQUESTED_BEFORE_MAC_CONTROL",
+      "retainedReview": "qa/feature-round-20261218/reviews/macSelectControlLegacy87.json",
+      "sha256": "c67ce43d1ae4a24109c9386deb4cb969ea5e5658227a388ff412a7b6e15f771f"
+    }
+  },
+  "runtimeReady": true,
+  "executionApproved": false,
+  "checks": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "tapSha256": "38840c5d11c22379c8c90649d69c4f77a55474324de1dfb03b9261a5e01170db",
+    "tapBase64": "VEFQIHZlcnNpb24gMTMKIyBTdWJ0ZXN0OiBBY3R1YWwgb3duZWQgZW50cnkgb2JzZXJ2ZXMgbm9ybWFsIGNoaWxkIGV4aXQgYW5kIHByZXNlcnZlcyBvcmlnaW5hbCBkZWFkbGluZS9yZXNlcnZlcwpvayAxIC0gQWN0dWFsIG93bmVkIGVudHJ5IG9ic2VydmVzIG5vcm1hbCBjaGlsZCBleGl0IGFuZCBwcmVzZXJ2ZXMgb3JpZ2luYWwgZGVhZGxpbmUvcmVzZXJ2ZXMKICAtLS0KICBkdXJhdGlvbl9tczogMTE1LjQ2MzcKICB0eXBlOiAndGVzdCcKICAuLi4KIyBTdWJ0ZXN0OiBBY3R1YWwgcHJlLXJvdXRlIHZlcmlmaWVyLXBvc2l0aW9uIGhhbmcgaXMga2lsbGVkLCByZXRhaW5lZCBUSU1FT1VULCBvd24gcm9vdCBnb25lCm9rIDIgLSBBY3R1YWwgcHJlLXJvdXRlIHZlcmlmaWVyLXBvc2l0aW9uIGhhbmcgaXMga2lsbGVkLCByZXRhaW5lZCBUSU1FT1VULCBvd24gcm9vdCBnb25lCiAgLS0tCiAgZHVyYXRpb25fbXM6IDIyMzQuMjg1NwogIHR5cGU6ICd0ZXN0JwogIC4uLgojIFN1YnRlc3Q6IEFjdHVhbCBwb3N0LXJvdXRlIHZlcmlmaWVyLXBvc2l0aW9uIGhhbmcgaXMga2lsbGVkLCByZXRhaW5lZCBUSU1FT1VULCBvd24gcm9vdCBnb25lCm9rIDMgLSBBY3R1YWwgcG9zdC1yb3V0ZSB2ZXJpZmllci1wb3NpdGlvbiBoYW5nIGlzIGtpbGxlZCwgcmV0YWluZWQgVElNRU9VVCwgb3duIHJvb3QgZ29uZQogIC0tLQogIGR1cmF0aW9uX21zOiAyMjgwLjQ4MDEKICB0eXBlOiAndGVzdCcKICAuLi4KIyBTdWJ0ZXN0OiBBY3R1YWwgY2hpbGQgbm9uemVybyBleGl0IGlzIHJldGFpbmVkIGFuZCByZWplY3RlZCB3aXRob3V0IHRpbWVvdXQvcGFzcyBwcm9tb3Rpb24Kb2sgNCAtIEFjdHVhbCBjaGlsZCBub256ZXJvIGV4aXQgaXMgcmV0YWluZWQgYW5kIHJlamVjdGVkIHdpdGhvdXQgdGltZW91dC9wYXNzIHByb21vdGlvbgogIC0tLQogIGR1cmF0aW9uX21zOiA5Ni4xNDk0CiAgdHlwZTogJ3Rlc3QnCiAgLi4uCiMgU3VidGVzdDogRXhpdCBhY2NlcHRhbmNlIHJlamVjdHMgY2hhbmdlZCBkZWFkbGluZSwgdW5vYnNlcnZlZCwgc2lnbmFsbGVkLCBsYXRlIG9yIGNsZWFudXAtdW5jb25maXJtZWQgcmVjZWlwdApvayA1IC0gRXhpdCBhY2NlcHRhbmNlIHJlamVjdHMgY2hhbmdlZCBkZWFkbGluZSwgdW5vYnNlcnZlZCwgc2lnbmFsbGVkLCBsYXRlIG9yIGNsZWFudXAtdW5jb25maXJtZWQgcmVjZWlwdAogIC0tLQogIGR1cmF0aW9uX21zOiAxLjQ2MzQKICB0eXBlOiAndGVzdCcKICAuLi4KIyBTdWJ0ZXN0OiBFbnRyeSBpbXBvcnQvZGVmYXVsdCBDTEkgaGFzIG5vIGV4ZWN1dGlvbiBhdXRob3JpdHkKb2sgNiAtIEVudHJ5IGltcG9ydC9kZWZhdWx0IENMSSBoYXMgbm8gZXhlY3V0aW9uIGF1dGhvcml0eQogIC0tLQogIGR1cmF0aW9uX21zOiA4Ni40NTQ3CiAgdHlwZTogJ3Rlc3QnCiAgLi4uCiMgU3VidGVzdDogQWN0dWFsIHNvdXJjZSBnYXRlIGJpbmRzIHRoZSBjb21wbGV0ZSBjb250cm9sLCBjdXJyZW50IHBlZXIgYW5kIHNlcGFyYXRlIHJlamVjdGVkIGxlZ2FjeSBwZWVyCm9rIDcgLSBBY3R1YWwgc291cmNlIGdhdGUgYmluZHMgdGhlIGNvbXBsZXRlIGNvbnRyb2wsIGN1cnJlbnQgcGVlciBhbmQgc2VwYXJhdGUgcmVqZWN0ZWQgbGVnYWN5IHBlZXIKICAtLS0KICBkdXJhdGlvbl9tczogMjcuOTkzNgogIHR5cGU6ICd0ZXN0JwogIC4uLgojIFN1YnRlc3Q6IEFjdHVhbCBhdXRob3JpdHkgYWNjZXB0cyBvbmx5IHRoZSBmaXhlZCBmcmVzaCBNYWMgY29udHJvbCByZXF1ZXN0LCBub3QgbG9jYWwvZGVmYXVsdC93cm9uZyBwaW5zCm9rIDggLSBBY3R1YWwgYXV0aG9yaXR5IGFjY2VwdHMgb25seSB0aGUgZml4ZWQgZnJlc2ggTWFjIGNvbnRyb2wgcmVxdWVzdCwgbm90IGxvY2FsL2RlZmF1bHQvd3JvbmcgcGlucwogIC0tLQogIGR1cmF0aW9uX21zOiA2LjQwMTQKICB0eXBlOiAndGVzdCcKICAuLi4KIyBTdWJ0ZXN0OiBSZWFsIHBpbm5lZCB2ZXJpZmllciByZWplY3RzIGFjdHVhbCBDUkxGIFFBIGxvY2sgYmVmb3JlIGltcG9ydDsgY2Fub25pY2FsIGZpeHR1cmUgdXNlcyByZWFsIGNvcmUgYW5kIHZlcmlmaWVyCm9rIDkgLSBSZWFsIHBpbm5lZCB2ZXJpZmllciByZWplY3RzIGFjdHVhbCBDUkxGIFFBIGxvY2sgYmVmb3JlIGltcG9ydDsgY2Fub25pY2FsIGZpeHR1cmUgdXNlcyByZWFsIGNvcmUgYW5kIHZlcmlmaWVyCiAgLS0tCiAgZHVyYXRpb25fbXM6IDMyOC4wNDI3CiAgdHlwZTogJ3Rlc3QnCiAgLi4uCiMgU3VidGVzdDogRml4ZWQgcHJvZmlsZSBoYXMgb25lIE1hYyBjb250cm9sIGpvYiBhbmQgbm8gQVBQIGJ1aWxkL3NlcnZlci9jb25zdW1lci9zZXR1cCB3b3JrCm9rIDEwIC0gRml4ZWQgcHJvZmlsZSBoYXMgb25lIE1hYyBjb250cm9sIGpvYiBhbmQgbm8gQVBQIGJ1aWxkL3NlcnZlci9jb25zdW1lci9zZXR1cCB3b3JrCiAgLS0tCiAgZHVyYXRpb25fbXM6IDIyLjU3MDYKICB0eXBlOiAndGVzdCcKICAuLi4KIyBTdWJ0ZXN0OiBTZXR1cCBjb21tYW5kIHdoaXRlbGlzdCBjYW5ub3QgZXhlY3V0ZSBpbmhlcml0ZWQgQVBQIGNvbW1hbmRzCm9rIDExIC0gU2V0dXAgY29tbWFuZCB3aGl0ZWxpc3QgY2Fubm90IGV4ZWN1dGUgaW5oZXJpdGVkIEFQUCBjb21tYW5kcwogIC0tLQogIGR1cmF0aW9uX21zOiAwLjg1NDEKICB0eXBlOiAndGVzdCcKICAuLi4KIyBTdWJ0ZXN0OiBFeGlzdGluZyBvd25lZCBlbnRyeSBzZWxlY3RzIG9ubHkgdGhlIGNvbnRyb2wgbGVhZiBvbiBvcmlnaW5hbCB3b3JrRW5kCm9rIDEyIC0gRXhpc3Rpbmcgb3duZWQgZW50cnkgc2VsZWN0cyBvbmx5IHRoZSBjb250cm9sIGxlYWYgb24gb3JpZ2luYWwgd29ya0VuZAogIC0tLQogIGR1cmF0aW9uX21zOiAwLjc1OTIKICB0eXBlOiAndGVzdCcKICAuLi4KIyBTdWJ0ZXN0OiBDb250cm9sIGJ1ZGdldCBkZXJpdmVzIHdvcmsvY2xlYW51cCByZXNlcnZlcyBmcm9tIG9yaWdpbmFsIHBsYW47IG5vIG5ldyBjbG9jawpvayAxMyAtIENvbnRyb2wgYnVkZ2V0IGRlcml2ZXMgd29yay9jbGVhbnVwIHJlc2VydmVzIGZyb20gb3JpZ2luYWwgcGxhbjsgbm8gbmV3IGNsb2NrCiAgLS0tCiAgZHVyYXRpb25fbXM6IDAuNDcxMQogIHR5cGU6ICd0ZXN0JwogIC4uLgojIFN1YnRlc3Q6IE5hbWVkL2RlZmF1bHQgQ2hyb21pdW0gaXMgcXVhbGlmaWVkIHdpdGhvdXQgVml0ZTsgYW1iaWd1b3VzIG9yIG1hbGZvcm1lZCByZWZ1c2VzCm9rIDE0IC0gTmFtZWQvZGVmYXVsdCBDaHJvbWl1bSBpcyBxdWFsaWZpZWQgd2l0aG91dCBWaXRlOyBhbWJpZ3VvdXMgb3IgbWFsZm9ybWVkIHJlZnVzZXMKICAtLS0KICBkdXJhdGlvbl9tczogMC4zNDAyCiAgdHlwZTogJ3Rlc3QnCiAgLi4uCiMgU3VidGVzdDogRXhpc3RpbmcgbmV0d29yayBndWFyZCBudWxsIG9yaWdpbiBkZW5pZXMgZXZlcnkgSFRUUCBpbmNsdWRpbmcgbG9vcGJhY2sgYW5kIGNsb3NlcyBXUwpvayAxNSAtIEV4aXN0aW5nIG5ldHdvcmsgZ3VhcmQgbnVsbCBvcmlnaW4gZGVuaWVzIGV2ZXJ5IEhUVFAgaW5jbHVkaW5nIGxvb3BiYWNrIGFuZCBjbG9zZXMgV1MKICAtLS0KICBkdXJhdGlvbl9tczogMC41NDA3CiAgdHlwZTogJ3Rlc3QnCiAgLi4uCiMgU3VidGVzdDogU291cmNlIGludGFrZSBpcyBoYXNoL3Jldmlldy1ib3VuZCwgdGVtcGxhdGVzIHJlbWFpbiBkaXNhYmxlZCBhbmQgaW52YWxpZCBtb2R1bGUvcGVlciBuZXZlciBxdWFsaWZ5Cm9rIDE2IC0gU291cmNlIGludGFrZSBpcyBoYXNoL3Jldmlldy1ib3VuZCwgdGVtcGxhdGVzIHJlbWFpbiBkaXNhYmxlZCBhbmQgaW52YWxpZCBtb2R1bGUvcGVlciBuZXZlciBxdWFsaWZ5CiAgLS0tCiAgZHVyYXRpb25fbXM6IDkuNjIxNAogIHR5cGU6ICd0ZXN0JwogIC4uLgojIFN1YnRlc3Q6IERlZmF1bHQgY29udHJvbCBpbXBvcnQvQ0xJIGNhbm5vdCBsYXVuY2g7IG5vIGFwcCBidWlsZC9zZXJ2ZXIvY29uc3VtZXIgaW1wb3J0IHNlYW0Kb2sgMTcgLSBEZWZhdWx0IGNvbnRyb2wgaW1wb3J0L0NMSSBjYW5ub3QgbGF1bmNoOyBubyBhcHAgYnVpbGQvc2VydmVyL2NvbnN1bWVyIGltcG9ydCBzZWFtCiAgLS0tCiAgZHVyYXRpb25fbXM6IDEzNC40NDE4CiAgdHlwZTogJ3Rlc3QnCiAgLi4uCiMgU3VidGVzdDogQWN0dWFsIGFsbG9jYXRpb24gbWFwcyBzb3VyY2UgcmVwb3NpdG9yeSwgb3V0cHV0LCBRQSBsb2NrIGFuZCBxdWFsaWZpZWQgY29yZSB3aXRob3V0IGFwcCBleGVjdXRpb24Kb2sgMTggLSBBY3R1YWwgYWxsb2NhdGlvbiBtYXBzIHNvdXJjZSByZXBvc2l0b3J5LCBvdXRwdXQsIFFBIGxvY2sgYW5kIHF1YWxpZmllZCBjb3JlIHdpdGhvdXQgYXBwIGV4ZWN1dGlvbgogIC0tLQogIGR1cmF0aW9uX21zOiAwLjQzODkKICB0eXBlOiAndGVzdCcKICAuLi4KIyBTdWJ0ZXN0OiBNb2RlbGVkIG9yZGVyaW5nIHNlYW0gdmVyaWZpZXMgcGlubmVkIGNvcmUgYW5kIGFjdHVhbCBRQSBsb2NrIGJlZm9yZSBhbnkgUGxheXdyaWdodCBpbXBvcnQKb2sgMTkgLSBNb2RlbGVkIG9yZGVyaW5nIHNlYW0gdmVyaWZpZXMgcGlubmVkIGNvcmUgYW5kIGFjdHVhbCBRQSBsb2NrIGJlZm9yZSBhbnkgUGxheXdyaWdodCBpbXBvcnQKICAtLS0KICBkdXJhdGlvbl9tczogMi44NTcxCiAgdHlwZTogJ3Rlc3QnCiAgLi4uCjEuLjE5CiMgdGVzdHMgMTkKIyBzdWl0ZXMgMAojIHBhc3MgMTkKIyBmYWlsIDAKIyBjYW5jZWxsZWQgMAojIHNraXBwZWQgMAojIHRvZG8gMAojIGR1cmF0aW9uX21zIDQ5NTUuMTkzNAo="
+  },
+  "actualVerifier": {
+    "runtimeUsesActualQALockPath": "QA_ROOT/pnpm-lock.yaml",
+    "localWorkingLockSHA256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+    "localCRLFRefusalPreserved": true,
+    "canonicalPositive": "Disposable source-only fixture contains exact b1e3 Git-lock bytes; actual verifyToolBytes reads all10installed core files then actual qualified core ESM is imported; no browser is launched",
+    "positiveIsActualWorkingCheckoutAcceptance": false,
+    "moduleIdentity": "Parent imports canonical verified coreRoot/index.mjs; consumer reimports same qualified module and checks browser.browserType()===chromium"
+  },
+  "budgets": {
+    "original": "35work+5cleanup+3upload; issued queue cap5; original dates/cutoffs unchanged",
+    "singleControl": "Fixed9m30work+30scleanup, full10min+10s floor inside original workEnd; no original timer reset"
+  },
+  "historical": "Original87 CHANGES_REQUIRED/rawcountermodels and author/base reviews preserved separately.58+112peerchecks are source/models, not runtime.",
+  "runtime": "NOT_RUN",
+  "execution": {
+    "browser": false,
+    "CI": false,
+    "host": false,
+    "APP": false,
+    "ViteBuild": false,
+    "server": false,
+    "GUI": false,
+    "GET": false,
+    "main": false,
+    "publication": false
+  },
+  "rootInputs": {
+    "workflow": "office-tab-focus.yml",
+    "feature_private_qa": true,
+    "feature_purpose": "feature448-select-control",
+    "payload": "feature448_request_base64",
+    "hash": "feature448_request_sha256",
+    "caseKind": "macSelectControl",
+    "privateRef": "refs/heads/codex/mac-select-control-20261218",
+    "cli": "node qa/feature-round-20261218/round-entry.mjs --run ABS_READONLY_APP"
+  },
+  "limits": [
+    "Source intake only; final parent review/root fresh nonce required",
+    "Synthetic about:blank SELECT only, no APP route/native/macOS product acceptance",
+    "Intentional local CRLF lock rejects; realCI LFcheckout must qualify its actual lock/core before import",
+    "No OS/browser process-tree guarantee from only outerPGID kill; unknown cleanup/timeout remainsFAIL"
+  ],
+  "actualFullSourceChecks": {
+    "status": "PASS_STAGED_ACTUAL_FULL_TREE_AND_MANIFEST",
+    "unchangedProductAndBaselineInputs": 6920,
+    "appChangedFiles": 7,
+    "qaChangedFiles": 123,
+    "productChangedByQA": false,
+    "immutableConsumerFilesExact": 15,
+    "manifestInputs": 122,
+    "futureChildQADepth16IncludesBASE": true,
+    "BASEChildOrdinal": 14,
+    "note": "Full real Git-tree comparison and each staged manifest byte checked; current local CRLF runtime qualification remains intentionally refused."
+  }
+}

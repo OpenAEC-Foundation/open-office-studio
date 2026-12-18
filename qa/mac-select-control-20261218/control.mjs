@@ -120,6 +120,8 @@ export function observeControl() {
     window.addEventListener(type, e => {
       if (events.length >= 96) { dropped++; return; }
       try { events.push({ type, trusted: e.isTrusted, target: e.target === field ? 'SELECT' : e.target?.tagName,
+        ownTarget: e.target === field, targetConnected: e.target?.isConnected === true,
+        targetFocused: document.activeElement === e.target,
         key: String(e.key ?? '').slice(0, 32), code: String(e.code ?? '').slice(0, 32),
         ctrl: !!e.ctrlKey, meta: !!e.metaKey, alt: !!e.altKey, shift: !!e.shiftKey,
         x: e.clientX, y: e.clientY, ...snap() }); }
@@ -145,18 +147,24 @@ export function requireBaseline(s) {
   assert.equal(s.value, 'en-US'); assert.equal(s.focus, true);
   const keys = s.events.filter(e => e.type === 'keydown' || e.type === 'keyup');
   assert.deepEqual(keys.map(e => e.type), ['keydown','keyup','keydown','keyup']);
-  assert.ok(keys.every(e => e.key === 'ArrowUp' && e.trusted && e.target === 'SELECT' && e.focus &&
+  assert.ok(keys.every(e => e.key === 'ArrowUp' && e.code === 'ArrowUp' && e.value === 'en-US' &&
+    e.trusted && e.target === 'SELECT' && e.ownTarget && e.targetConnected && e.targetFocused &&
+    e.focus && e.connected && e.documentFocus && e.url === 'about:blank' &&
     !e.ctrl && !e.meta && !e.alt && !e.shift));
   assert.equal(s.events.some(e => e.type === 'input' || e.type === 'change'), false);
 }
 export function requireCommit(s, wanted, previous, eventStart) {
   assert.equal(s.value, wanted); assert.equal(s.focus, true);
+  assert.ok(Number.isInteger(eventStart) && eventStart >= 0 && eventStart <= s.events.length);
   const events = s.events.slice(eventStart);
-  assert.deepEqual(events.filter(e => e.type === 'keydown' || e.type === 'keyup').map(e => [e.type,e.key]),
-    [['keydown','ArrowUp'],['keyup','ArrowUp']]);
-  assert.ok(events.every(e => e.trusted && e.target === 'SELECT' && e.focus && e.connected &&
+  assert.deepEqual(events.map(e => e.type), ['keydown','input','change','keyup'], 'Different event order is inconclusive');
+  assert.deepEqual([events[0].key,events[0].code,events[3].key,events[3].code],
+    ['ArrowUp','ArrowUp','ArrowUp','ArrowUp']);
+  assert.equal(events[0].value,previous,'Keydown must precede the value change');
+  assert.ok(events.slice(1).every(e => e.value === wanted),'Only the intended committed value after keydown');
+  assert.ok(events.every(e => e.trusted && e.target === 'SELECT' && e.ownTarget && e.targetConnected && e.targetFocused &&
+    e.focus && e.connected && e.documentFocus && e.url === 'about:blank' &&
     !e.ctrl && !e.meta && !e.alt && !e.shift));
-  for (const type of ['input','change']) assert.ok(events.some(e => e.type === type && e.value === wanted));
   assert.notEqual(wanted, previous);
 }
 

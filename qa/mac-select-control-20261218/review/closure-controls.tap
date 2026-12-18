@@ -1,0 +1,358 @@
+TAP version 13
+# Subtest: default false rejects before output/browser/resource work
+ok 1 - default false rejects before output/browser/resource work
+  ---
+  duration_ms: 11.108
+  type: 'test'
+  ...
+# Subtest: pure qualified allocation uses original absolute parent clock
+ok 2 - pure qualified allocation uses original absolute parent clock
+  ---
+  duration_ms: 0.481
+  type: 'test'
+  ...
+# Subtest: allocation rejects wrong scope
+ok 3 - allocation rejects wrong scope
+  ---
+  duration_ms: 0.5821
+  type: 'test'
+  ...
+# Subtest: allocation rejects nonMac
+ok 4 - allocation rejects nonMac
+  ---
+  duration_ms: 0.2237
+  type: 'test'
+  ...
+# Subtest: allocation rejects output mismatch
+ok 5 - allocation rejects output mismatch
+  ---
+  duration_ms: 0.5081
+  type: 'test'
+  ...
+# Subtest: allocation rejects bad manifest
+ok 6 - allocation rejects bad manifest
+  ---
+  duration_ms: 0.2943
+  type: 'test'
+  ...
+# Subtest: allocation rejects expired
+ok 7 - allocation rejects expired
+  ---
+  duration_ms: 4.3592
+  type: 'test'
+  ...
+# Subtest: allocation rejects NaN
+ok 8 - allocation rejects NaN
+  ---
+  duration_ms: 0.6194
+  type: 'test'
+  ...
+# Subtest: allocation rejects new extended clock
+ok 9 - allocation rejects new extended clock
+  ---
+  duration_ms: 0.7647
+  type: 'test'
+  ...
+# Subtest: allocation rejects stop mismatch
+ok 10 - allocation rejects stop mismatch
+  ---
+  duration_ms: 0.8231
+  type: 'test'
+  ...
+# Subtest: allocation rejects abort
+ok 11 - allocation rejects abort
+  ---
+  duration_ms: 0.6918
+  type: 'test'
+  ...
+# Subtest: actual fixed neutral packets contain only reviewed public fields
+ok 12 - actual fixed neutral packets contain only reviewed public fields
+  ---
+  duration_ms: 0.7737
+  type: 'test'
+  ...
+# Subtest: actual pair sends one down/up, records unresolved partial delivery, never retries
+ok 13 - actual pair sends one down/up, records unresolved partial delivery, never retries
+  ---
+  duration_ms: 1.3415
+  type: 'test'
+  ...
+# Subtest: expired or aborted transport cannot send a packet
+ok 14 - expired or aborted transport cannot send a packet
+  ---
+  duration_ms: 0.5408
+  type: 'test'
+  ...
+# Subtest: actual baseline requires exact native noncommit instead of promoting a successful normal SELECT
+ok 15 - actual baseline requires exact native noncommit instead of promoting a successful normal SELECT
+  ---
+  duration_ms: 2.1303
+  type: 'test'
+  ...
+# Subtest: actual neutral acceptance requires independent input AND change/target/trust/value on each pair
+ok 16 - actual neutral acceptance requires independent input AND change/target/trust/value on each pair
+  ---
+  duration_ms: 3.4288
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects app URL
+ok 17 - actual source/state gate rejects app URL
+  ---
+  duration_ms: 0.2512
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects scripts
+ok 18 - actual source/state gate rejects scripts
+  ---
+  duration_ms: 0.764
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects extra form
+ok 19 - actual source/state gate rejects extra form
+  ---
+  duration_ms: 0.1602
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong target count
+ok 20 - actual source/state gate rejects wrong target count
+  ---
+  duration_ms: 0.137
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects disconnected
+ok 21 - actual source/state gate rejects disconnected
+  ---
+  duration_ms: 0.1213
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects overflow
+ok 22 - actual source/state gate rejects overflow
+  ---
+  duration_ms: 0.1233
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects observer error
+ok 23 - actual source/state gate rejects observer error
+  ---
+  duration_ms: 0.2055
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects extra option
+ok 24 - actual source/state gate rejects extra option
+  ---
+  duration_ms: 0.1341
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong options
+ok 25 - actual source/state gate rejects wrong options
+  ---
+  duration_ms: 0.4885
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong platform
+ok 26 - actual source/state gate rejects wrong platform
+  ---
+  duration_ms: 1.5607
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects document blur
+ok 27 - actual source/state gate rejects document blur
+  ---
+  duration_ms: 0.2923
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects submit
+ok 28 - actual source/state gate rejects submit
+  ---
+  duration_ms: 0.1434
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects oversized body
+ok 29 - actual source/state gate rejects oversized body
+  ---
+  duration_ms: 0.1457
+  type: 'test'
+  ...
+# Subtest: actual passive observer caps state and never dispatches, selects or prevents default
+ok 30 - actual passive observer caps state and never dispatches, selects or prevents default
+  ---
+  duration_ms: 2.5993
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: pass
+ok 31 - actual stable physical pointer qualification: pass
+  ---
+  duration_ms: 2.2127
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: overlay
+ok 32 - actual stable physical pointer qualification: overlay
+  ---
+  duration_ms: 0.9772
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: multiple
+ok 33 - actual stable physical pointer qualification: multiple
+  ---
+  duration_ms: 0.801
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: disabled
+ok 34 - actual stable physical pointer qualification: disabled
+  ---
+  duration_ms: 0.8983
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: moving
+ok 35 - actual stable physical pointer qualification: moving
+  ---
+  duration_ms: 2.0278
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: intercepted
+ok 36 - actual stable physical pointer qualification: intercepted
+  ---
+  duration_ms: 1.5204
+  type: 'test'
+  ...
+# Subtest: actual cleanup closes late-created own context inside original reserve after work abort
+ok 37 - actual cleanup closes late-created own context inside original reserve after work abort
+  ---
+  duration_ms: 0.8644
+  type: 'test'
+  ...
+# Subtest: actual cleanup detaches late CDP session, then closes known own resources once
+ok 38 - actual cleanup detaches late CDP session, then closes known own resources once
+  ---
+  duration_ms: 0.321
+  type: 'test'
+  ...
+# Subtest: actual creation rechecks abort/closing before invoking deferred creator
+ok 39 - actual creation rechecks abort/closing before invoking deferred creator
+  ---
+  duration_ms: 0.3549
+  type: 'test'
+  ...
+# Subtest: actual unresolved creation never gets a reset cleanup deadline or false closed receipt
+ok 40 - actual unresolved creation never gets a reset cleanup deadline or false closed receipt
+  ---
+  duration_ms: 21.9137
+  type: 'test'
+  ...
+# Subtest: actual failed close is not retried as a later cleanup success
+ok 41 - actual failed close is not retried as a later cleanup success
+  ---
+  duration_ms: 0.5298
+  type: 'test'
+  ...
+# Subtest: actual finalization preserves original error across cleanup and evidence errors
+ok 42 - actual finalization preserves original error across cleanup and evidence errors
+  ---
+  duration_ms: 0.4712
+  type: 'test'
+  ...
+# Subtest: actual bounded failure snapshot is attempted before cleanup and cannot mask primary error
+ok 43 - actual bounded failure snapshot is attempted before cleanup and cannot mask primary error
+  ---
+  duration_ms: 0.6882
+  type: 'test'
+  ...
+# Subtest: actual fixed public-module/lock hashes qualify, tampering rejects before any import
+ok 44 - actual fixed public-module/lock hashes qualify, tampering rejects before any import
+  ---
+  duration_ms: 35.4725
+  type: 'test'
+  ...
+# Subtest: runtime inventory and fixed fixture contain no app URL/script/inline handler or extra option
+ok 45 - runtime inventory and fixed fixture contain no app URL/script/inline handler or extra option
+  ---
+  duration_ms: 3.566
+  type: 'test'
+  ...
+# Subtest: Astra exact A countermodel accepted by actual 87ea and rejected by actual closure
+ok 46 - Astra exact A countermodel accepted by actual 87ea and rejected by actual closure
+  ---
+  duration_ms: 113.1732
+  type: 'test'
+  ...
+# Subtest: Astra exact B pre-key input/change countermodel accepted by actual 87ea and rejected by closure
+ok 47 - Astra exact B pre-key input/change countermodel accepted by actual 87ea and rejected by closure
+  ---
+  duration_ms: 88.3383
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects wrong previous keydown
+ok 48 - strict B causal proof rejects wrong previous keydown
+  ---
+  duration_ms: 0.3317
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects change before input
+ok 49 - strict B causal proof rejects change before input
+  ---
+  duration_ms: 0.1842
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects extra intervening value
+ok 50 - strict B causal proof rejects extra intervening value
+  ---
+  duration_ms: 0.1464
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects extra pointer
+ok 51 - strict B causal proof rejects extra pointer
+  ---
+  duration_ms: 0.1281
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects foreign SELECT same tag
+ok 52 - strict B causal proof rejects foreign SELECT same tag
+  ---
+  duration_ms: 0.2554
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects target disconnected
+ok 53 - strict B causal proof rejects target disconnected
+  ---
+  duration_ms: 0.2692
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects target not focused
+ok 54 - strict B causal proof rejects target not focused
+  ---
+  duration_ms: 0.1916
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects document blurred
+ok 55 - strict B causal proof rejects document blurred
+  ---
+  duration_ms: 0.1979
+  type: 'test'
+  ...
+# Subtest: strict B causal proof rejects context changed
+ok 56 - strict B causal proof rejects context changed
+  ---
+  duration_ms: 0.2032
+  type: 'test'
+  ...
+# Subtest: second strict B pair accepts only enGB keydown to nlNL exact transition
+ok 57 - second strict B pair accepts only enGB keydown to nlNL exact transition
+  ---
+  duration_ms: 0.1703
+  type: 'test'
+  ...
+# Subtest: all other actual exported runtime functions remain byte-equivalent to 87ea
+ok 58 - all other actual exported runtime functions remain byte-equivalent to 87ea
+  ---
+  duration_ms: 89.8229
+  type: 'test'
+  ...
+1..58
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 535.1115
