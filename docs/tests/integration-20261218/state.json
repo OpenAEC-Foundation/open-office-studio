@@ -114,7 +114,7 @@
       "scope": "74 R2 reviewed normal toolchain prerequisite",
       "qa": "932fc9c3f70c8e04dee069e7fd7a4680a43197af",
       "application": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
-      "status": "IN_PROGRESS at snapshot; not a measurement PASS",
+      "status": "ACTUAL_FAIL_LARGE_GRID_NOT_VISIBLE_360S; frontend PASS and actual small edit743/save/fresh-reopen743 PASS. Large edit/scroll/save/reopen NOTRUN. Cause unknown; no pageerror is not a failure-DOM witness. Browser/preview closed, owned root exit1 observed, supervisor not timed out. Independent audit pending.",
       "issuedAtUTC": "2026-12-18T10:31:04Z",
       "inputStopAtUTC": "2026-12-18T11:00:04Z",
       "stopAtUTC": "2026-12-18T11:06:04Z"
@@ -124,6 +124,12 @@
       "scope": "455 automatic standard browser three platforms",
       "application": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
       "status": "IN_PROGRESS at snapshot"
+    },
+    {
+      "id": 50278434894,
+      "scope": "455 normal ready-for-review desktop three platforms",
+      "application": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
+      "status": "IN_PROGRESS at snapshot; one normal run after source review, no manual duplicate"
     }
   ],
   "proof435": {
@@ -135,7 +141,7 @@
   },
   "linuxA2": "e1d26d9a/a6330d39 audit preserves priorfailure/causeunknown and diagnosticerrors; no productpatch",
   "automaticResume": false,
-  "updatedAtUTC": "2026-12-18T10:38:08.860Z",
+  "updatedAtUTC": "2026-12-18T10:44:03.267Z",
   "proof435R2": {
     "artifact": 17208348323,
     "sha256": "918dd52a2f1ddd19a9313de79b2f2dd8ce71d7eeb1daf219debbccdd71f84b87",
@@ -184,11 +190,11 @@
     "remaining": "CLOSED: synthetic public-CDP control did not commit first B pair; no working Mac route or product cause established. No more guessed routes/allocations."
   },
   "activeCI": [
-    50276700348,
-    50276894523
+    50276894523,
+    50278434894
   ],
   "dataIntegrity": {
-    "status": "FROZEN_DRAFT_FINAL_SOURCE_REVIEW_PENDING",
+    "status": "REVIEW_READY_NORMAL_THREE_PLATFORM_CHECKS_IN_PROGRESS",
     "branch": "codex/data-integrity-candidate-20261218",
     "source": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
     "tree": "d91e43dff35b04a0759bb191b3f0677f30c88a24",
@@ -199,7 +205,9 @@
       66
     ],
     "tests": "270 selected combination tests PASS/0skip; nonincremental TSC PASS; nine active language checks PASS; unchanged baseline warnings retained",
-    "limits": "No live CalDAV account/cross-window conflict, real UI pending-input, native interaction, production relay or whole-issue closure. Later three follow-up tests excluded from frozen candidate."
+    "limits": "No live CalDAV account/cross-window conflict, real UI pending-input, native interaction, production relay or whole-issue closure. Later three follow-up tests excluded from frozen candidate.",
+    "finalSourceReview": "966f31a0bdbb95f4ab89009b983a13f482b8bcaa",
+    "finalSourceReceiptSHA256": "a0a06b99f431a9e3aeff20d0570ab1398ad7001992dfa53cd3e6e5668068df2d"
   },
   "macSelectControl": {
     "artifact": 17215404215,
@@ -208,5 +216,12 @@
     "members": 37,
     "cache": ".local/integration-20261218/mac-select-control-allocation1",
     "status": "CLOSED_DELIVERY_NOT_QUALIFIED"
+  },
+  "proofPerf74R2": {
+    "artifact": 17217954174,
+    "bytes": 54620,
+    "sha256": "5c91784b634cbc6c1179b68caccf504b1f2636794cf06b07589fc187af341ed4",
+    "members": 35,
+    "cache": ".local/integration-20261218/perf74-allocation2"
   }
 }
