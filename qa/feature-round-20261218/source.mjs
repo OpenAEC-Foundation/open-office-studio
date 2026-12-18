@@ -6,7 +6,7 @@ import path from 'node:path';
 import {sha256,APP_SOURCE,APP_TREE} from './authority.mjs';
 export const QA_BASE='75cf4eaf6612afc769c03cad7110a9a363c304ca';
 export const BASE='f7681531b1921820d84f06d5c2f50e32cb772f3f';
-export const allowed=p=>p==='.github/workflows/office-tab-focus.yml'||['qa/feature-round-20261218/','qa/navigator447-20261215/','qa/spreadsheet448-20261215/','qa/q4-448-runtime-20261215/'].some(d=>p.startsWith(d));
+export const allowed=p=>p==='.github/workflows/office-tab-focus.yml'||['qa/mac-select-control-20261218/','qa/feature-round-20261218/','qa/navigator447-20261215/','qa/spreadsheet448-20261215/','qa/q4-448-runtime-20261215/'].some(d=>p.startsWith(d));
 function runGit(cwd,args,{deadlineEpochMs=Date.now()+5000,input,maxBuffer=16*1024*1024}={}){const left=deadlineEpochMs-Date.now();assert(left>0,'Original source qualification clock');return execFileSync('git',args,{cwd,input,maxBuffer,timeout:Math.max(1,Math.min(5000,left)),killSignal:'SIGKILL',windowsHide:true});}
 export const git=(cwd,...args)=>runGit(cwd,args).toString('utf8').trim();
 export function tree(root,source,deadlineEpochMs){const result=new Map();for(const row of runGit(root,['ls-tree','-r','-z',source],{deadlineEpochMs}).toString().split('\0').filter(Boolean)){const at=row.indexOf('\t');assert(at>0);const file=row.slice(at+1);assert(!result.has(file));result.set(file,row.slice(0,at));}return result;}

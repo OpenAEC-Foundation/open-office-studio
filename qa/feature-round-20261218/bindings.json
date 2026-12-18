@@ -52,12 +52,19 @@
   "execution": "Synthetic static about:blank SELECT control only. APP/source read-only; no Vite build/server/appconsumer/native/product acceptance.",
   "control": {
     "ready": false,
-    "source": null,
-    "module": null,
-    "sha256": null,
+    "source": "87ea83a10f121b5d7125757a3509a16479c569a2",
+    "module": "qa/mac-select-control-20261218/control.mjs",
+    "sha256": "97e9ee6f7ddc2a6ce575fd90f5d0683001a303a981f19d69be2b4466072f4db4",
+    "manifestSha256": "c00b997a1c33e12e8d18fad1ecd708602e290510efa7f506e0dd610e00777529",
+    "pinsPath": "qa/mac-select-control-20261218/pins.json",
     "reviewSha256": null,
     "retainedReview": null,
-    "expectedStatus": null
+    "expectedStatus": "PASS_SYNTHETIC_MAC_SELECT_CONTROL_ONLY",
+    "authorReceipt": {
+      "path": "qa/mac-select-control-20261218/review/receipt.json",
+      "sha256": "4e9e0e2d0e1c351fea03003cd2a2e437c43b8f9a2aa83af593fc38277dedf9b3"
+    },
+    "lockPath": "pnpm-lock.yaml"
   },
-  "pending": "Root immutable synthetic control module and independent peer receipt required"
+  "pending": "HOLD:87ea independent peer CHANGES_REQUIRED (B pre-key change and A key values without change accepted); successor and exact independent receipt required. No runtime authority."
 }

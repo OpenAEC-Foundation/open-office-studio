@@ -1,0 +1,263 @@
+TAP version 13
+# Subtest: default false rejects before output/browser/resource work
+ok 1 - default false rejects before output/browser/resource work
+  ---
+  duration_ms: 8.9039
+  type: 'test'
+  ...
+# Subtest: pure qualified allocation uses original absolute parent clock
+ok 2 - pure qualified allocation uses original absolute parent clock
+  ---
+  duration_ms: 0.2378
+  type: 'test'
+  ...
+# Subtest: allocation rejects wrong scope
+ok 3 - allocation rejects wrong scope
+  ---
+  duration_ms: 0.3136
+  type: 'test'
+  ...
+# Subtest: allocation rejects nonMac
+ok 4 - allocation rejects nonMac
+  ---
+  duration_ms: 0.1265
+  type: 'test'
+  ...
+# Subtest: allocation rejects output mismatch
+ok 5 - allocation rejects output mismatch
+  ---
+  duration_ms: 0.1742
+  type: 'test'
+  ...
+# Subtest: allocation rejects bad manifest
+ok 6 - allocation rejects bad manifest
+  ---
+  duration_ms: 0.1209
+  type: 'test'
+  ...
+# Subtest: allocation rejects expired
+ok 7 - allocation rejects expired
+  ---
+  duration_ms: 6.9781
+  type: 'test'
+  ...
+# Subtest: allocation rejects NaN
+ok 8 - allocation rejects NaN
+  ---
+  duration_ms: 0.2501
+  type: 'test'
+  ...
+# Subtest: allocation rejects new extended clock
+ok 9 - allocation rejects new extended clock
+  ---
+  duration_ms: 0.5811
+  type: 'test'
+  ...
+# Subtest: allocation rejects stop mismatch
+ok 10 - allocation rejects stop mismatch
+  ---
+  duration_ms: 0.2164
+  type: 'test'
+  ...
+# Subtest: allocation rejects abort
+ok 11 - allocation rejects abort
+  ---
+  duration_ms: 0.2252
+  type: 'test'
+  ...
+# Subtest: actual fixed neutral packets contain only reviewed public fields
+ok 12 - actual fixed neutral packets contain only reviewed public fields
+  ---
+  duration_ms: 0.4031
+  type: 'test'
+  ...
+# Subtest: actual pair sends one down/up, records unresolved partial delivery, never retries
+ok 13 - actual pair sends one down/up, records unresolved partial delivery, never retries
+  ---
+  duration_ms: 0.2472
+  type: 'test'
+  ...
+# Subtest: expired or aborted transport cannot send a packet
+ok 14 - expired or aborted transport cannot send a packet
+  ---
+  duration_ms: 0.1216
+  type: 'test'
+  ...
+# Subtest: actual baseline requires exact native noncommit instead of promoting a successful normal SELECT
+ok 15 - actual baseline requires exact native noncommit instead of promoting a successful normal SELECT
+  ---
+  duration_ms: 1.6324
+  type: 'test'
+  ...
+# Subtest: actual neutral acceptance requires independent input AND change/target/trust/value on each pair
+ok 16 - actual neutral acceptance requires independent input AND change/target/trust/value on each pair
+  ---
+  duration_ms: 1.5676
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects app URL
+ok 17 - actual source/state gate rejects app URL
+  ---
+  duration_ms: 0.1153
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects scripts
+ok 18 - actual source/state gate rejects scripts
+  ---
+  duration_ms: 0.0717
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects extra form
+ok 19 - actual source/state gate rejects extra form
+  ---
+  duration_ms: 0.0588
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong target count
+ok 20 - actual source/state gate rejects wrong target count
+  ---
+  duration_ms: 0.0556
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects disconnected
+ok 21 - actual source/state gate rejects disconnected
+  ---
+  duration_ms: 0.048
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects overflow
+ok 22 - actual source/state gate rejects overflow
+  ---
+  duration_ms: 0.0495
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects observer error
+ok 23 - actual source/state gate rejects observer error
+  ---
+  duration_ms: 0.119
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects extra option
+ok 24 - actual source/state gate rejects extra option
+  ---
+  duration_ms: 0.0725
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong options
+ok 25 - actual source/state gate rejects wrong options
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong platform
+ok 26 - actual source/state gate rejects wrong platform
+  ---
+  duration_ms: 1.8494
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects document blur
+ok 27 - actual source/state gate rejects document blur
+  ---
+  duration_ms: 0.1725
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects submit
+ok 28 - actual source/state gate rejects submit
+  ---
+  duration_ms: 0.0734
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects oversized body
+ok 29 - actual source/state gate rejects oversized body
+  ---
+  duration_ms: 0.053
+  type: 'test'
+  ...
+# Subtest: actual passive observer caps state and never dispatches, selects or prevents default
+ok 30 - actual passive observer caps state and never dispatches, selects or prevents default
+  ---
+  duration_ms: 0.9898
+  type: 'test'
+  ...
+# Subtest: actual cleanup closes late-created own context inside original reserve after work abort
+ok 31 - actual cleanup closes late-created own context inside original reserve after work abort
+  ---
+  duration_ms: 0.4415
+  type: 'test'
+  ...
+# Subtest: actual cleanup detaches late CDP session, then closes known own resources once
+ok 32 - actual cleanup detaches late CDP session, then closes known own resources once
+  ---
+  duration_ms: 0.1646
+  type: 'test'
+  ...
+# Subtest: actual creation rechecks abort/closing before invoking deferred creator
+ok 33 - actual creation rechecks abort/closing before invoking deferred creator
+  ---
+  duration_ms: 0.145
+  type: 'test'
+  ...
+# Subtest: actual unresolved creation never gets a reset cleanup deadline or false closed receipt
+ok 34 - actual unresolved creation never gets a reset cleanup deadline or false closed receipt
+  ---
+  duration_ms: 24.0011
+  type: 'test'
+  ...
+# Subtest: actual failed close is not retried as a later cleanup success
+ok 35 - actual failed close is not retried as a later cleanup success
+  ---
+  duration_ms: 0.2524
+  type: 'test'
+  ...
+# Subtest: actual finalization preserves original error across cleanup and evidence errors
+ok 36 - actual finalization preserves original error across cleanup and evidence errors
+  ---
+  duration_ms: 0.2793
+  type: 'test'
+  ...
+# Subtest: actual bounded failure snapshot is attempted before cleanup and cannot mask primary error
+ok 37 - actual bounded failure snapshot is attempted before cleanup and cannot mask primary error
+  ---
+  duration_ms: 0.573
+  type: 'test'
+  ...
+# Subtest: actual fixed public-module/lock hashes qualify, tampering rejects before any import
+not ok 38 - actual fixed public-module/lock hashes qualify, tampering rejects before any import
+  ---
+  duration_ms: 14.9078
+  type: 'test'
+  location: 'C:\\Users\\alper\\.codex\\worktrees\\qa448-browser-20261218\\open-office-studio\\qa\\mac-select-control-20261218\\review.checks.mjs:133:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Actual QA lock
+    + actual - expected
+    
+    + '84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e'
+    - 'e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53'
+  actual: '84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e'
+  operator: 'strictEqual'
+  stack: |-
+    verifyToolBytes (file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/mac-select-control-20261218/control.mjs:90:58)
+    async TestContext.<anonymous> (file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/mac-select-control-20261218/review.checks.mjs:135:16)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: runtime inventory and fixed fixture contain no app URL/script/inline handler or extra option
+ok 39 - runtime inventory and fixed fixture contain no app URL/script/inline handler or extra option
+  ---
+  duration_ms: 2.0998
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 38
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 141.0225
