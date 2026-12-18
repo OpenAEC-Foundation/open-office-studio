@@ -1,0 +1,326 @@
+TAP version 13
+# Subtest: default false rejects before output/browser/resource work
+ok 1 - default false rejects before output/browser/resource work
+  ---
+  duration_ms: 15.2599
+  type: 'test'
+  ...
+# Subtest: pure qualified allocation uses original absolute parent clock
+ok 2 - pure qualified allocation uses original absolute parent clock
+  ---
+  duration_ms: 0.6202
+  type: 'test'
+  ...
+# Subtest: allocation rejects wrong scope
+ok 3 - allocation rejects wrong scope
+  ---
+  duration_ms: 0.8763
+  type: 'test'
+  ...
+# Subtest: allocation rejects nonMac
+ok 4 - allocation rejects nonMac
+  ---
+  duration_ms: 0.3378
+  type: 'test'
+  ...
+# Subtest: allocation rejects output mismatch
+ok 5 - allocation rejects output mismatch
+  ---
+  duration_ms: 0.4312
+  type: 'test'
+  ...
+# Subtest: allocation rejects bad manifest
+ok 6 - allocation rejects bad manifest
+  ---
+  duration_ms: 0.3515
+  type: 'test'
+  ...
+# Subtest: allocation rejects expired
+ok 7 - allocation rejects expired
+  ---
+  duration_ms: 5.7264
+  type: 'test'
+  ...
+# Subtest: allocation rejects NaN
+ok 8 - allocation rejects NaN
+  ---
+  duration_ms: 0.6652
+  type: 'test'
+  ...
+# Subtest: allocation rejects new extended clock
+ok 9 - allocation rejects new extended clock
+  ---
+  duration_ms: 0.9432
+  type: 'test'
+  ...
+# Subtest: allocation rejects stop mismatch
+ok 10 - allocation rejects stop mismatch
+  ---
+  duration_ms: 0.5556
+  type: 'test'
+  ...
+# Subtest: allocation rejects abort
+ok 11 - allocation rejects abort
+  ---
+  duration_ms: 0.5814
+  type: 'test'
+  ...
+# Subtest: actual fixed neutral packets contain only reviewed public fields
+ok 12 - actual fixed neutral packets contain only reviewed public fields
+  ---
+  duration_ms: 1.0822
+  type: 'test'
+  ...
+# Subtest: actual pair sends one down/up, records unresolved partial delivery, never retries
+ok 13 - actual pair sends one down/up, records unresolved partial delivery, never retries
+  ---
+  duration_ms: 0.6309
+  type: 'test'
+  ...
+# Subtest: expired or aborted transport cannot send a packet
+ok 14 - expired or aborted transport cannot send a packet
+  ---
+  duration_ms: 0.3153
+  type: 'test'
+  ...
+# Subtest: actual baseline requires exact native noncommit instead of promoting a successful normal SELECT
+ok 15 - actual baseline requires exact native noncommit instead of promoting a successful normal SELECT
+  ---
+  duration_ms: 1.9328
+  type: 'test'
+  ...
+# Subtest: actual neutral acceptance requires independent input AND change/target/trust/value on each pair
+ok 16 - actual neutral acceptance requires independent input AND change/target/trust/value on each pair
+  ---
+  duration_ms: 4.16
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects app URL
+ok 17 - actual source/state gate rejects app URL
+  ---
+  duration_ms: 0.3613
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects scripts
+ok 18 - actual source/state gate rejects scripts
+  ---
+  duration_ms: 0.2408
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects extra form
+ok 19 - actual source/state gate rejects extra form
+  ---
+  duration_ms: 0.1754
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong target count
+ok 20 - actual source/state gate rejects wrong target count
+  ---
+  duration_ms: 0.1404
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects disconnected
+ok 21 - actual source/state gate rejects disconnected
+  ---
+  duration_ms: 0.1209
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects overflow
+ok 22 - actual source/state gate rejects overflow
+  ---
+  duration_ms: 0.1195
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects observer error
+ok 23 - actual source/state gate rejects observer error
+  ---
+  duration_ms: 0.2721
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects extra option
+ok 24 - actual source/state gate rejects extra option
+  ---
+  duration_ms: 0.1429
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong options
+ok 25 - actual source/state gate rejects wrong options
+  ---
+  duration_ms: 1.494
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects wrong platform
+ok 26 - actual source/state gate rejects wrong platform
+  ---
+  duration_ms: 1.6145
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects document blur
+ok 27 - actual source/state gate rejects document blur
+  ---
+  duration_ms: 0.3521
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects submit
+ok 28 - actual source/state gate rejects submit
+  ---
+  duration_ms: 0.1679
+  type: 'test'
+  ...
+# Subtest: actual source/state gate rejects oversized body
+ok 29 - actual source/state gate rejects oversized body
+  ---
+  duration_ms: 0.1226
+  type: 'test'
+  ...
+# Subtest: actual passive observer caps state and never dispatches, selects or prevents default
+ok 30 - actual passive observer caps state and never dispatches, selects or prevents default
+  ---
+  duration_ms: 2.2842
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: pass
+not ok 31 - actual stable physical pointer qualification: pass
+  ---
+  duration_ms: 2.795
+  type: 'test'
+  location: 'C:\\Users\\alper\\.codex\\worktrees\\qa448-browser-20261218\\open-office-studio\\qa\\mac-select-control-20261218\\review.checks.mjs:93:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Values have same structure but are not reference-equal:
+    
+    [
+      10,
+      10,
+      100,
+      20
+    ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 10
+    1: 10
+    2: 100
+    3: 20
+  actual:
+    0: 10
+    1: 10
+    2: 100
+    3: 20
+  operator: 'deepStrictEqual'
+  stack: |-
+    physicalPointer (file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/mac-select-control-20261218/control.mjs:178:68)
+    async TestContext.<anonymous> (file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/mac-select-control-20261218/review.checks.mjs:101:23)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: actual stable physical pointer qualification: overlay
+ok 32 - actual stable physical pointer qualification: overlay
+  ---
+  duration_ms: 1.343
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: multiple
+ok 33 - actual stable physical pointer qualification: multiple
+  ---
+  duration_ms: 1.2295
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: disabled
+ok 34 - actual stable physical pointer qualification: disabled
+  ---
+  duration_ms: 1.2107
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: moving
+ok 35 - actual stable physical pointer qualification: moving
+  ---
+  duration_ms: 2.1402
+  type: 'test'
+  ...
+# Subtest: actual stable physical pointer qualification: intercepted
+not ok 36 - actual stable physical pointer qualification: intercepted
+  ---
+  duration_ms: 2.1194
+  type: 'test'
+  location: 'C:\\Users\\alper\\.codex\\worktrees\\qa448-browser-20261218\\open-office-studio\\qa\\mac-select-control-20261218\\review.checks.mjs:93:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/alper/.codex/worktrees/qa448-browser-20261218/open-office-studio/qa/mac-select-control-20261218/review.checks.mjs:101:99)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: actual cleanup closes late-created own context inside original reserve after work abort
+ok 37 - actual cleanup closes late-created own context inside original reserve after work abort
+  ---
+  duration_ms: 1.1146
+  type: 'test'
+  ...
+# Subtest: actual cleanup detaches late CDP session, then closes known own resources once
+ok 38 - actual cleanup detaches late CDP session, then closes known own resources once
+  ---
+  duration_ms: 0.4208
+  type: 'test'
+  ...
+# Subtest: actual creation rechecks abort/closing before invoking deferred creator
+ok 39 - actual creation rechecks abort/closing before invoking deferred creator
+  ---
+  duration_ms: 0.5929
+  type: 'test'
+  ...
+# Subtest: actual unresolved creation never gets a reset cleanup deadline or false closed receipt
+ok 40 - actual unresolved creation never gets a reset cleanup deadline or false closed receipt
+  ---
+  duration_ms: 27.8181
+  type: 'test'
+  ...
+# Subtest: actual failed close is not retried as a later cleanup success
+ok 41 - actual failed close is not retried as a later cleanup success
+  ---
+  duration_ms: 0.5611
+  type: 'test'
+  ...
+# Subtest: actual finalization preserves original error across cleanup and evidence errors
+ok 42 - actual finalization preserves original error across cleanup and evidence errors
+  ---
+  duration_ms: 0.6483
+  type: 'test'
+  ...
+# Subtest: actual bounded failure snapshot is attempted before cleanup and cannot mask primary error
+ok 43 - actual bounded failure snapshot is attempted before cleanup and cannot mask primary error
+  ---
+  duration_ms: 1.0063
+  type: 'test'
+  ...
+# Subtest: actual fixed public-module/lock hashes qualify, tampering rejects before any import
+ok 44 - actual fixed public-module/lock hashes qualify, tampering rejects before any import
+  ---
+  duration_ms: 51.3983
+  type: 'test'
+  ...
+# Subtest: runtime inventory and fixed fixture contain no app URL/script/inline handler or extra option
+ok 45 - runtime inventory and fixed fixture contain no app URL/script/inline handler or extra option
+  ---
+  duration_ms: 4.528
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 43
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 326.9379
