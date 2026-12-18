@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { appendFileSync, writeFileSync } from "node:fs";
 
-export const PRIVATE_REF = "refs/heads/codex/feature447448-independent-20261218";
+export const PRIVATE_REF = "refs/heads/codex/feature448-mac-diagnostic-20261218";
 export const DAY = "2026-12-18";
 export const APP_SOURCE = "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea";
 export const APP_TREE = "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb";
@@ -24,7 +24,7 @@ export function authorize({ raw, expectedHash, env, now = Date.now() }) {
   assert(r && !Array.isArray(r) && typeof r === "object");
   assert.deepEqual(Object.keys(r).sort(), ["schema","caseKind","purpose","executionApproved","native","buildByConsumer","main","publication","qaRef","appSource","appTree","qaSource","qaTree","nonce","manifestSha256","consumer447Sha256","consumer448Sha256","consumer447ReviewSha256","consumer448ReviewSha256","issuedAtUTC","startNotAfterUTC","stopAtUTC","inputStopAtUTC","workMinutes","cleanupMinutes","uploadMinutes","routeMinutes"].sort(), "Unknown/missing request field");
   assert.equal(r.caseKind,env.FEATURE_CASE_KIND);
-  assert.equal(r.purpose, "feature447448", "Unknown purpose");
+  assert.equal(r.purpose, "feature448-mac-diagnostic", "Unknown purpose");
   assert.equal(env.FEATURE_PURPOSE, r.purpose, "Workflow and root request purpose differ");
   assert.equal(r.schema, "feature-round-20261218-v1");
   assert.equal(r.executionApproved, true, "Tracked templates grant no authority");
@@ -33,11 +33,11 @@ export function authorize({ raw, expectedHash, env, now = Date.now() }) {
   assert.equal(env.CI, "true"); assert.equal(env.GITHUB_ACTIONS, "true");
   assert.equal(env.GITHUB_EVENT_NAME, "workflow_dispatch");
   assert.equal(env.GITHUB_RUN_ATTEMPT, "1");
-  assert(["navigator447", "spreadsheet448"].includes(env.FEATURE_CASE_KIND), "Unknown fixed caseKind");
+  assert.equal(env.FEATURE_CASE_KIND,"spreadsheet448","Diagnostic fixed caseKind");
   assert.equal(env.GITHUB_JOB, "feature-private"); assert(/^[1-9][0-9]*$/.test(env.GITHUB_RUN_ID ?? ""));
   assert.equal(env.GITHUB_ACTOR, "jungle-diff"); assert.equal(env.GITHUB_TRIGGERING_ACTOR, "jungle-diff");
   assert.equal(env.GITHUB_REPOSITORY, "OpenAEC-Foundation/open-office-studio");
-  assert(["Linux", "Windows", "macOS"].includes(env.RUNNER_OS), "Unknown platform");
+  assert.equal(env.RUNNER_OS,"macOS","Diagnostic Mac runner only");
   assert.equal(env.GITHUB_REF, PRIVATE_REF); assert.equal(r.qaRef, PRIVATE_REF);
   assert(hex40(r.appSource) && hex40(r.appTree) && hex40(r.qaSource) && hex40(r.qaTree));
   assert.equal(env.GITHUB_SHA, r.qaSource);

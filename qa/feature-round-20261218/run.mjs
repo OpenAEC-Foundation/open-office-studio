@@ -34,11 +34,12 @@ export async function runCaseSequence(invoke,kind){assert(Object.hasOwn(CASES,ki
 async function bounded(promise,end){let timer;try{return await Promise.race([promise,new Promise((_,no)=>{timer=setTimeout(()=>no(Error('Original cleanup deadline')),Math.max(1,end-Date.now()));})]);}finally{clearTimeout(timer);}}
 async function child(appRoot,requestFile){
  const started=Date.now(),plan=loadPlan(),r=JSON.parse(await fs.readFile(requestFile));
+ assert.equal(plan.caseKind,'spreadsheet448');assert.equal(process.platform,'darwin');
  assert.equal(process.env.FEATURE_PARENT_PID,String(process.ppid));assert.equal(r.parentPid,process.ppid);assert.equal(r.caseKind,plan.caseKind);assert.equal(r.authoritySha256,plan.requestSha256);
  const expected=routePlan(r.route,appRoot);for(const k of['route','tag','dist','receiptPath'])assert.equal(r[k],expected[k]);
  assert(r.routeEndMs+10000<plan.workEndMs&&r.routeEndMs-started<=ROUTE_MS&&started<r.routeEndMs);
  qualifySources(appRoot,qaRoot,plan.request,{deadlineEpochMs:plan.workEndMs});await fs.mkdir(r.output,{recursive:false});
- const report={status:'RUNNING',source:plan.request.appSource,tree:plan.request.appTree,qaSource:plan.request.qaSource,qaTree:plan.request.qaTree,caseKind:plan.caseKind,requestSha256:plan.requestSha256,route:r.route,startedAtMs:started,routeEndMs:r.routeEndMs,resources:resourceLedger(),cleanup:{contexts:false,browser:false,server:false},nativeAcceptance:'NOT_RUN',cases:[]};
+ const report={status:'RUNNING',diagnosticOnly:true,source:plan.request.appSource,tree:plan.request.appTree,qaSource:plan.request.qaSource,qaTree:plan.request.qaTree,caseKind:plan.caseKind,requestSha256:plan.requestSha256,route:r.route,startedAtMs:started,routeEndMs:r.routeEndMs,resources:resourceLedger(),cleanup:{contexts:false,browser:false,server:false},nativeAcceptance:'NOT_RUN',cases:[]};
  const {verifyBuildReceipt}=await import(pathToFileURL(path.join(appRoot,'scripts/writer-proefbuild.mjs')));
  const options=buildReceiptOptions(appRoot,r),contexts=[],pending=[],denied=[];let browser,service,timer,cleanupStarted=false;
  try{
@@ -92,7 +93,7 @@ async function child(appRoot,requestFile){
  if(report.status!=='PASS')process.exitCode=1;
 }
 async function main(appRoot){
- const plan=loadPlan();checkClock(plan,{minimumMs:remainingRouteFloor(0)});const base=path.join(appRoot,'.local/feature-round');await fs.mkdir(base,{recursive:false});
+ const plan=loadPlan();assert.equal(plan.caseKind,'spreadsheet448');assert.equal(process.platform,'darwin');checkClock(plan,{minimumMs:remainingRouteFloor(0)});const base=path.join(appRoot,'.local/feature-round');await fs.mkdir(base,{recursive:false});
  const report={status:'RUNNING',source:plan.request.appSource,tree:plan.request.appTree,qaSource:plan.request.qaSource,qaTree:plan.request.qaTree,caseKind:plan.caseKind,requestSha256:plan.requestSha256,firstStepAtMs:plan.firstStepAtMs,workEndMs:plan.workEndMs,startedAtMs:Date.now(),routes:[]};
  try{
   await write(path.join(base,'source-binding.json'),qualifySources(appRoot,qaRoot,plan.request,{deadlineEpochMs:plan.workEndMs}));
@@ -106,7 +107,7 @@ async function main(appRoot){
    report.routes.push({route,output,supervisor});assert.equal(supervisor.status,'PASS');assert.equal(supervisor.ownedRootExitObserved,true);assert.equal(supervisor.timedOut,false);assert.equal(supervisor.signal,null);assert(supervisor.finishedEpochMs<routeEndMs);
    const leaf=JSON.parse(await fs.readFile(path.join(output,'report.json')));assert.equal(leaf.status,'PASS');await verifyBuildReceipt(buildReceiptOptions(appRoot,rp));qualifySources(appRoot,qaRoot,plan.request,{deadlineEpochMs:plan.workEndMs});
   }
-  report.status='PASS_BOUNDED_FEATURE447448';
+  report.status='PASS_DIAGNOSTIC_SPREADSHEET448_MAC';
  }catch(e){report.error=detail(e);report.status='FAIL_OR_INCOMPLETE';}
  finally{report.finishedAtMs=Date.now();await write(path.join(base,'report.json'),report);}if(report.status!=='PASS_BOUNDED_FEATURE447448')process.exitCode=1;
 }

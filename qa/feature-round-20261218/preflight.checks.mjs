@@ -17,6 +17,6 @@ test('CI preflight is unconditional after both installs and before Chromium, bot
  const index=kind=>steps.findIndex(s=>s.run?.includes('/command.mjs '+kind+' ')),pre=index('parent-checks');assert(pre>index('app-install'));assert(pre>index('qa-install'));
  for(const kind of['browser-install','build-root','build-hosted'])assert(pre<index(kind));assert(pre<steps.findIndex(s=>s.run?.includes('round-entry.mjs --run')));
  assert.equal(steps[pre].if,undefined);assert.equal(steps[pre]['continue-on-error'],undefined);assert.equal(steps[pre].run,'node .local/control/qa/feature-round-20261218/command.mjs parent-checks .local/app');
- assert.deepEqual(job.strategy.matrix.os,['ubuntu-22.04','windows-latest','macos-latest']);
+ assert.deepEqual(job.strategy.matrix.os,['macos-latest']);assert.deepEqual(job.strategy.matrix.caseKind,['spreadsheet448']);
  const upload=steps.find(s=>s.uses==='actions/upload-artifact@v4');assert(upload.with.path.includes('.local/control/.local/feature-round-parent/'));
 });
