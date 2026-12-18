@@ -26,11 +26,16 @@ $duplicate=SyntheticWindow 789 $title;$c=[Native435.Driver]::SelectCandidates(@(
 $doc.owner=789;if([Native435.Driver]::SelectCandidates(@($doc,$aux,$other),123).Length -ne 0){throw 'Owned popup cannot be a document root'};$doc.owner=0
 $doc.caption='another.docx '+[char]0x2014+' Open Office Studio (Text)';if([Native435.Driver]::SelectCandidates(@($doc,$aux,$other),123).Length -ne 0){throw 'Wrong document title accepted'}
 $dirty='writer435.docx '+[char]0x2022+' '+[char]0x2014+' Open Office Studio (Text)';$doc.caption=$dirty;if([Native435.Driver]::SelectCandidates(@($doc,$aux,$other),123).Length -ne 1){throw 'Source-qualified dirty-title variant rejected'}
-[Native435.Driver]::CheckProvider(123,456,123,456)
-foreach($bad in @(@(124,456),@(123,457))){
+$a=[Native435.Driver+Activation]::new()
+$a.x=200;$a.y=300;$a.width=1024;$a.height=768;$a.clientWidth=1024;$a.clientHeight=768;$a.dpi=96;$a.hitRoot=456
+[Native435.Driver]::ValidatePoint($a,456)
+foreach($key in @('hitRoot','dpi','clientWidth','clientHeight','x','y')){
+ $old=$a.$key
+ $a.$key=12345
  $rejected=$false
- try {[Native435.Driver]::CheckProvider(123,456,$bad[0],$bad[1])}
- catch {if($_.Exception.GetBaseException().Message -ne 'UI Automation identity mismatch'){throw};$rejected=$true}
- if(-not $rejected){throw 'Wrong UIA provider accepted'}
+ try {[Native435.Driver]::ValidatePoint($a,456)}
+ catch {if($_.Exception.GetBaseException().Message -ne 'Unqualified client point or obscured window'){throw};$rejected=$true}
+ if(-not $rejected){throw "Invalid $key accepted"}
+ $a.$key=$old
 }
 'PURE INPUT LAYOUT/FIXTURE CONTRACT PASS: no Win32 calls, UI, clipboard or keyboard actions'

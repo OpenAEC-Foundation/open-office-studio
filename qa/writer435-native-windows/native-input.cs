@@ -48,8 +48,47 @@ namespace Native435 {
   public static void CheckWindow(Observation window,long expected,bool focus) {
    RequireOwned(window,expected,focus);
   }
-  public static void CheckProvider(int pid,long hwnd,int providerPid,long providerHwnd) {
-   if(pid<=0||hwnd<=0||providerPid!=pid||providerHwnd!=hwnd)throw new Exception("UI Automation identity mismatch");
+  [StructLayout(LayoutKind.Sequential)] public struct Point {public int x,y;}
+  [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h,out Rect rect);
+  [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr h,ref Point point);
+  [DllImport("user32.dll")] static extern IntPtr WindowFromPhysicalPoint(Point point);
+  [DllImport("user32.dll")] static extern uint GetDpiForWindow(IntPtr h);
+  [DllImport("user32.dll")] static extern bool SetPhysicalCursorPos(int x,int y);
+  [DllImport("user32.dll")] static extern bool GetPhysicalCursorPos(out Point point);
+  [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
+  public sealed class Activation {
+   public int x,y,width,height,clientWidth,clientHeight;
+   public uint dpi,inserted,cleanupInserted;
+   public Point screen,cursor;
+   public long hitRoot,secondRoot;
+  }
+  public static void ValidatePoint(Activation a,long hwnd) {
+   if(a.dpi!=96||a.width!=a.clientWidth||a.height!=a.clientHeight||a.x<0||a.y<0||a.x>=a.width||a.y>=a.height||hwnd<=0||a.hitRoot!=hwnd)
+    throw new Exception("Unqualified client point or obscured window");
+  }
+  public static void Click(Activation a,int pid,long hwnd) {
+   var h=new IntPtr(hwnd); Rect rect;
+   if(GetSystemMetrics(23)!=0||IntPtr.Size!=8||Marshal.SizeOf(typeof(Input))!=40||!GetClientRect(h,out rect))
+    throw new Exception("Expected x64, standard buttons and readable client");
+   a.clientWidth=rect.r-rect.l;a.clientHeight=rect.b-rect.t;a.dpi=GetDpiForWindow(h);
+   a.screen=new Point{x=a.x,y=a.y};
+   if(!ClientToScreen(h,ref a.screen)) throw new Exception("No screen mapping");
+   a.hitRoot=GetAncestor(WindowFromPhysicalPoint(a.screen),2).ToInt64();
+   ValidatePoint(a,hwnd);
+   RequireOwned(Observe(pid),hwnd,false);
+   if(!SetPhysicalCursorPos(a.screen.x,a.screen.y)||!GetPhysicalCursorPos(out a.cursor)||a.cursor.x!=a.screen.x||a.cursor.y!=a.screen.y)
+    throw new Exception("Physical pointer mismatch");
+   var inputs=new Input[2];inputs[0].data.mouse.flags=2;inputs[1].data.mouse.flags=4;
+   RequireOwned(Observe(pid),hwnd,false);
+   var p=new Point{x=a.x,y=a.y};
+   if(!ClientToScreen(h,ref p)||p.x!=a.screen.x||p.y!=a.screen.y||Pressed().Length!=0)
+    throw new Exception("Target moved or input active");
+   a.secondRoot=GetAncestor(WindowFromPhysicalPoint(p),2).ToInt64();
+   if(a.secondRoot!=hwnd||!GetPhysicalCursorPos(out a.cursor)||a.cursor.x!=p.x||a.cursor.y!=p.y)
+    throw new Exception("Physical hit test changed");
+   a.inserted=SendInput(2,inputs,40);
+   if(a.inserted==1)a.cleanupInserted=SendInput(1,new Input[]{inputs[1]},40);
+   if(a.inserted!=2)throw new Exception("Incomplete click; no replay");
   }
   static Input Key(ushort vk,ushort scan,uint flags){return new Input{type=1,data=new InputUnion{keyboard=new KeyboardInput{vk=vk,scan=scan,flags=flags}}};}
   // Pure builder used by both the real sender and the no-UI layout regression.

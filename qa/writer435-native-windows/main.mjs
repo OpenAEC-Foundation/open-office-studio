@@ -25,11 +25,11 @@ export async function child(){
  const command=(exe,args,timeout=60000)=>{check();const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,timeout:Math.min(timeout,Math.max(1,stop-Date.now())),maxBuffer:2e6});assert.equal(r.status,0,(r.stderr??'').slice(-4000)||String(r.error));return r.stdout;};
  const ps=(file,args)=>command('pwsh',['-NoProfile','-STA','-File',file,...args]);
  const saveReport=()=>fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
- function nativeInput(phase){
+ function nativeInput(phase,point){
   const start=report.starts.at(-1);start.nativeReceipts??=[];const receipt=path.join(out,`native-${report.starts.length-1}-${start.nativeReceipts.length}-${phase}.json`);start.nativeReceipts.push(path.basename(receipt));saveReport();
-  command('pwsh',['-NoProfile','-MTA','-File','qa/writer435-native-windows/native-input.ps1','-Phase',phase,'-AppPid',String(app.pid),'-ExpectedPath',start.exe,'-ExpectedBirth',start.identity.birth,'-ExpectedHwnd',String(start.nativeHwnd??0),'-Receipt',receipt],15000);
+  command('pwsh',['-NoProfile','-MTA','-File','qa/writer435-native-windows/native-input.ps1','-Phase',phase,'-AppPid',String(app.pid),'-ExpectedPath',start.exe,'-ExpectedBirth',start.identity.birth,'-ExpectedHwnd',String(start.nativeHwnd??0),'-Receipt',receipt,...(point?['-X',String(point.x),'-Y',String(point.y),'-Width',String(point.width),'-Height',String(point.height)]:[])],15000);
   const r=readJson(receipt);assert.equal(r.status,'passed');assert.equal(r.physicalHID,false);assert.equal(r.softwareGenerated,true);assert.equal(r.beforeActionIdentity.pid,app.pid);assert.equal(r.afterIdentity.birth,start.identity.birth);
-  if(phase==='prepare')start.nativeHwnd=checkPreparation(r.preparation,app.pid,start.nativeHwnd??0);
+  if(phase==='prepare')start.nativeHwnd=checkPreparation(r.preparation,app.pid,start.nativeHwnd??0,point);
   else{qualifyNativeFocus(r.delivery.before,app.pid,start.nativeHwnd);qualifyNativeFocus(r.delivery.after,app.pid,start.nativeHwnd);assert.equal(r.delivery.inserted,phase==='canonical'?22:26);assert.equal(r.delivery.inserted,r.delivery.requested);assert.equal(r.delivery.inputSize,40);assert.equal(r.delivery.keyboardSize,24);assert.equal(r.delivery.unionOffset,8);assert.equal(r.delivery.extraOffset,16);}
   return r;
  }
@@ -46,7 +46,14 @@ export async function child(){
   await wait(async()=>{assert.equal(app.exitCode,null);try{browser=await chromium.connectOverCDP(`http://127.0.0.1:${port}`,{timeout:1000});return browser;}catch{return null;}},90000);
   page=await wait(()=>browser.contexts().flatMap(c=>c.pages()).find(p=>/^http:\/\/tauri\.localhost\//.test(p.url())));page.setDefaultTimeout(15000);page.on('pageerror',e=>report.errors.push(String(e)));
   assert.equal(await page.evaluate(()=>!!window.__TAURI_INTERNALS__),true);await page.locator('.office-tabpaneel:not([hidden]) .canvas-page canvas').first().waitFor();await page.evaluate(()=>document.fonts.ready);await page.locator('.office-tabpaneel:not([hidden]) .canvas-page canvas').first().click({position:{x:200,y:100}});
-  nativeInput('prepare');
+  const point=await page.locator('.office-tabpaneel:not([hidden]) .canvas-page canvas').first().evaluate(canvas=>{
+   const rect=canvas.getBoundingClientRect(),x=Math.round(rect.left+200),y=Math.round(rect.top+100);
+   const area=canvas.closest('.canvas-page'),hit=document.elementFromPoint(x,y);
+   if(devicePixelRatio!==1||!area?.contains(hit)||x>=rect.right||y>=rect.bottom||hit.closest('button,a,input,select,[role=button]'))throw Error('Unqualified editor point');
+   return {x,y,width:innerWidth,height:innerHeight};
+  });
+  start.canvasPoint=point;
+  nativeInput('prepare',point);
   const focus=await page.evaluate(()=>({tag:document.activeElement?.tagName,body:document.activeElement?.classList.contains('paged-editor__yrs-input'),story:document.activeElement?.getAttribute('data-yrs-story'),readOnly:document.activeElement?.readOnly,documentHasFocus:document.hasFocus()}));assert.deepEqual(focus,{tag:'TEXTAREA',body:true,story:'body',readOnly:false,documentHasFocus:true});start.focus=focus;mark('actual-native-focus');
   await page.evaluate(()=>{window.__native435Trace=[];for(const kind of ['keydown','keyup','beforeinput','input','paste'])window.addEventListener(kind,e=>{if(window.__native435Trace.length>=200)return;const n={kind,trusted:e.isTrusted,tag:e.target?.tagName,body:e.target?.classList?.contains('paged-editor__yrs-input')??false,key:e.key??null,data:e.data??null,inputType:e.inputType??null,isComposing:e.isComposing??false,defaultPreventedAtObserver:e.defaultPrevented,at:performance.now()};if(kind==='paste')Object.assign(n,{types:e.clipboardData?[...e.clipboardData.types]:[],plain:e.clipboardData?.getData('text/plain')??null,html:e.clipboardData?.getData('text/html')??null});window.__native435Trace.push(n);queueMicrotask(()=>{n.defaultPreventedAfterDispatch=e.defaultPrevented;});},{capture:true,passive:true});});
  }

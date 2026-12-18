@@ -28,12 +28,19 @@ function qualifyRoot(o,pid,expectedHwnd=0){
  if(expectedHwnd)assert.equal(o.hwnd,expectedHwnd);assert.equal(o.visible,true);assert.equal(o.enabled,true);assert.equal(o.minimized,false);
  return o.hwnd;
 }
-export function checkPreparation(r,pid,expectedHwnd=0){
+export function checkPreparation(r,pid,expectedHwnd=0,point){
  const target=qualifyRoot(r.before,pid,expectedHwnd);
  assert.equal(r.apartment,'MTA');
  assert.equal(r.focusRequested,r.before.foreground!==target);
  if(r.focusRequested){
-  assert.equal(r.provider.pid,pid);assert.equal(r.provider.hwnd,target);
+  assert.equal(expectedHwnd,0);
+  const c=r.click;
+  for(const k of ['x','y','width','height']){assert(Number.isSafeInteger(c[k]));assert.equal(c[k],point[k]);}
+  assert(c.x>=0&&c.y>=0&&c.x<c.width&&c.y<c.height);
+  assert.equal(c.dpi,96);assert.equal(c.width,c.clientWidth);assert.equal(c.height,c.clientHeight);
+  assert.equal(c.hitRoot,target);assert.equal(c.secondRoot,target);
+  assert(Number.isInteger(c.screen.x)&&Number.isInteger(c.screen.y));assert.deepEqual(c.screen,c.cursor);
+  assert.equal(c.inserted,2);assert.equal(c.cleanupInserted,0);
   assert.equal(r.returned,true);assert.equal(r.exceptionHResult,undefined);
  }
  return qualifyNativeFocus(r.after,pid,target);

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][ValidateSet('prepare','preflight','canonical')][string]$Phase,[Parameter(Mandatory)][int]$AppPid,[Parameter(Mandatory)][string]$ExpectedPath,[Parameter(Mandatory)][string]$ExpectedBirth,[Parameter(Mandatory)][string]$Receipt,[long]$ExpectedHwnd=0)
+param([Parameter(Mandatory)][ValidateSet('prepare','preflight','canonical')][string]$Phase,[Parameter(Mandatory)][int]$AppPid,[Parameter(Mandatory)][string]$ExpectedPath,[Parameter(Mandatory)][string]$ExpectedBirth,[Parameter(Mandatory)][string]$Receipt,[long]$ExpectedHwnd=0,[int]$X=-1,[int]$Y=-1,[int]$Width=0,[int]$Height=0)
 $ErrorActionPreference='Stop'
 if($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:GITHUB_REPOSITORY -ne 'OpenAEC-Foundation/open-office-studio' -or $env:GITHUB_EVENT_NAME -ne 'workflow_dispatch' -or $env:GITHUB_ACTOR -ne 'jungle-diff' -or $env:GITHUB_RUN_ATTEMPT -ne '1' -or $env:CONFIRM435 -ne 'RUN435' -or $env:GITHUB_REF -ne 'refs/heads/codex/writer435-native-ci-20261218' -or $env:QA_COMMIT -ne $env:GITHUB_SHA -or $env:REQUEST_NONCE -notmatch '^[a-f0-9]{64}$'){throw 'Only exact hosted manual allocation'}
 if($env:GITHUB_RUN_ID -notmatch '^\d+$'){throw 'Run identity required'}
@@ -30,19 +30,17 @@ try {
   $target=[long]$before.hwnd
   $prep=@{before=$before; focusRequested=$false; apartment=[Threading.Thread]::CurrentThread.GetApartmentState().ToString()}
   $r.preparation=$prep
-  if($prep.apartment -ne 'MTA'){throw 'UI Automation requires the dedicated MTA process'}
+  if($prep.apartment -ne 'MTA'){throw 'Preparation requires the dedicated MTA process'}
   try {
    if($before.foreground -ne $target){
-    Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
-    $element=[System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$target)
-    $info=$element.Current
-    $prep.provider=@{pid=$info.ProcessId;hwnd=$info.NativeWindowHandle;className=$info.ClassName;framework=$info.FrameworkId;focusable=$info.IsKeyboardFocusable}
-    [Native435.Driver]::CheckProvider($AppPid,$target,$prep.provider.pid,$prep.provider.hwnd)
+    if($ExpectedHwnd -ne 0){throw 'Foreground lost after initial preparation'}
+    $click=[Native435.Driver+Activation]::new()
+    $click.x=$X; $click.y=$Y; $click.width=$Width; $click.height=$Height
+    $prep.click=$click
     $prep.requestIdentity=Identity
-    [Native435.Driver]::CheckWindow([Native435.Driver]::Observe($AppPid),$target,$false)
     if([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() -ge $stop){throw 'Deadline before focus request'}
     $prep.focusRequested=$true
-    $element.SetFocus()
+    [Native435.Driver]::Click($click,$AppPid,$target)
     $prep.returned=$true
    }
   } catch {

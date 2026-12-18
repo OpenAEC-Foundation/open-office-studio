@@ -1,6 +1,12 @@
 # Disabled no-build native Windows #435 follow-up
 
-## 18 December – Windows focus request
+## 18 December – runner-only canvas activation
+
+[The first run](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/50255686727) reported a non-focusable Win32 provider on the verified Tauri root after reopen. Its SetFocus exception left the foreground unchanged. The paste scenario was never reached.
+
+The next attempt removes the UI Automation request. Initial preparation may activate a background document once at the existing editor point. The page must expose that point within the editor at unit scale. Native client dimensions must match the viewport at 96 DPI, with standard mouse buttons and matching root hits before and after pointer placement. A partial down receives only its matching up for cleanup. The process must then actually own foreground and editor focus. Losing foreground later stops the run. Only the dedicated hosted runner may execute this test. Software-generated input does not establish physical keyboard or mouse behavior.
+
+## Earlier 18 December focus request
 
 The 15 December [R3 run](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/49501069321) saved the preflight document and exited normally. Windows denied foreground activation after reopening. The paste case was never reached.
 

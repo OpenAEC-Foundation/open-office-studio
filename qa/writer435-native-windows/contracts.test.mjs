@@ -28,11 +28,16 @@ test('preflight observes delivery even when the real SDK prevents default before
 for(const change of [{trusted:false},{body:false},{tag:'DIV'},{data:'4'},{kind:'paste'}])test('preflight delivery refuses '+JSON.stringify(change),()=>assert.equal(preflightDelivery([{...lastPreflightKey,...change}]),false));
 test('missing preflight event cannot become a data or delivery PASS',()=>{assert.equal(preflightDelivery([]),false);assert.equal(preflightDelivery(null),false);});
 
-const request={before:{...owned,foreground:987,foregroundPid:4567},after:owned,apartment:'MTA',focusRequested:true,returned:true,provider:{pid:123,hwnd:456}};
+const point={x:300,y:400,width:1024,height:768};
+const click={...point,dpi:96,clientWidth:1024,clientHeight:768,screen:{x:310,y:410},cursor:{x:310,y:410},hitRoot:456,secondRoot:456,inserted:2,cleanupInserted:0};
+const request={before:{...owned,foreground:987,foregroundPid:4567},after:owned,apartment:'MTA',focusRequested:true,returned:true,click};
 test('preparation verifies a focus transition or already owned foreground',()=>{
- assert.equal(checkPreparation(request,123),456);
+ assert.equal(checkPreparation(request,123,0,point),456);
  assert.equal(checkPreparation({before:owned,after:owned,apartment:'MTA',focusRequested:false},123),456);
+ assert.throws(()=>checkPreparation(request,123,456,point));
 });
-for(const [k,v] of Object.entries({apartment:'STA',provider:{pid:123,hwnd:789},returned:false,exceptionHResult:-1,focusRequested:false,after:request.before}))
- test('reject invalid focus transition '+k,()=>assert.throws(()=>checkPreparation({...request,[k]:v},123)));
+for(const [k,v] of Object.entries({apartment:'STA',returned:false,exceptionHResult:-1,focusRequested:false,after:request.before}))
+ test('reject invalid focus transition '+k,()=>assert.throws(()=>checkPreparation({...request,[k]:v},123,0,point)));
+for(const [k,v] of Object.entries({x:301,clientHeight:769,dpi:120,hitRoot:999,secondRoot:999,cursor:{x:310,y:409},inserted:1,cleanupInserted:1}))
+ test('reject invalid click '+k,()=>assert.throws(()=>checkPreparation({...request,click:{...click,[k]:v}},123,0,point)));
 test('reject previous allocation branch',()=>assert.throws(()=>gate({...env,GITHUB_REF:'refs/heads/codex/writer435-native-ci-20261215'},now,'win32')));
