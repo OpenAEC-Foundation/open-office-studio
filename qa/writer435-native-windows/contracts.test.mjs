@@ -29,7 +29,7 @@ for(const change of [{trusted:false},{body:false},{tag:'DIV'},{data:'4'},{kind:'
 test('missing preflight event cannot become a data or delivery PASS',()=>{assert.equal(preflightDelivery([]),false);assert.equal(preflightDelivery(null),false);});
 
 const point={x:300,y:400,width:1024,height:768};
-const click={...point,dpi:96,clientWidth:1024,clientHeight:768,screen:{x:310,y:410},cursor:{x:310,y:410},hitRoot:456,secondRoot:456,inserted:2,cleanupInserted:0};
+const click={...point,orderTarget:456,orderAccepted:true,orderFlags:0x213,orderError:0,dpi:96,clientWidth:1024,clientHeight:768,screen:{x:310,y:410},cursor:{x:310,y:410},hitRoot:456,secondRoot:456,inserted:2,cleanupInserted:0};
 const request={before:{...owned,foreground:987,foregroundPid:4567},after:owned,apartment:'MTA',focusRequested:true,returned:true,click};
 test('preparation verifies a focus transition or already owned foreground',()=>{
  assert.equal(checkPreparation(request,123,0,point),456);
@@ -38,6 +38,6 @@ test('preparation verifies a focus transition or already owned foreground',()=>{
 });
 for(const [k,v] of Object.entries({apartment:'STA',returned:false,exceptionHResult:-1,focusRequested:false,after:request.before}))
  test('reject invalid focus transition '+k,()=>assert.throws(()=>checkPreparation({...request,[k]:v},123,0,point)));
-for(const [k,v] of Object.entries({x:301,clientHeight:769,dpi:120,hitRoot:999,secondRoot:999,cursor:{x:310,y:409},inserted:1,cleanupInserted:1}))
+for(const [k,v] of Object.entries({orderTarget:789,orderAccepted:false,orderFlags:3,orderError:5,x:301,clientHeight:769,dpi:120,hitRoot:999,secondRoot:999,cursor:{x:310,y:409},inserted:1,cleanupInserted:1}))
  test('reject invalid click '+k,()=>assert.throws(()=>checkPreparation({...request,click:{...click,[k]:v}},123,0,point)));
 test('reject previous allocation branch',()=>assert.throws(()=>gate({...env,GITHUB_REF:'refs/heads/codex/writer435-native-ci-20261215'},now,'win32')));

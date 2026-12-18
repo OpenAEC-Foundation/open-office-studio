@@ -1,6 +1,10 @@
 # Disabled no-build native Windows #435 follow-up
 
-## 18 December – runner-only canvas activation
+## 18 December – normal window ordering
+
+The [second run](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/50257068434) stopped with zero clicks. On reopen, the foreground window covered the point inside the editor. Initial activation now requests normal HWND_TOP ordering of the verified app window once, without activation, movement, resizing or owner reordering. The physical checks run afterward and must still match. No foreign window is manipulated.
+
+## Earlier 18 December – runner-only canvas activation
 
 [The first run](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/50255686727) reported a non-focusable Win32 provider on the verified Tauri root after reopen. Its SetFocus exception left the foreground unchanged. The paste scenario was never reached.
 

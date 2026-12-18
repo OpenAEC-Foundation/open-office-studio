@@ -35,6 +35,8 @@ export function checkPreparation(r,pid,expectedHwnd=0,point){
  if(r.focusRequested){
   assert.equal(expectedHwnd,0);
   const c=r.click;
+  assert.equal(c.orderTarget,target);assert.equal(c.orderAccepted,true);
+  assert.equal(c.orderFlags,0x213);assert.equal(c.orderError,0);
   for(const k of ['x','y','width','height']){assert(Number.isSafeInteger(c[k]));assert.equal(c[k],point[k]);}
   assert(c.x>=0&&c.y>=0&&c.x<c.width&&c.y<c.height);
   assert.equal(c.dpi,96);assert.equal(c.width,c.clientWidth);assert.equal(c.height,c.clientHeight);

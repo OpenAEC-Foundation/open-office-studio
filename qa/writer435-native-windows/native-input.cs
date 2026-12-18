@@ -56,7 +56,13 @@ namespace Native435 {
   [DllImport("user32.dll")] static extern bool SetPhysicalCursorPos(int x,int y);
   [DllImport("user32.dll")] static extern bool GetPhysicalCursorPos(out Point point);
   [DllImport("user32.dll")] static extern int GetSystemMetrics(int index);
+  [DllImport("user32.dll",SetLastError=true)] static extern bool SetWindowPos(IntPtr hwnd,IntPtr insertAfter,int x,int y,int width,int height,uint flags);
+  const uint NoSize=1,NoMove=2,NoActivate=16,NoOwnerOrder=512;
   public sealed class Activation {
+   public bool orderAccepted;
+   public int orderError;
+   public uint orderFlags;
+   public long orderTarget;
    public int x,y,width,height,clientWidth,clientHeight;
    public uint dpi,inserted,cleanupInserted;
    public Point screen,cursor;
@@ -68,6 +74,13 @@ namespace Native435 {
   }
   public static void Click(Activation a,int pid,long hwnd) {
    var h=new IntPtr(hwnd); Rect rect;
+   RequireOwned(Observe(pid),hwnd,false);
+   a.orderTarget=hwnd;
+   a.orderFlags=NoSize|NoMove|NoActivate|NoOwnerOrder;
+   // HWND_TOP in the normal window band. Never make a window topmost.
+   a.orderAccepted=SetWindowPos(h,IntPtr.Zero,0,0,0,0,a.orderFlags);
+   if(!a.orderAccepted){a.orderError=Marshal.GetLastWin32Error();throw new Exception("Document window ordering denied");}
+   RequireOwned(Observe(pid),hwnd,false);
    if(GetSystemMetrics(23)!=0||IntPtr.Size!=8||Marshal.SizeOf(typeof(Input))!=40||!GetClientRect(h,out rect))
     throw new Exception("Expected x64, standard buttons and readable client");
    a.clientWidth=rect.r-rect.l;a.clientHeight=rect.b-rect.t;a.dpi=GetDpiForWindow(h);
