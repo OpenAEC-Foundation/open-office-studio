@@ -1,0 +1,22 @@
+{
+  "status": "INDEPENDENT_SOURCE_REVIEW_PASS_WITH_RUNTIME_LIMITS",
+  "source": "e040a219f512dd01fc6b1dc9994b253d4f70d4fc",
+  "sourceTree": "e004f872fed974650f5e241d2731342ca816f59e",
+  "test": "src/grafieken/engine-behoud.test.ts",
+  "testSha256": "7c7a42ca946b7f38df95c0f0c849171939f48a94f91434ba91aa7decc64a3125",
+  "retainedTestBytesEqual": "6eeabf85a93e806694f0db982f0f3e85201d88ab",
+  "reviewedInvariants": [
+    "Actual pinned default xlsx WASM and production chart/package helpers; no mocked chart oracle",
+    "Second-axis bounds/data/reference/trendline metadata independently asserted after outside-cell edit",
+    "Entire chart/drawing bytes plus unknown extension preserved through save and fresh engine resave",
+    "Fresh engine verifies actual Z31 edit; every native workbook disposed in finally",
+    "No production/lock/dependency/workflow changes; exact old test bytes allow retained Windows36-test/TSC results reuse"
+  ],
+  "limits": [
+    "No new test execution in this source review",
+    "Retained Windows Node/WASM evidence is not Linux/macOS test execution",
+    "App preservation layers/browser/native rendering/ODS remain outside this single invariant",
+    "DraftPR453; no broad additional CI or main/publication authorization implied"
+  ],
+  "atUTC": "2026-12-18T08:58:19.537Z"
+}
