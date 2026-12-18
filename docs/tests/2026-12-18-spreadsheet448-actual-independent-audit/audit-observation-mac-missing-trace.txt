@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\review448-actual-20261218\open-office-studio\docs\tests\2026-12-18-spreadsheet448-actual-independent-audit\audit.py", line 106, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\alper\.codex\worktrees\review448-actual-20261218\open-office-studio\docs\tests\2026-12-18-spreadsheet448-actual-independent-audit\audit.py", line 105, in main
+    results=[audit_one(*s,oracle,q4,fixtures,product)for s in spec];out={'schema':'actual448-offline-audit-v1','run':50259328069,'qa':QA,'app':APP,'results':results,'savedXLSXChecked':sum(len(r['outputs'])for r in results),'noReviewerBrowserSDKHostNetwork':True};(D/'offline-result.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8',newline='\n');print(json.dumps({'platforms':[(r['platform'],r['parentStatus'],len(r['outputs']))for r in results],'savedXLSXChecked':out['savedXLSXChecked'],'allActualByteOracles':'PASS','overall3OSAcceptance':False}))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.codex\worktrees\review448-actual-20261218\open-office-studio\docs\tests\2026-12-18-spreadsheet448-actual-independent-audit\audit.py", line 69, in audit_one
+    assert consumer['preflight']and all(c['fresh']and c['closed']and c['trace']['guardIntact']and not c['trace']['calls']for c in consumer['contexts'])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.codex\worktrees\review448-actual-20261218\open-office-studio\docs\tests\2026-12-18-spreadsheet448-actual-independent-audit\audit.py", line 69, in <genexpr>
+    assert consumer['preflight']and all(c['fresh']and c['closed']and c['trace']['guardIntact']and not c['trace']['calls']for c in consumer['contexts'])
+                                                                     ~^^^^^^^^^
+KeyError: 'trace'

@@ -1,0 +1,1267 @@
+{
+  "schema": "actual448-offline-audit-v1",
+  "run": 50259328069,
+  "qa": "6dedc77d68fae0c930520f77dec2168073ed4d99",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "results": [
+    {
+      "artifact": 17210281207,
+      "platform": "Linux",
+      "sha256": "4ac7445fc0e4a1b7f7403a6bf9e4c094f1661f12a70bbcc20090323fbc86f200",
+      "bytes": 731516,
+      "memberCount": 93,
+      "job": 155013777900,
+      "jobConclusion": "success",
+      "qaEventHead": "6dedc77d68fae0c930520f77dec2168073ed4d99",
+      "appSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+      "requestSha256": "135c6044ae16715b07186f7ed6c65a99366c1e3524dd3c2d9eda09276c17825a",
+      "originalClock": {
+        "firstStepAtMs": 1797583413167,
+        "workEndMs": 1797585513167,
+        "cleanupEndMs": 1797585813167,
+        "uploadEndMs": 1797585993167,
+        "absoluteEndMs": 1797586269000
+      },
+      "actualMandatoryPreflight": "28/28 PASS",
+      "ownedCommandReceipts": [
+        {
+          "kind": "app-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585513167,
+          "finishedEpochMs": 1797583449373
+        },
+        {
+          "kind": "browser-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585513167,
+          "finishedEpochMs": 1797583510117
+        },
+        {
+          "kind": "build-hosted",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585513167,
+          "finishedEpochMs": 1797583593037
+        },
+        {
+          "kind": "build-root",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585513167,
+          "finishedEpochMs": 1797583565676
+        },
+        {
+          "kind": "parent-checks",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585513167,
+          "finishedEpochMs": 1797583464594
+        },
+        {
+          "kind": "preflight-objects",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585513167,
+          "finishedEpochMs": 1797583459899
+        },
+        {
+          "kind": "qa-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585513167,
+          "finishedEpochMs": 1797583451054
+        },
+        {
+          "kind": "whole-feature-round",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585513167,
+          "finishedEpochMs": 1797583651865
+        }
+      ],
+      "parentStatus": "PASS_BOUNDED_FEATURE447448",
+      "routes": [
+        {
+          "route": "/",
+          "status": "PASS",
+          "consumerStatus": "PASS_BOUNDED_BROWSER_448",
+          "savedXLSX": 15,
+          "freshClosedContexts": 9,
+          "preflight": "PASS",
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "PASS",
+          "recordedEarlyEnter": {
+            "trusted": true,
+            "ctrl": true,
+            "meta": false,
+            "alt": false,
+            "shift": false,
+            "formula": true,
+            "focused": true,
+            "input": "1.234"
+          },
+          "reportedCleanup": "all contexts/browser/server closed",
+          "missingTraceOrdinals": [],
+          "error": null
+        },
+        {
+          "route": "/office/",
+          "status": "PASS",
+          "consumerStatus": "PASS_BOUNDED_BROWSER_448",
+          "savedXLSX": 15,
+          "freshClosedContexts": 9,
+          "preflight": "PASS",
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "PASS",
+          "recordedEarlyEnter": {
+            "trusted": true,
+            "ctrl": true,
+            "meta": false,
+            "alt": false,
+            "shift": false,
+            "formula": true,
+            "focused": true,
+            "input": "1.234"
+          },
+          "reportedCleanup": "all contexts/browser/server closed",
+          "missingTraceOrdinals": [],
+          "error": null
+        }
+      ],
+      "outputs": [
+        {
+          "route": "/",
+          "file": "en-US-1-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-2-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-3-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-4-baseline.xlsx",
+          "region": "en-US",
+          "stage": "baseline",
+          "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-5-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-6-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-7-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-8-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-9-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-10-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-11-locale-only.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-12-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-13-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-14-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-15-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-1-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-2-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-3-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-4-baseline.xlsx",
+          "region": "en-US",
+          "stage": "baseline",
+          "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-5-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-6-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-7-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-8-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-9-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-10-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-11-locale-only.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-12-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-13-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-14-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-15-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        }
+      ],
+      "frontendQualification": "Recorded source/build/served-hash joins checked; no frontend asset re-fetch/rebuild by reviewer",
+      "nativeAcceptance": "NOT_RUN"
+    },
+    {
+      "artifact": 17210428020,
+      "platform": "Windows",
+      "sha256": "9d1c47704f2927b39e20587695548e1ba530df2c3aacf42afe967d502dac7c3a",
+      "bytes": 730081,
+      "memberCount": 93,
+      "job": 155013777582,
+      "jobConclusion": "success",
+      "qaEventHead": "6dedc77d68fae0c930520f77dec2168073ed4d99",
+      "appSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+      "requestSha256": "135c6044ae16715b07186f7ed6c65a99366c1e3524dd3c2d9eda09276c17825a",
+      "originalClock": {
+        "firstStepAtMs": 1797583401200,
+        "workEndMs": 1797585501200,
+        "cleanupEndMs": 1797585801200,
+        "uploadEndMs": 1797585981200,
+        "absoluteEndMs": 1797586269000
+      },
+      "actualMandatoryPreflight": "28/28 PASS",
+      "ownedCommandReceipts": [
+        {
+          "kind": "app-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501200,
+          "finishedEpochMs": 1797583455000
+        },
+        {
+          "kind": "browser-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501200,
+          "finishedEpochMs": 1797583689173
+        },
+        {
+          "kind": "build-hosted",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501200,
+          "finishedEpochMs": 1797583787819
+        },
+        {
+          "kind": "build-root",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501200,
+          "finishedEpochMs": 1797583750601
+        },
+        {
+          "kind": "parent-checks",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501200,
+          "finishedEpochMs": 1797583474980
+        },
+        {
+          "kind": "preflight-objects",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501200,
+          "finishedEpochMs": 1797583468015
+        },
+        {
+          "kind": "qa-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501200,
+          "finishedEpochMs": 1797583460422
+        },
+        {
+          "kind": "whole-feature-round",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501200,
+          "finishedEpochMs": 1797583865833
+        }
+      ],
+      "parentStatus": "PASS_BOUNDED_FEATURE447448",
+      "routes": [
+        {
+          "route": "/",
+          "status": "PASS",
+          "consumerStatus": "PASS_BOUNDED_BROWSER_448",
+          "savedXLSX": 15,
+          "freshClosedContexts": 9,
+          "preflight": "PASS",
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "PASS",
+          "recordedEarlyEnter": {
+            "trusted": true,
+            "ctrl": true,
+            "meta": false,
+            "alt": false,
+            "shift": false,
+            "formula": true,
+            "focused": true,
+            "input": "1.234"
+          },
+          "reportedCleanup": "all contexts/browser/server closed",
+          "missingTraceOrdinals": [],
+          "error": null
+        },
+        {
+          "route": "/office/",
+          "status": "PASS",
+          "consumerStatus": "PASS_BOUNDED_BROWSER_448",
+          "savedXLSX": 15,
+          "freshClosedContexts": 9,
+          "preflight": "PASS",
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "PASS",
+          "recordedEarlyEnter": {
+            "trusted": true,
+            "ctrl": true,
+            "meta": false,
+            "alt": false,
+            "shift": false,
+            "formula": true,
+            "focused": true,
+            "input": "1.234"
+          },
+          "reportedCleanup": "all contexts/browser/server closed",
+          "missingTraceOrdinals": [],
+          "error": null
+        }
+      ],
+      "outputs": [
+        {
+          "route": "/",
+          "file": "en-US-1-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-2-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-3-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-4-baseline.xlsx",
+          "region": "en-US",
+          "stage": "baseline",
+          "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-5-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-6-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-7-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-8-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-9-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-10-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-11-locale-only.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-12-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-13-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-14-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-15-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-1-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-2-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-3-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-4-baseline.xlsx",
+          "region": "en-US",
+          "stage": "baseline",
+          "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-5-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "en-US-6-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-7-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-8-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-9-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-10-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-11-locale-only.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-12-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-13-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "2b1c7500a26500532971533bf9d0675d9a501f84e9a8933ec4d8c3afe1d91cc2",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-14-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/office/",
+          "file": "nl-NL-15-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        }
+      ],
+      "frontendQualification": "Recorded source/build/served-hash joins checked; no frontend asset re-fetch/rebuild by reviewer",
+      "nativeAcceptance": "NOT_RUN"
+    },
+    {
+      "artifact": 17210021958,
+      "platform": "macOS",
+      "sha256": "2ea5046337f17318016127fcd4c162552fe5f7d5b05d82d89d1154417d340112",
+      "bytes": 604319,
+      "memberCount": 67,
+      "job": 155013777795,
+      "jobConclusion": "failure",
+      "qaEventHead": "6dedc77d68fae0c930520f77dec2168073ed4d99",
+      "appSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+      "requestSha256": "135c6044ae16715b07186f7ed6c65a99366c1e3524dd3c2d9eda09276c17825a",
+      "originalClock": {
+        "firstStepAtMs": 1797583401503,
+        "workEndMs": 1797585501503,
+        "cleanupEndMs": 1797585801503,
+        "uploadEndMs": 1797585981503,
+        "absoluteEndMs": 1797586269000
+      },
+      "actualMandatoryPreflight": "28/28 PASS",
+      "ownedCommandReceipts": [
+        {
+          "kind": "app-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501503,
+          "finishedEpochMs": 1797583449103
+        },
+        {
+          "kind": "browser-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501503,
+          "finishedEpochMs": 1797583490049
+        },
+        {
+          "kind": "build-hosted",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501503,
+          "finishedEpochMs": 1797583607714
+        },
+        {
+          "kind": "build-root",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501503,
+          "finishedEpochMs": 1797583568621
+        },
+        {
+          "kind": "parent-checks",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501503,
+          "finishedEpochMs": 1797583469055
+        },
+        {
+          "kind": "preflight-objects",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501503,
+          "finishedEpochMs": 1797583462536
+        },
+        {
+          "kind": "qa-install",
+          "status": "PASS",
+          "exitCode": 0,
+          "deadlineEpochMs": 1797585501503,
+          "finishedEpochMs": 1797583454785
+        },
+        {
+          "kind": "whole-feature-round",
+          "status": "FAIL",
+          "exitCode": 1,
+          "deadlineEpochMs": 1797585501503,
+          "finishedEpochMs": 1797583645692
+        }
+      ],
+      "parentStatus": "FAIL_OR_INCOMPLETE",
+      "routes": [
+        {
+          "route": "/",
+          "status": "FAIL",
+          "consumerStatus": "FAIL_OR_NOT_COMPLETED",
+          "savedXLSX": 10,
+          "freshClosedContexts": 7,
+          "preflight": "PASS",
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "FAIL_BEFORE_LOCALE_ONLY_SAVE",
+          "recordedEarlyEnter": {
+            "trusted": true,
+            "ctrl": false,
+            "meta": true,
+            "alt": false,
+            "shift": false,
+            "formula": true,
+            "focused": true,
+            "input": "1.234"
+          },
+          "reportedCleanup": "all contexts/browser/server closed",
+          "missingTraceOrdinals": [
+            7
+          ],
+          "error": {
+            "name": "TimeoutError",
+            "message": "locator.inputValue: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Format Cells \u203a Number', exact: true }).locator('label').filter({ hasText: 'Workbook locale' }).locator('select')\n",
+            "stack": "locator.inputValue: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Format Cells \u203a Number', exact: true }).locator('label').filter({ hasText: 'Workbook locale' }).locator('select')\n\n    at /Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:86:39\n    at /Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:125:78\n    at async bounded (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:124:12)\n    at async changeWorkbookLocale (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:86:16)\n    at async runSpreadsheet448 (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:324:28)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:75:12\n    at async runCaseSequence (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:33:125)\n    at async child (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:65:3)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:115:70"
+          }
+        },
+        {
+          "route": "/office/",
+          "status": "NOTRUN_AFTER_ROOT_FAILURE",
+          "outputs": 0
+        }
+      ],
+      "outputs": [
+        {
+          "route": "/",
+          "file": "en-US-1-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-2-preflight.xlsx",
+          "region": "en-US",
+          "stage": "preflight",
+          "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-3-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-4-baseline.xlsx",
+          "region": "en-US",
+          "stage": "baseline",
+          "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-5-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "en-US-6-final.xlsx",
+          "region": "en-US",
+          "stage": "final",
+          "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-7-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-8-baseline.xlsx",
+          "region": "nl-NL",
+          "stage": "baseline",
+          "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-9-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        },
+        {
+          "route": "/",
+          "file": "nl-NL-10-final.xlsx",
+          "region": "nl-NL",
+          "stage": "final",
+          "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+          "xmlOracle": "PASS",
+          "decimalCacheArithmetic": "PASS",
+          "rawStyleBytesAndIndices": "PASS",
+          "formulaStructure": "PASS",
+          "locale": "PASS"
+        }
+      ],
+      "frontendQualification": "Recorded source/build/served-hash joins checked; no frontend asset re-fetch/rebuild by reviewer",
+      "nativeAcceptance": "NOT_RUN"
+    }
+  ],
+  "savedXLSXChecked": 70,
+  "noReviewerBrowserSDKHostNetwork": true,
+  "wholeRunConclusion": "failure",
+  "featureJobConclusions": [
+    {
+      "id": 155013777582,
+      "name": "feature-private (windows-latest, spreadsheet448)",
+      "conclusion": "success"
+    },
+    {
+      "id": 155013777795,
+      "name": "feature-private (macos-latest, spreadsheet448)",
+      "conclusion": "failure"
+    },
+    {
+      "id": 155013777899,
+      "name": "feature-private (ubuntu-22.04, navigator447)",
+      "conclusion": "success"
+    },
+    {
+      "id": 155013777900,
+      "name": "feature-private (ubuntu-22.04, spreadsheet448)",
+      "conclusion": "success"
+    },
+    {
+      "id": 155013777945,
+      "name": "feature-private (macos-latest, navigator447)",
+      "conclusion": "success"
+    },
+    {
+      "id": 155013778084,
+      "name": "feature-private (windows-latest, navigator447)",
+      "conclusion": "success"
+    }
+  ]
+}

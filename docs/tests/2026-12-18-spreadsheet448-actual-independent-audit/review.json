@@ -1,0 +1,366 @@
+{
+  "schema": "actual448-independent-proof-review-v1",
+  "status": "WINDOWS_LINUX_BOTH_ROUTES_PASS__MAC_ROOT_PARTIAL_AND_NEW_ARM_FAIL__NO_3OS_PASS",
+  "run": 50259328069,
+  "attempt": 1,
+  "runConclusion": "failure",
+  "qa": "6dedc77d68fae0c930520f77dec2168073ed4d99",
+  "qaTree": "8e1f2bf05eccce1b0a9b4897df5daea448fbf076",
+  "app": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "consumerSource": "7c71b0d87c62daefede8c407f7c762f4c751aaf7",
+  "consumerPeer": {
+    "commit": "610d43cacfd57bd1bbfbb8463a126aa0bdf16850",
+    "sha256": "30f0d7d285113cc678fd395e5c6a1f9ef60ca64aac015237c998c6fb28070617",
+    "qualification": "Exact retained peer bytes and oracle/Q4/fixture/source-pins Git inputs checked; historical runtime outcomes not borrowed"
+  },
+  "parentPeer": {
+    "sha256": "333ee8d769c5a794f0184727e52eafd3c87150b8130374496352e6509c817352",
+    "qualification": "Actual root allocation retained exact final-source peer receipt; not functional acceptance"
+  },
+  "platforms": [
+    {
+      "platform": "Linux",
+      "artifact": 17210281207,
+      "job": 155013777900,
+      "jobConclusion": "success",
+      "parentStatus": "PASS_BOUNDED_FEATURE447448",
+      "savedXLSXRechecked": 30,
+      "routes": [
+        {
+          "route": "/",
+          "status": "PASS",
+          "savedXLSX": 15,
+          "freshClosedContexts": 9,
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "PASS",
+          "missingTraceOrdinals": []
+        },
+        {
+          "route": "/office/",
+          "status": "PASS",
+          "savedXLSX": 15,
+          "freshClosedContexts": 9,
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "PASS",
+          "missingTraceOrdinals": []
+        }
+      ]
+    },
+    {
+      "platform": "Windows",
+      "artifact": 17210428020,
+      "job": 155013777582,
+      "jobConclusion": "success",
+      "parentStatus": "PASS_BOUNDED_FEATURE447448",
+      "savedXLSXRechecked": 30,
+      "routes": [
+        {
+          "route": "/",
+          "status": "PASS",
+          "savedXLSX": 15,
+          "freshClosedContexts": 9,
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "PASS",
+          "missingTraceOrdinals": []
+        },
+        {
+          "route": "/office/",
+          "status": "PASS",
+          "savedXLSX": 15,
+          "freshClosedContexts": 9,
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "PASS",
+          "missingTraceOrdinals": []
+        }
+      ]
+    },
+    {
+      "platform": "macOS",
+      "artifact": 17210021958,
+      "job": 155013777795,
+      "jobConclusion": "failure",
+      "parentStatus": "FAIL_OR_INCOMPLETE",
+      "savedXLSXRechecked": 10,
+      "routes": [
+        {
+          "route": "/",
+          "status": "FAIL",
+          "savedXLSX": 10,
+          "freshClosedContexts": 7,
+          "originalLocaleCases": "PASS",
+          "newLocaleOnlyArm": "FAIL_BEFORE_LOCALE_ONLY_SAVE",
+          "missingTraceOrdinals": [
+            7
+          ]
+        },
+        {
+          "route": "/office/",
+          "status": "NOTRUN_AFTER_ROOT_FAILURE",
+          "outputs": 0
+        }
+      ]
+    }
+  ],
+  "independentByteChecks": {
+    "wholeOfficialSmallZIPs": 3,
+    "CRCAndActualSHAIndexedMembers": 253,
+    "rawSavedXLSX": 70,
+    "result": "PASS all70 original retained files",
+    "oracle": "Exact reviewed448 Python oracle plus Q4 f311, independently re-executed offline on every saved file; every result equals its recorded oracle. Duplicate/CRC checks, all cells/styles/indices/formula attributes/workbook hidden locale are preserved.",
+    "decimal": "Additional independent Decimal arithmetic verifies C1=A1+B1, C2=A1+A2 and SUM(A1,A2) cache. Final A1/A2=1.234 for en-US, 1234 for nl-NL; sums2.468/2468. Locale-only saved file remains full original en-US numeric/formula snapshot while workbook locale is nl-NL.",
+    "freshByteInput": "Original preflight and both original locale arms reopen exact saved whole SHA in later fresh contexts. Linux/Windows new arm closes context7, opens exact locale-only saved SHA in context8, then original input/history and final redo SHA in context9.",
+    "sourceAndBuild": "All6920 APP Git tree entries and11 recorded product source hashes match747; source/QA tree, manifest/request/nonce and original allocation clocks joined. Each route raw build receipt hash equals child request/report, recorded served hashes match build files, and actual served-WASM hash matches recorded exact product-WASM hash. No asset re-fetch/rebuild by reviewer.",
+    "actualMandatoryPreflight": "All3OS28/28 PASS, actual stdout/stderr hashes and original deadline/owned-root-exit receipts verified",
+    "inputTrace": "Successful original cases show trusted/focused formula Enter with Control onWin/Linux and Meta onMac. Successful new arm adds trusted/focused/intended native SELECT change. Case Enter rows equal retained matching-context raw trace Enter rows; guarded calls[]/guardIntact true where trace exists.",
+    "resourcesAndClock": "Original35+5+3 per-job clock retained. Actual setup/build/preflight/round/root/hosted command streams/exit/deadline/closure joins verified; all reached contexts/browser/server reportedclosed. No universal OS descendant-cleanup claim."
+  },
+  "macFailureBoundary": {
+    "route": "/",
+    "firstRecordedError": "locator.inputValue Timeout8000ms waiting exact Format Cells \u2013 Number dialog / Workbook locale label / select in new arm",
+    "oldCases": "Two original locale/history/fresh-reopen cases and10 actual root XLSX bytes independently qualified; no output relabeling",
+    "newArm": "NOT_COMPLETED before locale-only save/output11/reopen; pass=false retained",
+    "traceGap": "Context7 has no retained trace object. Earlier successful trace/source-order assertions are not raw delivery/focus evidence for this failed arm. Only its8s locator timeout, closed=true and source-bound preceding report fields are established.",
+    "hosted": "NOTRUN after terminal root failure",
+    "cause": "UNKNOWN; no product-vs-driver cause concluded; no QA fix/retry by reviewer",
+    "caseClockLedger": "The failed child has no completed cases[] entry, so its per-case workUntil is not a retained raw field. Original outer route/job clocks and failure timing are retained; source ordering is not substituted for missing raw case/event fields."
+  },
+  "limits": [
+    "No general3OS448 acceptance: full Mac job/root fail and global runfailure preserved",
+    "No native app/OS clipboard/accessibility/speech/performance acceptance; production Chromium browser route evidence only",
+    "No screenshots are retained in these small artifacts, so no independent visual-rendering acceptance is claimed",
+    "Saved-file XML/bytes pass does not convert an incomplete UI arm intoPASS",
+    "No source patch, consumer edit, host/CI/browser/GUI/SDK/WASM execution or new GET by reviewer",
+    "Future diagnostics do not replace these original files/results"
+  ],
+  "reviewerSetupDiagnostics": [
+    "Initial helper syntax typo stopped before reading proofs; retained initial-audit-syntax-error.txt",
+    "Initial Git tree helper lacked --full-tree while called from docs subdirectory; stopped on own empty expected-tree comparison. Separate exact-root comparison showed all3\u00d76920 entries equal. Fixed path scope; retained initial-audit-git-scope-error.txt",
+    "Initial blanket trace assertion encountered genuinely absent Mac context7 trace. Retained audit-observation-mac-missing-trace.txt and qualified that arm asFAIL/missing evidence rather than passing it"
+  ],
+  "retention": "Three original whole small artifact ZIPs and root-provided raw metadata/request/intent/bindings/manifests retained in proof/. Source-approved XML oracles/fixtures retained in reference/ with canonical Git origin/SHA index. No second acquisition.",
+  "runtimeOrReleaseGo": false,
+  "cleanup": "Offline Python/Git/read/hash only; all calls exited. No native/browser/driver/capture resources created. Worktree attached.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 101,
+      "sha256": "3350d8ad6597ba5c9fa8e03f2fa40006c3906dcab44e688b507da4ec10d62b5e"
+    },
+    {
+      "path": "audit-observation-mac-missing-trace.txt",
+      "bytes": 2009,
+      "sha256": "de0bc9a4c52cb8bb13cc4c6adacb2f112ad86e47822dfae90b4b1cbddf732490"
+    },
+    {
+      "path": "audit-output.txt",
+      "bytes": 233,
+      "sha256": "5d18269a42a1eee0f91f1230a5f51e93af96d772651a61dbd4631ba52c935910"
+    },
+    {
+      "path": "audit.py",
+      "bytes": 15324,
+      "sha256": "5022db57585bd4f8280adb5a745c48ea93cfab88ae09cbee33874ba76b05e12b"
+    },
+    {
+      "path": "initial-audit-git-scope-error.txt",
+      "bytes": 1439,
+      "sha256": "c78797b75089476390eef011219da272c1f0831581fb70c081450a37420e0090"
+    },
+    {
+      "path": "initial-audit-syntax-error.txt",
+      "bytes": 331,
+      "sha256": "51bb32f8aedb62fdfcab1d7972aec4910c1015cdb0e3f3de965c00d8fe411e6a"
+    },
+    {
+      "path": "offline-result.json",
+      "bytes": 44179,
+      "sha256": "5b17a997b2c5ac0b47d8490096494c6c71032bbaeff3d90bb6088d79e31026a6"
+    },
+    {
+      "path": "proof/17210021958/artifact.json",
+      "bytes": 866,
+      "sha256": "33718ba43a6657074e7870cf30db1be53311da2901387f8936dd946ab463acdb"
+    },
+    {
+      "path": "proof/17210021958/download.json",
+      "bytes": 66,
+      "sha256": "575b39275dbe60ad2f319fbfd1611fa55a063497bfefaac59cc77c88f463e77c"
+    },
+    {
+      "path": "proof/17210021958/job.json",
+      "bytes": 7389,
+      "sha256": "08d0a3889090f43c2c4e49c4242bfabdc16aaf6f8065c90f7324b5ae412b3b4e"
+    },
+    {
+      "path": "proof/17210021958/members.json",
+      "bytes": 17826,
+      "sha256": "8f44e9e9d023a8055e01e7ee0ff1fee65afc1f75f259c1db66e611a0b693586a"
+    },
+    {
+      "path": "proof/17210021958/original-proof.zip",
+      "bytes": 604319,
+      "sha256": "2ea5046337f17318016127fcd4c162552fe5f7d5b05d82d89d1154417d340112"
+    },
+    {
+      "path": "proof/17210021958/run.json",
+      "bytes": 14112,
+      "sha256": "9e59bb98afd77952b787024ef3f1972712bc12d771500dac743529286c331451"
+    },
+    {
+      "path": "proof/17210021958/verified.json",
+      "bytes": 345,
+      "sha256": "41a8db1714b66540a231149f4eca0a9d7abf91e1d996967d501939bfcf923fac"
+    },
+    {
+      "path": "proof/17210281207/artifact.json",
+      "bytes": 866,
+      "sha256": "25381141a63c5b53f5208f7ea9db3149b4b53dc51ac7043659c089936975ac02"
+    },
+    {
+      "path": "proof/17210281207/download.json",
+      "bytes": 66,
+      "sha256": "575b39275dbe60ad2f319fbfd1611fa55a063497bfefaac59cc77c88f463e77c"
+    },
+    {
+      "path": "proof/17210281207/job.json",
+      "bytes": 7389,
+      "sha256": "42907ca9a7e90e9b12fb63dea89c5ea37342b923ea449898725fa42df630c44f"
+    },
+    {
+      "path": "proof/17210281207/members.json",
+      "bytes": 24688,
+      "sha256": "96b681b984b1bbd290cd2297d1aa5ea46294fa7b1e929b6ca14d0fd8d19a15c9"
+    },
+    {
+      "path": "proof/17210281207/original-proof.zip",
+      "bytes": 731516,
+      "sha256": "4ac7445fc0e4a1b7f7403a6bf9e4c094f1661f12a70bbcc20090323fbc86f200"
+    },
+    {
+      "path": "proof/17210281207/run.json",
+      "bytes": 14112,
+      "sha256": "9e59bb98afd77952b787024ef3f1972712bc12d771500dac743529286c331451"
+    },
+    {
+      "path": "proof/17210281207/verified.json",
+      "bytes": 345,
+      "sha256": "5c0b7f2d4320947081ee77d15ae3545f6ed36bf40399afd415e420f2df235fb2"
+    },
+    {
+      "path": "proof/17210428020/artifact.json",
+      "bytes": 868,
+      "sha256": "e09bc2fe3252b15557aeb91d1c4a00bfe712efc5a8bb623dcd994e35a3c96465"
+    },
+    {
+      "path": "proof/17210428020/download.json",
+      "bytes": 66,
+      "sha256": "575b39275dbe60ad2f319fbfd1611fa55a063497bfefaac59cc77c88f463e77c"
+    },
+    {
+      "path": "proof/17210428020/job.json",
+      "bytes": 7393,
+      "sha256": "fd1d9be708cd2b8b1bd939b149de4d13a52305c47c989719bbdfc6e50e0d1e51"
+    },
+    {
+      "path": "proof/17210428020/members.json",
+      "bytes": 24689,
+      "sha256": "a447eec6447568b720c6a34629b851a0ad441b2b137a7f221515f90e20817514"
+    },
+    {
+      "path": "proof/17210428020/original-proof.zip",
+      "bytes": 730081,
+      "sha256": "9d1c47704f2927b39e20587695548e1ba530df2c3aacf42afe967d502dac7c3a"
+    },
+    {
+      "path": "proof/17210428020/run.json",
+      "bytes": 14115,
+      "sha256": "1e79960450836184a1b9dd6018054362d67cef6c2da9ea4d96c42fb9a3e09054"
+    },
+    {
+      "path": "proof/17210428020/verified.json",
+      "bytes": 347,
+      "sha256": "2acfe6b5d3dec08417f9dbb98c63b2c075a2fdc4178071eb0d7524436c9c99d1"
+    },
+    {
+      "path": "proof/binding.json",
+      "bytes": 1298,
+      "sha256": "abfab9ae6e0fa506fc315ab3996a4f9d08af4cf00e0d01f83052b88b82f330df"
+    },
+    {
+      "path": "proof/bindings.json",
+      "bytes": 2392,
+      "sha256": "1d4b73e4177ba27ae3e192811f57cfcefc0619691beb02bb1a6c904b7668d3d9"
+    },
+    {
+      "path": "proof/intent.json",
+      "bytes": 775,
+      "sha256": "965141044eaf03550922d999d31635a7e64977b6b4e514fc176319dd51c9e712"
+    },
+    {
+      "path": "proof/parent-final-jobs.json",
+      "bytes": 51194,
+      "sha256": "de259b373e0ce17688151eb86e6e83d39f753e6e73e519551d7229dc66e5abbc"
+    },
+    {
+      "path": "proof/parent-final-run.json",
+      "bytes": 15444,
+      "sha256": "9671fb61ce3036cbb87c2d97269f066956294b39a09575278bb9bcd012d5c70c"
+    },
+    {
+      "path": "proof/peer-review.json",
+      "bytes": 6027,
+      "sha256": "333ee8d769c5a794f0184727e52eafd3c87150b8130374496352e6509c817352"
+    },
+    {
+      "path": "proof/request-spreadsheet448.json",
+      "bytes": 1179,
+      "sha256": "135c6044ae16715b07186f7ed6c65a99366c1e3524dd3c2d9eda09276c17825a"
+    },
+    {
+      "path": "proof/source-manifest.json",
+      "bytes": 19028,
+      "sha256": "4297ca08261ca3c3e04daf1d4ea141c6fa80e007307f5c5e5ce0e740822ca3ef"
+    },
+    {
+      "path": "README.md",
+      "bytes": 647,
+      "sha256": "76ffc243f96a620ccbed8ad745d362249556ed4a9779ca32f16b31a109744680"
+    },
+    {
+      "path": "reference/consumer-review.json",
+      "bytes": 4320,
+      "sha256": "30f0d7d285113cc678fd395e5c6a1f9ef60ca64aac015237c998c6fb28070617"
+    },
+    {
+      "path": "reference/fixtures/en-US.xlsx",
+      "bytes": 2242,
+      "sha256": "a51e763053fb208dcecfad371e788de98948639a2bf812b75979436145b4bf45"
+    },
+    {
+      "path": "reference/fixtures/nl-NL.xlsx",
+      "bytes": 2240,
+      "sha256": "dce3e3767d1464ac21d2745f0dbfd315e8e10a1ebb6884b08af0b0a20dcf164a"
+    },
+    {
+      "path": "reference/index.json",
+      "bytes": 1484,
+      "sha256": "652c988747d395b03d2b9516b42212d9819ee6a69aa6e753c82325ae867a5d01"
+    },
+    {
+      "path": "reference/oracle.py",
+      "bytes": 3888,
+      "sha256": "c65446b607a1b10ea1f77a290b090bdd56e0b8041e235a1916435b885f080b06"
+    },
+    {
+      "path": "reference/q4-oracle.py",
+      "bytes": 11440,
+      "sha256": "26ae8347af20a6e5c87573509aafbef5ef311fbcce0bb79b72e8773b1c609071"
+    },
+    {
+      "path": "reference/source-pins.json",
+      "bytes": 2076,
+      "sha256": "f7c79f72fe64a2f5e8a3a083945b22bdc53368a3cab34207a07940e595712c58"
+    }
+  ]
+}

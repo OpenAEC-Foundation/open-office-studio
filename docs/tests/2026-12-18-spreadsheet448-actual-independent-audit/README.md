@@ -1,0 +1,3 @@
+Actual448 independent audit, run50259328069/a1, APP747/QA6ded. Windows andLinux both routes pass the bounded3-arm case. Mac root retains2 successful old arms/10 checked outputs, fails before locale-only save; context7 trace is absent and hosted is NOTRUN. No3OS acceptance.
+
+Reproduce offline: python -B docs/tests/2026-12-18-spreadsheet448-actual-independent-audit/audit.py. It reads the3 retained small ZIPs, exact local Git/source inputs and reviewed stdlib XML oracles. It launches no browser, SDK, WASM, host or network. All70 real XLSX files are checked; original global/Mac failure remains failure. See review.json and offline-result.json.
