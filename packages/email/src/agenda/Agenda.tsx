@@ -87,6 +87,7 @@ import {
   verversKalender,
   haalItem,
   inWachtrij,
+  verwerkWachtrij,
   leesCaldavAccounts,
   leesWachtrij,
   metBron,
@@ -414,7 +415,7 @@ export default function Agenda(props: AgendaProps) {
   const [serverFout, setServerFout] = useState<Record<string, CaldavFout>>({});
   /** Wijzigingen per serveragenda die nog naar de server moeten (#103); bewaard, zodat ze een herstart overleven. */
   const wachtrij = useRef(new Map<string, Serverbewerking[]>());
-  const [wachtrijAantal, setWachtrijAantal] = useState<Record<string, number>>(() => Object.fromEntries(kalenders.filter((k) => k.caldav).map((k) => [k.id, leesWachtrij(k.id).length])));
+  const [wachtrijStatus, setWachtrijStatus] = useState<Record<string, Serverbewerking[]>>(() => Object.fromEntries(kalenders.filter((k) => k.caldav).map((k) => [k.id, leesWachtrij(k.id)])));
   const rijVan = (id: string) => {
     if (!wachtrij.current.has(id)) wachtrij.current.set(id, leesWachtrij(id));
     return wachtrij.current.get(id)!;
@@ -422,7 +423,7 @@ export default function Agenda(props: AgendaProps) {
   function zetRij(id: string, rij: Serverbewerking[]) {
     wachtrij.current.set(id, rij);
     if (!bewaarWachtrij(id, rij)) recent.current.melding(t("agenda.saveFailed"));
-    setWachtrijAantal((w) => ({ ...w, [id]: rij.length }));
+    setWachtrijStatus((w) => ({ ...w, [id]: rij }));
   }
   const lopendeOphaling = useRef(new Map<string, symbol>());
   /** Haalt één agenda op: een ruime periode rond wat getoond wordt, plus de taken. */
@@ -466,22 +467,24 @@ export default function Agenda(props: AgendaProps) {
     }
   }
   /**
-   * Schrijft één wijziging naar de server; bij een conflict komt de versie van
+   * Schrijft één wijziging naar de server; bij een direct conflict komt de versie van
    * de server terug. "netwerk": de server is niet bereikbaar en de wijziging kan
    * in de wachtrij (behalve bij een verplaatsing, die wordt teruggedraaid).
    */
-  async function schrijfNaarServer(b: Serverbewerking, verplaatsing: boolean): Promise<"gelukt" | "conflict" | "netwerk" | "fout"> {
+  async function schrijfNaarServer(b: Serverbewerking, verplaatsing: boolean, uitRij = false): Promise<"gelukt" | "conflict" | "netwerk" | "fout"> {
     const k = kalendersRef.current.find((x) => x.id === b.kalender);
     const account = accountVan(k);
     if (!k || !account) return "fout";
-    // De versie van nu: een eerdere wijziging in de rij kan het item al hebben geschreven.
-    const bekend = versies.current.get(b.href);
+    // Directe wijzigingen volgen eerdere geslaagde schrijfacties. Een offline bewerking houdt haar eigen versie.
+    const bekend = uitRij ? undefined : versies.current.get(b.href);
     if (b.soort === "wis" && b.nieuw && bekend === undefined) return "gelukt";
     const nu: Serverbewerking = { ...b, nieuw: b.nieuw && bekend === undefined, etag: bekend ?? b.etag };
     if (!nu.etag) delete nu.etag;
     const titel = (b.afspraken[0]?.titel ?? "") || t("agenda.noTitle");
     try {
       const na = await schrijf(stuurViaSchil, account, nu, zoneRef.current || undefined);
+      // Een offline wijziging blijft lokaal beschikbaar met haar oorspronkelijke ETag.
+      if (uitRij && na.soort === "conflict" && b.soort === "zet") return "conflict";
       if (na.soort === "conflict" || (b.soort === "zet" && !na.etag)) {
         // Conflict, of de server gaf geen versie terug: het item opnieuw lezen.
         const vanServer = await haalItem(stuurViaSchil, account, b.kalender, b.href);
@@ -500,35 +503,42 @@ export default function Agenda(props: AgendaProps) {
       }
       return "gelukt";
     } catch (fout) {
-      if (fout === "netwerk" && !verplaatsing) return "netwerk";
+      if (fout === "netwerk" && !verplaatsing) {
+        // Bewaar de werkelijk gebruikte versie, ook na een eerdere geslaagde wijziging.
+        if (!uitRij) zetRij(b.kalender, inWachtrij(rijVan(b.kalender), nu));
+        return "netwerk";
+      }
       // De naam van de agenda erbij: bij een verplaatsing is anders niet te zien welke het was (#96).
       recent.current.melding(`${kalenderNaam(k)}: ${t("agenda.caldav.writeFailed", { title: titel, detail: caldavFoutTekst(t, fout) })}`);
-      await haalKalender(b.kalender, false);
+      if (!uitRij) await haalKalender(b.kalender, false);
       return "fout";
     }
   }
   /** Probeert de wachtrij van één agenda op volgorde opnieuw; false zodra de server weer niet bereikbaar is. */
   async function leegWachtrij(id: string): Promise<boolean> {
-    for (let b = rijVan(id)[0]; b; b = rijVan(id)[0]) {
-      // Eerst uit de rij: een fout van de server laat dan de versie van de server staan, zonder opnieuw te proberen.
-      zetRij(id, rijVan(id).slice(1));
-      if ((await schrijfNaarServer(b, false)) === "netwerk") {
-        zetRij(id, [b, ...rijVan(id)]);
-        return false;
-      }
-    }
-    return true;
+    let opnieuwOphalen = false;
+    const online = await verwerkWachtrij(() => rijVan(id), (rij) => zetRij(id, rij), async (b) => {
+      const uitkomst = await schrijfNaarServer(b, false, true);
+      if (uitkomst === "fout") opnieuwOphalen = true;
+      return uitkomst;
+    });
+    // Haal pas na verwerking op, anders probeert haalKalender dezelfde rij opnieuw.
+    if (opnieuwOphalen && online) await haalKalender(id, false);
+    return online;
   }
   /** Eén wijziging naar de server, of in de wachtrij als de server er niet is (#103). True als ze er staat. */
   async function voerUit(b: Serverbewerking, verplaatsing: boolean): Promise<boolean> {
     // Wacht er nog iets voor deze agenda, dan eerst dat: zo blijft de volgorde van de wijzigingen goed.
-    if (!verplaatsing && rijVan(b.kalender).length && !(await leegWachtrij(b.kalender))) {
-      zetRij(b.kalender, inWachtrij(rijVan(b.kalender), b));
-      return false;
+    if (!verplaatsing && rijVan(b.kalender).length) {
+      const online = await leegWachtrij(b.kalender);
+      const rij = rijVan(b.kalender);
+      if (!online || rij.some((x) => x.uid === b.uid && x.conflict)) {
+        zetRij(b.kalender, inWachtrij(rij, b));
+        return false;
+      }
     }
     const uitkomst = await schrijfNaarServer(b, verplaatsing);
     if (uitkomst === "fout") geweigerd.current.add(`${b.kalender}\n${b.uid}`);
-    if (uitkomst === "netwerk") zetRij(b.kalender, inWachtrij(rijVan(b.kalender), b));
     return uitkomst === "gelukt";
   }
   const geweigerd = useRef(new Set<string>());
@@ -1289,10 +1299,16 @@ export default function Agenda(props: AgendaProps) {
       );
     // Een serveragenda houdt haar foutstatus (#99) en het aantal wachtende wijzigingen (#103) op haar rij.
     const fout = serverFout[k.id];
-    const wacht = wachtrijAantal[k.id] ?? 0;
+    const wijzigingen = wachtrijStatus[k.id] ?? [];
+    const wacht = wijzigingen.filter((b) => !b.conflict).length;
     return (
       <li key={k.id} className="agenda-abonnement">
         <div className="agenda-bron">{rij}</div>
+        {wijzigingen.filter((b) => b.conflict).map((b) => (
+          <small key={b.uid} className="agenda-fout" role="status">
+            {t("agenda.caldav.offlineConflict", { title: b.afspraken[0]?.titel || t("agenda.noTitle") })}
+          </small>
+        ))}
         {wacht > 0 && <small className="email-hint">{t("agenda.caldav.pending", { n: wacht })}</small>}
         {fout && (
           <small className="agenda-fout" role="status">

@@ -1,0 +1,26 @@
+{
+  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "platform": "win32",
+  "node": "v24.24.0",
+  "sdk": "@betteroffice/docx 0.5.1",
+  "commands": [
+    "node node_modules/vitest/vitest.mjs run src/samen --reporter=json --outputFile=.local/docx394/vitest.json",
+    "node node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false"
+  ],
+  "tscExit": 0,
+  "vitestSha256": "aae3164090a2792978db26577fa459549c8bb5c4688aab6c1318122a40d3ad8c",
+  "passed": 15,
+  "failed": 0,
+  "cases": [
+    {
+      "title": "geeft een late derde deelnemer beide DOCX-bewerkingen exact eenmaal na opslaan door A (#394)",
+      "status": "passed"
+    },
+    {
+      "title": "geeft een late derde deelnemer beide DOCX-bewerkingen exact eenmaal na opslaan door B (#394)",
+      "status": "passed"
+    }
+  ],
+  "control": "In de tijdelijke variant met open(opgeslagen) zonder gedeelde update faalden beide vergelijkingen van de ontbrekende updates voor synchronisatie. Alleen tekst en alinea-id waren onvoldoende onderscheidend.",
+  "limits": "Lokale DOCX-engine met providers en geheugenrelay. Geen werkplek, hostversiebeheer, browser, native bediening of latentiemeting."
+}

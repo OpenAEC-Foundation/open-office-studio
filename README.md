@@ -18,7 +18,7 @@
 
 Open Office Studio is a local office environment for Windows, macOS and Linux. It opens and saves Word, Excel and PowerPoint files directly, opens old Microsoft Access databases as an editable copy, and includes a notes module and an email client. Everything runs on your own computer; there is no account and no cloud service.
 
-> **Status:** Open Office Studio is under active development. The latest stable release includes signed desktop installers. Test it with copies of your files before relying on it. Eight interface languages are available. See the [release audit and known limitations](docs/tests/2026-10-30-vrijgavecontrole.md), including a confirmed spreadsheet engine crash with `=ISOWEEKNUM()` without an argument.
+> **Status:** Open Office Studio is under active development. The latest stable release includes signed desktop installers. Test it with copies of your files before relying on it. Nine interface languages are available. See the [release audit and known limitations](docs/tests/2026-10-30-vrijgavecontrole.md), including a confirmed spreadsheet engine crash with `=ISOWEEKNUM()` without an argument.
 
 ## Suite or a separate app
 

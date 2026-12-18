@@ -9,6 +9,13 @@
 - De agent beoordeelt PR's van de ontwikkelaar en verwerkt reviewfeedback op eigen PR's. Merge zodra de review is afgerond, de PR correct op de actuele `main` kan worden gemergd en de toepasselijke checks op de laatste PR-commit groen zijn.
 - GitHub verwijdert de bronbranch van een gemergde PR in deze repository. Controleer bij achtergebleven branches de actuele tip, nieuw werk sinds de merge, open PR's die de branch gebruiken en actieve worktrees. Breng benodigde vervolgwijzigingen via een eigen, geteste PR naar `main`. Ruim een branch op wanneer het werk aantoonbaar is opgenomen of met de eigenaar is vastgesteld dat het kan vervallen. Gebruik bij handmatig opruimen de gecontroleerde commit als lease.
 
+## Tokenzuinig samenwerken
+
+- Houd één integratiechat voor taakverdeling en samenvoegen. Geef bij toegestaan parallelwerk elke uitvoerder één afgebakende taak met issue, doel, bestanden, commit, acceptatiecriteria en grenzen. Gebruik een korte aparte context voor onafhankelijk deelwerk.
+- Hervat vanuit de laatste overdracht en controleer wat is veranderd. Lees gericht relevante regels en verschillen. Bewaar lange logs en bewijs in bestanden.
+- Laat één chat per run de voortgang volgen en bewijs ophalen. Hergebruik geldige resultaten op dezelfde commit en deel de bestanden voor onafhankelijke controle. Alle verplichte controles en toestemmingen blijven gelden.
+- Stem gericht af bij taakverdeling, overlap of blokkades. Bundel reviewpunten. Sluit af met één korte overdracht aan de integratiechat met issue, branch, commit, testresultaten, bewijslink en open risico's. Vermijd wachtchats en ongevraagde statusrondes.
+
 ## Vaste releases van de Tauri-apps
 
 - De releaseagent verzorgt op dinsdag en vrijdag om 12.00 uur in `Europe/Amsterdam` één gezamenlijke release van de suite en de afzonderlijke apps. Sla een ronde zonder nieuwe productwijzigingen over. Een PR-merge start op zichzelf geen release.
