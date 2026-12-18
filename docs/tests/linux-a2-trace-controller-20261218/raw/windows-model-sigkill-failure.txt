@@ -1,0 +1,17 @@
+......E...
+======================================================================
+ERROR: test_pidfd_identity_change_prevents_signal (__main__.Checks.test_pidfd_identity_change_prevents_signal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\alper\.codex\worktrees\linux-a2-trace-controller-20261218\open-office-studio\qa\linux-a2-20261218\checks.py", line 77, in test_pidfd_identity_change_prevents_signal
+    with self.assertRaisesRegex(AssertionError,"Identity changed"):controller.close_scope("token")
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\alper\.codex\worktrees\linux-a2-trace-controller-20261218\open-office-studio\qa\linux-a2-20261218\controller.py", line 62, in close_scope
+    for sig in [signal.SIGTERM,signal.SIGKILL]:
+                               ^^^^^^^^^^^^^^
+AttributeError: module 'signal' has no attribute 'SIGKILL'. Did you mean: 'SIGILL'?
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.051s
+
+FAILED (errors=1)

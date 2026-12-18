@@ -1,0 +1,1 @@
+Source-only handoff: see [controller contract](../../../qa/linux-a2-20261218/README.md) and receipt.json. All actual runtime acceptance remains OPEN. Raw controls preserve the corrected Windows model failure.
