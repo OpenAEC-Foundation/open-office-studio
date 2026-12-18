@@ -29,12 +29,14 @@
     "447Review": "6ec7dece6a82bc1bc1340c917e94f8138d1f7bce",
     "448Review": "610d43cacfd57bd1bbfbb8463a126aa0bdf16850",
     "parentReview": "497d23280996c3927d4353484e26d5ed46d6fab8",
-    "parentReviewSHA256": "333ee8d769c5a794f0184727e52eafd3c87150b8130374496352e6509c817352"
+    "parentReviewSHA256": "333ee8d769c5a794f0184727e52eafd3c87150b8130374496352e6509c817352",
+    "dataIntegrityPR": 455
   },
   "sources": {
     "browserAcceptanceAPP": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
     "native435C2": "55944b6442c90074f53e9c02659993582a575710",
-    "recoveryLoad": "5ceb85f2fd47604a039a185e25b055bbbde6c130"
+    "recoveryLoad": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+    "dataIntegrity": "d6a62af3178713b9f14b39aa796d7ba6758e222d"
   },
   "runs": [
     {
@@ -90,6 +92,38 @@
       "scope": "448 Mac-only passive diagnostic",
       "qa": "b1e3d12f6a0bd6784e17fa8de848f34ea346a781",
       "status": "AUDITED_FAIL_SELECTION_NOT_COMMITTED; canonical locale-onlysave/followupfill NOTRUN;10 earlier XLSX independentlyXMLPASS; cleanupretained"
+    },
+    {
+      "id": 50274660963,
+      "job": 155065426953,
+      "scope": "448 Mac synthetic SELECT A/B control",
+      "qa": "ed0427a2eedc7965ae442e7085aeda0cdcc7f8c8",
+      "status": "AUDITED_FAIL_B_FIRST_PAIR_NO_SELECT_COMMIT; A reproduced noncommit; B one raw commands[] pair still en-US, no input/change. B2/Enter/app/save NOTRUN. Two contexts/session/browser cleanup reported; no more experiments planned."
+    },
+    {
+      "id": 50272485071,
+      "job": 155058091674,
+      "scope": "74 real hosted 3M-cell benchmark R1",
+      "qa": "92c9fabb5af9fff08d784867017c80c5ae55fde2",
+      "application": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+      "status": "AUDITED_FAIL_BEFORE_UI: strict frontend spelling-WASM build; no timeout, precise compiler cause unknown. No UI or performance result."
+    },
+    {
+      "id": 50276700348,
+      "job": 155072349704,
+      "scope": "74 R2 reviewed normal toolchain prerequisite",
+      "qa": "932fc9c3f70c8e04dee069e7fd7a4680a43197af",
+      "application": "5ceb85f2fd47604a039a185e25b055bbbde6c130",
+      "status": "IN_PROGRESS at snapshot; not a measurement PASS",
+      "issuedAtUTC": "2026-12-18T10:31:04Z",
+      "inputStopAtUTC": "2026-12-18T11:00:04Z",
+      "stopAtUTC": "2026-12-18T11:06:04Z"
+    },
+    {
+      "id": 50276894523,
+      "scope": "455 automatic standard browser three platforms",
+      "application": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
+      "status": "IN_PROGRESS at snapshot"
     }
   ],
   "proof435": {
@@ -101,7 +135,7 @@
   },
   "linuxA2": "e1d26d9a/a6330d39 audit preserves priorfailure/causeunknown and diagnosticerrors; no productpatch",
   "automaticResume": false,
-  "updatedAtUTC": "2026-12-18T09:27:04.660Z",
+  "updatedAtUTC": "2026-12-18T10:38:08.860Z",
   "proof435R2": {
     "artifact": 17208348323,
     "sha256": "918dd52a2f1ddd19a9313de79b2f2dd8ce71d7eeb1daf219debbccdd71f84b87",
@@ -147,7 +181,32 @@
     "actualAudit": "b8a6a27ad3464381d6136c5681b5747c9d68a72f",
     "actualAuditSHA256": "8d799962b85fe69458e39847dc92b92ae341564edc6ec739f97b74e9df02795f",
     "evidence": "52failureRows/0dropped/pending/errors; trusted ArrowUp2+Enter on focusedSELECT with observedenUS/no inputchange; FORMsubmit then dialogremoval; no finaldefaultaction or productcause claim",
-    "remaining": "Read-only actual/public keyboard contract check only; no further allocation authorized without grounded source+review"
+    "remaining": "CLOSED: synthetic public-CDP control did not commit first B pair; no working Mac route or product cause established. No more guessed routes/allocations."
   },
-  "activeCI": []
+  "activeCI": [
+    50276700348,
+    50276894523
+  ],
+  "dataIntegrity": {
+    "status": "FROZEN_DRAFT_FINAL_SOURCE_REVIEW_PENDING",
+    "branch": "codex/data-integrity-candidate-20261218",
+    "source": "d6a62af3178713b9f14b39aa796d7ba6758e222d",
+    "tree": "d91e43dff35b04a0759bb191b3f0677f30c88a24",
+    "scopes": [
+      91,
+      103,
+      394,
+      66
+    ],
+    "tests": "270 selected combination tests PASS/0skip; nonincremental TSC PASS; nine active language checks PASS; unchanged baseline warnings retained",
+    "limits": "No live CalDAV account/cross-window conflict, real UI pending-input, native interaction, production relay or whole-issue closure. Later three follow-up tests excluded from frozen candidate."
+  },
+  "macSelectControl": {
+    "artifact": 17215404215,
+    "bytes": 679840,
+    "sha256": "3e02bab528e8c210376d6981c8b5b2dfd68825e68526f082450f7e0ea46dc883",
+    "members": 37,
+    "cache": ".local/integration-20261218/mac-select-control-allocation1",
+    "status": "CLOSED_DELIVERY_NOT_QUALIFIED"
+  }
 }
