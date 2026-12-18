@@ -1,0 +1,15 @@
+# Independent actual #435 UIA audit — 18 December
+
+**AUDITED_REAL_FAILURE_UIA_TARGET_NOT_FOCUSABLE.** Run [50255686727](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/50255686727), attempt 1, job `155001542376`, executed frozen QA `d2a95893`. The application remains historical unsigned C2 `55944b64` / tree `daa88666` / version 2026.50.1. The source-only review is distinct from this actual failed run.
+
+Original artifact `17208226878` is retained: 182049 bytes, SHA256 `cf876547a91038fe5f3ba4cd2982f03a24185becd832fc444b63fff5b01830ca`. All 15 central-directory names/CRC/size/SHA matched the extracted originals and manifest; duplicate, unsafe and symbolic-link names were rejected. Run/job/attempt/nonce/source/package identity and 26 recorded QA/helper Git-byte hashes were independently checked. No second download occurred.
+
+First PID 4188 qualified native foreground/body focus and delivered the complete 26-event preflight. The saved DOCX independently contains exactly `PREFLIGHT 435` (13 characters), one ordinary run and unchanged template styles. The original preflight PNG agrees. That process closed normally with code 0.
+
+New PID 2036, born after the first exit, rendered the saved text in the original failure PNG. Its unique document root is HWND `131612`, owner zero/root self, class `Tauri Window`, enabled/visible with positive bounds. UIA actually loaded: FromHandle returned the matching PID/HWND, framework `Win32`, with `IsKeyboardFocusable=false`. The MTA helper requested SetFocus once. It threw **Target element cannot receive focus**, recording exception HRESULT `-2146233079`; there is no successful-return field. Before and after the exception the document's GUI-thread focused root was `131612`, while actual foreground remained HWND `131572` / PID `2220`.
+
+This establishes a concrete provider/request failure for this root. It does not establish a general Writer focus defect, a formatting regression, a missing assembly or a helper timeout. Foreign PID 2220 is not identified further. No descendant UIA inventory was retained, so no alternative child focus target is claimed.
+
+Canonical clipboard preparation, rich paste, untouched 25-character DOCX, Undo/Redo and main-case normal-close/new-PID acceptance were not reached. The reopened rendered page is a bounded observation, not a fully qualified reopened native interaction. The second app required forced cleanup and exited with code 1. Both supervisors recorded FAIL without timeout and observed their owned root exit. Browser disconnect, policy restore/readback return zero and parent cleanup are reported; parent `forcedPids=[]` does not negate the child's forced cleanup. No global process/COM inventory or temporary-install deletion claim is made.
+
+The original ZIP retains the two original PNGs, DOCX and complete native/process receipts. Raw metadata and the independent XML/hash/process audit are preserved alongside it. No reviewer local GUI/clipboard/capture, desktop API, driver edit, app build, package download, host/dispatch, issue or main write occurred. Only the coordinator may decide a later allocation.
