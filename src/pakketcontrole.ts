@@ -296,6 +296,23 @@ export function sdtDiepte(xml: Uint8Array, stopBoven = Infinity): number {
   return diepst;
 }
 
+const PAKKET_TE_GROOT = "Dit pakket is te groot om veilig te openen: maximaal 256 MB uitgepakt, 64 MB per onderdeel en 10.000 onderdelen.";
+export const MAX_ONDERDEEL_MIB = 64;
+
+/** Alleen de openroute vertaalt deze fout. Bewaar geen vrij gekozen ZIP-paden. */
+export class WerkmapOnderdeelTeGroot extends Error {
+  readonly bladbestand: string | undefined;
+  readonly nummer: number;
+  readonly bytes: number;
+
+  constructor(naam: string, nummer: number, bytes: number) {
+    super(PAKKET_TE_GROOT);
+    this.bladbestand = /^xl\/worksheets\/(sheet[1-9]\d{0,6}\.xml)$/.exec(naam)?.[1];
+    this.nummer = nummer;
+    this.bytes = bytes;
+  }
+}
+
 export function controleerPakket(bytes: Uint8Array, soort: Soort) {
   if (bytes[0] !== 0x50 || bytes[1] !== 0x4b)
     throw new Error(
@@ -316,14 +333,13 @@ export function controleerPakket(bytes: Uint8Array, soort: Soort) {
         throw new Error("Het pakket bevat een ongeldig onderdeelpad.");
       namen.add(naam);
       totaal += bestand.originalSize;
-      if (
-        namen.size > 10000 ||
-        totaal > 256 * 1024 * 1024 ||
-        bestand.originalSize > 64 * 1024 * 1024
-      )
-        throw new Error(
-          "Dit pakket is te groot om veilig te openen: maximaal 256 MB uitgepakt, 64 MB per onderdeel en 10.000 onderdelen.",
-        );
+      if (namen.size > 10000 || totaal > 256 * 1024 * 1024)
+        throw new Error(PAKKET_TE_GROOT);
+      if (bestand.originalSize > MAX_ONDERDEEL_MIB * 1024 * 1024) {
+        if (soort === "xlsx")
+          throw new WerkmapOnderdeelTeGroot(naam, namen.size, bestand.originalSize);
+        throw new Error(PAKKET_TE_GROOT);
+      }
       // Lees document-XML ook buiten de hoofdtekst voor onbekende extensies.
       // Binaire inhoud en media blijven ongeopend; de pakketlimieten gelden
       // zoals voorheen voor alle onderdelen, ook voor niet uitgepakte inhoud.
