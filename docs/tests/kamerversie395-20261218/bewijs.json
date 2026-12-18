@@ -1,0 +1,72 @@
+{
+  "base": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+  "tree": "4cf6f20aee383918422e28ad7757b47dac1e1f3c",
+  "platform": "Windows",
+  "node": "v24.24.0",
+  "commands": [
+    "pnpm install --frozen-lockfile --offline --ignore-scripts",
+    "node node_modules/vitest/vitest.mjs run src/samen src/docsHost.test.ts src/werkplek.test.ts --reporter=json --outputFile=.local/395/vitest.json",
+    "node node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false"
+  ],
+  "tscExit": 0,
+  "passed": 36,
+  "failed": 0,
+  "vitestSha256": "b2d2aed76901ed816fa52565742beb209776e703e0b7aa910cd5c62687eab56c",
+  "testSha256": "a660bba0961edea59512f4c8c40b1a44f034a6c78ae8f3c80d90ab002279804e",
+  "cases": [
+    {
+      "title": "weigert bij Docs een afwijkende docx-versie vóór vrijgave van updates (#395)",
+      "status": "passed"
+    },
+    {
+      "title": "weigert bij Office een afwijkende docx-versie vóór vrijgave van updates (#395)",
+      "status": "passed"
+    },
+    {
+      "title": "weigert bij Docs een afwijkende xlsx-versie vóór vrijgave van updates (#395)",
+      "status": "passed"
+    },
+    {
+      "title": "weigert bij Office een afwijkende xlsx-versie vóór vrijgave van updates (#395)",
+      "status": "passed"
+    },
+    {
+      "title": "weigert bij Docs een afwijkende pptx-versie vóór vrijgave van updates (#395)",
+      "status": "passed"
+    },
+    {
+      "title": "weigert bij Office een afwijkende pptx-versie vóór vrijgave van updates (#395)",
+      "status": "passed"
+    },
+    {
+      "title": "behoudt zonder Docs-id de compatibele hostkamer met versie 0.5.1",
+      "status": "passed"
+    },
+    {
+      "title": "behoudt zonder Docs-id de compatibele hostkamer met versie undefined",
+      "status": "passed"
+    },
+    {
+      "title": "laat een laat antwoord van de vorige kamer de versieweigering niet overschrijven (#395)",
+      "status": "passed"
+    },
+    {
+      "title": "geeft een specifieke versiemelding met hersteladvies, ook bij Engelse terugval (#395)",
+      "status": "passed"
+    }
+  ],
+  "source": {
+    "src/samen/samen.ts": "47cf1ba43dd78ece516a2a869a120203b32c8998dc8ff5fa04203daaa48d0286",
+    "src/host.ts": "3cc4649dc00b8529d9a680de582c2144cf694b8b4f01c797845e2a3f81d71433",
+    "src/docsHost.ts": "b11fb6f491b98bbdbe456a80e97ad2fe5175c21142c1adf0144f85d117c59195",
+    "src/editors.tsx": "2c2371643e04fe5525e3d7bb58743ec8c2d445b92131766632231c7475490caa",
+    "src/werkplek.ts": "43da7184a5dae84808e10b883e6d6baca7816793067005fe60a092aaf51abf46",
+    "src/i18n/config.ts": "2c5e1be3bd064137ee16ccf575641182e0a49842225f18a703be8e5ba2b642d1",
+    "src/i18n/talen.ts": "df95d4caec478931778ce19f1a0a7536f9c7ce016c122c603748bea944bf947d",
+    "package.json": "b9d236a3533b8f3a85cc0c8dc1eb216f2aeb50909c1783aba6bf3e081e208a1b"
+  },
+  "scope": "Refs #395. Aanmelden via de echte hostdetectie en verbindKamer met een lokale hoststub. DOCX, XLSX en PPTX 0.5.1 weigeren een opgegeven 999.0.0 met en zonder Docs-id. Geen toegang tot stand of transport, geen abonnementsregistratie, eenmalig stop. Geen productwijziging.",
+  "melding": "src/editors.tsx:564 koppelt geweigerd aan role=alert en collaboration.<reden>. De vertaalmodule levert specifiek advies in het Nederlands en Engels en Engelse terugval in het Arabisch. Broncontrole en vertaaltest, geen visuele proef.",
+  "compatibility": "Een oude Office-host zonder id mag de optionele engineVersion weglaten. Docs met id weigert een ontbrekende versie in de bestaande test. Een laat antwoord op de verlaten kamer overschrijft de nieuwe weigering niet.",
+  "gaps": "Geen eigen Tauri Storage/socket.io-samenwerkingsroute gevonden op deze bron. src/werkplek.ts biedt zelf geen samen. scripts/proef-supercloud-samen.mjs spiegelt de gevraagde versie. Geen echte werkplek, netwerk, SDK-update, appbediening, Windows/Linux/Mac-native of browseracceptatie. Versiewijziging tijdens een bestaande verbinding niet getest. #395 blijft open."
+}
