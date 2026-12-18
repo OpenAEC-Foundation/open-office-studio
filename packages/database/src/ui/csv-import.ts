@@ -57,6 +57,7 @@ export function ontleedCsv(tekst: string, scheiding = kiesScheiding(tekst)): str
 }
 
 const GEHEEL = /^[+-]?(0|[1-9]\d*)$/;
+export const isLangeCsvCode = (waarde: Waarde) => typeof waarde === "string" && /^[+-]?\d{16,}$/.test(waarde.trim());
 
 /**
  * Leidt de veldsoort af uit de niet-lege waarden van een kolom: geheel, getal,
@@ -66,8 +67,11 @@ const GEHEEL = /^[+-]?(0|[1-9]\d*)$/;
 export function leidSoortAf(waarden: string[]): Veldsoort {
   const gevuld = waarden.map((w) => w.trim()).filter(Boolean);
   if (!gevuld.length) return "tekst";
-  if (gevuld.every((w) => GEHEEL.test(w) && Number.isSafeInteger(Number(w)))) return "geheel";
-  if (gevuld.every((w) => !/^[+-]?0\d/.test(w) && leesGetal(w) !== null)) return "getal";
+  // Net als bij rekenbladimport blijven lange hele codes tekst, ook als
+  // één code nog exact past of de kolom anders op getal zou terugvallen.
+  const langeCode = gevuld.some(isLangeCsvCode);
+  if (!langeCode && gevuld.every((w) => GEHEEL.test(w) && Number.isSafeInteger(Number(w)))) return "geheel";
+  if (!langeCode && gevuld.every((w) => !/^[+-]?0\d/.test(w) && leesGetal(w) !== null)) return "getal";
   if (gevuld.every((w) => /\d[-/.]\d/.test(w) && leesDatum(w) !== null)) return "datum";
   return gevuld.some((w) => w.length > 255) ? "memo" : "tekst";
 }

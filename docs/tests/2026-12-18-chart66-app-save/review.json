@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "issue": 66,
+  "verdict": "PASS_BOUNDED_NODE_WASM_APP_FUNCTIONS_NO_PRODUCT_BUG_REPRODUCED",
+  "date": "2026-12-18",
+  "appSource": {
+    "commit": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+    "tree": "e0a95820030b3187374f77d8e128c10fe394c32d",
+    "version": "2026.51.1"
+  },
+  "testSource": {
+    "commit": "c53fcc12edea9d5391e4ce26b09d0b0dad87f090",
+    "tree": "e33881b1dcd5c8f1b13aad1aa6215251385d8142",
+    "branch": "codex/chart66-app-save-20261218"
+  },
+  "scope": {
+    "productFilesChanged": [],
+    "test": "src/grafieken/app-bewaarroute.test.ts",
+    "priorDraftPR453": "unchanged; separate follow-up test path and branch",
+    "fixture": "own synthetic regular-sheet XLSX with line chart, two series/axes, one linear trendline and a bounded unknown XML extension"
+  },
+  "execution": {
+    "platform": "Windows Node/WASM automatic test; no user UI or native app",
+    "node": "v24.24.0",
+    "vitest": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "version": "3.2.7"
+    },
+    "typescript": "5.9.3",
+    "appEngineSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+    "wasmOverride": null,
+    "typecheckExit": 0,
+    "independentOracle": "Python stdlib zipfile + ElementTree",
+    "independentMutantsRejected": 10,
+    "runtimeHandlesDisposed": "seed and both real WorkbookHandles disposed in finally/explicit disposal; public split state removed in finally",
+    "guiCaptureClipboardProcessesStarted": false
+  },
+  "actualChecks": [
+    "public bereidOpenen ordinary XLSX engine route returns original source bytes; converter must not execute",
+    "same four byte preprocessors as editors.tsx, followed by public filter/cell-note/drawing/split source loaders, with no fabricated private state",
+    "real werkboekBytes invoked with handle.save bound to the same actual public WorkbookHandle",
+    "B2=77, C3 formula B3*2/cache28, B1=Hout, A3=2030 persisted",
+    "both chart-series names, categories, numeric caches, cache indices/counts, exact formula references updated/preserved as specified",
+    "two independent axis pairs, their complete XML, linear trendline and unknown extension preserved",
+    "only chart scalar cache texts, four exact cells and expected number-locale metadata may change; all other chart/worksheet/workbook XML strict",
+    "13-part OPC topology/relationship targets valid; other ten parts byte-identical including drawing/relationships",
+    "fresh real handle via the same open pipeline and second app wrapper save retains all 13 first-save parts byte-identical",
+    "raw original/saved/resaved XLSX written before any oracle assertion; source memory/file SHA unchanged"
+  ],
+  "limits": [
+    "This invokes real app functions around committed public engine edits; it does not mount React XlsxEditorApi, execute its pending-input/flush/version guards, or prove keyboard focus/UI persistence. The structural save delegate is real handle.save, not a mocked save implementation.",
+    "The fixture has no filter, comments, split or raster preference; their public source readers receive the actual bytes. Drawing loader yields zero because chart frames stay with the engine (tekenobjecten.ts:476-478). UI-dependent raster initialization and chartsheet loading are outside this regular-sheet Node case.",
+    "Local Windows Node/WASM PASS is not Windows/Linux/macOS native or browser acceptance; no WSL is installed and no Linux execution was claimed.",
+    "No visual chart rendering, pixel/typographic fidelity, trend equation numerical fitting, ODS or arbitrary chart preservation claim.",
+    "This positive bounded regression does not close umbrella #66 or prove all its acceptance criteria. No issue created/changed and no product fix proposed."
+  ],
+  "historicalHarnessFailures": [
+    {
+      "report": "proof/harness-setup-wrong-method.json",
+      "classification": "test setup TypeError Pakket.zet; corrected to actual public Pakket.schrijf before exercising route"
+    },
+    {
+      "report": "proof/harness-setup-wrong-object-count.json",
+      "classification": "test assumption expected one drawing object; actual chart frames intentionally remain engine-owned, source-qualified expected zero; actual saved outputs were already preserved"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "package.json",
+      "gitBlob": "1f29bdfaf2a42d218e5714f20d44e75b42f764e1",
+      "gitBytes": 3108,
+      "gitSha256": "ca69ebc0b448f5e203d8e20fd8cf027333cdc4cedf45a58279ea2eb4b5c94a4c",
+      "worktreeBytes": 3189,
+      "worktreeSha256": "1b64831925f7bbb09869455e81ba8ed7ffe1f2f1e1ed065d3e0a30232bc8be34",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+      "gitBytes": 123574,
+      "gitSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "worktreeBytes": 127213,
+      "worktreeSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "vite.config.ts",
+      "gitBlob": "1f94da42c560f974230e9b534695df3de80c123d",
+      "gitBytes": 4255,
+      "gitSha256": "bb610fb8bd547c8e76690ec5c6c8d6efe39c6a701d66211a88f7fbb1463663b3",
+      "worktreeBytes": 4364,
+      "worktreeSha256": "b07b9dd9eb99d4888a667622938830f6c38c36f9d8fa64acd4e8f5ea8f1371e0",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/editors.tsx",
+      "gitBlob": "0d801e7e529c1882b5620943dd537907b3a11388",
+      "gitBytes": 34851,
+      "gitSha256": "2c2371643e04fe5525e3d7bb58743ec8c2d445b92131766632231c7475490caa",
+      "worktreeBytes": 35617,
+      "worktreeSha256": "30712d442ef27fb9bcfb649548c61c48f08f66414820df06b09aaadac2162eed",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/import/openen.ts",
+      "gitBlob": "b383beb10ce641f7c4d50c2b0c5cf46e7784b2b9",
+      "gitBytes": 19093,
+      "gitSha256": "dde747fab5a6078a026878b126f297d07b09c1be6eb210e68c94bf652f2741ef",
+      "worktreeBytes": 19658,
+      "worktreeSha256": "c8a6f085580ff06a4897fa66b590de6143a8c1bc4310595f375cc6a61026d68b",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/lint/rekenblad-filter.ts",
+      "gitBlob": "5443cc00e314a229f091f2d156813ec9ee8df97b",
+      "gitBytes": 26099,
+      "gitSha256": "b54b67da3beccd50fdb8e7a4ec0b3be1ae318060cf89aeb50f70a90e628f7ab1",
+      "worktreeBytes": 26762,
+      "worktreeSha256": "cb73ca4478fdfd371e94a4e1138810abd9c7580c911a79bd695c66b3ca34d053",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/lint/rekenblad-laag.tsx",
+      "gitBlob": "bd1522c1bbde2f3edcdb5c980bdc2bf70a39bfec",
+      "gitBytes": 21687,
+      "gitSha256": "8173e209f67e74f91ae724b37e541f5e053c9f02a0660a919699a7838b7effde",
+      "worktreeBytes": 22271,
+      "worktreeSha256": "8da446bf397a210dd88ade6dbc86b29c71588f1c7fd90eb270c02449c40f7d4d",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/rekenblad/kern-testopzet.ts",
+      "gitBlob": "860301b2feee6d9b1a9e64a58851a30e9c9cdded",
+      "gitBytes": 596,
+      "gitSha256": "f94278d59eb8de1264db7dc791c30226a5bed239267df2038ded2141f9410672",
+      "worktreeBytes": 608,
+      "worktreeSha256": "3f7ef14be2e95cbcfb30a43b3fafd37322e4081b920e0a2222bb806fc5060d46",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/rekenblad/werkmapregio.ts",
+      "gitBlob": "a0c94d3425c316c81a8ade9adef6fbe8ac8b4a44",
+      "gitBytes": 5164,
+      "gitSha256": "0eabb1d35fbce865fa9494efa3148eface2d1b158ab749f48d0dc16c0b65e9f8",
+      "worktreeBytes": 5315,
+      "worktreeSha256": "293ccc31ffa74e52a202e720f097a69210c5109bc5e881a4fad9e23edc156fbb",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/rekenblad/validatieAnkers.ts",
+      "gitBlob": "6b895cff9c8ecbf1657edc32c56089f121fbac87",
+      "gitBytes": 5749,
+      "gitSha256": "1421010263b8ed4161d97ad952fb054083ec2cff2be642e5da81865171a2fd0b",
+      "worktreeBytes": 5927,
+      "worktreeSha256": "50559bb55b2796747ca76b4d885572b53571366c5a1c74f156723c63c77a30bd",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/rekenblad/celnotitieAnkers.ts",
+      "gitBlob": "ab4049cfab25abbdd8f3cc22382865f72427f770",
+      "gitBytes": 8630,
+      "gitSha256": "0a951e1a0ae8c19b06d99906a51f0400308036a9e2e99769d06da8478db18004",
+      "worktreeBytes": 8905,
+      "worktreeSha256": "6a9e00b447083a4ec26300dee2bbc00b99066b1a2fabc3b2d67b039deb08f79e",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/rekenblad/tekenAnkers.ts",
+      "gitBlob": "0354c73710f3a51b02f8f347157f372dce53ee02",
+      "gitBytes": 8817,
+      "gitSha256": "d870fdcab24579aca1a0196509d2362cb1584049619b08af3988f4477d7bbae9",
+      "worktreeBytes": 9090,
+      "worktreeSha256": "2d3c494789984ffc1f49f4e1aaf23bfff16d655e33b7461f17f4f5b7abdcafb9",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/rekenblad/tekenobjecten.ts",
+      "gitBlob": "d54d5eacd5f2ed37676f67e621bebaf9a58df0d6",
+      "gitBytes": 21704,
+      "gitSha256": "dd4c882e60761341d1267b6bb191a5a38a035a3bd5d3e62722a4dd0de2f2d65f",
+      "worktreeBytes": 22404,
+      "worktreeSha256": "7d0c8b2751c73127b8bc5ed5e48e5aca3926af4f92402767c41ea796a15ee5dd",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/rekenblad/rasterWeergave.ts",
+      "gitBlob": "22f93e657c24a5037ec8f4fc63479780e5e4defd",
+      "gitBytes": 17975,
+      "gitSha256": "885efe9c2c92e1a7ff1df461c9eb18b6a559d719bbf3d4b0f32af8fa18f81e19",
+      "worktreeBytes": 18464,
+      "worktreeSha256": "998c013704c2780472311e545a01378d02cffd55bf4489437f12d4181f225c5f",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/rekenblad/splitsingBestand.ts",
+      "gitBlob": "2c7dbf12469c3c761f52195e7d150ebb42138b59",
+      "gitBytes": 5996,
+      "gitSha256": "8af01e2a6b1302b7b233546394a46b640c12afe2b3ac73662c0a2f87acefefc8",
+      "worktreeBytes": 6133,
+      "worktreeSha256": "9ab228d2b989893c67fa781098269e3eb1be3c962ea670a5673e861b4a6e09a8",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/grafieken/documenten.ts",
+      "gitBlob": "22cc5d8d1a0cbbb67869457d8715fcacb00bff51",
+      "gitBytes": 40165,
+      "gitSha256": "075845ee68cc15845bc19b3131d4fbfcdb433ad6f89b1c611148754c33cce1d2",
+      "worktreeBytes": 41040,
+      "worktreeSha256": "3e419d7183fee44acd6173bbcaffac4ce8002822d2237ffd4ce86a4d081975e0",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/grafieken/model.ts",
+      "gitBlob": "3f46b2df39afd2ba902050dafcbc5b2991503955",
+      "gitBytes": 21467,
+      "gitSha256": "53f3cd66bb4ad3130990f0c9a14032e084d26829b0deeaaa69f07d1e45df9a39",
+      "worktreeBytes": 21977,
+      "worktreeSha256": "cb5e4345d366adce9001bb5166075d359c1d18a2c198eeb07064cc6c8546ec23",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "vendor/rekenbladengine/xlsx_wasm_bg.wasm",
+      "gitBlob": "721b5d587d6b2a318e320b003e194390aa69e883",
+      "gitBytes": 7797977,
+      "gitSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "worktreeBytes": 7797977,
+      "worktreeSha256": "5ec2ba8b546a73d1f0bc72c5659608e8496dbbdc707b6358b234f889919bfeec",
+      "worktreeForm": "exactGitLF"
+    },
+    {
+      "path": "src/grafieken/app-bewaarroute.test.ts",
+      "gitBlob": "ecab92d2739f0ec34eba62ddaaf44026317921b5",
+      "gitBytes": 13209,
+      "gitSha256": "5ef8c2965ec83e31b7c0f0c2ae2208f9afe5886be991a46c6290557f950b4c38",
+      "worktreeBytes": 13209,
+      "worktreeSha256": "5ef8c2965ec83e31b7c0f0c2ae2208f9afe5886be991a46c6290557f950b4c38",
+      "worktreeForm": "exactGitLF"
+    },
+    {
+      "path": "docs/tests/2026-12-18-chart66-app-save/audit.py",
+      "gitBlob": "79d7656c4943189d966532a045c42924bc00e338",
+      "gitBytes": 9443,
+      "gitSha256": "a8128d709baf20bd490d2ef27d750350e0c00a877118f8840fd668a828d844cf",
+      "worktreeBytes": 9443,
+      "worktreeSha256": "a8128d709baf20bd490d2ef27d750350e0c00a877118f8840fd668a828d844cf",
+      "worktreeForm": "exactGitLF"
+    }
+  ],
+  "retainedFiles": [
+    {
+      "path": "proof/fresh-resaved.xlsx",
+      "bytes": 7904,
+      "sha256": "de3610d059ffb5b65c4afa1268a701af2f4250db50b490412f2c98d0c3f9ed97"
+    },
+    {
+      "path": "proof/harness-setup-wrong-method.json",
+      "bytes": 3016,
+      "sha256": "b768e47ac07765ae59d8212bdf7c234039da9b3c784e0ef6174e3a25fde298f3"
+    },
+    {
+      "path": "proof/harness-setup-wrong-object-count.json",
+      "bytes": 1600,
+      "sha256": "59bcb6b9eda400a59b9e7c30fbf2194dca948ae65d26f19f056e47732c30ae34"
+    },
+    {
+      "path": "proof/independent-xml-audit.json",
+      "bytes": 4554,
+      "sha256": "66a1862f0ea895d39122d39c62f54771ccccba05596706cadc25813a3b28cf48"
+    },
+    {
+      "path": "proof/run.json",
+      "bytes": 642,
+      "sha256": "6f303090d6ebd4691542808b2be5ecc07db37f3e6d10f5f5271bc229c2c0e695"
+    },
+    {
+      "path": "proof/saved.xlsx",
+      "bytes": 7904,
+      "sha256": "de3610d059ffb5b65c4afa1268a701af2f4250db50b490412f2c98d0c3f9ed97"
+    },
+    {
+      "path": "proof/sdk-save-source.json",
+      "bytes": 626,
+      "sha256": "a80fdc3fde8fc3b68dc3601e2469a224ba8306732f383a8b53cf5bf921a7c1db"
+    },
+    {
+      "path": "proof/source.xlsx",
+      "bytes": 7829,
+      "sha256": "a1c35be3e42fcb65720ae49d127b32118b796d090d5a11bea2daa0ecd0a1532c"
+    },
+    {
+      "path": "proof/tsc.exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "proof/tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "proof/vitest.json",
+      "bytes": 1192,
+      "sha256": "3977fe50ea20477fbbf281334b4c2d07d653864dcb3fb7796ad67611f17edba3"
+    }
+  ]
+}
