@@ -113,7 +113,8 @@ function ontsnap(tekst: string) {
       const code = naam[1].toLowerCase() === "x" ? parseInt(naam.slice(2), 16) : Number(naam.slice(1));
       return Number.isFinite(code) && code > 0 && code < 0x110000 ? String.fromCodePoint(code) : heel;
     }
-    return ENTITEITEN[naam.toLowerCase()] ?? heel;
+    const sleutel = naam.toLowerCase();
+    return Object.hasOwn(ENTITEITEN, sleutel) ? ENTITEITEN[sleutel] : heel;
   });
 }
 

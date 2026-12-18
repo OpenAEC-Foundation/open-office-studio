@@ -326,7 +326,8 @@ export const overige = {
 /** De kop waarin een alinea valt (de laatste kop op of vóór die alinea). */
 export function kopBijAlinea(ref: DocxEditorRef, paraId: string, lijst: readonly Kop[]): string | null {
   const { sessie } = engine(ref);
-  const volgorde = new Map(sessie.paragraphs("body").map((p, i) => [p.paraId, i]));
+  // Alleen de actuele volgorde is nodig, niet de volledige tekst van het verhaal.
+  const volgorde = new Map(sessie.paragraphSpans("body").map((p, i) => [p.paraId, i]));
   const plek = volgorde.get(paraId);
   if (plek === undefined) return null;
   let uit: string | null = null;

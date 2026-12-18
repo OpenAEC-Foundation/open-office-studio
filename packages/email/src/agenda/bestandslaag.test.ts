@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { leesEigenschappen, zetEigenschappen } from "./eigenschappen";
 import { leesIcs, schrijfIcs } from "./ics";
-import { datumTekst, ingrijpendGewijzigd, kerenVan, tijdTekst, volgendeVersie, type Afspraak } from "./model";
+import { datumTekst, ingrijpendGewijzigd, kerenVan, tijdTekst, volgendeVersie, voorkomens, type Afspraak } from "./model";
 
 const kalender = (...regels: string[]) => ["BEGIN:VCALENDAR", "VERSION:2.0", ...regels, "END:VCALENDAR"].join("\r\n");
 const ontvouw = (tekst: string) => tekst.replace(/\r\n[ \t]/g, "");
@@ -262,6 +262,75 @@ describe("een reeks in een andere tijdzone (#101)", () => {
     expect(tekst).toContain("DTSTART;TZID=America/New_York:20270301T090000\r\n");
     const [terug] = leesIcs(tekst).afspraken;
     expect(kerenVan(terug, new Date(2027, 1, 20), new Date(2027, 4, 1)).map((v) => inNewYork(v.begin))).toEqual(Array(6).fill("09:00"));
+  });
+});
+
+describe("uitzonderingen over de klokwissel na opnieuw openen (#94, #98, #101)", () => {
+  const uitpakken = (tekst: string) => {
+    const afspraken = leesIcs(tekst).afspraken;
+    return voorkomens(afspraken, new Date(2027, 0, 1), new Date(2028, 0, 1))
+      .map((v) => v.afspraak.heleDag ? datumTekst(v.begin) : v.begin.toISOString());
+  };
+
+  it.each([
+    { start: "20270314", weg: "20270321", los: "20270328", eerste: "2027-03-14T08:00", later: "2027-03-28T10:00", laatste: "2027-04-04T07:00" },
+    { start: "20271017", weg: "20271024", los: "20271031", eerste: "2027-10-17T07:00", later: "2027-10-31T11:00", laatste: "2027-11-07T08:00" },
+  ])("houdt 09:00 Amsterdam, de overgeslagen en de verplaatste keer rond $los", ({ start, weg, los, eerste, later, laatste }) => {
+    const bron = kalender(
+      "BEGIN:VEVENT", "UID:klok@test", `DTSTART;TZID=Europe/Amsterdam:${start}T090000`, "DURATION:PT1H",
+      "RRULE:FREQ=WEEKLY;COUNT=4", `EXDATE;TZID=Europe/Amsterdam:${weg}T090000`, "END:VEVENT",
+      "BEGIN:VEVENT", "UID:klok@test", `RECURRENCE-ID;TZID=Europe/Amsterdam:${los}T090000`,
+      `DTSTART;TZID=Europe/Amsterdam:${los}T120000`, "DURATION:PT1H", "END:VEVENT",
+    );
+    const verwacht = [eerste, later, laatste].map((tijd) => tijd + ":00.000Z");
+    expect(uitpakken(bron)).toEqual(verwacht);
+    const tekst = schrijfIcs(leesIcs(bron).afspraken, { zone: "Asia/Tokyo" });
+    expect(tekst.match(/^EXDATE.*$/gm)).toEqual([`EXDATE;TZID=Europe/Amsterdam:${weg}T090000`]);
+    expect(uitpakken(tekst)).toEqual(verwacht);
+  });
+
+  it("verplaatst één keer naar de hele dag zonder het oorspronkelijke tijdslot te herstellen", () => {
+    const bron = kalender(
+      "BEGIN:VEVENT", "UID:klok@test", "DTSTART;TZID=Europe/Amsterdam:20270321T090000", "DURATION:PT1H",
+      "RRULE:FREQ=WEEKLY;COUNT=3", "END:VEVENT",
+      "BEGIN:VEVENT", "UID:klok@test", "RECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000",
+      "DTSTART;VALUE=DATE:20270329", "DTEND;VALUE=DATE:20270330", "END:VEVENT",
+    );
+    const verwacht = ["2027-03-29", "2027-03-21T08:00:00.000Z", "2027-04-04T07:00:00.000Z"];
+    expect(uitpakken(bron)).toEqual(verwacht);
+    const tekst = schrijfIcs(leesIcs(bron).afspraken, { zone: "Asia/Tokyo" });
+    expect(uitpakken(tekst)).toEqual(verwacht);
+    expect(tekst).toContain("RECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000\r\n");
+    expect(tekst).not.toContain("EXDATE");
+  });
+
+  it("behoudt zonder meegeleverde reeks de oorspronkelijke sleutel van een losse keer", () => {
+    const bron = kalender(
+      "BEGIN:VEVENT", "UID:tijd@test", "RECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000",
+      "DTSTART;VALUE=DATE:20270329", "DTEND;VALUE=DATE:20270330", "END:VEVENT",
+      "BEGIN:VEVENT", "UID:dag@test", "RECURRENCE-ID;VALUE=DATE:20271031",
+      "DTSTART;TZID=Europe/Amsterdam:20271101T120000", "DURATION:PT1H", "END:VEVENT",
+    );
+    for (const los of leesIcs(bron).afspraken) {
+      const tekst = schrijfIcs([los], { zone: "Asia/Tokyo" });
+      expect(leesIcs(tekst).afspraken.map((a) => a.id)).toEqual([los.id]);
+      if (los.heleDag) expect(tekst).toContain("TZID:Asia/Tokyo\r\n");
+    }
+  });
+
+  it("verplaatst één hele dag naar een tijdslot zonder de oorspronkelijke hele dag te herstellen", () => {
+    const bron = kalender(
+      "BEGIN:VEVENT", "UID:dag@test", "DTSTART;VALUE=DATE:20271024", "DTEND;VALUE=DATE:20271025",
+      "RRULE:FREQ=WEEKLY;COUNT=3", "END:VEVENT",
+      "BEGIN:VEVENT", "UID:dag@test", "RECURRENCE-ID;VALUE=DATE:20271031",
+      "DTSTART;TZID=Europe/Amsterdam:20271101T120000", "DURATION:PT1H", "END:VEVENT",
+    );
+    const verwacht = ["2027-10-24", "2027-11-07", "2027-11-01T11:00:00.000Z"];
+    expect(uitpakken(bron)).toEqual(verwacht);
+    const tekst = schrijfIcs(leesIcs(bron).afspraken, { zone: "Asia/Tokyo" });
+    expect(uitpakken(tekst)).toEqual(verwacht);
+    expect(tekst).toContain("RECURRENCE-ID;VALUE=DATE:20271031\r\n");
+    expect(tekst).not.toContain("EXDATE");
   });
 });
 

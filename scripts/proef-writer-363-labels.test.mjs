@@ -15,10 +15,39 @@ import { execFileSync } from "node:child_process";
 import {
   assertWriter363Output,
   runWriter363Labels,
+  writer363ExpectedLabels,
 } from "./proef-writer-363-labels.mjs";
 import { verifyBuildReceipt } from "./writer-proefbuild.mjs";
+import i18next, { zetTaal } from "../src/i18n/config";
+import { stijlNaam } from "../src/tekst/stijlen/model";
 
 const hash = (data) => createHash("sha256").update(data).digest("hex");
+it.each(["en", "nl", "lo"])("qualifies every exact Writer363 %s selector and assertion against its real locale", async (language) => {
+  try {
+    await zetTaal(language);
+    expect(i18next.hasResourceBundle(language, "writer")).toBe(true);
+    expect(i18next.hasResourceBundle(language, "ribbon")).toBe(true);
+    const labels = writer363ExpectedLabels(language);
+    expect(labels).toEqual({
+      tab: i18next.getResource(language, "ribbon", "writer.tabs.styles"),
+      group: i18next.getResource(language, "writer", "styles.gallery.group"),
+      pane: i18next.getResource(language, "writer", "styles.shortcutPane"),
+      modify: i18next.t("writer:styles.editor.modifyTitle", { name: stijlNaam({ styleId: "Normal", name: "Normal" }) }),
+      newStyle: i18next.getResource(language, "writer", "styles.pane.newStyle"),
+      styleSet: i18next.getResource(language, "writer", "styles.pane.styleSet"),
+    });
+    expect(Object.isFrozen(labels)).toBe(true);
+    if (language === "lo") {
+      expect(labels.tab).not.toBe("Styles");
+      expect(labels.group).not.toBe(labels.tab);
+      expect(labels.modify).not.toContain("Normal");
+    }
+  } finally { await zetTaal("nl"); }
+});
+it("refuses an unknown Writer363 locale instead of trying an English selector", () => {
+  expect(() => writer363ExpectedLabels("fr")).toThrow("Unknown Writer363 locale");
+  expect(() => writer363ExpectedLabels("__proto__")).toThrow("Unknown Writer363 locale");
+});
 // These tiny Git/receipt fixtures test the real consumer/verifier contract.
 // They are not evidence of an application build or browser acceptance.
 async function fixture(run) {

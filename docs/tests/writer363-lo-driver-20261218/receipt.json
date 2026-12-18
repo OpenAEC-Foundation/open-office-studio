@@ -1,0 +1,144 @@
+{
+  "schema": "writer363-lo-driver-closure-v1",
+  "status": "QA_SOURCE_CLOSURE_RUNTIME_NOT_RUN",
+  "base": "bcfe528bc61671597da7c997d10e641998e8c45f",
+  "baseTree": "0e336dd109392610f269b9e814ae8b5aa94fbb98",
+  "finding": "Lao now loads its own UI bundle; Writer363 still mapped every non-Dutch locale to English and expected Styles. Actual retained en/nl succeeded before lo selector timeout.",
+  "actual": [
+    {
+      "os": "Linux",
+      "artifact": "17224034752",
+      "reportSHA256": "3ed807e57fb415486b395a04a5506ae0ec713e06a2c51e90f854cf7e76096806",
+      "failureImageSHA256": "cc6936e4a957875b379e48a4c672844e4bd849ebafe29cb152555f361ce93693",
+      "languageResults": [
+        "en",
+        "nl"
+      ],
+      "failedLanguage": "lo",
+      "status": "ORIGINAL_FAIL_PRESERVED",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('tab', { name: 'Styles', exact: true })\n"
+    },
+    {
+      "os": "Windows",
+      "artifact": "17225626963",
+      "reportSHA256": "63956551798c053a420c0707c80d8b7cd6b26f9a6eeb5b698c4bf568b6cb9fab",
+      "failureImageSHA256": "2a421d3f087af8cf9e56ace00441eeb242e4db597a94f9deba08b4f4094936fc",
+      "languageResults": [
+        "en",
+        "nl"
+      ],
+      "failedLanguage": "lo",
+      "status": "ORIGINAL_FAIL_PRESERVED",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tab', { name: 'Styles', exact: true })\u001b[22m\n"
+    }
+  ],
+  "sourceInputs": [
+    {
+      "file": "src/i18n/config.ts",
+      "bytes": 6226,
+      "sha256": "15db1c2a41f307eff5fcb99e5be8f5b959bec308f258abf65b0deae076258bc8"
+    },
+    {
+      "file": "src/lint/tekst.tsx",
+      "bytes": 31953,
+      "sha256": "2f4afafda750e805960ef4093e8201b875413f1489ee8b99aa875e1037d65094"
+    },
+    {
+      "file": "src/tekst/stijlen/StijlGalerij.tsx",
+      "bytes": 12200,
+      "sha256": "1bcf2505d60c1c0af85f30e2765265e320d683540450101995aed099869f285a"
+    },
+    {
+      "file": "src/tekst/stijlen/model.ts",
+      "bytes": 31369,
+      "sha256": "f7e2497895df11f73266e8603457ecbab2febcd4935674d5b44dd2cea143726a"
+    },
+    {
+      "file": "src/i18n/locales/en/ribbon.json",
+      "bytes": 29493,
+      "sha256": "08080634bea464281fc5dc4aab903c363dfb78ffd776be47000d9ceabb836c35"
+    },
+    {
+      "file": "src/i18n/locales/en/writer.json",
+      "bytes": 88637,
+      "sha256": "9fdaf8f3eb5e02d5a6ef177cf38d7aa41894f7408cd9c8ca6f4229a360a6ce7d"
+    },
+    {
+      "file": "src/i18n/locales/nl/ribbon.json",
+      "bytes": 30818,
+      "sha256": "225c5ad48aff6b9c482b3668ffaaf7e95b9ccded1e22a2d9fdb5637811a55fd7"
+    },
+    {
+      "file": "src/i18n/locales/nl/writer.json",
+      "bytes": 93019,
+      "sha256": "38440f0c04f81c3d5f3f69905403337bdfe814eef90274d729863ef2f0ab7a41"
+    },
+    {
+      "file": "src/i18n/locales/lo/ribbon.json",
+      "bytes": 48397,
+      "sha256": "07c8b92c9eb82fcf600844b41afad61f68062345fa5f8a61d21c4b921ecfe5a5"
+    },
+    {
+      "file": "src/i18n/locales/lo/writer.json",
+      "bytes": 144870,
+      "sha256": "19dc24b402220eeba95072cfefb3edf847dfdef5d28e47c904df70fb14e09f77"
+    }
+  ],
+  "changes": [
+    "Fixed exact en/nl/lo tab/group/pane/modify/newStyle/styleSet map with unknown-language refusal; no selector fallback",
+    "Group independently checks writer:styles.gallery.group, not ribbon tab text; Lao group and tab differ",
+    "Modify includes actual localized Normal builtin via the existing source styleNaam contract",
+    "Expected fallback metadata is null for all supported cases; no English fallback for Lo",
+    "Existing exact selectors,5buttons/nonemptytitles/no rawstyles.manage keys,receipt before/after,source fixture,cleanup and errors remain required"
+  ],
+  "tests": {
+    "passed": 69,
+    "failed": 0,
+    "skipped": 0,
+    "rawSHA256": "064dd8315e6abe8f59071172349c3de9ea6033ce42862d2e0029ecaa7a436533",
+    "newChecks": 4,
+    "suites": [
+      {
+        "file": "scripts/proef-writer-363-labels.test.mjs",
+        "tests": 24,
+        "passed": 24
+      },
+      {
+        "file": "scripts/writer-363-resources.test.mjs",
+        "tests": 9,
+        "passed": 9
+      },
+      {
+        "file": "src/tekst/stijlen/StijlBeheerGroep.test.tsx",
+        "tests": 36,
+        "passed": 36
+      }
+    ],
+    "kind": "Pure consumer contract/resource controls + actual loaded locale/styleNaam + existing rendered production StijlBeheerGroep SSR; not browser execution",
+    "syntax": "node --check PASS"
+  },
+  "dependencies": {
+    "sameLockAndAllPackageFieldsExceptVersion": true,
+    "QApackageVersion": "2026.51.2",
+    "reusedDependencyCheckoutPackageVersion": "2026.51.1",
+    "installs": 0
+  },
+  "limits": [
+    "New browser/host/native acceptance NOT_RUN; old two actual failures are not retroactively made PASS",
+    "No application product/source/translation/CSS/build/workflow/timeout/fixture change",
+    "Existing SSR test supplies selected-style state; no physical focus/style mutation/caret/clipboard claim",
+    "Root owns independent review/CI/retest/main; no dispatch/main/release action here",
+    "Worktree attach refused because thread attachment identity count exceeds100; no fallback tool available; absolute cwd used throughout"
+  ],
+  "worktree": "C:/Users/alper/.codex/worktrees/qa-writer363-lo-labels-20261218/open-office-studio",
+  "execution": {
+    "GUI": false,
+    "browser": false,
+    "host": false,
+    "CI": false,
+    "GET": false,
+    "appBuild": false,
+    "main": false,
+    "publication": false
+  }
+}

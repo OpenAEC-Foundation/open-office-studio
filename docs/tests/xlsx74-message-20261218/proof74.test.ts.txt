@@ -1,0 +1,31 @@
+import { it, expect } from "vitest";
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { controleerPakket } from "./pakketcontrole";
+import { bereidOpenen } from "./import/openen";
+import { huidigeTaal, zetTaal } from "./i18n/config";
+import { INTERFACETALEN } from "./i18n/talen";
+it("replays byte-exact #74 R2 through the localized public importer", async () => {
+  const input = readFileSync(process.env.R2!);
+  const sha256 = createHash("sha256").update(input).digest("hex");
+  expect(sha256).toBe("73ca1c568aca5cca41ff71870c75502a3474abcba4d7d33af484583049849df8");
+  const errors: Record<string,string> = {};
+  const initial=huidigeTaal();
+  try {
+    try { controleerPakket(input,"xlsx"); } catch(e) { errors.raw=(e as Error).message; }
+    expect(errors.raw).toContain('64 MB per onderdeel');
+    for(const taal of INTERFACETALEN){
+      await zetTaal(taal);
+      try {
+        await bereidOpenen("100k-rijen-30-kolommen.xlsx", input, {
+          converteer: async()=>{throw Error("unexpected conversion");},
+          vraagGroot: async()=>{throw Error("unexpected prompt");},
+        });
+      } catch(e) { errors[taal]=(e as Error).message; }
+      expect(errors[taal]).toContain("sheet1.xml");
+      expect(errors[taal]).toContain("64 MiB");
+      expect(errors[taal]).not.toContain("100k-rijen");
+    }
+    writeFileSync(".local/result.json", JSON.stringify({node:process.version,platform:process.platform,bytes:input.length,sha256,errors},null,2)+"\n");
+  } finally {await zetTaal(initial);}
+});

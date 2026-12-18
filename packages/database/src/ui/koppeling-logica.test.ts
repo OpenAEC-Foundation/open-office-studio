@@ -211,6 +211,60 @@ describe("gekoppeld bestand in de werkkopie", () => {
     await w.sluit();
   });
 
+  it("behoudt de samengestelde unieke index en draait een dubbele CSV-sleutel volledig terug", async () => {
+    const sqlite = { dialect: "sqlite" } as const;
+    let db = nieuweWerkkopie(SQL, "Codes");
+    const heropen = async () => {
+      const bytes = await db.exporteer();
+      await db.sluit();
+      db = laadWerkkopie(SQL, bytes);
+    };
+    const controleerIndex = async () => {
+      const index = await db.query(
+        `SELECT name, "unique", origin, partial FROM pragma_index_list('Artikelen') WHERE name = 'idxGroepCode'`, sqlite,
+      );
+      expect(index.rijen).toEqual([["idxGroepCode", 1, "c", 0]]);
+      const sleutel = await db.query(
+        `SELECT cid, name, "desc", coll FROM pragma_index_xinfo('idxGroepCode') WHERE key = 1 ORDER BY seqno`, sqlite,
+      );
+      expect(sleutel.rijen).toEqual([[1, "Groep", 1, "BINARY"], [0, "Code", 0, "NOCASE"]]);
+    };
+    const controleerInhoud = async () => {
+      await controleerIndex();
+      expect((await db.query("SELECT Code, Groep FROM Artikelen ORDER BY Groep, Code")).rijen).toEqual([
+        ["9007199254740992", 1],
+        ["9007199254740993", 1],
+        ["9007199254740993", 2],
+      ]);
+      expect(await db.koppelingen()).toEqual([vernieuwd]);
+    };
+
+    try {
+      await laadInWerkkopie(db, "Artikelen", langeCode, gekoppeld);
+      await db.query("CREATE UNIQUE INDEX idxGroepCode ON Artikelen (Groep DESC, Code COLLATE NOCASE ASC)", sqlite);
+      await heropen();
+      await controleerIndex();
+
+      // Beide velden mogen afzonderlijk herhaald worden. Alleen de combinatie moet uniek zijn.
+      const geldig = csv("Code;Groep\n9007199254740992;1\n9007199254740993;1\n9007199254740993;2");
+      await laadInWerkkopie(db, "Artikelen", geldig, vernieuwd);
+      await controleerInhoud();
+      await heropen();
+      await controleerInhoud();
+
+      const dubbel = csv("Code;Groep\n9007199254740994;3\n9007199254740994;3");
+      await expect(laadInWerkkopie(db, "Artikelen", dubbel, { ...vernieuwd, bestand: "dubbel.csv" })).rejects.toMatchObject({
+        code: "beperking",
+        message: expect.stringContaining("UNIQUE constraint failed: Artikelen.Groep, Artikelen.Code"),
+      });
+      await controleerInhoud();
+      await heropen();
+      await controleerInhoud();
+    } finally {
+      await db.sluit();
+    }
+  });
+
   it("laadt de rijen, vervangt ze bij vernieuwen en bouwt de tabel opnieuw bij andere velden", async () => {
     const w = nieuweWerkkopie(SQL, "Koppeltest");
     await laadInWerkkopie(w, "Prijslijst", csv("Artikel;Prijs\nBout;0,25\nMoer;0,10"));
