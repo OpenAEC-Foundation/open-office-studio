@@ -741,15 +741,22 @@ export function schrijfIcs(alle: Afspraak[], opties: SchrijfOpties = {}): string
     return iana && iana !== zone ? iana : undefined;
   };
   const bewaard = new Map<string, string[]>();
+  const reeksen = new Map<string, Afspraak>();
   for (const a of afspraken) {
+    if (a.herhaling) reeksen.set(a.id, a);
     const tzid = eigenTzid(a);
     if (tzid && !bewaard.has(tzid)) bewaard.set(tzid, a.zoneblok ?? vtimezone(tzid, leesTijd(a.begin).getFullYear()));
   }
   // Een gewijzigde keer die zelf mee gaat, staat niet ook als EXDATE op de reeks (#98).
   const losGeschreven = new Set(afspraken.filter((a) => a.id.includes("#")).map((a) => a.id));
   for (const z of bewaard.values()) regels.push(...z);
-  const metTijd = afspraken.filter((a) => !a.heleDag && !eigenTzid(a));
-  if (zone && zone !== "UTC" && metTijd.length && !bewaard.has(zone)) regels.push(...vtimezone(zone, leesTijd(metTijd[0].begin).getFullYear()));
+  // Een losse hele dag kan nog naar een oorspronkelijk tijdslot verwijzen.
+  const metTijd = afspraken.find((a) => {
+    if (!a.heleDag) return !eigenTzid(a);
+    const [uid, sleutel] = a.id.split("#");
+    return sleutel?.includes("T") && !reeksen.has(uid);
+  });
+  if (zone && zone !== "UTC" && metTijd && !bewaard.has(zone)) regels.push(...vtimezone(zone, leesTijd(metTijd.begin).getFullYear()));
   const inZone = (naam: string, d: Date, heleDag: boolean) =>
     heleDag ? `${naam};VALUE=DATE:${icsDatum(d)}` : zone === "UTC" ? `${naam}:${icsUtc(d)}` : zone ? `${naam};TZID=${zone}:${icsInZone(d, zone)}` : `${naam}:${icsLokaal(d)}`;
   for (const a of afspraken) {
@@ -768,11 +775,21 @@ export function schrijfIcs(alle: Afspraak[], opties: SchrijfOpties = {}): string
       continue;
     }
     const tzid = eigenTzid(a);
-    // In een parameter horen komma’s binnen aanhalingstekens, ook bij oude Outlook-zones.
-    const zoneParam = tzid && /[,:;]/.test(tzid) ? `"${tzid}"` : tzid;
-    const tijd = (naam: string, d: Date, heleDag: boolean) => (tzid && !heleDag ? `${naam};TZID=${zoneParam}:${icsInZone(d, ianaZone(tzid) ?? "")}` : inZone(naam, d, heleDag));
+    const tijd = (naam: string, d: Date, heleDag: boolean, bron = a) => {
+      const zoneId = bron === a ? tzid : eigenTzid(bron);
+      if (!zoneId || heleDag) return inZone(naam, d, heleDag);
+      // In een parameter horen komma’s binnen aanhalingstekens, ook bij oude Outlook-zones.
+      const zoneParam = /[,:;]/.test(zoneId) ? `"${zoneId}"` : zoneId;
+      return `${naam};TZID=${zoneParam}:${icsInZone(d, ianaZone(zoneId) ?? "")}`;
+    };
     regels.push("BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${icsUtc(nu)}`);
-    if (vervangt) regels.push(tijd("RECURRENCE-ID", leesTijd(vervangt), a.heleDag));
+    if (vervangt) {
+      // RECURRENCE-ID verwijst naar de oorspronkelijke begintijd, ook als de
+      // losse keer tussen het tijdraster en de hele-dagstrook is verplaatst.
+      const reeks = reeksen.get(uid);
+      const heleDag = reeks?.heleDag ?? !vervangt.includes("T");
+      regels.push(tijd("RECURRENCE-ID", leesTijd(vervangt), heleDag, reeks));
+    }
     regels.push(tijd("DTSTART", leesTijd(a.begin), a.heleDag), tijd("DTEND", leesTijd(a.eind), a.heleDag));
     // Een afzegging heeft een hogere versie dan de laatste uitnodiging (#104).
     const versie = opties.methode === "CANCEL" ? (a.versie ?? 0) + 1 : a.versie;
