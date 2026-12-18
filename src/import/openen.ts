@@ -22,7 +22,13 @@ import {
   type CsvInstellingen,
 } from "./csvimport";
 import type { Rapportregel } from "./rapport";
-import { controleerPakket, InhoudsbesturingTeDiep, MAX_SDT_DIEPTE } from "../pakketcontrole";
+import {
+  controleerPakket,
+  InhoudsbesturingTeDiep,
+  MAX_ONDERDEEL_MIB,
+  MAX_SDT_DIEPTE,
+  WerkmapOnderdeelTeGroot,
+} from "../pakketcontrole";
 import { MACRO_ID, macronaam, openRapport, type Rapport } from "./rapport";
 import { MACRO_INVOER, MACROFORMAAT, scheidMacros } from "./macros";
 import type { Bronkenmerken } from "./bron";
@@ -109,6 +115,16 @@ export async function bereidOpenen(
   try {
     resultaat = await bereidBestandOpenen(naam, bytes, hulp);
   } catch (fout) {
+    if (fout instanceof WerkmapOnderdeelTeGroot) {
+      const sleutel = fout.bladbestand
+        ? "import:largeWorkbook.sheetPartTooLarge"
+        : "import:largeWorkbook.partTooLarge";
+      throw new Error(i18next.t(sleutel, {
+        part: fout.bladbestand ?? formatGetal(fout.nummer),
+        size: formatGetal(fout.bytes),
+        limit: formatGetal(MAX_ONDERDEEL_MIB),
+      }), { cause: fout });
+    }
     if (fout instanceof InhoudsbesturingTeDiep)
       throw new Error(i18next.t("import:errors.nestedContentControls", { limit: MAX_SDT_DIEPTE }), { cause: fout });
     throw fout;

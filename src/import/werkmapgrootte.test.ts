@@ -11,6 +11,92 @@ import {
   werkbladBytes,
 } from "./werkmapgrootte";
 import { bereidOpenen } from "./openen";
+import i18next, { huidigeTaal, zetTaal } from "../i18n/config";
+import { INTERFACETALEN } from "../i18n/talen";
+import { formatGetal } from "../i18n/opmaak";
+import { controleerPakket } from "../pakketcontrole";
+
+describe("limiet per uitgepakt XLSX-onderdeel (#74)", () => {
+  const grens = 64 * 1024 * 1024;
+  const algemeen = "Dit pakket is te groot om veilig te openen: maximaal 256 MB uitgepakt, 64 MB per onderdeel en 10.000 onderdelen.";
+  // Net als in pakketcontrole.test.ts alleen de aangegeven grootte in de
+  // ZIP-inhoudsopgave aanpassen. Geen tientallen MiB testdata reserveren.
+  function pakket(pad: string, grootte: number) {
+    const bytes = zipSync({
+      "xl/workbook.xml": strToU8("<workbook/>"),
+      [pad]: strToU8("<worksheet/>"),
+    }, { level: 0 });
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
+    const eerste = view.getUint32(bytes.length - 6, true);
+    const tweede = eerste + 46 + view.getUint16(eerste + 28, true);
+    expect(view.getUint32(tweede, true)).toBe(0x02014b50);
+    view.setUint32(tweede + 24, grootte, true);
+    return bytes;
+  }
+  const hulp = {
+    converteer: async () => { throw new Error("Onverwachte conversie"); },
+    vraagGroot: async () => { throw new Error("Onverwachte bevestiging"); },
+  };
+  const open = (bytes: Uint8Array) => bereidOpenen("Privé.xlsx", bytes, hulp);
+  const blad = "xl/worksheets/sheet17.xml";
+
+  it("laat een binair onderdeel op de grens toe en weigert één byte meer", async () => {
+    const pad = "xl/media/Privé.png";
+    await expect(open(pakket(pad, grens - 1))).resolves.toMatchObject({ soort: "xlsx" });
+    await expect(open(pakket(pad, grens))).resolves.toMatchObject({ soort: "xlsx" });
+    const fout = await open(pakket(pad, grens + 1)).catch(e => e);
+    expect(fout).toBeInstanceOf(Error);
+    expect(fout.message).toContain(formatGetal(grens + 1));
+    expect(fout.message).toContain("64 MiB");
+    expect(fout.message).not.toContain("Privé");
+  });
+
+  it.each(INTERFACETALEN)("meldt het veilige bladonderdeel en de opgegeven grootte bij taalkeuze %s", async taal => {
+    const vorige = huidigeTaal();
+    try {
+      await zetTaal(taal);
+      const bytes = pakket(blad, 85826012);
+      const fout = await open(bytes).catch(e => e);
+      expect(fout).toBeInstanceOf(Error);
+      expect(fout.message).toContain("sheet17.xml");
+      expect(fout.message).toContain(formatGetal(85826012));
+      expect(fout.message).toContain("64 MiB");
+      expect(fout.message).not.toMatch(/Privé|\{\{|\}\}/);
+      // De huidige bundel laadt de Lao-vertalingen nog niet. Controleer in dat
+      // geval de bestaande Engelse terugval, met de gekozen getalnotatie.
+      const bundel = taal === "lo" && !i18next.hasResourceBundle("lo", "import") ? "en" : taal;
+      const tekst = i18next.getResource(bundel, "import", "largeWorkbook.sheetPartTooLarge");
+      expect(fout.message).toBe(tekst.replace("{{part}}", "sheet17.xml")
+        .replace("{{size}}", formatGetal(85826012)).replace("{{limit}}", "64"));
+      expect(i18next.getResource(bundel, "import", "largeWorkbook.partTooLarge")).toBeTruthy();
+    } finally {
+      await zetTaal(vorige);
+    }
+  });
+
+  it("toont geen vrije pakketnamen of gebruikersgegevens", async () => {
+    const vorige = huidigeTaal();
+    try {
+      await zetTaal("nl");
+      const bytes = pakket("xl/worksheets/sheet17.xml-Privé.xml", grens + 1);
+      const fout = await open(bytes).catch(e => e);
+      expect(fout.message).toContain("onderdeel 2");
+      expect(fout.message).toContain("kopie");
+      expect(fout.message).not.toMatch(/Privé|sheet17|xl\//);
+    } finally {
+      await zetTaal(vorige);
+    }
+  });
+
+  it("behoudt de algemene melding bij andere formaten of te groot totaal", async () => {
+    const bytes = pakket(blad, grens + 1);
+    expect(() => controleerPakket(bytes, "xlsx")).toThrow(algemeen);
+    for (const ext of ["pptx", "docx"])
+      await expect(bereidOpenen("Test." + ext, bytes, hulp)).rejects.toThrow(algemeen);
+    await expect(open(pakket("xl/media/image1.png", 256 * 1024 * 1024))).rejects.toThrow(algemeen);
+    await expect(open(pakket("../Privé", grens + 1))).rejects.toThrow("ongeldig onderdeelpad");
+  });
+});
 
 describe("grootte van een werkmap vóór het openen (#74)", () => {
   it("opent gewoon tot en met de ondergrenzen", () => {
