@@ -23,6 +23,11 @@ def audit_one(id,platform,expected_sha,size,count,expected_success,oracle,q4,fix
  A=P/id;raw=(A/'original-proof.zip').read_bytes();assert len(raw)==size and sha(raw)==expected_sha
  artifact,job,run=load(A/'artifact.json'),load(A/'job.json'),load(A/'run.json')
  assert artifact['id']==int(id)and artifact['size_in_bytes']==size and artifact['digest']=='sha256:'+expected_sha
+ expected_jobs={'Linux':(155013777900,'ubuntu-22.04'),'Windows':(155013777582,'windows-latest'),'macOS':(155013777795,'macos-latest')}
+ assert job['id']==expected_jobs[platform][0]and job['name']==f"feature-private ({expected_jobs[platform][1]}, spreadsheet448)"
+ assert artifact['name']==f'feature-private-20261218-{platform}-spreadsheet448'
+ assert run['event']=='workflow_dispatch'and run['path']=='.github/workflows/office-tab-focus.yml'and run['head_branch']=='codex/feature447448-independent-20261218'
+ assert run['actor']['login']==run['triggering_actor']['login']=='jungle-diff'
  assert artifact['workflow_run']['id']==job['run_id']==run['id']==50259328069 and artifact['workflow_run']['head_sha']==job['head_sha']==run['head_sha']==QA
  assert job['run_attempt']==run['run_attempt']==1 and job['conclusion']==('success'if expected_success else'failure')and job['status']=='completed'
  assert job['started_at']<=artifact['created_at']<=job['completed_at']
