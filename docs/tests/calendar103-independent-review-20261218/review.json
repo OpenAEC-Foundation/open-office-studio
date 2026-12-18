@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "issue": 103,
+  "date": "2026-12-18",
+  "status": "SOURCE_AND_ACTUAL_SOURCE_CALLER_PASS_WITH_RUNTIME_LIMITS",
+  "findings": [],
+  "source": {
+    "product": "8745b3d17dd3bdd655683373375e4c41861072ee",
+    "evidenceHead": "15fb56715310682b50861b0bf4180c24a5a36de8",
+    "evidenceTree": "f298df62c875ee26531d2c9fda92e4e56b34fb3a",
+    "freshOriginMain": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+    "freshMainTree": "e0a95820030b3187374f77d8e128c10fe394c32d",
+    "reviewBranch": "codex/review-calendar103-20261218",
+    "productBytesEqualAtProductAndEvidenceHead": true,
+    "reviewProductEdits": []
+  },
+  "sourceConclusions": [
+    {
+      "path": "packages/email/src/agenda/Agenda.tsx",
+      "line": 521,
+      "fact": "The actual replay caller passes uitRij=true; queued HTTP412 set operations return conflict without GET/server-item replacement."
+    },
+    {
+      "path": "packages/email/src/agenda/Agenda.tsx",
+      "line": 479,
+      "fact": "Queued replay retains its stored version; a direct edit can use the latest successful versies entry."
+    },
+    {
+      "path": "packages/email/src/agenda/Agenda.tsx",
+      "line": 508,
+      "fact": "Renewed direct network failure persists nu, not the stale supplied operation, so the actually used ETag is retained."
+    },
+    {
+      "path": "packages/email/src/agenda/Agenda.tsx",
+      "line": 395,
+      "fact": "Mounted-component edit and refresh entrypoints are serialized through the same promise chain. Actual deferred caller probe verifies ordering."
+    },
+    {
+      "path": "packages/email/src/agenda/Agenda.tsx",
+      "line": 418,
+      "fact": "Persistent conflict-state UI data initializes from actual serialized leesWachtrij; queue updates update the rendered status state."
+    },
+    {
+      "path": "packages/email/src/agenda/Agenda.tsx",
+      "line": 1305,
+      "fact": "Conflicts render a persistent role=status message; pending counts exclude them. This is a source qualification, not a rendered/a11y test."
+    },
+    {
+      "path": "packages/email/src/agenda/caldav.ts",
+      "line": 463,
+      "fact": "verwerkWachtrij keeps a 412 set operation marked conflict, skips later auto-replay, continues independent items, and checks active item identity after await."
+    },
+    {
+      "path": "packages/email/src/agenda/caldav.ts",
+      "line": 632,
+      "fact": "Marked conflicts never issue transport requests; existing strong If-Match/If-None-Match protections remain."
+    }
+  ],
+  "independentExecution": {
+    "platform": "Windows, Node v24.24.0, Vitest 3.2.7, locked dependencies unchanged",
+    "targeted": {
+      "existingCalDavTests": 48,
+      "actualSourceCallerProbes": 4,
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0
+    },
+    "typeScriptNoEmit": {
+      "exit": 0,
+      "scope": "unchanged root tsconfig includes production/email tests; docs review probe executes through Vitest/TypeScript transpilation"
+    },
+    "locales": {
+      "passed": 9,
+      "scope": "only the new offlineConflict key and exactly one title placeholder per supported language"
+    },
+    "actualCallerMechanism": "13 actual Agenda AST statements plus the actual persisted-status initializer, transpiled with types erased; real imported CalDAV functions; injected React/state/storage/synthetic HTTP/shell confirmation boundaries",
+    "cases": [
+      "offline edit -> persisted reload -> actual REPORT/conditional PUT412 -> second reload/refresh with no retry -> further local edit preserves original ETag/conflict -> another UID succeeds -> local conflict delete emits neither GET nor DELETE",
+      "successful direct write v1->v2, then renewed network failure from a stale object persists the actual v2 used on the second PUT",
+      "deferred queued PUT + actual naarServer.current edit callback + refresh: no overlapping transport; final REPORT/PUTv1/PUTv2/REPORT order, Later/v3, empty queue",
+      "actual disconnect during queued awaited PUT412: no resurrected calendar/items/queue and no next queued write"
+    ],
+    "authorReportedOnly": {
+      "agendaTests": 227,
+      "i18nCommand": "author reported PASS; not rerun here"
+    },
+    "setupFailure": "First review harness omitted zetRij from AST selection; original failure retained, corrected by selecting the actual production declaration, with no product change."
+  },
+  "limits": [
+    "No live CalDAV requests, credentials, GUI/browser/native app, network interop, native keychain/storage, or cross-platform execution. All HTTP exchanges use injected synthetic dav.test transport.",
+    "A single mounted Agenda scheduling/state model; React event scheduling/rendering and cross-window locking are not executed. Reload reconstructs refs/state from actual serialized queue JSON after the preceding operation is complete.",
+    "Disconnect test covers queued replay returning HTTP412. No general claim for every direct-write/network/unmount combination.",
+    "LocalStorage Map stands in for browser persistence; quota/failure behavior and rendered accessibility announcements are not newly qualified.",
+    "No automatic conflict resolution/merge, full #103 acceptance, native acceptance, integration/main/PR readiness or release claim. No source retarget or product/issue/CI/main edit."
+  ],
+  "processCleanup": {
+    "testCommandsCompleted": true,
+    "typecheckCompleted": true,
+    "realHttpListenerOrAppOrGuiOrCaptureStarted": false,
+    "deferredTransportPromisesReleased": true,
+    "globalsRestoredAfterEach": true
+  },
+  "inputs": [
+    {
+      "path": "packages/email/src/agenda/Agenda.tsx",
+      "gitBlob": "6a69b0c4f30b4b918d7864075039b532f04ce2c4",
+      "canonicalBytes": 117160,
+      "canonicalSha256": "7ac0046a9eb8e0308b1932bd194e669829aea105837a5d3b96d3300150d15374",
+      "worktreeBytes": 119510,
+      "worktreeSha256": "7fc4f8ab554c5a07c617d74d05c6c8935f15bd92b229e84c18076bf653a5b8cb",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "packages/email/src/agenda/caldav.ts",
+      "gitBlob": "0ad2c1215615ec59dd4696a1bc47e5e97f4ff9cb",
+      "canonicalBytes": 29729,
+      "canonicalSha256": "8da5b2a92cca1e2818b469613fc96d272ba858199e1aea528df447963b126353",
+      "worktreeBytes": 30375,
+      "worktreeSha256": "c9f3dbbc4dca34616a6bb36340aa1b81af04b6218acefcc154cecb4ac9d72888",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "packages/email/src/agenda/caldav.test.ts",
+      "gitBlob": "466cedd82f7d15188ba757ee25132f6ad8b3b381",
+      "canonicalBytes": 37394,
+      "canonicalSha256": "ce296a71c50e3fe90716e2fe7b5627301abe62c31c3072d5a7777df478a022d8",
+      "worktreeBytes": 38026,
+      "worktreeSha256": "e0c83cf2152b5df6d9f4be1f4b7dbbd9e6c25e1296fbaf3a5b0674ea85ba3d4b",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "packages/email/src/agenda/ics.ts",
+      "gitBlob": "a4fac17573e4e9e9339615c6130c6e02f2daf3f4",
+      "canonicalBytes": 39004,
+      "canonicalSha256": "eba64e195c6f658ebfdf3d767e4de4976df99891c5ffa1d0d9c91f07e5fd973b",
+      "worktreeBytes": 39814,
+      "worktreeSha256": "9a72e8210f71f649edf7e5b82d9360fbef528f7b96521e309eb9c66b1c08e309",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "packages/email/src/agenda/opslag.ts",
+      "gitBlob": "8be0fbf9d0480eeb1bf94409a8e75c177cfe320f",
+      "canonicalBytes": 11619,
+      "canonicalSha256": "69e083f3ddbb15887eed5acf36ec95b9b6855c3168ea179d490a09c7f0e14163",
+      "worktreeBytes": 11891,
+      "worktreeSha256": "c8ff8466e22874557822082578c8d292419b6415a8a4e19a7ceecb6a850275bc",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "packages/email/src/agenda/model.ts",
+      "gitBlob": "6a57d6e0d2a7aedd99a4a6e57628a5ec20e34b6c",
+      "canonicalBytes": 28768,
+      "canonicalSha256": "bf965b3ceed325ddfe17ccc0e5760b3bbf8988a98a3cf400192d43540430dc0f",
+      "worktreeBytes": 29416,
+      "worktreeSha256": "3310f28e69ff15ecab06800352ffdebc1a16f93c0a228510c5e3ff64ac4a43ab",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/testopzet.ts",
+      "gitBlob": "4f3be93ed034d728149aaa96f482b2f1579f5b95",
+      "canonicalBytes": 316,
+      "canonicalSha256": "e55e995e172acc227f9e115e7ebd20701b97ec91b106b5d9f5cabfbea5767749",
+      "worktreeBytes": 325,
+      "worktreeSha256": "d678333d64c6d8b9d4ed0902e0067998bf989f8cf9f59e6f1b86202b9e058fe8",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "1f29bdfaf2a42d218e5714f20d44e75b42f764e1",
+      "canonicalBytes": 3108,
+      "canonicalSha256": "ca69ebc0b448f5e203d8e20fd8cf027333cdc4cedf45a58279ea2eb4b5c94a4c",
+      "worktreeBytes": 3189,
+      "worktreeSha256": "1b64831925f7bbb09869455e81ba8ed7ffe1f2f1e1ed065d3e0a30232bc8be34",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+      "canonicalBytes": 123574,
+      "canonicalSha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53",
+      "worktreeBytes": 127213,
+      "worktreeSha256": "84195767a8fa56f9244cb6015882149067d7a6ff74ca8c0bb6cf087225a8865e",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "vite.config.ts",
+      "gitBlob": "1f94da42c560f974230e9b534695df3de80c123d",
+      "canonicalBytes": 4255,
+      "canonicalSha256": "bb610fb8bd547c8e76690ec5c6c8d6efe39c6a701d66211a88f7fbb1463663b3",
+      "worktreeBytes": 4364,
+      "worktreeSha256": "b07b9dd9eb99d4888a667622938830f6c38c36f9d8fa64acd4e8f5ea8f1371e0",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "tsconfig.json",
+      "gitBlob": "05742ec03fec79527275f8e6be9282c72a022eaf",
+      "canonicalBytes": 548,
+      "canonicalSha256": "1e49a69b8ba8bb080eb9457075854b49a0b534bb6f094fc15e501a2b4c805e9b",
+      "worktreeBytes": 564,
+      "worktreeSha256": "fd7093f9c982ba9e633f064d89a926c2eb9c77bc51318d34deb06bef01422164",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/de/email.json",
+      "gitBlob": "02e6007f30102bb291619a40f0e2051186619809",
+      "canonicalBytes": 62608,
+      "canonicalSha256": "a2f4eaaf15ca9fbe1363e0d1505b367505b86ed211d2ee60b948610f0efd9177",
+      "worktreeBytes": 63900,
+      "worktreeSha256": "2494f39a77ca50ff0aabef6b8cd66c1f80f94ebd4aa70fb2e7e1bae0d248882e",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/en/email.json",
+      "gitBlob": "267b5611020163c657f28f9642754ef89d9cee5a",
+      "canonicalBytes": 57272,
+      "canonicalSha256": "f8944938e56033cedb452160c0993cc1c365ed4db15d0b29dea226529ea9bccc",
+      "worktreeBytes": 58564,
+      "worktreeSha256": "b00da6698b9784524f5fbee08d09b71c95f13a807b4b93109abe6e5dce85191f",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/es/email.json",
+      "gitBlob": "a831f50e2d2751db3faa9e4477db46a45342ad39",
+      "canonicalBytes": 62488,
+      "canonicalSha256": "2b1db3f68eab2ac7fece3550a3175630415ca400d64fcfe8c1c54f8f9ee4cc96",
+      "worktreeBytes": 63789,
+      "worktreeSha256": "9d9099e1df2331d09000705f7b6d93954c24fd3d52dbc3688050f29d77ba00b7",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/fr/email.json",
+      "gitBlob": "64f3fbd58ddc233fee7103ec89b3a117115a1957",
+      "canonicalBytes": 64946,
+      "canonicalSha256": "ac017c79232def05ae72cbb658df0be6a284de5ef6e8dfd80e34e5d7a2fc67e7",
+      "worktreeBytes": 66247,
+      "worktreeSha256": "0cefc1d8e9d8ba3caf2ed0bf7d2ddb9578aa6a4fab92ee02f24964212cbe128c",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/it/email.json",
+      "gitBlob": "0d995cd57b71c8a0923bbabd2b4b9fd0c75a0a26",
+      "canonicalBytes": 61777,
+      "canonicalSha256": "80d9ea5260ef1a5a4f73694169065df190def5b12c7a4b2d52bfc53ee9dac92a",
+      "worktreeBytes": 63078,
+      "worktreeSha256": "14c02c8f2dfa843bc3f93641f8b0208b3df08849f121b50216cc77f6fe1b7910",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/lo/email.json",
+      "gitBlob": "5d28f5cd48dd1cb768c93464d9ea81c8dfbba696",
+      "canonicalBytes": 100171,
+      "canonicalSha256": "dca3ba20598272671d79ee8d0cc719ff003fa365b7c3a6e9a5942c690a92bb9b",
+      "worktreeBytes": 101454,
+      "worktreeSha256": "c526329f3c6853c81a766e6e1d2e589db0e5392ee211a9bd7a023dcb50a8821f",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/nl/email.json",
+      "gitBlob": "7b10002eabc993577a483ac49cae5e4526b2f5b1",
+      "canonicalBytes": 59378,
+      "canonicalSha256": "919fa93da2bafa442c8aeca413c4b0b7eac1c4c64d7bf725d64c201412985245",
+      "worktreeBytes": 60670,
+      "worktreeSha256": "bbfa976157bb3f2492307419c25b13f72defeeb5aa892153166629d0e49d8f82",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/pt-BR/email.json",
+      "gitBlob": "11450f24777332c9e26076383d00ae355ad9e64c",
+      "canonicalBytes": 61857,
+      "canonicalSha256": "0ec6114c8e36c62b5bc6a9c1e05d291c49d5a1f5628816dc60f32a486334a9c3",
+      "worktreeBytes": 63158,
+      "worktreeSha256": "488a333378e71efab624b7d30e92c2190b54d2a86fd44e924dc73f82297904fb",
+      "worktreeForm": "uniformCRLF"
+    },
+    {
+      "path": "src/i18n/locales/zh-CN/email.json",
+      "gitBlob": "9f8fc2c0e1b89f3626af8659a979b1deb9c87700",
+      "canonicalBytes": 55344,
+      "canonicalSha256": "16653921104ff30ac14009284c11be0c596d59d426afc8271d85d61892394dbb",
+      "worktreeBytes": 56627,
+      "worktreeSha256": "4829b0ab16375711960bbef1b33209268981f215832bd7ae86f8006de1dccabb",
+      "worktreeForm": "uniformCRLF"
+    }
+  ],
+  "retainedFiles": [
+    {
+      "path": "proof/author-README.git.md",
+      "bytes": 3884,
+      "sha256": "4945015df18893c84e6324009b1f60d62617512eab86b2d85246b41f37587b32"
+    },
+    {
+      "path": "proof/author-trace.git.json",
+      "bytes": 1740,
+      "sha256": "4ca058b2f8dfcb305055fd69cf621bc6bb9f274bd0f51221e00618292249b029"
+    },
+    {
+      "path": "proof/caldav.json",
+      "bytes": 18232,
+      "sha256": "a05b1ff369a24647385eb2417f9f396119c1124f8c83ab309158cc351e299d9c"
+    },
+    {
+      "path": "proof/caller-setup-failure.json",
+      "bytes": 6458,
+      "sha256": "4875fd739215b2cca4b3a82eb75248197685cc13535c918c30eb8ea7acd2887f"
+    },
+    {
+      "path": "proof/caller-traces.json",
+      "bytes": 12050,
+      "sha256": "42c57fa6c6d7b54f45badc2dea172c09b934aa220ed29be458b8c11dfafdd06c"
+    },
+    {
+      "path": "proof/caller.json",
+      "bytes": 2503,
+      "sha256": "aba181d4581a09254e62908bdf442b80f6a05822d90e7770b4e02b8f363e4643"
+    },
+    {
+      "path": "proof/locales.json",
+      "bytes": 2884,
+      "sha256": "fd97d32377813770e37136931250bd5cca6506ce5815fdabc4bb1f3f452dff07"
+    },
+    {
+      "path": "proof/source-fragments.json",
+      "bytes": 11521,
+      "sha256": "cdd4ef9271adb89bbb3816d269e0b95d739218bfc41b3dcc8b082a7c588c72d2"
+    },
+    {
+      "path": "proof/targeted-final.json",
+      "bytes": 20278,
+      "sha256": "7aafe249fe99373c8f0b9758b8d5d0187dc2f62b54e89b19e78523b416a3d31f"
+    },
+    {
+      "path": "proof/tsc.exit",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "proof/tsc.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "reviewProbeSha256": "95a8b0f3514a5b7946466b2266c3133e4d2fa98380be1b27e0b66c60ffcb3a50"
+}

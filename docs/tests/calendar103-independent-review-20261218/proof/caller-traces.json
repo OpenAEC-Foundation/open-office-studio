@@ -1,0 +1,326 @@
+[
+  {
+    "case": "conflict-reload-other-delete",
+    "calls": [
+      {
+        "url": "https://dav.test/cal/work/a.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTAMP:20261218T100626Z\r\nDTSTART:20261218T090000Z\r\nDTEND:20261218T100000Z\r\nSUMMARY:Local\r\nLAST-MODIFIED:20261218T080000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/",
+        "methode": "REPORT",
+        "diepte": "1",
+        "inhoud": "<?xml version=\"1.0\" encoding=\"utf-8\"?><c:calendar-query xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name=\"VCALENDAR\"><c:comp-filter name=\"VEVENT\"><c:time-range start=\"20260531T230000Z\" end=\"20280102T000000Z\"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>",
+        "inhoudstype": "application/xml",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/a.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTAMP:20261218T100626Z\r\nDTSTART:20261218T090000Z\r\nDTEND:20261218T100000Z\r\nSUMMARY:Local\r\nLAST-MODIFIED:20261218T080000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/",
+        "methode": "REPORT",
+        "diepte": "1",
+        "inhoud": "<?xml version=\"1.0\" encoding=\"utf-8\"?><c:calendar-query xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name=\"VCALENDAR\"><c:comp-filter name=\"VEVENT\"><c:time-range start=\"20260531T230000Z\" end=\"20280102T000000Z\"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>",
+        "inhoudstype": "application/xml",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/b.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:b\r\nDTSTAMP:20261218T100626Z\r\nDTSTART:20261218T090000Z\r\nDTEND:20261218T100000Z\r\nSUMMARY:Other changed\r\nLAST-MODIFIED:20261218T080000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "account",
+        "gebruiker": "review"
+      }
+    ],
+    "afterConflict": {
+      "list": [
+        [
+          "b",
+          "Other",
+          "\"v1\""
+        ],
+        [
+          "a",
+          "Local",
+          "\"v1\""
+        ]
+      ],
+      "queue": [
+        {
+          "soort": "zet",
+          "kalender": "work",
+          "uid": "a",
+          "href": "https://dav.test/cal/work/a.ics",
+          "nieuw": false,
+          "etag": "\"v1\"",
+          "afspraken": [
+            {
+              "id": "a",
+              "titel": "Local",
+              "kalender": "work",
+              "heleDag": false,
+              "begin": "2026-12-18T10:00",
+              "eind": "2026-12-18T11:00",
+              "gewijzigd": "2026-12-18T08:00:00.000Z",
+              "bron": {
+                "href": "https://dav.test/cal/work/a.ics",
+                "etag": "\"v1\""
+              }
+            }
+          ],
+          "conflict": true
+        }
+      ],
+      "messages": [],
+      "status": {
+        "queue": {
+          "work": [
+            {
+              "soort": "zet",
+              "kalender": "work",
+              "uid": "a",
+              "href": "https://dav.test/cal/work/a.ics",
+              "nieuw": false,
+              "etag": "\"v1\"",
+              "afspraken": [
+                {
+                  "id": "a",
+                  "titel": "Local",
+                  "kalender": "work",
+                  "heleDag": false,
+                  "begin": "2026-12-18T10:00",
+                  "eind": "2026-12-18T11:00",
+                  "gewijzigd": "2026-12-18T08:00:00.000Z",
+                  "bron": {
+                    "href": "https://dav.test/cal/work/a.ics",
+                    "etag": "\"v1\""
+                  }
+                }
+              ],
+              "conflict": true
+            }
+          ]
+        },
+        "errors": {},
+        "busy": []
+      }
+    },
+    "final": {
+      "list": [
+        [
+          "b",
+          "Other changed",
+          "\"b2\""
+        ]
+      ],
+      "queue": [],
+      "messages": [],
+      "status": {
+        "queue": {
+          "work": []
+        },
+        "errors": {},
+        "busy": []
+      }
+    }
+  },
+  {
+    "case": "newer-etag-network",
+    "calls": [
+      {
+        "url": "https://dav.test/cal/work/a.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTAMP:20261218T100626Z\r\nDTSTART:20261218T090000Z\r\nDTEND:20261218T100000Z\r\nSUMMARY:First\r\nLAST-MODIFIED:20261218T080000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/a.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTAMP:20261218T100626Z\r\nDTSTART:20261218T090000Z\r\nDTEND:20261218T100000Z\r\nSUMMARY:Second\r\nLAST-MODIFIED:20261218T080000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v2\"",
+        "account": "account",
+        "gebruiker": "review"
+      }
+    ],
+    "final": {
+      "list": [
+        [
+          "a",
+          "Second",
+          "\"v1\""
+        ]
+      ],
+      "queue": [
+        {
+          "soort": "zet",
+          "kalender": "work",
+          "uid": "a",
+          "href": "https://dav.test/cal/work/a.ics",
+          "nieuw": false,
+          "etag": "\"v2\"",
+          "afspraken": [
+            {
+              "id": "a",
+              "titel": "Second",
+              "kalender": "work",
+              "heleDag": false,
+              "begin": "2026-12-18T10:00",
+              "eind": "2026-12-18T11:00",
+              "gewijzigd": "2026-12-18T08:00:00.000Z",
+              "bron": {
+                "href": "https://dav.test/cal/work/a.ics",
+                "etag": "\"v1\""
+              }
+            }
+          ]
+        }
+      ],
+      "messages": [],
+      "status": {
+        "queue": {
+          "work": [
+            {
+              "soort": "zet",
+              "kalender": "work",
+              "uid": "a",
+              "href": "https://dav.test/cal/work/a.ics",
+              "nieuw": false,
+              "etag": "\"v2\"",
+              "afspraken": [
+                {
+                  "id": "a",
+                  "titel": "Second",
+                  "kalender": "work",
+                  "heleDag": false,
+                  "begin": "2026-12-18T10:00",
+                  "eind": "2026-12-18T11:00",
+                  "gewijzigd": "2026-12-18T08:00:00.000Z",
+                  "bron": {
+                    "href": "https://dav.test/cal/work/a.ics",
+                    "etag": "\"v1\""
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "errors": {},
+        "busy": []
+      }
+    }
+  },
+  {
+    "case": "serialized-refresh-edit",
+    "calls": [
+      {
+        "url": "https://dav.test/cal/work/",
+        "methode": "REPORT",
+        "diepte": "1",
+        "inhoud": "<?xml version=\"1.0\" encoding=\"utf-8\"?><c:calendar-query xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name=\"VCALENDAR\"><c:comp-filter name=\"VEVENT\"><c:time-range start=\"20260531T230000Z\" end=\"20280102T000000Z\"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>",
+        "inhoudstype": "application/xml",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/a.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTAMP:20261218T100626Z\r\nDTSTART:20261218T090000Z\r\nDTEND:20261218T100000Z\r\nSUMMARY:Local\r\nLAST-MODIFIED:20261218T080000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/a.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTAMP:20261218T100626Z\r\nDTSTART:20261218T090000Z\r\nDTEND:20261218T100000Z\r\nSUMMARY:Later\r\nLAST-MODIFIED:20261218T080000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v2\"",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/",
+        "methode": "REPORT",
+        "diepte": "1",
+        "inhoud": "<?xml version=\"1.0\" encoding=\"utf-8\"?><c:calendar-query xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name=\"VCALENDAR\"><c:comp-filter name=\"VEVENT\"><c:time-range start=\"20260531T230000Z\" end=\"20280102T000000Z\"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>",
+        "inhoudstype": "application/xml",
+        "account": "account",
+        "gebruiker": "review"
+      }
+    ],
+    "final": {
+      "list": [
+        [
+          "a",
+          "Later",
+          "\"v3\""
+        ]
+      ],
+      "queue": [],
+      "messages": [],
+      "status": {
+        "queue": {
+          "work": []
+        },
+        "errors": {},
+        "busy": []
+      }
+    }
+  },
+  {
+    "case": "disconnect-awaited-replay",
+    "calls": [
+      {
+        "url": "https://dav.test/cal/work/",
+        "methode": "REPORT",
+        "diepte": "1",
+        "inhoud": "<?xml version=\"1.0\" encoding=\"utf-8\"?><c:calendar-query xmlns:d=\"DAV:\" xmlns:c=\"urn:ietf:params:xml:ns:caldav\"><d:prop><d:getetag/><c:calendar-data/></d:prop><c:filter><c:comp-filter name=\"VCALENDAR\"><c:comp-filter name=\"VEVENT\"><c:time-range start=\"20260531T230000Z\" end=\"20280102T000000Z\"/></c:comp-filter></c:comp-filter></c:filter></c:calendar-query>",
+        "inhoudstype": "application/xml",
+        "account": "account",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/work/a.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:a\r\nDTSTAMP:20261218T100626Z\r\nDTSTART:20261218T090000Z\r\nDTEND:20261218T100000Z\r\nSUMMARY:Local\r\nLAST-MODIFIED:20261218T080000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "account",
+        "gebruiker": "review"
+      }
+    ],
+    "final": {
+      "list": [],
+      "queue": [],
+      "messages": [],
+      "status": {
+        "queue": {
+          "work": []
+        },
+        "errors": {},
+        "busy": []
+      }
+    }
+  }
+]

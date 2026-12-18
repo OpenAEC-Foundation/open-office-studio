@@ -1,0 +1,72 @@
+{
+  "sourcePath": "packages/email/src/agenda/Agenda.tsx",
+  "sourceSha256": "7fc4f8ab554c5a07c617d74d05c6c8935f15bd92b229e84c18076bf653a5b8cb",
+  "queueInitializer": "() => Object.fromEntries(kalenders.filter((k) => k.caldav).map((k) => [k.id, leesWachtrij(k.id)]))",
+  "fragments": [
+    {
+      "line": 275,
+      "text": "function zetKalenders(nieuw: Kalender[]) {\r\n    kalendersRef.current = nieuw;\r\n    setKalenders(nieuw);\r\n    if (!bewaarKalenders(nieuw)) props.melding(t(\"agenda.saveFailed\"));\r\n  }",
+      "sha256": "acfa010e4752c86b46ff1ae195e9937640a4c35c54bca3fabbd1b8d2f60a1334"
+    },
+    {
+      "line": 280,
+      "text": "const kalenderNaam = (k: Kalender) => k.naam || t(\"agenda.localCalendar\");",
+      "sha256": "14b413f791426dff8a6dcdacd97266bbf4a708ed8f04de2b193776785dd917c6"
+    },
+    {
+      "line": 395,
+      "text": "const inRij = (taak: () => Promise<unknown>) => (rij.current = rij.current.then(taak, taak));",
+      "sha256": "137bdff2b08a58fe0e9c1f619221c00f1fd4034aa8e2ebc1bf5c15504ba712ea"
+    },
+    {
+      "line": 406,
+      "text": "function zetStil(maak: (huidig: Afspraak[]) => Afspraak[]) {\r\n    const nieuw = maak(lijst.current);\r\n    if (nieuw === lijst.current) return;\r\n    lijst.current = nieuw;\r\n    setAfspraken(nieuw);\r\n    if (!bewaarAfspraken(nieuw)) recent.current.melding(t(\"agenda.saveFailed\"));\r\n  }",
+      "sha256": "2daf9a83d2650453160ae7d1a4f8e19d90181b08e45d3050ed4d7e08e84919f1"
+    },
+    {
+      "line": 413,
+      "text": "const accountVan = (k: Kalender | undefined) => accounts.current.find((a) => a.id === k?.caldav?.account);",
+      "sha256": "e12880dd0d3ab16b2610fc05eede6755320387bda2a619f6f8f236b834290633"
+    },
+    {
+      "line": 419,
+      "text": "const rijVan = (id: string) => {\r\n    if (!wachtrij.current.has(id)) wachtrij.current.set(id, leesWachtrij(id));\r\n    return wachtrij.current.get(id)!;\r\n  };",
+      "sha256": "33bfaba8eae201351c5092039583dfa7051a1a064089470e6464b0e8806e6006"
+    },
+    {
+      "line": 423,
+      "text": "function zetRij(id: string, rij: Serverbewerking[]) {\r\n    wachtrij.current.set(id, rij);\r\n    if (!bewaarWachtrij(id, rij)) recent.current.melding(t(\"agenda.saveFailed\"));\r\n    setWachtrijStatus((w) => ({ ...w, [id]: rij }));\r\n  }",
+      "sha256": "e1bec030e11f96a6d49489e5130be48f18b0783b4160fdd4d06fbcda6ed7619e"
+    },
+    {
+      "line": 430,
+      "text": "async function haalKalender(id: string, luid: boolean) {\r\n    const k = kalendersRef.current.find((x) => x.id === id);\r\n    const account = accountVan(k);\r\n    if (!k || !account) return;\r\n    const bereik = { van: plusDagen(getoond.current.van, -183), tot: plusDagen(getoond.current.tot, 366) };\r\n    const verzoek = Symbol();\r\n    lopendeOphaling.current.set(id, verzoek);\r\n    const actueel = () => {\r\n      const huidig = kalendersRef.current.find((x) => x.id === id);\r\n      return lopendeOphaling.current.get(id) === verzoek &&\r\n        huidig?.caldav?.href === k.caldav?.href && accountVan(huidig) === account;\r\n    };\r\n    setBezig((b) => b.includes(id) ? b : [...b, id]);\r\n    try {\r\n      const inhoud = await haalAfspraken(stuurViaSchil, account, k, bereik);\r\n      // Een oud antwoord mag een nieuwere periode of herstelde verbinding niet overschrijven.\r\n      if (!actueel()) return;\r\n      // Intussen is er iets gewijzigd: eerst dat schrijven, dan opnieuw ophalen.\r\n      if (wachtend.current) return void inRij(() => haalRef.current(id, luid));\r\n      setServerFout(({ [id]: _weg, ...rest }) => rest);\r\n      // Wat nog in de wachtrij staat, gaat voor: ophalen overschrijft het niet.\r\n      const rij = rijVan(id);\r\n      const wacht = new Set(rij.map((b) => b.uid));\r\n      for (const a of inhoud.afspraken) if (a.bron && !wacht.has(a.id.split(\"#\")[0])) versies.current.set(a.bron.href, a.bron.etag ?? \"\");\r\n      opgehaald.current[id] = { van: bereik.van.getTime(), tot: bereik.tot.getTime() };\r\n      zetStil(l => verversKalender(l, id, inhoud, rij));\r\n      // De server is er weer: wat nog wachtte, gaat er nu heen.\r\n      if (rij.length) await leegWachtrij(id);\r\n    } catch (fout) {\r\n      if (!actueel()) return;\r\n      setServerFout((f) => ({ ...f, [id]: fout as CaldavFout }));\r\n      if (luid) recent.current.melding(`${kalenderNaam(k)}: ${caldavFoutTekst(t, fout)}`);\r\n    } finally {\r\n      if (lopendeOphaling.current.get(id) === verzoek) {\r\n        lopendeOphaling.current.delete(id);\r\n        setBezig((b) => b.filter((x) => x !== id));\r\n      }\r\n    }\r\n  }",
+      "sha256": "3f05cd7a50e6517cfd06f81207da791fb24ae660de3a23ffb288aed7f94cc8b5"
+    },
+    {
+      "line": 474,
+      "text": "async function schrijfNaarServer(b: Serverbewerking, verplaatsing: boolean, uitRij = false): Promise<\"gelukt\" | \"conflict\" | \"netwerk\" | \"fout\"> {\r\n    const k = kalendersRef.current.find((x) => x.id === b.kalender);\r\n    const account = accountVan(k);\r\n    if (!k || !account) return \"fout\";\r\n    // Directe wijzigingen volgen eerdere geslaagde schrijfacties. Een offline bewerking houdt haar eigen versie.\r\n    const bekend = uitRij ? undefined : versies.current.get(b.href);\r\n    if (b.soort === \"wis\" && b.nieuw && bekend === undefined) return \"gelukt\";\r\n    const nu: Serverbewerking = { ...b, nieuw: b.nieuw && bekend === undefined, etag: bekend ?? b.etag };\r\n    if (!nu.etag) delete nu.etag;\r\n    const titel = (b.afspraken[0]?.titel ?? \"\") || t(\"agenda.noTitle\");\r\n    try {\r\n      const na = await schrijf(stuurViaSchil, account, nu, zoneRef.current || undefined);\r\n      // Een offline wijziging blijft lokaal beschikbaar met haar oorspronkelijke ETag.\r\n      if (uitRij && na.soort === \"conflict\" && b.soort === \"zet\") return \"conflict\";\r\n      if (na.soort === \"conflict\" || (b.soort === \"zet\" && !na.etag)) {\r\n        // Conflict, of de server gaf geen versie terug: het item opnieuw lezen.\r\n        const vanServer = await haalItem(stuurViaSchil, account, b.kalender, b.href);\r\n        const bron = vanServer?.[0]?.bron;\r\n        if (bron) versies.current.set(bron.href, bron.etag ?? \"\");\r\n        else versies.current.delete(b.href);\r\n        zetStil((l) => metItem(l, b.kalender, b.uid, vanServer ?? []));\r\n        if (na.soort === \"conflict\") {\r\n          recent.current.melding(`${kalenderNaam(k)}: ${t(\"agenda.caldav.conflict\", { title: titel })}`);\r\n          return \"conflict\";\r\n        }\r\n      } else if (b.soort === \"wis\") versies.current.delete(b.href);\r\n      else {\r\n        versies.current.set(b.href, na.etag!);\r\n        zetStil((l) => metBron(l, b.kalender, b.uid, { href: b.href, etag: na.etag }));\r\n      }\r\n      return \"gelukt\";\r\n    } catch (fout) {\r\n      if (fout === \"netwerk\" && !verplaatsing) {\r\n        // Bewaar de werkelijk gebruikte versie, ook na een eerdere geslaagde wijziging.\r\n        if (!uitRij) zetRij(b.kalender, inWachtrij(rijVan(b.kalender), nu));\r\n        return \"netwerk\";\r\n      }\r\n      // De naam van de agenda erbij: bij een verplaatsing is anders niet te zien welke het was (#96).\r\n      recent.current.melding(`${kalenderNaam(k)}: ${t(\"agenda.caldav.writeFailed\", { title: titel, detail: caldavFoutTekst(t, fout) })}`);\r\n      if (!uitRij) await haalKalender(b.kalender, false);\r\n      return \"fout\";\r\n    }\r\n  }",
+      "sha256": "d72b6403000442ddc8eaffb8df2ad692ad68cd8df41e4d521800f03d6718f21d"
+    },
+    {
+      "line": 518,
+      "text": "async function leegWachtrij(id: string): Promise<boolean> {\r\n    let opnieuwOphalen = false;\r\n    const online = await verwerkWachtrij(() => rijVan(id), (rij) => zetRij(id, rij), async (b) => {\r\n      const uitkomst = await schrijfNaarServer(b, false, true);\r\n      if (uitkomst === \"fout\") opnieuwOphalen = true;\r\n      return uitkomst;\r\n    });\r\n    // Haal pas na verwerking op, anders probeert haalKalender dezelfde rij opnieuw.\r\n    if (opnieuwOphalen && online) await haalKalender(id, false);\r\n    return online;\r\n  }",
+      "sha256": "d98a8be639959770e99f2153acf524dfcfb72169765fe5c41fe92f1081dc73aa"
+    },
+    {
+      "line": 530,
+      "text": "async function voerUit(b: Serverbewerking, verplaatsing: boolean): Promise<boolean> {\r\n    // Wacht er nog iets voor deze agenda, dan eerst dat: zo blijft de volgorde van de wijzigingen goed.\r\n    if (!verplaatsing && rijVan(b.kalender).length) {\r\n      const online = await leegWachtrij(b.kalender);\r\n      const rij = rijVan(b.kalender);\r\n      if (!online || rij.some((x) => x.uid === b.uid && x.conflict)) {\r\n        zetRij(b.kalender, inWachtrij(rij, b));\r\n        return false;\r\n      }\r\n    }\r\n    const uitkomst = await schrijfNaarServer(b, verplaatsing);\r\n    if (uitkomst === \"fout\") geweigerd.current.add(`${b.kalender}\\n${b.uid}`);\r\n    return uitkomst === \"gelukt\";\r\n  }",
+      "sha256": "123aadc550aeefc67671379494a9dbdc0af81586a4478c4319560accc4a61d01"
+    },
+    {
+      "line": 545,
+      "text": "naarServer.current = (oud, nieuw) => {\r\n    const bewerkingen = syncBewerkingen(oud, nieuw, kalendersRef.current);\r\n    if (!bewerkingen.length) return;\r\n    // Uit een lokale agenda naar een serveragenda gesleept: weigert de server, dan gaat de afspraak terug (#96).\r\n    const lokaal = lokaleHerkomst(oud, nieuw, bewerkingen);\r\n    wachtend.current += bewerkingen.length;\r\n    void inRij(async () => {\r\n      try {\r\n        // Eerst schrijven, dan weghalen; een mislukte verplaatsing zet de afspraak terug in de oude agenda (#96).\r\n        const terug = await voerOpVolgordeUit(bewerkingen, voerUit);\r\n        for (const w of terug) zetStil((l) => terugNaVerplaatsing(l, w));\r\n        for (const h of lokaal) {\r\n          if (!geweigerd.current.delete(`${h.naar}\\n${h.uid}`)) continue;\r\n          zetStil((l) => [...l.filter((a) => !(a.kalender === h.naar && a.id.split(\"#\")[0] === h.uid)), ...h.afspraken]);\r\n        }\r\n      } finally {\r\n        wachtend.current -= bewerkingen.length;\r\n      }\r\n    });\r\n  };",
+      "sha256": "41caf3a53d948a6905936172da9c9d3a5ef7983cad4e0feb67cbe2a118195ac7"
+    },
+    {
+      "line": 593,
+      "text": "async function ontkoppel(k: Kalender) {\r\n    const keuze = await vraag({\r\n      titel: kalenderNaam(k),\r\n      tekst: t(\"agenda.caldav.removeText\", { name: kalenderNaam(k) }),\r\n      knoppen: [\r\n        { waarde: \"nee\", label: t(\"common:cancel\") },\r\n        { waarde: \"ja\", label: t(\"common:delete\"), soort: \"gevaar\" },\r\n      ],\r\n      annuleer: \"nee\",\r\n    });\r\n    if (keuze !== \"ja\") return;\r\n    const over = kalendersRef.current.filter((x) => x.id !== k.id);\r\n    zetKalenders(over);\r\n    // Eerdere standen bevatten deze afspraken nog: ongedaan maken zou ze als lokale afspraken terugzetten.\r\n    ongedaan.current = [];\r\n    zetStil((l) => l.filter((a) => a.kalender !== k.id));\r\n    delete opgehaald.current[k.id];\r\n    zetRij(k.id, []);\r\n    setServerFout(({ [k.id]: _weg, ...rest }) => rest);\r\n    const account = k.caldav!.account;\r\n    if (!over.some((x) => x.caldav?.account === account)) {\r\n      accounts.current = accounts.current.filter((a) => a.id !== account);\r\n      bewaarCaldavAccounts(accounts.current);\r\n      void wisCaldavWachtwoord(account);\r\n    }\r\n  }",
+      "sha256": "fe5ef040ef27dd5cd5cd0c17f1ba52a3f9ed9b3f33c066ef5c094ac9262557a5"
+    }
+  ]
+}
