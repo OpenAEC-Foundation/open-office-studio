@@ -70,7 +70,9 @@ export function decodeerEntiteiten(tekst: string) {
         return "�";
       return String.fromCodePoint(getal);
     }
-    return ENTITEITEN[code] ?? ENTITEITEN[code.toLowerCase()] ?? geheel;
+    if (Object.hasOwn(ENTITEITEN, code)) return ENTITEITEN[code];
+    const klein = code.toLowerCase();
+    return Object.hasOwn(ENTITEITEN, klein) ? ENTITEITEN[klein] : geheel;
   });
 }
 
