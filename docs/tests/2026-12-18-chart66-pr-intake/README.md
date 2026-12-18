@@ -1,0 +1,11 @@
+# Chart 66 test-only PR preparation
+
+Fresh `origin/main` on 18 December is still `75cf4eaf6612afc769c03cad7110a9a363c304ca` (tree `e0a95820030b3187374f77d8e128c10fe394c32d`, version `2026.51.1`). A new branch, `codex/chart66-test-only-20261218`, starts there and takes the exact test/evidence commit `6eeabf85a93e806694f0db982f0f3e85201d88ab` as `d0c3a10272100e6dbb1026f84d61ed9a04d733ee`. Both have the exact same complete tree `a7086b4b3cae3173c33935957c5c49c1ccbc04ca`. This preparation adds documentation only.
+
+The 15 December 36-test result and TypeScript exit 0 therefore apply to the exact same application, lock, WASM and test bytes. They were not rerun or relabelled as fresh execution. On 18 December, whole-tree equality and every indexed original evidence file were verified again, and the retained-byte Python ZIP/XML verifier passed. See [the retained evidence](../2026-12-15-chart66-default-engine-roundtrip/README.md).
+
+Current repository `AGENTS.md` and issue 66's body were read. Open PRs 116, 317, 446 and 450 contain no competing claim to this exact test. Open and closed PR searches and the relevant merged PR bodies (202, 335 and the chart-preservation results) distinguish earlier source-range fixes, kernel trendline changes and OpenDocument protection from this added default-vendor XLSX save/fresh-engine preservation invariant. No issue was created or changed; no new bug was reproduced. The draft uses `Refs #66`; full issue acceptance remains open.
+
+This is one added test and its small original evidence, with no production, dependency, WASM, workflow or configuration change. It does not execute the application's additional `werkboekBytes` preservation layers, browser routes or native apps, nor qualify rendering or ODS. Existing results are local Windows Node/WASM evidence, not three-platform UI results. Any applicable normal PR/platform checks remain the integration coordinator's responsibility. No CI dispatch, browser, native host, app build, GUI or merge was performed for this preparation.
+
+The checkout is a Git worktree under `C:/Users/alper/.codex/worktrees/chart66-draft-20261218/open-office-studio`. No Desktop worktree attachment tool is exposed in this session; the Git worktree registration and explicit path are available to the coordinator. Old branches and receipts remain intact.
