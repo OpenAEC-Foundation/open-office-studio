@@ -1,0 +1,35 @@
+{
+  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "previous": "afaa9a6ad0b2f6784366bbaf3963816eda257647",
+  "platform": "win32",
+  "node": "v24.24.0",
+  "sdk": "@betteroffice/docx 0.5.1",
+  "commands": [
+    "pnpm install --frozen-lockfile --offline --ignore-scripts",
+    "node node_modules/vitest/vitest.mjs run src/samen --reporter=json --outputFile=.local/docx394-reconnect/vitest.json",
+    "node node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false"
+  ],
+  "tscExit": 0,
+  "passed": 17,
+  "failed": 0,
+  "vitestSha256": "d66c23664abc3cf1d25f40e344575196cd52bfb346065b8c75f6fb3c050c0b1b",
+  "testSha256": "5f39039fb8ddfc1b3a435fddf95807b6b25deef980c94558eaa8a52fa9cc4db5",
+  "fixtureSha256": "d9086d4aa437d814620135a6dffb06ff940a9dbf5c34a6589d537d9112c41f74",
+  "cases": [
+    {
+      "title": "herstelt dezelfde DOCX-sessie na twee externe edits, met offline edit: false (#394)",
+      "status": "passed"
+    },
+    {
+      "title": "herstelt dezelfde DOCX-sessie na twee externe edits, met offline edit: true (#394)",
+      "status": "passed"
+    }
+  ],
+  "checks": [
+    "C verliest de verbinding via close met lege wachtrij. A en B wijzigen achtereenvolgens de tekst. Alleen in de tweede variant voegt C offline tekst vooraan toe.",
+    "C mist aantoonbaar de online updates. De tussentijdse DOCX van B bevat alleen de online tekst.",
+    "Na open op dezelfde provider hebben A, B en C exact dezelfde verwachte alinea. A en C missen over en weer geen updates.",
+    "Zowel C als A slaat op. Beide DOCX-bestanden zijn zonder gedeelde toestand opnieuw geopend en bevatten elke bijdrage exact eenmaal."
+  ],
+  "limits": "Lokale geheugenrelay met echte DOCX-engine en providers. Geen echte werkplek, browser, native bediening, serveropslag, pakketverlies tijdens overdracht of conflicten op dezelfde tekstpositie getest."
+}
