@@ -1,0 +1,184 @@
+{
+  "status": "PASS_BOUNDED_SOURCE_AND_AUTOMATIC_ROUNDTRIP_COMPOSITION",
+  "findings": [],
+  "date": "2026-12-18",
+  "reviewedLeaf": "f1df6816e4c0cf76c5efb3256c5e5aa633c8d2cd",
+  "reviewedParent": "075767a288fc0d301e4367db5e8cc50cb2c05b30",
+  "mainCompositionBase": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+  "mainTree": "4cf6f20aee383918422e28ad7757b47dac1e1f3c",
+  "productFilesWritten": false,
+  "reviewMechanism": "Read-only exact-Git Vite source/test overlay; all other source main including #103; no whole old-branch replacement",
+  "tests": {
+    "combined": {
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0,
+      "composition": "27 leaf file-layer +48 main CalDAV +5 independent direct-production probes",
+      "TZ": "UTC requested"
+    },
+    "focusedNewYork": {
+      "passed": 10,
+      "failed": 0,
+      "filtered": 22,
+      "actualIntlTimezone": "America/New_York",
+      "januaryOffsetMinutes": 300
+    },
+    "focusedTokyo": {
+      "passed": 10,
+      "failed": 0,
+      "filtered": 22,
+      "actualIntlTimezone": "Asia/Tokyo",
+      "januaryOffsetMinutes": -540
+    },
+    "parentNegativeControl": {
+      "expectedFailures": 2,
+      "passed": 0,
+      "filtered": 24,
+      "interpretation": "Extra original timed slot/day returns at parent; leaf fixes both."
+    }
+  },
+  "conclusions": [
+    "RECURRENCE-ID type and zone follow the original master; changed DTSTART/DTEND retain changed occurrence semantics.",
+    "Both cross-type transitions roundtrip with exact three-occurrence arrays and original keys, without duplicate EXDATE.",
+    "Detached keys retain value type and internal identity; original literal TZID is not claimed when master metadata is unavailable.",
+    "Existing file-layer recurrence/zone/status/sequence variants remain green.",
+    "Current-main #103 CalDAV writer serializes both mixed-type groups correctly; persisted 412 conflicts preserve keys/ETag and do not auto-retry.",
+    "Main #103 Agenda/caldav bytes equal independently reviewed 15fb5671; this review does not duplicate or replace that caller review."
+  ],
+  "limits": [
+    "Windows Node automatic source-composition tests only; no GUI/native/browser/CI/live CalDAV or cross-OS/interoperability acceptance.",
+    "No independent full228/TSC rerun claimed; author report remains author evidence.",
+    "Read-only overlay is not an assembled/built platform candidate. Only the isolated leaf delta should be integrated; the old branch as a whole omits other merged work.",
+    "No claim of all #94/#98 behavior, arbitrary custom TZIDs, shared windows or remote implementation behavior."
+  ],
+  "cleanup": {
+    "commandsCompleted": true,
+    "globalsRestoredAfterEach": true,
+    "noRealNetworkListenerOrAppOrGUIOrCapture": true
+  },
+  "inputs": [
+    {
+      "path": "packages/email/src/agenda/ics.ts",
+      "effectiveRef": "f1df6816e4c0cf76c5efb3256c5e5aa633c8d2cd",
+      "gitBlob": "561110b46fbb65c57948809062ec08589d6ae56e",
+      "bytes": 39665,
+      "sha256": "2dd6c662ca211814036f058aa3d414854b041ca64932fe69cbd6a2d7a467d817"
+    },
+    {
+      "path": "packages/email/src/agenda/bestandslaag.test.ts",
+      "effectiveRef": "f1df6816e4c0cf76c5efb3256c5e5aa633c8d2cd",
+      "gitBlob": "7776e3725926463fbbd5c941c5d861cbbd3b664b",
+      "bytes": 23439,
+      "sha256": "fca76266a8f28376286cdf49820eea21434f4b27027b5b22e03120a8ea7a3420"
+    },
+    {
+      "path": "packages/email/src/agenda/caldav.ts",
+      "effectiveRef": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+      "gitBlob": "0ad2c1215615ec59dd4696a1bc47e5e97f4ff9cb",
+      "bytes": 29729,
+      "sha256": "8da5b2a92cca1e2818b469613fc96d272ba858199e1aea528df447963b126353"
+    },
+    {
+      "path": "packages/email/src/agenda/Agenda.tsx",
+      "effectiveRef": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+      "gitBlob": "6a69b0c4f30b4b918d7864075039b532f04ce2c4",
+      "bytes": 117160,
+      "sha256": "7ac0046a9eb8e0308b1932bd194e669829aea105837a5d3b96d3300150d15374"
+    },
+    {
+      "path": "packages/email/src/agenda/model.ts",
+      "effectiveRef": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+      "gitBlob": "6a57d6e0d2a7aedd99a4a6e57628a5ec20e34b6c",
+      "bytes": 28768,
+      "sha256": "bf965b3ceed325ddfe17ccc0e5760b3bbf8988a98a3cf400192d43540430dc0f"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "effectiveRef": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+      "gitBlob": "020d691135bbf71ce4fa9e380c2f667bee408f6d",
+      "bytes": 123574,
+      "sha256": "e33a6acff9e7bf90729d0993f3613aada071d1101ddeec647c6e15c1c7ef7f53"
+    },
+    {
+      "path": "package.json",
+      "effectiveRef": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+      "gitBlob": "6dd8b45ce03310f2f92f01ad23f3c4e69f311faf",
+      "bytes": 3108,
+      "sha256": "b9d236a3533b8f3a85cc0c8dc1eb216f2aeb50909c1783aba6bf3e081e208a1b"
+    },
+    {
+      "path": "vite.config.ts",
+      "effectiveRef": "ab7c5243ef3d053ee666ec4d729b873336e532d0",
+      "gitBlob": "1f94da42c560f974230e9b534695df3de80c123d",
+      "bytes": 4255,
+      "sha256": "bb610fb8bd547c8e76690ec5c6c8d6efe39c6a701d66211a88f7fbb1463663b3"
+    }
+  ],
+  "retainedFiles": [
+    {
+      "path": "proof/combined-utc.json",
+      "bytes": 30581,
+      "sha256": "14ba9422d0c5768ba28124904b1780805c5741ffd4e0e8dfd37727d96ff653a1"
+    },
+    {
+      "path": "proof/counter-America_New_York.json",
+      "bytes": 16407,
+      "sha256": "129df0aace2fddfaa7dfdb67b9c0830fc8c3946b17dc5b8b8419fc72c25ba9ba"
+    },
+    {
+      "path": "proof/counter-Asia_Tokyo.json",
+      "bytes": 16407,
+      "sha256": "ea7f96d597cab8d27cac48e5157ea2339c651fc0e75fd2edb43703b6202dac1e"
+    },
+    {
+      "path": "proof/counter-UTC.json",
+      "bytes": 16407,
+      "sha256": "f5645c1f5b7f0113df9ff87e3eae4fef9683a6641e1fc4f76e4e067c1d7d95f2"
+    },
+    {
+      "path": "proof/focused-newyork.json",
+      "bytes": 12173,
+      "sha256": "388aa7e46ae27206b8fd3e9a87b84bbdaa759fb591e86b785ed03c4510d5b3cd"
+    },
+    {
+      "path": "proof/focused-tokyo.json",
+      "bytes": 12171,
+      "sha256": "02b97af55ab3dd1c272de37971a72b601c2d1874c404c1d1d924e36e5bf0ff22"
+    },
+    {
+      "path": "proof/isolated-two-file-delta-on-ab7c.patch",
+      "bytes": 8811,
+      "sha256": "b5bdf97af626d5ba72b5e448b969a5f86c34db21e09911283db68d2b10399b17"
+    },
+    {
+      "path": "proof/overlay-current-America_New_York.json",
+      "bytes": 2109,
+      "sha256": "19a20d21f464039b15b88cdfbd231aa946cf6bc25a024f1e662fe351206b5f09"
+    },
+    {
+      "path": "proof/overlay-current-Asia_Tokyo.json",
+      "bytes": 2098,
+      "sha256": "114c4eb4dd4ed7540572ff5341c14b186852bbf705c1fb3d9aa9bba9389e0317"
+    },
+    {
+      "path": "proof/overlay-parent-UTC.json",
+      "bytes": 2080,
+      "sha256": "482550eb54b8d3ed28d166fcd4fe21ac7dbe3bc500e9821f246599e747dda173"
+    },
+    {
+      "path": "proof/overlay.json",
+      "bytes": 1967,
+      "sha256": "e7abb71866bac111c5b82af135e5a5c3b4331631295da846bf8dcea9d29a8700"
+    },
+    {
+      "path": "proof/parent-red.json",
+      "bytes": 13596,
+      "sha256": "b9b5ad8441a97ba63b6ca1cdebfe9c61d6a7571be5509b3c810c7116b4d5a614"
+    },
+    {
+      "path": "proof/reviewed-leaf.patch",
+      "bytes": 4973,
+      "sha256": "79c5acd396ab786033b65cba2fc422d390fc7b3437df9ecac73c0788b7bee1cf"
+    }
+  ]
+}

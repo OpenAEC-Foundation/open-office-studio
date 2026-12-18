@@ -1,0 +1,232 @@
+[
+  {
+    "fixture": "timed-to-date",
+    "zone": "Asia/Tokyo",
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Europe/Amsterdam\r\nBEGIN:DAYLIGHT\r\nDTSTART:19700328T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nDTSTART:19701031T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113424Z\r\nDTSTART;TZID=Europe/Amsterdam:20270321T090000\r\nDTEND;TZID=Europe/Amsterdam:20270321T100000\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113424Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113424Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000\r\nDTSTART;VALUE=DATE:20270329\r\nDTEND;VALUE=DATE:20270330\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113424Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "occurrences": [
+      "2027-03-21T08:00:00.000Z",
+      "2027-03-29",
+      "2027-04-04T07:00:00.000Z"
+    ]
+  },
+  {
+    "fixture": "timed-to-date",
+    "zone": "UTC",
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Europe/Amsterdam\r\nBEGIN:DAYLIGHT\r\nDTSTART:19700328T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nDTSTART:19701031T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;TZID=Europe/Amsterdam:20270321T090000\r\nDTEND;TZID=Europe/Amsterdam:20270321T100000\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000\r\nDTSTART;VALUE=DATE:20270329\r\nDTEND;VALUE=DATE:20270330\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "occurrences": [
+      "2027-03-21T08:00:00.000Z",
+      "2027-03-29",
+      "2027-04-04T07:00:00.000Z"
+    ]
+  },
+  {
+    "fixture": "timed-to-date",
+    "zone": null,
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Europe/Amsterdam\r\nBEGIN:DAYLIGHT\r\nDTSTART:19700328T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nDTSTART:19701031T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;TZID=Europe/Amsterdam:20270321T090000\r\nDTEND;TZID=Europe/Amsterdam:20270321T100000\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000\r\nDTSTART;VALUE=DATE:20270329\r\nDTEND;VALUE=DATE:20270330\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "occurrences": [
+      "2027-03-21T08:00:00.000Z",
+      "2027-03-29",
+      "2027-04-04T07:00:00.000Z"
+    ]
+  },
+  {
+    "fixture": "date-to-timed",
+    "zone": "Asia/Tokyo",
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Asia/Tokyo\r\nBEGIN:STANDARD\r\nDTSTART:19700101T000000\r\nTZOFFSETFROM:+0900\r\nTZOFFSETTO:+0900\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;VALUE=DATE:20271024\r\nDTEND;VALUE=DATE:20271025\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;VALUE=DATE:20271031\r\nDTSTART;TZID=Asia/Tokyo:20271101T200000\r\nDTEND;TZID=Asia/Tokyo:20271101T210000\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "occurrences": [
+      "2027-10-24",
+      "2027-11-01T11:00:00.000Z",
+      "2027-11-07"
+    ]
+  },
+  {
+    "fixture": "date-to-timed",
+    "zone": "UTC",
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;VALUE=DATE:20271024\r\nDTEND;VALUE=DATE:20271025\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;VALUE=DATE:20271031\r\nDTSTART:20271101T110000Z\r\nDTEND:20271101T120000Z\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "occurrences": [
+      "2027-10-24",
+      "2027-11-01T11:00:00.000Z",
+      "2027-11-07"
+    ]
+  },
+  {
+    "fixture": "date-to-timed",
+    "zone": null,
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;VALUE=DATE:20271024\r\nDTEND;VALUE=DATE:20271025\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;VALUE=DATE:20271031\r\nDTSTART:20271101T200000\r\nDTEND:20271101T210000\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "occurrences": [
+      "2027-10-24",
+      "2027-11-01T11:00:00.000Z",
+      "2027-11-07"
+    ]
+  },
+  {
+    "detached": "timed-to-date",
+    "zone": "Asia/Tokyo",
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Asia/Tokyo\r\nBEGIN:STANDARD\r\nDTSTART:19700101T000000\r\nTZOFFSETFROM:+0900\r\nTZOFFSETTO:+0900\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;TZID=Asia/Tokyo:20270328T160000\r\nDTSTART;VALUE=DATE:20270329\r\nDTEND;VALUE=DATE:20270330\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "id": "review@test#2027-03-28T16:00"
+  },
+  {
+    "detached": "timed-to-date",
+    "zone": "UTC",
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID:20270328T070000Z\r\nDTSTART;VALUE=DATE:20270329\r\nDTEND;VALUE=DATE:20270330\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "id": "review@test#2027-03-28T16:00"
+  },
+  {
+    "detached": "timed-to-date",
+    "zone": null,
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID:20270328T160000\r\nDTSTART;VALUE=DATE:20270329\r\nDTEND;VALUE=DATE:20270330\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "id": "review@test#2027-03-28T16:00"
+  },
+  {
+    "detached": "date-to-timed",
+    "zone": "Asia/Tokyo",
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Asia/Tokyo\r\nBEGIN:STANDARD\r\nDTSTART:19700101T000000\r\nTZOFFSETFROM:+0900\r\nTZOFFSETTO:+0900\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;VALUE=DATE:20271031\r\nDTSTART;TZID=Asia/Tokyo:20271101T200000\r\nDTEND;TZID=Asia/Tokyo:20271101T210000\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "id": "review@test#2027-10-31"
+  },
+  {
+    "detached": "date-to-timed",
+    "zone": "UTC",
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;VALUE=DATE:20271031\r\nDTSTART:20271101T110000Z\r\nDTEND:20271101T120000Z\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "id": "review@test#2027-10-31"
+  },
+  {
+    "detached": "date-to-timed",
+    "zone": null,
+    "output": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;VALUE=DATE:20271031\r\nDTSTART:20271101T200000\r\nDTEND:20271101T210000\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "id": "review@test#2027-10-31"
+  },
+  {
+    "caldav": "timed-to-date",
+    "calls": [
+      {
+        "url": "https://dav.test/cal/review.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Europe/Amsterdam\r\nBEGIN:DAYLIGHT\r\nDTSTART:19700328T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nDTSTART:19701031T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;TZID=Europe/Amsterdam:20270321T090000\r\nDTEND;TZID=Europe/Amsterdam:20270321T100000\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000\r\nDTSTART;VALUE=DATE:20270329\r\nDTEND;VALUE=DATE:20270330\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "review",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/review.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Europe/Amsterdam\r\nBEGIN:DAYLIGHT\r\nDTSTART:19700328T020000\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nEND:DAYLIGHT\r\nBEGIN:STANDARD\r\nDTSTART:19701031T030000\r\nRRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;TZID=Europe/Amsterdam:20270321T090000\r\nDTEND;TZID=Europe/Amsterdam:20270321T100000\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20270328T090000\r\nDTSTART;VALUE=DATE:20270329\r\nDTEND;VALUE=DATE:20270330\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "review",
+        "gebruiker": "review"
+      }
+    ],
+    "queue": [
+      {
+        "soort": "zet",
+        "kalender": "review",
+        "uid": "review@test",
+        "href": "https://dav.test/cal/review.ics",
+        "etag": "\"v1\"",
+        "nieuw": false,
+        "afspraken": [
+          {
+            "id": "review@test",
+            "titel": "",
+            "heleDag": false,
+            "begin": "2027-03-21T17:00",
+            "eind": "2027-03-21T18:00",
+            "gewijzigd": "2026-12-18T11:34:25.069Z",
+            "tijdzone": "Europe/Amsterdam",
+            "herhaling": {
+              "freq": "week",
+              "interval": 1,
+              "aantal": 3
+            },
+            "extra": [
+              "X-REVIEW:master"
+            ],
+            "uitzonderingen": [
+              "2027-03-28T16:00"
+            ]
+          },
+          {
+            "id": "review@test#2027-03-28T16:00",
+            "titel": "",
+            "heleDag": true,
+            "begin": "2027-03-29",
+            "eind": "2027-03-30",
+            "gewijzigd": "2026-12-18T11:34:25.069Z",
+            "extra": [
+              "X-REVIEW:exception"
+            ]
+          }
+        ],
+        "conflict": true
+      }
+    ]
+  },
+  {
+    "caldav": "date-to-timed",
+    "calls": [
+      {
+        "url": "https://dav.test/cal/review.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Asia/Tokyo\r\nBEGIN:STANDARD\r\nDTSTART:19700101T000000\r\nTZOFFSETFROM:+0900\r\nTZOFFSETTO:+0900\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;VALUE=DATE:20271024\r\nDTEND;VALUE=DATE:20271025\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;VALUE=DATE:20271031\r\nDTSTART;TZID=Asia/Tokyo:20271101T200000\r\nDTEND;TZID=Asia/Tokyo:20271101T210000\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "review",
+        "gebruiker": "review"
+      },
+      {
+        "url": "https://dav.test/cal/review.ics",
+        "methode": "PUT",
+        "inhoud": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OpenAEC Foundation//Open Office Studio//NL\r\nCALSCALE:GREGORIAN\r\nBEGIN:VTIMEZONE\r\nTZID:Asia/Tokyo\r\nBEGIN:STANDARD\r\nDTSTART:19700101T000000\r\nTZOFFSETFROM:+0900\r\nTZOFFSETTO:+0900\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nDTSTART;VALUE=DATE:20271024\r\nDTEND;VALUE=DATE:20271025\r\nSUMMARY:\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:master\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:review@test\r\nDTSTAMP:20261218T113425Z\r\nRECURRENCE-ID;VALUE=DATE:20271031\r\nDTSTART;TZID=Asia/Tokyo:20271101T200000\r\nDTEND;TZID=Asia/Tokyo:20271101T210000\r\nSUMMARY:\r\nLAST-MODIFIED:20261218T113425Z\r\nX-REVIEW:exception\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+        "inhoudstype": "text/calendar",
+        "alsGelijk": "\"v1\"",
+        "account": "review",
+        "gebruiker": "review"
+      }
+    ],
+    "queue": [
+      {
+        "soort": "zet",
+        "kalender": "review",
+        "uid": "review@test",
+        "href": "https://dav.test/cal/review.ics",
+        "etag": "\"v1\"",
+        "nieuw": false,
+        "afspraken": [
+          {
+            "id": "review@test",
+            "titel": "",
+            "heleDag": true,
+            "begin": "2027-10-24",
+            "eind": "2027-10-25",
+            "gewijzigd": "2026-12-18T11:34:25.091Z",
+            "herhaling": {
+              "freq": "week",
+              "interval": 1,
+              "aantal": 3
+            },
+            "extra": [
+              "X-REVIEW:master"
+            ],
+            "uitzonderingen": [
+              "2027-10-31"
+            ]
+          },
+          {
+            "id": "review@test#2027-10-31",
+            "titel": "",
+            "heleDag": false,
+            "begin": "2027-11-01T20:00",
+            "eind": "2027-11-01T21:00",
+            "gewijzigd": "2026-12-18T11:34:25.091Z",
+            "tijdzone": "Europe/Amsterdam",
+            "extra": [
+              "X-REVIEW:exception"
+            ]
+          }
+        ],
+        "conflict": true
+      }
+    ]
+  }
+]
