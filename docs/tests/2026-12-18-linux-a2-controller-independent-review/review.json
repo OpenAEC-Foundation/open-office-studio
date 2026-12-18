@@ -1,0 +1,64 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "source": "abf719586c985650e59b9285870737788a18ccd0",
+  "tree": "c6ee939484bb7fc8476bb6b821bd750c20c3349a",
+  "sourceManifestSha256": "6eb7404c15bfe3ab4347cf061368c78f4e670b42bf46a38fc0bf5fd656092e59",
+  "sourceManifestInputs": 12,
+  "authorReceiptSha256": "d2c4f8c6826c645ab822826e03ea419f3552c36cc21ed7f061a717449b776e1c",
+  "findings": [
+    {
+      "id": "A2-CLEANUP-ESRCH-1",
+      "scope": "QA owned-process cleanup; blocker for host allocation, not an application product bug",
+      "path": "qa/linux-a2-20261218/controller.py",
+      "line": 64,
+      "function": "close_scope",
+      "problem": "pidfd_open is outside the ProcessLookupError handler. A normally exiting first process aborts the entire cleanup loop and skips other still-live owned processes, KILL and final rescan.",
+      "reproduction": "Frozen actual controller source with mocks only: scoped own101+own102; pidfd_open101 raises ProcessLookupError; opening102 is never attempted, signalCalls0.",
+      "required": "Handle normal disappearance narrowly, retain that observation and continue other owned processes; require final scan. Preserve PID/birth/session and unknown-member refusal, pidfd closure and first original error. Add actual-function gone-before-open and remaining-live-sibling controls."
+    }
+  ],
+  "independentChecks": {
+    "existingPureMethods": 11,
+    "pass": 11,
+    "fail": 0,
+    "allManifestInputs": "12 exact canonical Git bytes verified",
+    "newActualFunctionCountercase": "Reproduced from canonical frozen Git source without OS/proc/signal calls"
+  },
+  "reviewedBoundaries": {
+    "authority": "Default-disabled canonical base64+SHA; strict9-field request; actor/triggeractor/ref/workflow/HEAD/attempt1/Linux/date/nonce and original first clock before checkout.",
+    "clock": "32work+3cleanup+3upload;38min full admission,40min job; setup/package/trace floors27/20/12min; input ends by14:10UTC, hard stop14:30UTC. Outer phase supervisor includes preparation/verification and process closure.",
+    "package": "Fixed run49522769341/a1/job152466369121, original producer/native failure explicitly retained; fixed official16871262914 wholeZIP383195->uniqueDEB36a5->payload/installedELF70b; no build/download by reviewer.",
+    "frontend": "Public own-app primary module bytes must match retained browser receipt9ab6 and module0c766; not a native frontend build receipt or full asset equivalence.",
+    "scenario": "Only selected Raster definitions from15ca, one ordinary Enter/original A2/45s predicate/save/reopen; no other scenario, no403 work.",
+    "legacy": "Workflow diff leaves original job body/default push lane intact except manual nonempty A2 request routes to separate job."
+  },
+  "workflowInterface": {
+    "path": ".github/workflows/native-linux-353.yml",
+    "job": "a2",
+    "inputs": {
+      "a2_request": "canonical base64 of raw frozen JSON; empty selects legacy lane",
+      "a2_sha256": "SHA256 of those exact raw JSON bytes"
+    },
+    "requestKeys": [
+      "schema",
+      "executionApproved",
+      "qaSource",
+      "qaTree",
+      "nonce",
+      "issuedAt",
+      "startNotAfter",
+      "stopAt",
+      "manifestSha256"
+    ],
+    "schema": "linux-a2-trace-20261218-v1",
+    "ref": "refs/heads/codex/linux-a2-trace-controller-20261218",
+    "executionApproved": "tracked false; fresh root approval required after closure"
+  },
+  "limits": [
+    "No host/allocation/CI/GUI/native/driver/app/ELF/download/build or actual Linux pidfd/signal calls by reviewer.",
+    "Windows model SIGKILL setup failure remains retained; 11 model passes are not Linux process-cleanup proof.",
+    "New source child and same independent reviewer closure required before any root host decision."
+  ],
+  "runtimeGo": false,
+  "firstError": "Existing command original-error preservation control passes; normal-exit race still aborts cleanup and can leave an own sibling alive."
+}
