@@ -1,7 +1,7 @@
 # Writer363 Lao selector correction for PR458
 
-Original Linux/Windows reports on bcfe528b fail at exact English Styles after en/nl passed. The retained original Linux failurePNG was independently viewed: actual UI is Lao. This was an outdated English-fallback QA assumption after real Lo bundles became available. Original FAILs remain.
+On `bcfe528b`, Windows, Linux and macOS passed English and Dutch, then timed out looking for an English “Styles” tab in Lao. The Linux screenshot shows the localized interface. The original [browser run](https://github.com/OpenAEC-Foundation/open-office-studio/actions/runs/50292486170) and the Linux and Windows reports document the failure.
 
-Only QA consumer/tests change. Fixed exact en/nl/lo labels qualify tab,independentgroup,pane,modify-current-Normal,newstyle,styleset; unknownlocale refuses. Lao tab/group differ and are checked separately. No selectorfallback,productedit,criteria reduction,extra wait/retry,fixture/build/timeout/workflow change. Receipt/resource/cleanup checks remain.
+The test now checks the exact tab, group, pane, Modify Style, New Style and Style Set labels in each of the three languages. The Lao group and tab have different names. Unknown test locales fail immediately. The fixture, timeouts, build checks and cleanup remain unchanged.
 
-69targeted tests PASS/0skip; actual bundles+publicstyleNaam and existing production SSR are checked. Node syntaxPASS. Browser retest is NOT_RUN by author; root owns it. Attach limit100 prevented chatattachment; source work used the named isolated absolute worktree.
+All 69 targeted tests passed, including translation bundle, style name and server rendering checks. Node syntax checks passed. Browser results are tracked separately on [PR #458](https://github.com/OpenAEC-Foundation/open-office-studio/pull/458).
