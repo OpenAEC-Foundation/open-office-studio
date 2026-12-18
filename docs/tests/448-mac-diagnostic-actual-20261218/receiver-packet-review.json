@@ -1,0 +1,96 @@
+{
+  "status": "BOUNDED_SOURCE_PACKET_PROPOSAL_ONLY_DELIVERY_STILL_NOT_QUALIFIED",
+  "appSources": [
+    {
+      "file": "src/lint/sneltoetsen.ts",
+      "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "sha256": "abc2676d00787c1af4ae47a5c4defd5aa9317609e8ca309939d05902c209a7a6"
+    },
+    {
+      "file": "src/rekenblad/RekenbladExtra.tsx",
+      "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "sha256": "fccbc79b36302e906f5cbedb87561b400d34135af034f2ad0069fd04c0941bab"
+    },
+    {
+      "file": "src/lint/rekenblad-toetsen.ts",
+      "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "sha256": "d7a922f8894dab574f5576b7490f0328f7843e1193cc5796665d1e78ff3d8d71"
+    },
+    {
+      "file": "src/lint/rekenblad-dialogen.tsx",
+      "source": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+      "sha256": "a24f8a20d272de87641456b8c28714eaed6260708cbb0596c49e0ee7f3b9d2d2"
+    }
+  ],
+  "publicPlaywrightVersion": "1.62.1",
+  "coreBundleSHA256": "9393fa79e1c67c74edc26b610d65a4f7ed73d345a762465cc88340a33a2454ac",
+  "publicTypesSHA256": "6c688250f2b7061cec3a17ab8797671137b653f8c4e81a6df3190cb112a7579a",
+  "protocolTypesSHA256": "b836eed98b79fabb54f1df73252a0ce178b8df4a89794251ade2fa0c5e52b678",
+  "implementationExcerpts": {
+    "macEditingCommands": "Backspace\": \"deleteBackward:\",\n      \"Enter\": \"insertNewline:\",\n      \"NumpadEnter\": \"insertNewline:\",\n      \"Escape\": \"cancelOperation:\",\n      \"ArrowUp\": \"moveUp:\",\n      \"ArrowDown\": \"moveDown:\",\n      \"ArrowLeft\": \"moveLeft:\",\n    ",
+    "chromiumMappingAndPacket": "_commandsForCode(code, modifiers) {\n        if (!this._isMac)\n          return [];\n        const parts = [];\n        for (const modifier of [\"Shift\", \"Control\", \"Alt\", \"Meta\"]) {\n          if (modifiers.has(modifier))\n            parts.push(modifier);\n        }\n        parts.push(code);\n        const shortcut = parts.join(\"+\");\n        let commands2 = macEditingCommands[shortcut] || [];\n        if (isString(commands2))\n          commands2 = [commands2];\n        commands2 = commands2.filter((x) => !x.startsWith(\"insert\"));\n        return commands2.map((c) => c.substring(0, c.length - 1));\n      }\n      async keydown(progress2, modifiers, keyName, description, autoRepeat) {\n        const { code, key, location: location2, text: text2 } = description;\n        if (code === \"Escape\" && await progress2.race(this._dragManger.cancelDrag()))\n          return;\n        const commands2 = this._commandsForCode(code, modifiers);\n        await progress2.race(this._client.send(\"Input.dispatchKeyEvent\", {\n          type: text2 ? \"keyDown\" : \"rawKeyDown\",\n          modifiers: toModifiersMask(modifiers),\n          windowsVirtualKeyCode: description.keyCodeWithoutLocation,\n          code,\n          commands: commands2,\n          key,\n          text: text2,\n          unmodifiedText: text2,\n          autoRepeat,\n          location: location2,\n          isKeypad: location2 === keypadLocation2\n        }));\n      }\n      async keyup(progress2, modifiers, keyName, description) {\n        const { code, key, location: location2 } = description;\n        await progress2.race(this._client.send(\"Input.dispatchKeyEvent\", {\n          type: \"keyUp\",\n          modifiers: toModifiersMask(modifiers),\n          key,\n          windowsVirtualKeyCode: description.keyCodeWithoutLocation,\n          code,\n          location: location2\n        }));\n      }\n"
+  },
+  "rawLimits": {
+    "Q4ArrowEvents": 4,
+    "Q4ContainsDefaultPrevented": false,
+    "diagnosticArrowRows": 8,
+    "diagnosticArrowAfterDispatchRows": 0,
+    "actualCDPPacketTraceRetained": false
+  },
+  "APPReceiverAssessment": [
+    "generic useSneltoetsen returns for dialog targets before preventDefault",
+    "RekenbladExtra returns without Ctrl/Meta, and guards dialog/text targets",
+    "Excel input handler only Enter with Ctrl/Meta or Alt and intended INPUT, not plain ArrowUp SELECT",
+    "Paneel stops propagation on keys; preventDefault only Escape"
+  ],
+  "cancellationConclusion": "No final ArrowUp defaultPrevented observation. Reviewed handlers do not attribute an ArrowUp cancellation; this is not proof every receiver is innocent.",
+  "derivedMacPacket": {
+    "key": "ArrowUp",
+    "code": "ArrowUp",
+    "type": "rawKeyDown",
+    "modifiers": 0,
+    "windowsVirtualKeyCode": 38,
+    "commands": [
+      "moveUp"
+    ]
+  },
+  "packetInference": "Derived from locked local Mac command mapping/chromium source, not a retained actual CDP packet. Enter insertNewline is filtered out of commands.",
+  "oneProposedPublicRoute": {
+    "API": "browserContext.newCDPSession(page), CDPSession.send(Input.dispatchKeyEvent)",
+    "down": {
+      "type": "rawKeyDown",
+      "modifiers": 0,
+      "windowsVirtualKeyCode": 38,
+      "code": "ArrowUp",
+      "key": "ArrowUp",
+      "text": "",
+      "unmodifiedText": "",
+      "autoRepeat": false,
+      "location": 0,
+      "isKeypad": false,
+      "commands": []
+    },
+    "up": {
+      "type": "keyUp",
+      "modifiers": 0,
+      "key": "ArrowUp",
+      "windowsVirtualKeyCode": 38,
+      "code": "ArrowUp",
+      "location": 0
+    },
+    "scope": "Neutral raw ArrowUp down/up pairs only; no private PW mutation, DOM setter, script dispatch, model call or external keyboard framework"
+  },
+  "controlAcceptance": [
+    "Same locked Chromium/Mac and original clock; synthetic plain SELECT/form with exact ten source options/en-US and passive observation only",
+    "Fresh baseline control using public PW ArrowUp twice must reproduce unchanged en-US/no change without app handlers; otherwise STOP hypothesis unresolved",
+    "Separate fresh identical control using fixed public CDP neutral packets must yield en-GB then nl-NL, trusted real target input/change and focus, no form submit/context change",
+    "Exact owned target/session and packets+timestamps+actual events/value must be retained; cap/read budgets and cleanup remain strict",
+    "Any unknown/error/unexpected control outcome STOP before app, no retry/fallback",
+    "Only after source/control review and explicit new allocation may a fresh product arm use the qualified fixed route, then same explicit OK/save/fresh-reopen/XML acceptance; unchanged value cannot pass"
+  ],
+  "implementation": false,
+  "newExecution": false,
+  "newAllocation": false,
+  "oldFailures": "PRESERVED",
+  "nativeDelivery": "NOT_QUALIFIED_UNTIL_CONTROL_ACTUALS"
+}

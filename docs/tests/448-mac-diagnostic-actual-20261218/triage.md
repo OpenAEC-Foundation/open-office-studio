@@ -90,3 +90,57 @@ work. Final status of the additional Mac locale-only continuation is
 remain; the overall Mac FAIL, unknown underlying native-control cause, unchanged
 nl-NL acceptance criteria and lack of new allocation remain explicit. No further
 driver, fallback, product issue or test run is introduced.
+
+## Additional bounded receiver/packet source review
+
+Q4's actual four ArrowUp event records contain no `defaultPrevented` property.
+All eight diagnostic ArrowUp capture/microtask rows still have eventPhase 1 and
+dispatchEnded false. Thus neither ledger proves final default cancellation, nor
+its absence. The reviewed APP747f receivers also do not identify a cancellation:
+generic `useSneltoetsen` excludes dialog targets before preventDefault;
+`RekenbladExtra` requires Ctrl/Meta and guards dialog/text targets; the Excel input
+handler requires modified Enter on its intended INPUT; and `Paneel` prevents
+default only for Escape. This is a bounded receiver review, not a proof that
+every possible app/vendor listener is innocent.
+
+There is a concrete transport differentiator in locked Playwright 1.62.1:
+`macEditingCommands` maps ArrowUp to `moveUp:`. Chromium `_commandsForCode` strips
+the colon and sends `commands: ["moveUp"]` with Input.dispatchKeyEvent on Mac.
+Enter's `insertNewline:` is filtered from that command array. The implementation
+and raw-packet builder are hashed/excerpted in `receiver-packet-review.json`.
+These are source-derived packets, **not an actual retained protocol trace**.
+The relationship to the observed SELECT failure remains a hypothesis.
+
+Exactly one source-grounded alternative is reviewable as a **proposal**: the
+public Chromium CDPSession API, already typed by this same locked package,
+supports Input.dispatchKeyEvent with an explicit `commands: []`. Use the same
+raw ArrowUp down/up packet fields as the source, changing only that editing
+command array. This is browser input through a public protocol, not a private
+Playwright patch, DOM dispatch/value setter, model call, system keyboard harness
+or native app acceptance. It is not implemented or qualified here.
+
+Before any product input, a separately reviewed/allocated synthetic SELECT
+control would need all of these conditions on the same Mac/Chromium/clock:
+
+1. A fixed plain SELECT/form with the exact source's ten option values/labels,
+   initial en-US and passive observation only. The existing physical pointer
+   qualification must prove the intended actual SELECT focus/hit/identity.
+2. A fresh baseline using normal Playwright ArrowUp twice must reproduce the
+   noncommit with no app handlers. If it does not, STOP: the proposed transport
+   explanation is not isolated; do not route around an unknown app receiver.
+3. A separate fresh identical control using only the fixed public neutral CDP
+   down/up pairs must produce en-GB then nl-NL, actual trusted key/input/change
+   events on the intended focused SELECT, stable context, and no submit.
+4. Retain the exact own-target session, sent packets and actual event/value
+   receipts. Every failure, partial delivery or unexpected outcome stops before
+   app input. No alternative key, adaptive fallback or repeated attempt follows.
+   Close the owned control context and detach only its CDP session within the
+   original cleanup reserve.
+5. Only after that control's review and explicit root authorization could a fresh
+   product arm use the fixed qualified route and the original explicit OK,
+   locale-only save, fresh reopen, subsequent input and strict XML requirements.
+
+This gives a concrete, narrow experiment design, not an expectation reduction or
+an execution request. Until such actual control evidence exists, status remains
+DELIVERY_NOT_QUALIFIED; there is still no demonstrated replacement route or
+proven product/native-control root cause. All old failures stay unchanged.
