@@ -1,0 +1,298 @@
+{
+  "status": "FAIL_ACTUAL_CASE__DIAGNOSTIC_EVIDENCE_INDEPENDENTLY_QUALIFIED",
+  "run": 50264074143,
+  "attempt": 1,
+  "job": 155029617219,
+  "artifact": 17211871986,
+  "ZIP": {
+    "bytes": 610650,
+    "sha256": "7da1c9d80fe8c0320753aee1d7a4856385d6d081d53b20f0798c02f1b170dd89",
+    "members": 67,
+    "CRC": "PASS"
+  },
+  "QA": "b1e3d12f6a0bd6784e17fa8de848f34ea346a781",
+  "APP": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "APPtree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "requestSha256": "cf2aa59fa10402c8a3a34306807c8f7b69a27c46e7633291ae903305a506f359",
+  "consumerSha256": "fa946b488c4c3b816c1fdb2035f1f40e5dd5adfaf1b3ca9696a89ee1d9f235ca",
+  "route": "/",
+  "hostedRoute": "NOTRUN_AFTER_TERMINAL_ROOT_FAILURE",
+  "sourceManifestInputs": 100,
+  "preflight": {
+    "pass": 29,
+    "fail": 0,
+    "skip": 0
+  },
+  "firstError": "locator.inputValue: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByRole('dialog', { name: 'Format Cells \u203a Number', exact: true }).locator('label').filter({ hasText: 'Workbook locale' }).locator('select')\n\n    at /Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:87:39\n    at /Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:126:78\n    at async bounded (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:125:12)\n    at async changeWorkbookLocale (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:87:16)\n    at async runSpreadsheet448 (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/spreadsheet448-20261215/consumer.mjs:421:28)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:78:12\n    at async runCaseSequence (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:35:125)\n    at async child (/Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:68:3)\n    at async file:///Users/runner/work/open-office-studio/open-office-studio/.local/control/qa/feature-round-20261218/run.mjs:118:70",
+  "diagnostics": {
+    "contextOrdinal": 7,
+    "contextName": "QA448-locale-only.xlsx",
+    "afterRows": 44,
+    "failureRows": 52,
+    "exactPrefixPreserved": true,
+    "errors": [],
+    "dropped": 0,
+    "pending": 0,
+    "keyDowns": [
+      {
+        "key": "ArrowUp",
+        "atMs": 2384,
+        "targetValue": "en-US",
+        "trusted": true,
+        "focused": true
+      },
+      {
+        "key": "ArrowUp",
+        "atMs": 2389.2000000000116,
+        "targetValue": "en-US",
+        "trusted": true,
+        "focused": true
+      },
+      {
+        "key": "Enter",
+        "atMs": 2392.3000000000466,
+        "targetValue": "en-US",
+        "trusted": true,
+        "focused": true
+      }
+    ],
+    "submitAtMs": 2392.8000000000466,
+    "removalAtMs": 2397.9000000000233,
+    "afterReadAtMs": 2401.9000000000233,
+    "failureReadAtMs": 10440.400000000023,
+    "inputOrChangeRows": 0,
+    "microtaskBoundary": "Key/submit microtasks still have eventPhase1 and dispatchEndedfalse. Observed defaultPreventedfalse is NOT a final uncancelled/default-action conclusion.",
+    "DOMBoundary": "OuterHTML has10 options and no selected attributes; do not infer firstoptionnlNL as currentvalue. Actual live/disconnectedSELECT.value observations remainenUS. Native popup highlight is not observed.",
+    "failureDOMRetained": true,
+    "q4Calls": []
+  },
+  "savedXLSX": [
+    {
+      "file": "en-US-1-preflight.xlsx",
+      "bytes": 2431,
+      "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+      "region": "en-US",
+      "stage": "preflight",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "en-US-2-preflight.xlsx",
+      "bytes": 2431,
+      "sha256": "cdcb534f172c337401e89e3908cc59d1882f97ab4f4f6d674335b4459d71e9ff",
+      "region": "en-US",
+      "stage": "preflight",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "en-US-3-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "en-US-4-baseline.xlsx",
+      "bytes": 2362,
+      "sha256": "63d264575122ebfd96fd303f997389f1e5cad57ecf1e260233b682d2244b9f0f",
+      "region": "en-US",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "en-US-5-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "en-US-6-final.xlsx",
+      "bytes": 2399,
+      "sha256": "1fae7c40371561b9b78523dd2a35001dd9542acb404b52f4b154c5e7d3179bc0",
+      "region": "en-US",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "nl-NL-7-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "nl-NL-8-baseline.xlsx",
+      "bytes": 2360,
+      "sha256": "0209c248a8ad698e18229a5b53efa6c315239b38389ff1f30e2fbfc5fce15be9",
+      "region": "nl-NL",
+      "stage": "baseline",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "nl-NL-9-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    },
+    {
+      "file": "nl-NL-10-final.xlsx",
+      "bytes": 2396,
+      "sha256": "507af9bec1980b90a316ce26254050430a4f42feebe089704e4f297a7076c5ac",
+      "region": "nl-NL",
+      "stage": "final",
+      "independentXML": "PASS"
+    }
+  ],
+  "resources": {
+    "contexts": 7,
+    "allClosed": true,
+    "consumerResourcesClosed": true,
+    "parentCleanup": {
+      "contexts": true,
+      "browser": true,
+      "server": true
+    },
+    "networkEgress": [],
+    "webSockets": [],
+    "supervisors": [
+      {
+        "status": "FAIL",
+        "exitCode": 1,
+        "deadlineEpochMs": 1797585984977,
+        "finishedEpochMs": 1797585450565
+      },
+      {
+        "kind": "app-install",
+        "status": "PASS",
+        "exitCode": 0,
+        "deadlineEpochMs": 1797587318671,
+        "finishedEpochMs": 1797585274142
+      },
+      {
+        "kind": "browser-install",
+        "status": "PASS",
+        "exitCode": 0,
+        "deadlineEpochMs": 1797587318671,
+        "finishedEpochMs": 1797585307641
+      },
+      {
+        "kind": "build-hosted",
+        "status": "PASS",
+        "exitCode": 0,
+        "deadlineEpochMs": 1797587318671,
+        "finishedEpochMs": 1797585413130
+      },
+      {
+        "kind": "build-root",
+        "status": "PASS",
+        "exitCode": 0,
+        "deadlineEpochMs": 1797587318671,
+        "finishedEpochMs": 1797585383475
+      },
+      {
+        "kind": "parent-checks",
+        "status": "PASS",
+        "exitCode": 0,
+        "deadlineEpochMs": 1797587318671,
+        "finishedEpochMs": 1797585291072
+      },
+      {
+        "kind": "preflight-objects",
+        "status": "PASS",
+        "exitCode": 0,
+        "deadlineEpochMs": 1797587318671,
+        "finishedEpochMs": 1797585284333
+      },
+      {
+        "kind": "qa-install",
+        "status": "PASS",
+        "exitCode": 0,
+        "deadlineEpochMs": 1797587318671,
+        "finishedEpochMs": 1797585277714
+      },
+      {
+        "kind": "whole-feature-round",
+        "status": "FAIL",
+        "exitCode": 1,
+        "deadlineEpochMs": 1797587318671,
+        "finishedEpochMs": 1797585450587
+      }
+    ]
+  },
+  "clock": {
+    "firstStepAtMs": 1797585218671,
+    "workEndMs": 1797587318671,
+    "cleanupEndMs": 1797587618671,
+    "uploadEndMs": 1797587798671,
+    "caseClocks": "Case failed before result was appended; original work/cleanup budget remains in parentsource, both supervisors exited normally before deadlines.",
+    "parentFinishedAtMs": 1797585450568,
+    "entireRouteElapsedMs": 34415,
+    "entireRouteLessThanFiveMinuteConsumerBudget": true
+  },
+  "conclusions": [
+    "Trusted keyboard delivery to the intended focusedSELECT is observed for2ArrowUp+Enter; no DOM input/change or nlNL value is observed within the uncapped buffer.",
+    "FORMsubmit and dialogue removal follow Enter, with enUS still observed. This sequence is established; browser-native selection/defaultaction/handler cause is not.",
+    "Original two locale arms and preflight10XLSX outputs independently pass XML. No locale-only XLSX or subsequent CtrlEnter/freshreopen arm was reached.",
+    "No product cause/fix, no harmless-driver classification, no functional PASS for this failed case; previous Macfailure remains separate."
+  ],
+  "limits": [
+    "No native app/menu highlight/physicalHID or final defaultPrevented outcome proof.",
+    "No new host/GUI/SDK/WASM/build/networkGET/CI/input/product edit/main/issue action by reviewer.",
+    "Event times are performance.now within context7, not independently joined to epoch inputtimestamps.",
+    "Raw firsterror, metadata, complete proof and prior failures are preserved."
+  ],
+  "request": {
+    "schema": "feature-round-20261218-v1",
+    "purpose": "feature448-mac-diagnostic",
+    "executionApproved": true,
+    "native": false,
+    "buildByConsumer": false,
+    "main": false,
+    "publication": false,
+    "qaRef": "refs/heads/codex/feature448-mac-diagnostic-20261218",
+    "appSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+    "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+    "qaSource": "b1e3d12f6a0bd6784e17fa8de848f34ea346a781",
+    "qaTree": "8f01b72fda520ae028d1f3f816f4eab844a7d707",
+    "nonce": "8eb8f3294a9d21936f9aa44b5a9ca056",
+    "manifestSha256": "ebebb2df9fe16374bb7ce82b8c8ac72b82f80b063576ec223b94fc56937e70d7",
+    "consumer447Sha256": "4b473f779b2cfe851b6d69a044aad8d8e0da271525636dcec8855f41f0439102",
+    "consumer448Sha256": "fa946b488c4c3b816c1fdb2035f1f40e5dd5adfaf1b3ca9696a89ee1d9f235ca",
+    "consumer447ReviewSha256": "26426e90206f4b95ca6135e718c33faa27f825bf27af9117f0bd7c67e0706086",
+    "consumer448ReviewSha256": "54f39714365bc6ba5607a4b00a471fa2b2efe143a2eeec0234362ee66627c982",
+    "issuedAtUTC": "2026-12-18T09:13:25Z",
+    "startNotAfterUTC": "2026-12-18T09:18:25Z",
+    "stopAtUTC": "2026-12-18T10:01:25Z",
+    "inputStopAtUTC": "2026-12-18T09:53:25Z",
+    "workMinutes": 35,
+    "cleanupMinutes": 5,
+    "uploadMinutes": 3,
+    "routeMinutes": 9.5,
+    "caseKind": "spreadsheet448"
+  },
+  "sourceIntegrity": {
+    "parentManifestCanonicalGitSHA256": "ebebb2df9fe16374bb7ce82b8c8ac72b82f80b063576ec223b94fc56937e70d7",
+    "loadedConsumerReviewSHA256": "54f39714365bc6ba5607a4b00a471fa2b2efe143a2eeec0234362ee66627c982",
+    "sourceBindingWholeAPPInputsVerified": true,
+    "rawMetadataAndOriginalWholeZIPCommitted": true
+  },
+  "coverageBoundary": {
+    "newLocaleOnlySave": "NOTREACHED",
+    "localeChangedMetadata": "NOTOBSERVED",
+    "subsequentCtrlEnterInNewLocaleArm": "NOTREACHED",
+    "newArmUndoRedoOrFreshReopen": "NOTREACHED",
+    "hostedRoute": "NOTRUN_AFTER_FIRST_ROOT_FAILURE",
+    "oldOriginalLocaleAndPreflightOutputs": 10
+  },
+  "readerQualifications": [
+    "All67 original ZIPmembers were checked directly; no reliance on local long-path extraction for supervisor files.",
+    "Actual52rows lack input/change and have no logger overflow/error; absence is limited to this observer coverage, not an assertion about an unobserved native menu highlight.",
+    "Actual field.value snapshots areenUS; HTMLoption order/absence ofselectedattrs is not used as a selection oracle.",
+    "Previous source-review link typo is corrected: review-presentation-layout-ci-20261215/open-office-studio/docs/tests/2026-12-18-mac448-diagnostic-independent-review/review.json, SHA54f39714365bc6ba5607a4b00a471fa2b2efe143a2eeec0234362ee66627c982."
+  ]
+}
