@@ -1,0 +1,62 @@
+{
+  "schema": "feature447448-parent-preparation-20261218-v1",
+  "status": "PASS_PARENT_PREPARATION_CONSUMER_INTAKE_OPEN",
+  "base": "75cf4eaf6612afc769c03cad7110a9a363c304ca",
+  "originalParent": "3e2d00a33ee6e11346f57cd13f26dac1cf16c649",
+  "appSource": "747f0bc7244a5d56bdaceaa6374f2b4d4df74eea",
+  "appTree": "c7bc319ecce3e49001aeb7e8eecec6d4cc6b39fb",
+  "executionModel": "fixed os x caseKind; two routes per independently request-bound job; no fail-fast dependency",
+  "clocks": {
+    "workMinutes": 35,
+    "cleanupMinutes": 5,
+    "uploadMinutes": 3,
+    "queueCapMinutes": 5,
+    "inputEndUTC": "2026-12-18T14:10:00Z",
+    "proofEndUTC": "2026-12-18T14:20:00Z",
+    "hardEndUTC": "2026-12-18T14:30:00Z"
+  },
+  "checks": {
+    "targetedParent": 23,
+    "ownedEnvelopeAndSeparateGit": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "reuse": [
+    {
+      "file": "own-command.mjs",
+      "bytes": 3324,
+      "sha256": "ead46e273d621879060c780fbcba80c0f45c84d4d498c85e6cf147330f7e7613",
+      "exactOriginal": true
+    },
+    {
+      "file": "network.mjs",
+      "bytes": 3724,
+      "sha256": "b27d06965dd325fdb61e0891b9c5bd0dbe4a75503dbe34fde025ba5cbe902705",
+      "exactOriginal": true
+    },
+    {
+      "file": "runtime-tools.mjs",
+      "bytes": 1186,
+      "sha256": "5b2619db7cb73a8a56cfc95f64da896c54eee24c8852ba67c4bc6c9155d34385",
+      "exactOriginal": true
+    }
+  ],
+  "consumerGate": "bindings.runtimeReady=false causes source qualification to STOP before install/build/input; neither old runtime nor these parent tests is a current18dec UI PASS",
+  "limits": [
+    "No install, app build, browser, GUI, native host, CI dispatch, main or publication",
+    "Independent consumer date-delta reviews and Spreadsheet18dec pin still pending",
+    "Initial dirty-working-tree canonical test failure was preparation-only and closed on committed source; no product failure attributed"
+  ],
+  "proofs": {
+    "targeted": {
+      "bytes": 2708,
+      "sha256": "981ded5bf6eaaa4c54b828c55c37a249af2311e1cb91a395543a7c40d1ae2b28",
+      "base64": "d2FybmluZzogaW4gdGhlIHdvcmtpbmcgY29weSBvZiAnLmdpdGlnbm9yZScsIExGIHdpbGwgYmUgcmVwbGFjZWQgYnkgQ1JMRiB0aGUgbmV4dCB0aW1lIEdpdCB0b3VjaGVzIGl0Cndhcm5pbmc6IGluIHRoZSB3b3JraW5nIGNvcHkgb2YgJ3BucG0tbG9jay55YW1sJywgTEYgd2lsbCBiZSByZXBsYWNlZCBieSBDUkxGIHRoZSBuZXh0IHRpbWUgR2l0IHRvdWNoZXMgaXQK4pyUIGFjdHVhbCBwcm9kdWN0aW9uIHZlcmlmaWVyIHJlY2VpdmVzIG91dERpciBmb3IgYm90aCBwYXJlbnQgcm91dGVzIGFuZCBjaGlsZDsgc3RhbGUgYXNzZXRzIHN0aWxsIHJlamVjdCAoMjgxMy4zMTQ4bXMpCuKclCBhbGwgYWN0dWFsIHBhcmVudCBhbmQgY2hpbGQgdmVyaWZpY2F0aW9uIGNhbGxzIHVzZSB0aGUgcmV2aWV3ZWQgYWRhcHRlciAoMi4xMTJtcykKZmF0YWw6IG5vdCBhIHRyZWUgb2JqZWN0CuKclCBBY3R1YWwgYXV0aG9yaXR5OiB0aHJlZSBwbGF0Zm9ybXM7IHJlcXVlc3QsIGFjdG9yLCBwdXJwb3NlLCBzb3VyY2UsIHJldmlld3MsIHF1ZXVlIGFuZCBoYXJkc3RvcCBuZWdhdGl2ZXMgKDI2LjQzNzltcykK4pyUIE9yaWdpbmFsIDM1KzUrMyBjbG9jayBjYW5ub3QgcmVzZXQ7IGVhY2ggY29tcGxldGUgZml4ZWQgY2FzZSByZXRhaW5zIGl0cyBvd24gcm91dGUgcmVzZXJ2ZSAoNC40ODk0bXMpCuKclCBFYWNoIGZpeGVkIGNhc2UgaXMgaW52b2tlZCBleGFjdGx5IG9uY2U7IGZhaWxlZCBjYXNlIG5ldmVyIGNhbGxzIGFub3RoZXIgY2FzZSAoMS43NDQ0bXMpCuKclCBGaXhlZCBBUFA3IHZzIFFBLW9ubHkgdHJlZXM7IGV2ZXJ5IHByb2R1Y3QgbXV0YXRpb24gYW5kIG1pc3NpbmcgQkFTRSByZWplY3RzICg3NDQuNjk1MW1zKQrinJQgQWN0dWFsIGJvdW5kZWQgR2l0IGJhdGNoIHByZXNlcnZlcyB0ZXh0IGFuZCBiaW5hcnkgYnl0ZXM7IG1hbGZvcm1lZC90cnVuY2F0ZWQvZXh0cmEvZHVwbGljYXRlIGJsb2JzIHJlamVjdCAoNTg4Ljg3MzFtcykK4pyUIENhbm9uaWNhbCBjaGVja291dCBhZG1pdHMgZXhhY3QgTEYvQ1JMRiBvbmx5LCBtaXhlZCBFT0wgb3IgY2hhbmdlcyByZWplY3QgKDAuNDI1MW1zKQrinJQgUHJpdmF0ZSBHaXQgZW52aXJvbm1lbnQgYWN0dWFsbHkgbWF0ZXJpYWxpemVzIGNhbm9uaWNhbCBMRiBkZXNwaXRlIGxvY2FsIGNvcmUuYXV0b2NybGY9dHJ1ZSAoMTIzMC4zNzEzbXMpCuKclCBRNCBmMzExIGV4YWN0IGZvdXIgY2Fub25pY2FsIGZpbGVzIGxvYWQgb25seSBxdWFsaWZpZWQgaGVscGVyIGZ1bmN0aW9uczsgcmVhbCB2ZXJpZmllciByZWZ1c2VzIGFic2VudCBkaXN0ICgzNjYuOTcxNG1zKQrinJQgQm90aCBjb25zdW1lciBmb2xkZXJzIHJlbWFpbiBieXRlLWlkZW50aWNhbCB0byByZXZpZXdlZCBsZWF2ZXMgKDQ0NTIuOTM4N21zKQrinJQgRml4ZWQgY29tbWFuZCBmbG9vcnMgcmVzZXJ2ZSBmdWxsIHR3by1yb3V0ZSB3b3JrOyBubyBhcmJpdHJhcnkgY29tbWFuZHMgKDAuNzIwM21zKQrinJQgUnVudGltZSBleHBvcnQgc2VsZWN0aW9uIGlzIHBhc3NpdmUgYW5kIHJlamVjdHMgbWlzc2luZy9hbWJpZ3VvdXMgdG9vbGluZyAoMC4zOTA0bXMpCuKclCBIYXJkIG93bi1vcmlnaW4gSFRUUCBhbmQgYWxsLVdTIGdhdGUgZXhpc3RzIGJlZm9yZSBhbnkgcGFnZSAoMC40NzUybXMpCuKclCBOb3JtYWwgd29ya2Zsb3cgam9iIHJlbWFpbnMgY2Fub25pY2FsIHVuY2hhbmdlZDsgYXV0aG9yaXR5IGVtYmVkZGVkIHR3aWNlOyBubyBuZXcgZW50cnkvZGVmYXVsdCBwZXJtaXNzaW9uICgyOTAuODE4MW1zKQrinJQgSW1wb3J0L2RlZmF1bHQgQ0xJIGNhbm5vdCBsYXVuY2ggcm91bmQgb3IgY29uc3VtZXJzICgxNDcuNDI0Mm1zKQrinJQgQWN0dWFsIHJvdXRlIHNjaGVkdWxpbmcgcmVzZXJ2ZXMgZnVsbCByZW1haW5pbmcgcm91dGVzIHBsdXMxMHMgYmVmb3JlIG9yaWdpbmFsIG91dGVyIHdvcmtFbmQgKDAuNzkwNW1zKQrinJQgQWN0dWFsIGNvbnN1bWVyIFNIQSBiaW5kcyB0ZW1wbGF0ZSwgYXV0aG9yaXR5LCBzZWxlY3RlZCBzb3VyY2UgYW5kIHBlZXI7IHN0YWxlMzgzIFNIQSByZWplY3RzICgwLjkyMjJtcykK4pyUIEZpeGVkIG1hdHJpeCBoYXMgaW5kZXBlbmRlbnQgam9icywgYm90aCByb3V0ZXMsIHNlcGFyYXRlIGtpbmQgcmVxdWVzdHM7IG5vIG5lZWRzICgzNDMuNzkxMm1zKQrinJQgQm90aCBleGFjdCBraW5kIHJlcXVlc3RzIGFkbWl0IGluZGVwZW5kZW50bHk7IG1pc21hdGNoZWQgcGF5bG9hZC9lbnYgYW5kIG9sZCBkYXRlIHJlamVjdCAoMTEuNjU1NW1zKQrinJQgUmVhbCBmcmVzaCBRQSBiYXNlIHByZXNlcnZlcyBpdHMgb3duIHJlbGVhc2UvQ2FsREFWIGJ5dGVzOyBwcm9kdWN0IG11dGF0aW9ucyByZWplY3QgKDgyMi4yMTA4bXMpCuKclCBDSSBwcmVmbGlnaHQgaXMgdGhlIGV4YWN0IGZ1bGwyNC10ZXN0IFRBUCBjb21tYW5kIHdpdGggb3JpZ2luYWwyMW1pbiBmbG9vciBhbmQgUUEgY3dkICgzLjUzNW1zKQrinJQgQ0kgcHJlZmxpZ2h0IGlzIHVuY29uZGl0aW9uYWwgYWZ0ZXIgYm90aCBpbnN0YWxscyBhbmQgYmVmb3JlIENocm9taXVtLCBib3RoIGJ1aWxkcyBhbmQgaW5wdXQ7IGFydGlmYWN0IHJldGFpbnMgaXRzIHByb29mIG1hcCAoMzI3LjA5MjVtcykK4oS5IHRlc3RzIDIzCuKEuSBzdWl0ZXMgMArihLkgcGFzcyAyMwrihLkgZmFpbCAwCuKEuSBjYW5jZWxsZWQgMArihLkgc2tpcHBlZCAwCuKEuSB0b2RvIDAK4oS5IGR1cmF0aW9uX21zIDgwODEuOTczNAo="
+    },
+    "envelope": {
+      "bytes": 1268,
+      "sha256": "c96267f7e53cae3827b6ee4acd28bd2f741443c112b73b2c8f42b038fa7b053d",
+      "base64": "4pyUIEFjdHVhbCBvd25lZCBlbnRyeSBvYnNlcnZlcyBub3JtYWwgY2hpbGQgZXhpdCBhbmQgcHJlc2VydmVzIG9yaWdpbmFsIGRlYWRsaW5lL3Jlc2VydmVzICgzNDQuOTQ5Nm1zKQrinJQgQWN0dWFsIHByZS1yb3V0ZSB2ZXJpZmllci1wb3NpdGlvbiBoYW5nIGlzIGtpbGxlZCwgcmV0YWluZWQgVElNRU9VVCwgb3duIHJvb3QgZ29uZSAoMjU3My4xODI2bXMpCuKclCBBY3R1YWwgcG9zdC1yb3V0ZSB2ZXJpZmllci1wb3NpdGlvbiBoYW5nIGlzIGtpbGxlZCwgcmV0YWluZWQgVElNRU9VVCwgb3duIHJvb3QgZ29uZSAoMjM1Mi40MzM2bXMpCuKclCBBY3R1YWwgY2hpbGQgbm9uemVybyBleGl0IGlzIHJldGFpbmVkIGFuZCByZWplY3RlZCB3aXRob3V0IHRpbWVvdXQvcGFzcyBwcm9tb3Rpb24gKDEzNC41NDY2bXMpCuKclCBFeGl0IGFjY2VwdGFuY2UgcmVqZWN0cyBjaGFuZ2VkIGRlYWRsaW5lLCB1bm9ic2VydmVkLCBzaWduYWxsZWQsIGxhdGUgb3IgY2xlYW51cC11bmNvbmZpcm1lZCByZWNlaXB0ICgxLjI5OTRtcykK4pyUIEVudHJ5IGltcG9ydC9kZWZhdWx0IENMSSBoYXMgbm8gZXhlY3V0aW9uIGF1dGhvcml0eSAoMTA1LjM0NjltcykK4pyUIEZpeGVkIG9iamVjdCBmZXRjaCBhZG1pdHMgb25seSBmb3VyIGltbXV0YWJsZSBzb3VyY2VzLCBkZXB0aDgvbm8gdGFncy9zdWJtb2R1bGVzL0hFQUQgdXBkYXRlcywgb3JpZ2luYWwyMW1pbiBmbG9vciAoMy44OThtcykK4pyUIEFjdHVhbCBmb3VyIGZpeGVkIFNIQXMgYmVjb21lIGF2YWlsYWJsZSBpbiBhIGdlbnVpbmVseSBzZXBhcmF0ZSBzdG9yZTsgSEVBRC9yZWZzIHVuY2hhbmdlZDsgYmFkIFNIQSBmYWlscyAoMzMzNTIuOTIwN21zKQrinJQgT2JqZWN0IG1hdGVyaWFsaXphdGlvbiBzdGVwIGlzIHVuY29uZGl0aW9uYWwgYmVmb3JlIGZ1bGwyMyBwcmVmbGlnaHQgYW5kIGFsbCBidWlsZC9pbnB1dCAoMzc5LjYzMzFtcykK4pyUIEZpeHR1cmUgRkFJTCByZXRhaW5zIG9yaWdpbmFsIHN1cGVydmlzb3Ivc3Rkb3V0L3N0ZGVyciBhbmQgZXhwbGljaXQgbWlzc2luZyBwaGFzZSBiZWZvcmUgY2xlYW51cCAoMzYuMzE3Nm1zKQrinJQgRml4dHVyZSBQQVNTIGtlZXBzIGFjdHVhbCBwaGFzZSBhbmQgbm8gc3ludGhldGljIGNhdXNlL2NsZWFudXAgdmVyZGljdCAoNDkuMDMzMW1zKQrihLkgdGVzdHMgMTEK4oS5IHN1aXRlcyAwCuKEuSBwYXNzIDExCuKEuSBmYWlsIDAK4oS5IGNhbmNlbGxlZCAwCuKEuSBza2lwcGVkIDAK4oS5IHRvZG8gMArihLkgZHVyYXRpb25fbXMgMzM5ODEuMjM2OQo="
+    }
+  }
+}
