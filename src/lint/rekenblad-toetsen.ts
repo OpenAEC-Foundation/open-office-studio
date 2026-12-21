@@ -17,9 +17,8 @@
  */
 import { useEffect, useRef } from "react";
 import type { XlsxEditorApi } from "@betteroffice/xlsx-react";
-import type { XlsxEditStep } from "@betteroffice/xlsx";
 import { begrensToetssprong } from "../rekenblad/rasterWeergave";
-import { leesNederlands } from "../rekenbladinvoer";
+import { regionaleInvoer } from "../rekenblad/regionaleInvoer";
 import { alleenLezen, Melding, rekenbladHost } from "./rekenblad-opdrachten";
 import { MAX_KOLOMMEN, MAX_RIJEN, verschuifFormule, type Bereik, type Cel } from "./rekenblad-logica";
 import { bewerk, doel, lees } from "./rekenblad-gegevens";
@@ -52,11 +51,9 @@ function selectie(api: XlsxEditorApi, laag: RekenbladLaag | null | undefined): S
 /** Invoer voor elke cel van het bereik; formules schuiven mee vanaf de actieve cel. */
 export function invoerVoorBereik(tekst: string, b: Bereik, actief: Cel): string[][] {
   const formule = tekst.startsWith("=") && tekst.length > 1;
-  const nl = formule ? null : leesNederlands(tekst);
-  const waarde = nl ? nl.invoer : tekst;
   return Array.from({ length: b.bottom - b.top + 1 }, (_, r) =>
     Array.from({ length: b.right - b.left + 1 }, (_, c) =>
-      formule ? `=${verschuifFormule(tekst.slice(1), b.top + r - actief.row, b.left + c - actief.col)}` : waarde,
+      formule ? `=${verschuifFormule(tekst.slice(1), b.top + r - actief.row, b.left + c - actief.col)}` : tekst,
     ),
   );
 }
@@ -66,10 +63,8 @@ export async function vulSelectie(api: XlsxEditorApi, sheetId: string, b: Bereik
   if (alleenLezen(api)) throw new Melding("read-only");
   if ((b.bottom - b.top + 1) * (b.right - b.left + 1) > 1_000_000) b = { ...b, bottom: b.top, right: b.left };
   const target = doel(sheetId, b);
-  const stappen: XlsxEditStep[] = [{ op: "setCellInputs", target, inputs: invoerVoorBereik(tekst, b, actief) }];
-  const nl = tekst.startsWith("=") ? null : leesNederlands(tekst);
-  if (nl?.notatie) stappen.push({ op: "setNumberFormat", target, format: { type: "custom", pattern: nl.notatie } });
-  await bewerk(api, stappen);
+  // Net als gewone invoer: de kern beslist per doelcel over regio en notatie.
+  await bewerk(api, [regionaleInvoer(target, invoerVoorBereik(tekst, b, actief))]);
 }
 
 const leeg = (c: { value: { kind: string; value?: unknown } }) => c.value.kind === "empty" || (c.value.kind === "text" && c.value.value === "");
