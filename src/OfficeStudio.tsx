@@ -44,6 +44,7 @@ import { nieuwMetStandaard } from "./sjablonen/standaard";
 import { bereidOpenen } from "./import/openen";
 import { isSjabloon } from "./import/sjabloon";
 import { serialiseerIfcxBron } from "./ifcx/opslag";
+import { leesSchemaversie, MAX_IFCX_KOP } from "./ifcx/schema";
 import { useImportvragen } from "./import/Importvensters";
 import { MACROUITVOER } from "./import/bron";
 import versie from "../versie.json";
@@ -878,11 +879,23 @@ export function OfficeStudio() {
       });
     });
 
-  async function openBestand(file: File, docs?: DocsBestand) {
+  async function bevestigIfcx(naam: string, leesKop: () => Promise<Uint8Array>) {
+    let akkoord = false;
+    await bezigMet(async () => {
+      akkoord = await importvragen.vraagIfcx(naam, leesSchemaversie(await leesKop()));
+    });
+    return akkoord;
+  }
+
+  async function openBestand(file: File, docs?: DocsBestand, toonDetails = false) {
     if (!file.size || file.size > 100 * 1024 * 1024) {
       meld(t("errors.fileSize"), null, "fout");
       return;
     }
+    if (toonDetails && file.name.toLowerCase().endsWith(".ifcx") && !(await bevestigIfcx(
+      file.name,
+      async () => new Uint8Array(await file.slice(0, MAX_IFCX_KOP).arrayBuffer()),
+    ))) return;
     const bytes = new Uint8Array(await file.arrayBuffer());
     if (kantoorModule(file.name) === "database") {
       openDatabaseBestand(file.name, bytes, "bestand");
@@ -1023,13 +1036,15 @@ export function OfficeStudio() {
    */
   async function openSysteembestand(
     naam: string,
-    lees: () => Promise<Uint8Array>,
+    lees: (alleenKop?: boolean) => Promise<Uint8Array>,
     werkbestand: Werkbestand | null,
+    toonDetails: boolean,
   ) {
     // Wacht tot opslaan of een andere opening klaar is; niets valt weg.
     while (bezigRef.current) await new Promise((r) => setTimeout(r, 100));
     let bytes: Uint8Array;
     try {
+      if (toonDetails && naam.toLowerCase().endsWith(".ifcx") && !(await bevestigIfcx(naam, () => lees(true)))) return false;
       // Een afbeelding die op een open document is gesleept, gaat dat document in (#17).
       if (await beeldNeerzetten.neem(naam, lees)) return false;
       bytes = await lees();
@@ -1248,7 +1263,7 @@ export function OfficeStudio() {
           onChange={(e) => {
             const file = e.target.files?.[0];
             e.target.value = "";
-            if (file) void openBestand(file);
+            if (file) void openBestand(file, undefined, true);
           }}
         />
         <div className="office-werkvlak">
@@ -1544,7 +1559,7 @@ export function OfficeStudio() {
         setDocsLijst(null);
         try {
           const bestand = await openDocsBestand(docsHost()!, id);
-          await openBestand(bestand.file, bestand.docs);
+          await openBestand(bestand.file, bestand.docs, true);
         } catch (e) { meld(t("errors.openFailed", { error: String(e) }), null, "fout"); }
       }} />}
       {opslaanDocument && (

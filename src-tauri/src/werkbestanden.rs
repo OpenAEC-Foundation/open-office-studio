@@ -544,6 +544,7 @@ pub async fn kies_bestanden(
         &app,
         venster.label(),
         paden,
+        true,
     ))
 }
 

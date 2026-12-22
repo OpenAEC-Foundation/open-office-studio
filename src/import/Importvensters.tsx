@@ -510,6 +510,12 @@ type Vraag =
       mb: number;
       cellen: number;
       antwoord: (openen: boolean) => void;
+    }
+  | {
+      soort: "ifcx";
+      naam: string;
+      versie: string | null;
+      antwoord: (openen: boolean) => void;
     };
 
 /**
@@ -539,6 +545,13 @@ export function useImportvragen() {
       ),
     [],
   );
+  const vraagIfcx = useCallback(
+    (naam: string, versie: string | null) => new Promise<boolean>((antwoord) =>
+      setVraag({ soort: "ifcx", naam, versie, antwoord }),
+    ),
+    [],
+  );
+  const { t } = useTranslation(["import", "common"]);
   const beantwoord = <T,>(antwoord: (w: T) => void, waarde: T) => {
     setVraag(null);
     antwoord(waarde);
@@ -568,6 +581,26 @@ export function useImportvragen() {
         bevestig={() => beantwoord(vraag.antwoord, true)}
         annuleer={() => beantwoord(vraag.antwoord, false)}
       />
+    ) : vraag?.soort === "ifcx" ? (
+      <Venster
+        titel={t("ifcx.openDetails")}
+        smal
+        annuleer={() => beantwoord(vraag.antwoord, false)}
+        acties={<>
+          <button type="button" className="werkruimte-knop" onClick={() => beantwoord(vraag.antwoord, false)}>
+            {t("common:cancel")}
+          </button>
+          <button type="button" className="werkruimte-knop is-primair" data-autofocus onClick={() => beantwoord(vraag.antwoord, true)}>
+            {t("common:open")}
+          </button>
+        </>}
+      >
+        <p>{vraag.naam}</p>
+        <dl className="instellingen-over">
+          <dt>{t("ifcx.schemaVersion")}</dt>
+          <dd>{vraag.versie ?? t("ifcx.schemaVersionUnavailable")}</dd>
+        </dl>
+      </Venster>
     ) : null;
-  return { vraagCsv, vraagWachtwoord, vraagGroot, venster, open: vraag !== null };
+  return { vraagCsv, vraagWachtwoord, vraagGroot, vraagIfcx, venster, open: vraag !== null };
 }

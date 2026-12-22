@@ -2,6 +2,7 @@
 import { Buffer } from "buffer";
 import type { Soort } from "../editors";
 import i18next from "../i18n/config";
+import { geldigeSchemaversie, OPENAEC_SCHEMA, schemaUri } from "./schema";
 
 export const PROFIEL = "0.1.0-draft.1";
 export const ATTR = "openaec::office::";
@@ -160,8 +161,18 @@ export async function openIfcx(invoer: Uint8Array): Promise<IfcxDocument> {
   if (header.ifcxVersion !== "ifcx_alpha") throw fout("profile");
   for (const key of ["id", "dataVersion", "author", "timestamp"])
     tekst(header[key]);
-  if (!Array.isArray(dossier.imports) || dossier.imports.length)
-    throw fout("composition");
+  if (!Array.isArray(dossier.imports)) throw fout("composition");
+  // De vaste schemaverwijzing is metadata. De controle gebruikt uitsluitend de ingebedde definities.
+  if (header.openaecSchema === undefined) {
+    if (dossier.imports.length) throw fout("composition");
+  } else {
+    const versie = header.openaecSchema;
+    if (!geldigeSchemaversie(versie) || dossier.imports.length !== 1)
+      throw fout("composition");
+    const verwijzing = obj(dossier.imports[0]);
+    if (Object.keys(verwijzing).length !== 1 || verwijzing.uri !== schemaUri(versie))
+      throw fout("composition");
+  }
   const schemas = obj(dossier.schemas);
   for (const [naam, schema] of Object.entries(SCHEMAS)) {
     if (canon(schemas[naam]) !== canon(schema)) throw fout("profile");
@@ -262,12 +273,19 @@ export async function maakIfcx(opties: {
   vorige?: IfcxBron;
   /** Alleen waar de opslagbewaking bevestigt dat sinds openen niets is bewerkt. */
   ongewijzigd?: boolean;
+  /** Een nieuwe kopie krijgt de actuele schemaverwijzing, ook zonder inhoudsbewerking. */
+  nieuweKopie?: boolean;
 }): Promise<{ bytes: Uint8Array; bron: IfcxBron }> {
   if (opties.vorige && opties.ongewijzigd) {
     const bytes = new TextEncoder().encode(opties.vorige.origineel);
     const gecontroleerd = await openIfcx(bytes);
     if (gecontroleerd.soort !== opties.soort) throw fout("documents");
-    return { bytes, bron: gecontroleerd.bron };
+    if (!opties.nieuweKopie) return { bytes, bron: gecontroleerd.bron };
+    const dossier = obj(JSON.parse(opties.vorige.origineel.replace(/^\uFEFF/, "")));
+    if (obj(dossier.header).openaecSchema === OPENAEC_SCHEMA)
+      return { bytes, bron: gecontroleerd.bron };
+    const kopie = schrijfIfcx(dossier);
+    return { bytes: kopie, bron: (await openIfcx(kopie)).bron };
   }
   if (!opties.bytes.length || opties.bytes.length > MAX_BRONNEN)
     throw fout("size");
@@ -287,7 +305,6 @@ export async function maakIfcx(opties: {
           author: "OpenAEC",
           timestamp: datum,
         },
-        imports: [],
         schemas: structuredClone(SCHEMAS),
         data: [
           {
@@ -336,8 +353,18 @@ export async function maakIfcx(opties: {
     });
   }
   dossier.data = nodes;
-  const bytes = new TextEncoder().encode(JSON.stringify(dossier));
+  const bytes = schrijfIfcx(dossier);
   // Controleer ook onze eigen uitvoer, inclusief gedeelde bronnen en de totale grens.
   const opnieuw = await openIfcx(bytes);
   return { bytes, bron: opnieuw.bron };
+}
+
+function schrijfIfcx(dossier: Objectwaarde) {
+  const { header, ...inhoud } = dossier;
+  obj(header).openaecSchema = OPENAEC_SCHEMA;
+  return new TextEncoder().encode(JSON.stringify({
+    header,
+    ...inhoud,
+    imports: [{ uri: schemaUri(OPENAEC_SCHEMA) }],
+  }));
 }

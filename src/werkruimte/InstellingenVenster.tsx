@@ -1,5 +1,6 @@
 import { StudioBeeldmerk } from "../studios/StudioBeeldmerk";
 import { studio } from "../studios/gekozen";
+import { isDocumentmodule } from "../studios/model";
 /**
  * Instellingen volgens de OpenAEC-standaard (Style Book, SettingsDialog.tsx):
  * modal van 560 × 500 met een zijbalk van 120 px en tabs, voorbeeld bij elke
@@ -36,6 +37,7 @@ import {
 } from "../formaten";
 import { TAALCODES, TAALNAMEN, bepaalTaal, type TaalKeuze } from "../i18n/talen";
 import versie from "../../versie.json";
+import { OPENAEC_SCHEMA } from "../ifcx/schema";
 import "./InstellingenVenster.css";
 
 export const TABS = ["algemeen", "uiterlijk", "bewerken", "email", "over"] as const;
@@ -742,7 +744,9 @@ function Email({ instellingen, wijzig }: { instellingen: Instellingen; wijzig: (
 }
 
 function Over({ instellingen, wijzig }: { instellingen: Instellingen; wijzig: (w: Wijziging) => void }) {
-  const { t } = useTranslation("settings");
+  const { t } = useTranslation(["settings", "import"]);
+  const ondersteuntIfcx = import.meta.env.VITE_DATABASE_APP !== "1" &&
+    (studio.module === null || studio.module === "email" || isDocumentmodule(studio.module));
   return (
     <>
       <Sectie titel={import.meta.env.VITE_DATABASE_APP === "1" ? t("about.appName") : (
@@ -753,6 +757,10 @@ function Over({ instellingen, wijzig }: { instellingen: Instellingen; wijzig: (w
           <dd>
             {versie.label} ({versie.versie})
           </dd>
+          {ondersteuntIfcx && <>
+            <dt>{t("import:ifcx.schemaVersion")}</dt>
+            <dd>{OPENAEC_SCHEMA}</dd>
+          </>}
           <dt>{t("about.framework")}</dt>
           <dd>Tauri + React + TypeScript</dd>
           <dt>{t("about.design")}</dt>

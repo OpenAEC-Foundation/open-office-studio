@@ -166,6 +166,7 @@ export async function bewaarInFormaat(
       bron,
       wachtwoord: keuze.wachtwoord,
       ...extra,
+      nieuweKopie: true,
     });
     uitvoer = klaar.bytes;
     ifcx = klaar.bron;
