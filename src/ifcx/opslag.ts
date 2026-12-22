@@ -4,7 +4,7 @@ import { MACROFORMAAT } from "../import/macros";
 import { herkenVersleuteling } from "../import/versleuteling";
 import { Buffer } from "buffer";
 import i18next from "../i18n/config";
-import { ATTR, maakIfcx, openIfcx } from "./dossier";
+import { bronnenVan, maakIfcx, openIfcx } from "./dossier";
 
 /** Wacht ook op nog verwerkte invoer vóór de keuze voor de oorspronkelijke bron. */
 export async function serialiseerIfcxBron(
@@ -37,12 +37,10 @@ export async function bereidIfcxOpslag(opties: {
     // nieuwe bron versleutelen zou oudere inhoud leesbaar achterlaten.
     await openIfcx(new TextEncoder().encode(vorige.origineel));
     const dossier = JSON.parse(vorige.origineel.replace(/^\uFEFF/, "")) as {
-      data: { attributes?: Record<string, { content: string }> }[];
+      data: Record<string, unknown>[];
     };
-    const heeftLeesbareBron = dossier.data.some((node) => {
-      const payload = node.attributes?.[ATTR + "payload"];
-      if (!payload) return false;
-      const soort = herkenVersleuteling(new Uint8Array(Buffer.from(payload.content, "base64")))?.soort;
+    const heeftLeesbareBron = dossier.data.flatMap(bronnenVan).some(({ inhoud }) => {
+      const soort = herkenVersleuteling(new Uint8Array(Buffer.from(inhoud, "base64")))?.soort;
       return soort !== "agile" && soort !== "standard";
     });
     if (heeftLeesbareBron)

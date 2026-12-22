@@ -152,8 +152,18 @@ async function bereidBestandOpenen(
     if (!resultaat) return null;
     if (resultaat.soort !== document.soort)
       throw new Error(i18next.t("import:ifcx.documents"));
+    let rapport = resultaat.rapport;
+    if (document.afwijkendeKopversie !== undefined) {
+      const gevolg = i18next.t("import:ifcx.schemaVersionMismatch", { header: document.afwijkendeKopversie });
+      rapport = {
+        moment: "openen",
+        kop: rapport ? `${rapport.kop} ${gevolg}` : gevolg,
+        regels: [...(rapport?.regels ?? []), { onderdeel: i18next.t("import:ifcx.schemaVersion"), gevolg }],
+      };
+    }
     return {
       ...resultaat,
+      rapport,
       naam,
       gewijzigd: resultaat.gewijzigd,
       exportFormaat: "ifcx",

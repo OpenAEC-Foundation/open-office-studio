@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import * as xlsx from "@betteroffice/xlsx";
 import * as pptx from "@betteroffice/pptx";
 import { createYrsSession, saveYrsDocx } from "@betteroffice/docx/yrs";
-import { ATTR, maakIfcx, openIfcx, SCHEMAS } from "./dossier";
+import { ATTR, BRON, maakIfcx, openIfcx, OUDE_BRON, SCHEMAS } from "./dossier";
 import { bereidIfcxOpslag } from "./opslag";
 import { leesSchemaversie, OPENAEC_SCHEMA, schemaUri } from "./schema";
 import { bereidOpenen } from "../import/openen";
@@ -54,16 +54,19 @@ describe("Office in een zelfdragend IFCX-bestand", () => {
     async (soort) => {
       const gemaakt = await begin(soort);
       const dossier = decode(gemaakt.bytes);
-      expect(dossier.header.openaecSchema).toBe(OPENAEC_SCHEMA);
+      expect(dossier.header.openaecSchema).toBeUndefined();
       expect(dossier.imports).toEqual([{ uri: schemaUri(OPENAEC_SCHEMA) }]);
       expect(leesSchemaversie(gemaakt.bytes)).toBe(OPENAEC_SCHEMA);
       const payload = dossier.data.find(
-        (n: any) => n.attributes[ATTR + "payload"],
-      ).attributes[ATTR + "payload"];
+        (n: any) => n.attributes[BRON],
+      ).attributes[BRON];
       // Onafhankelijke byte- en hashcontrole, naast de eigen lezer.
-      expect(new Uint8Array(Buffer.from(payload.content, "base64"))).toEqual(
+      expect(new Uint8Array(Buffer.from(payload.data, "base64"))).toEqual(
         bron(soort),
       );
+      expect(payload.byteLength).toBe(bron(soort).length);
+      expect(payload.fileName).toBe(`Vrijgaveproef.${soort}`);
+      expect(payload.mediaType).toMatch(/^application\/vnd\.openxmlformats-/);
       expect(payload.sha256).toBe(
         createHash("sha256").update(bron(soort)).digest("hex"),
       );
@@ -236,7 +239,6 @@ describe("Office in een zelfdragend IFCX-bestand", () => {
 
   it("behoudt een ongewijzigd oud werkbestand en voorziet een nieuwe kopie van het schema", async () => {
     const dossier = decode((await begin()).bytes);
-    delete dossier.header.openaecSchema;
     dossier.imports = [];
     dossier.onbekend = { behouden: true };
     const oud = encode(dossier);
@@ -251,8 +253,8 @@ describe("Office in een zelfdragend IFCX-bestand", () => {
     };
     expect((await bereidIfcxOpslag(opties)).bytes).toEqual(oud);
     const kopie = await bereidIfcxOpslag({ ...opties, nieuweKopie: true });
+    expect(decode(kopie.bytes).header).toEqual(dossier.header);
     expect(decode(kopie.bytes)).toMatchObject({
-      header: { openaecSchema: OPENAEC_SCHEMA },
       imports: [{ uri: schemaUri(OPENAEC_SCHEMA) }],
       onbekend: dossier.onbekend,
       data: dossier.data,
@@ -262,13 +264,83 @@ describe("Office in een zelfdragend IFCX-bestand", () => {
     expect(leesSchemaversie(revisie.bytes)).toBe(OPENAEC_SCHEMA);
   });
 
-  it("toont alleen de schemaversie uit de kop, ook vóór een grote bron", () => {
-    const bytes = encode({
-      header: { onbekend: { tekst: '" } \\' }, openaecSchema: OPENAEC_SCHEMA },
-      data: ["x".repeat(32 * 1024)],
-    });
-    expect(leesSchemaversie(bytes)).toBe(OPENAEC_SCHEMA);
+  it("leest de schemaversie uit imports of anders de kop, ook vóór een grote bron", () => {
+    const header = { onbekend: { tekst: '" } , "imports": [ \\' }, openaecSchema: "2026.52.0" };
+    const data = ["x".repeat(32 * 1024)];
+    const imports = [{ uri: schemaUri(OPENAEC_SCHEMA) }];
+    expect(leesSchemaversie(encode({ header, data }))).toBe("2026.52.0");
+    expect(leesSchemaversie(encode({ header, imports, data }))).toBe(OPENAEC_SCHEMA);
+    expect(leesSchemaversie(encode({ imports, header: {}, data }))).toBe(OPENAEC_SCHEMA);
+    expect(leesSchemaversie(encode({ header: {}, imports: [{ uri: "https://example.invalid/v2026.52.1/openaec.ifcx" }], data }))).toBeNull();
     expect(leesSchemaversie(encode({ header: {}, data: [{ openaecSchema: OPENAEC_SCHEMA }] }))).toBeNull();
+  });
+
+  it("opent een echt bestand van schema 2026.52.0 bytegelijk en laat de oude bronnen staan", async () => {
+    // Geschreven met Office 2026.52.1 (62af112): een tekst met één eerdere revisie.
+    const oud = new Uint8Array(readFileSync("src/ifcx/testbestanden/office-2026.52.0.ifcx"));
+    const geopend = await bereidOpenen("Enige kopie.ifcx", oud, hulp);
+    // De hash van het DOCX-bestand dat toen is ingesloten, buiten de lezer om bepaald.
+    expect(createHash("sha256").update(geopend!.bytes).digest("hex")).toBe(
+      "7e0082b67758241d69a54701cdb870f6024b2bfc79b7561fbc69bfb2e0c0fc92",
+    );
+    expect(leesSchemaversie(oud)).toBe("2026.52.0");
+    const opties = { soort: "docx" as const, naam: "Enige kopie", bron: geopend!.bron };
+    expect((await bereidIfcxOpslag({ ...opties, bytes: geopend!.bytes, ongewijzigd: true })).bytes).toEqual(oud);
+
+    const sessie = await createYrsSession();
+    try {
+      sessie.openDocx(geopend!.bytes, true);
+      const alinea = sessie.paragraphs("body")[0];
+      expect(alinea.text).toBe("Tweede versie. Eerste versie van de enige kopie: €, é en 漢字.");
+      sessie.insertText({ story: "body", paraId: alinea.paraId, offset: 0 }, "Derde versie. ");
+      const bytes = (await saveYrsDocx(sessie)).bytes;
+      const bewaard = await bereidIfcxOpslag({ ...opties, bytes });
+      const voor = decode(oud);
+      const na = decode(bewaard.bytes);
+      expect(na.schemas).toEqual(voor.schemas);
+      expect(na.header).toEqual({ ...voor.header, openaecSchema: OPENAEC_SCHEMA, timestamp: na.header.timestamp });
+      expect(na.imports).toEqual([{ uri: schemaUri(OPENAEC_SCHEMA) }]);
+      expect(na.data.filter((n: any) => n.attributes[OUDE_BRON])).toEqual(
+        voor.data.filter((n: any) => n.attributes[OUDE_BRON]),
+      );
+      expect(na.data).toHaveLength(voor.data.length + 1);
+      expect(na.data.at(-1).attributes[BRON].sha256).toBe(createHash("sha256").update(bytes).digest("hex"));
+      expect((await bereidOpenen("Enige kopie.ifcx", bewaard.bytes, hulp))!.bytes).toEqual(bytes);
+    } finally {
+      sessie.destroy();
+    }
+
+    await expect(
+      bereidIfcxOpslag({ ...opties, bytes: geopend!.bytes, wachtwoord: "Nieuw" }),
+    ).rejects.toThrow("eerdere onversleutelde bronnen");
+    const beschadigd = decode(oud);
+    beschadigd.data.at(-1).attributes[OUDE_BRON].sha256 = "0".repeat(64);
+    await expect(openIfcx(encode(beschadigd))).rejects.toThrow();
+  });
+
+  it("volgt imports en waarschuwt als de kop een andere schemaversie noemt", async () => {
+    const dossier = decode((await begin()).bytes);
+    expect((await bereidOpenen("Proef.ifcx", encode(dossier), hulp))!.rapport).toBeNull();
+    dossier.header.openaecSchema = "2026.51.0";
+    const verschil = await bereidOpenen("Proef.ifcx", encode(dossier), hulp);
+    expect(verschil!.bytes).toEqual(bron("docx"));
+    expect(verschil!.rapport!.kop).toContain("2026.51.0");
+    dossier.imports = [];
+    const alleenKop = await bereidOpenen("Proef.ifcx", encode(dossier), hulp);
+    expect(alleenKop!.bytes).toEqual(bron("docx"));
+    expect(alleenKop!.rapport).toBeNull();
+  });
+
+  it("laat een ingesloten bestand van een andere tool onaangeroerd", async () => {
+    const dossier = decode((await begin()).bytes);
+    const vreemd = {
+      path: "/office/extra/1",
+      attributes: { [BRON]: { encoding: "base64", data: "YQ==", extra: true } },
+    };
+    dossier.data.push(vreemd);
+    const geopend = await openIfcx(encode(dossier));
+    const bewaard = await maakIfcx({ soort: "docx", naam: "Proef", bytes: new Uint8Array([1]), vorige: geopend.bron });
+    expect(decode(bewaard.bytes).data).toContainEqual(vreemd);
   });
 
   it("heeft native opslag zonder conversie en bewaart de oorspronkelijke bron bij een vensterverhuizing", async () => {
@@ -427,8 +499,8 @@ describe("Office in een zelfdragend IFCX-bestand", () => {
       bron: { ifcx: eerste.bron }, wachtwoord: "Proef twee",
     });
     const bronnen = decode(tweede.bytes).data.flatMap((node: any) => {
-      const payload = node.attributes?.[ATTR + "payload"];
-      return payload ? [Buffer.from(payload.content, "base64")] : [];
+      const payload = node.attributes?.[BRON];
+      return payload ? [Buffer.from(payload.data, "base64")] : [];
     });
     expect(bronnen).toHaveLength(2);
     for (const bytes of bronnen) expect(bytes.slice(0, 8)).toEqual(Buffer.from("d0cf11e0a1b11ae1", "hex"));
@@ -443,19 +515,19 @@ describe("beschadigde of niet ondersteunde IFCX", () => {
     [
       "gewijzigde bronhash",
       (d: any) => {
-        d.data[2].attributes[ATTR + "payload"].sha256 = "0".repeat(64);
+        d.data[2].attributes[BRON].sha256 = "0".repeat(64);
       },
     ],
     [
       "verkeerd byte-aantal",
       (d: any) => {
-        d.data[2].attributes[ATTR + "payload"].byteLength++;
+        d.data[2].attributes[BRON].byteLength++;
       },
     ],
     [
       "base64 met extra witruimte",
       (d: any) => {
-        d.data[2].attributes[ATTR + "payload"].content += "\n";
+        d.data[2].attributes[BRON].data += "\n";
       },
     ],
     [
@@ -485,7 +557,7 @@ describe("beschadigde of niet ondersteunde IFCX", () => {
     [
       "afwijkend schema",
       (d: any) => {
-        d.schemas[ATTR + "payload"].value.dataType = "String";
+        d.schemas[ATTR + "document"].value.dataType = "String";
       },
     ],
     [
@@ -495,9 +567,9 @@ describe("beschadigde of niet ondersteunde IFCX", () => {
       },
     ],
     [
-      "schemaverwijzing hoort niet bij de kop",
+      "enkele import die niet het gedeelde schema is",
       (d: any) => {
-        d.imports = [{ uri: schemaUri("2026.51.0") }];
+        d.imports = [{ uri: "https://example.invalid/v2026.52.1/openaec.ifcx" }];
       },
     ],
     [
@@ -533,13 +605,13 @@ describe("beschadigde of niet ondersteunde IFCX", () => {
     [
       "ander inhoudstype",
       (d: any) => {
-        d.data[2].attributes[ATTR + "payload"].mediaType = "text/html";
+        d.data[2].attributes[BRON].mediaType = "text/html";
       },
     ],
     [
       "pad in bronbestandsnaam",
       (d: any) => {
-        d.data[2].attributes[ATTR + "payload"].fileName = "../Proef.docx";
+        d.data[2].attributes[BRON].fileName = "../Proef.docx";
       },
     ],
   ])("weigert %s vóór het openen", async (_naam, wijzig) => {
