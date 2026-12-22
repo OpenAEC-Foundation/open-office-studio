@@ -18,6 +18,7 @@ import type { Werkbestand } from "./werkbestand";
 export interface Aangeboden {
   id: number;
   naam: string;
+  gekozen?: boolean;
 }
 
 /**
@@ -26,8 +27,9 @@ export interface Aangeboden {
  */
 export type OpenSysteembestand = (
   naam: string,
-  lees: () => Promise<Uint8Array>,
+  lees: (alleenKop?: boolean) => Promise<Uint8Array>,
   werkbestand: Werkbestand | null,
+  gekozen: boolean,
 ) => Promise<boolean>;
 
 /** Activeert het tabblad met dit pad-token in dit venster. */
@@ -61,7 +63,7 @@ let gestart = false;
 async function start() {
   const { invoke } = await import("@tauri-apps/api/core");
   const { listen } = await import("@tauri-apps/api/event");
-  const voegToe = maakWachtrij(async ({ id }) => {
+  const voegToe = maakWachtrij(async ({ id, gekozen = false }) => {
     const claim = await invoke<Claim>("claim_systeembestand", { id });
     if (claim.status === "geopend") activeerder?.(claim.token);
     if (claim.status !== "nieuw") return;
@@ -71,11 +73,12 @@ async function start() {
       gehouden =
         (await verwerker?.(
           naam,
-          async () =>
+          async (alleenKop = false) =>
             new Uint8Array(
-              await invoke<ArrayBuffer>("lees_werkbestand", { token }),
+              await invoke<ArrayBuffer>("lees_werkbestand", { token, alleenKop }),
             ),
           { token, naam },
+          gekozen,
         )) ?? false;
     } finally {
       if (!gehouden)
@@ -101,8 +104,8 @@ export function useSysteembestanden(
   const recent = useRef({ open, activeer });
   recent.current = { open, activeer };
   useEffect(() => {
-    verwerker = (naam, lees, werkbestand) =>
-      recent.current.open(naam, lees, werkbestand);
+    verwerker = (naam, lees, werkbestand, gekozen) =>
+      recent.current.open(naam, lees, werkbestand, gekozen);
     activeerder = (token) => recent.current.activeer(token);
     if (!tauri || gestart) return;
     gestart = true;

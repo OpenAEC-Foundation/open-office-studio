@@ -47,7 +47,7 @@ pub fn open_documentkoppeling(
         None => None,
     };
     let pad = doelpad(&adres, bron.as_deref())?;
-    crate::systeembestanden::ontvang_in(&app, venster.label(), vec![pad]);
+    crate::systeembestanden::ontvang_in(&app, venster.label(), vec![pad], false);
     Ok(())
 }
 

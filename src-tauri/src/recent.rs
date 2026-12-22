@@ -216,7 +216,7 @@ pub fn open_recent(
     if !pad.is_file() {
         return Ok(false);
     }
-    crate::systeembestanden::ontvang_in(&app, venster.label(), vec![pad]);
+    crate::systeembestanden::ontvang_in(&app, venster.label(), vec![pad], false);
     Ok(true)
 }
 

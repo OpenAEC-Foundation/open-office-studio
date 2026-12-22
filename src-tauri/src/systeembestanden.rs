@@ -26,6 +26,7 @@
 use std::{
     collections::BTreeMap,
     ffi::OsString,
+    io::Read,
     path::{Path, PathBuf},
     sync::{
         atomic::{AtomicU64, Ordering},
@@ -40,10 +41,12 @@ const GEBEURTENIS: &str = "office-systeembestanden";
 /// Gebeurtenis voor een venster: activeer het tabblad met dit pad-token.
 pub const ACTIVEER: &str = "office-activeer-werkbestand";
 const MAX_GROOTTE: u64 = 100 * 1024 * 1024;
+const MAX_IFCX_KOP: u64 = 16 * 1024;
 
 struct Wachtend {
     pad: PathBuf,
     venster: String,
+    gekozen: bool,
 }
 
 #[derive(Default)]
@@ -57,6 +60,7 @@ pub struct Systeembestanden {
 pub struct Aangeboden {
     id: u64,
     naam: String,
+    gekozen: bool,
 }
 
 impl Systeembestanden {
@@ -65,11 +69,11 @@ impl Systeembestanden {
         let staat = Self::default();
         // Absoluut maken tegen de startmap: het pad blijft geldig als de werkmap later verandert.
         let map = std::env::current_dir().ok();
-        staat.voeg_toe(startpaden(argumenten, map.as_deref()), HOOFDVENSTER);
+        staat.voeg_toe(startpaden(argumenten, map.as_deref()), HOOFDVENSTER, false);
         staat
     }
 
-    pub(crate) fn voeg_toe(&self, paden: Vec<PathBuf>, venster: &str) -> usize {
+    fn voeg_toe(&self, paden: Vec<PathBuf>, venster: &str, gekozen: bool) -> usize {
         let Ok(mut wachtrij) = self.wachtrij.lock() else {
             return 0;
         };
@@ -81,6 +85,7 @@ impl Systeembestanden {
                 Wachtend {
                     pad,
                     venster: venster.to_owned(),
+                    gekozen,
                 },
             );
         }
@@ -101,6 +106,7 @@ impl Systeembestanden {
                     .file_name()
                     .map(|n| n.to_string_lossy().into_owned())
                     .unwrap_or_default(),
+                gekozen: w.gekozen,
             })
             .collect()
     }
@@ -157,6 +163,18 @@ pub fn lees_beperkt(pad: &Path) -> Result<Vec<u8>, String> {
     std::fs::read(pad).map_err(|e| e.to_string())
 }
 
+fn lees_ifcx_kop(pad: &Path) -> Result<Vec<u8>, String> {
+    let metadata = std::fs::metadata(pad).map_err(|e| e.to_string())?;
+    if !metadata.is_file() || metadata.len() == 0 || metadata.len() > MAX_GROOTTE {
+        return Err(crate::taal::t("errors.file.emptyOrTooLarge"));
+    }
+    let mut kop = Vec::new();
+    std::fs::File::open(pad)
+        .and_then(|bestand| bestand.take(MAX_IFCX_KOP).read_to_end(&mut kop))
+        .map_err(|e| e.to_string())?;
+    Ok(kop)
+}
+
 /// Kiest het doelvenster: het laatst actieve als dat nog open is, anders het
 /// hoofdvenster, anders het eerste open venster.
 pub fn kies_doelvenster(laatst: Option<&str>, open: &[String]) -> Option<String> {
@@ -196,11 +214,11 @@ pub fn ontvang<R: tauri::Runtime>(app: &tauri::AppHandle<R>, paden: Vec<PathBuf>
     let Some(venster) = doelvenster(app) else {
         // Nog geen venster (macOS kan vóór het eerste venster melden): het
         // hoofdvenster haalt de lijst op zodra het geladen is.
-        staat.voeg_toe(paden, HOOFDVENSTER);
+        staat.voeg_toe(paden, HOOFDVENSTER, false);
         return;
     };
     naar_voren(&venster);
-    if staat.voeg_toe(paden, venster.label()) > 0 {
+    if staat.voeg_toe(paden, venster.label(), false) > 0 {
         let _ = app.emit_to(venster.label(), GEBEURTENIS, ());
     }
 }
@@ -210,8 +228,9 @@ pub fn ontvang_in<R: tauri::Runtime>(
     app: &tauri::AppHandle<R>,
     label: &str,
     paden: Vec<PathBuf>,
+    gekozen: bool,
 ) -> usize {
-    let aantal = app.state::<Systeembestanden>().voeg_toe(paden, label);
+    let aantal = app.state::<Systeembestanden>().voeg_toe(paden, label, gekozen);
     if aantal > 0 {
         let _ = app.emit_to(label, GEBEURTENIS, ());
     }
@@ -234,7 +253,7 @@ pub fn bij_venstergebeurtenis<R: tauri::Runtime>(
         // dubbelklik, maar naar dit venster. Mappen en dergelijke vallen af.
         tauri::WindowEvent::DragDrop(tauri::DragDropEvent::Drop { paths, .. }) => {
             let paden = paths.iter().filter(|p| p.is_file()).cloned().collect();
-            ontvang_in(venster.app_handle(), venster.label(), paden);
+            ontvang_in(venster.app_handle(), venster.label(), paden, false);
         }
         tauri::WindowEvent::Destroyed => {
             let app = venster.app_handle();
@@ -324,16 +343,23 @@ fn nieuw(werkbestanden: &crate::werkbestanden::Werkbestanden, pad: PathBuf, labe
     }
 }
 
-/// Leest het bestand achter een pad-token van dit venster en zet het in de recente lijst.
+/// Leest een werkbestand, of alleen de kop voor de bevestiging in het openvenster.
 #[tauri::command]
 pub async fn lees_werkbestand(
     app: tauri::AppHandle,
     venster: tauri::Window,
     token: String,
+    alleen_kop: Option<bool>,
 ) -> Result<tauri::ipc::Response, String> {
     let label = venster.label().to_owned();
     tauri::async_runtime::spawn_blocking(move || {
         let werkbestanden = app.state::<crate::werkbestanden::Werkbestanden>();
+        if alleen_kop == Some(true) {
+            let pad = werkbestanden
+                .pad(&token, &label)
+                .ok_or_else(|| crate::taal::t("errors.file.notThisWindow"))?;
+            return lees_ifcx_kop(&pad).map(tauri::ipc::Response::new);
+        }
         let bytes = werkbestanden.lees(&token, &label)?;
         if let Some(pad) = werkbestanden.pad(&token, &label) {
             crate::recent::noteer(&app, &pad);
@@ -423,6 +449,19 @@ mod tests {
     }
 
     #[test]
+    fn ifcx_voorvertoning_leest_alleen_het_begin() {
+        let map = tempfile::tempdir().unwrap();
+        let pad = map.path().join("proef.ifcx");
+        let mut bytes = vec![b' '; MAX_IFCX_KOP as usize];
+        bytes.extend_from_slice(b"Verdieping");
+        std::fs::write(&pad, &bytes).unwrap();
+        assert_eq!(
+            lees_ifcx_kop(&pad).unwrap(),
+            &bytes[..MAX_IFCX_KOP as usize]
+        );
+    }
+
+    #[test]
     fn elk_bestand_eenmalig_en_alleen_voor_het_doelvenster() {
         let map = tempfile::tempdir().unwrap();
         let pad = map.path().join("begroting.xlsx");
@@ -433,7 +472,8 @@ mod tests {
             aangeboden,
             vec![Aangeboden {
                 id: 1,
-                naam: "begroting.xlsx".into()
+                naam: "begroting.xlsx".into(),
+                gekozen: false,
             }]
         );
         assert!(staat.voor_venster("document-2").is_empty());
@@ -446,10 +486,12 @@ mod tests {
     #[test]
     fn wachtende_bestanden_verhuizen_bij_sluiten() {
         let staat = Systeembestanden::default();
-        staat.voeg_toe(vec![PathBuf::from("/x/a.docx")], "document-3");
+        staat.voeg_toe(vec![PathBuf::from("/x/a.ifcx")], "document-3", true);
         assert!(staat.verhuis("document-3", "main"));
         assert!(!staat.verhuis("document-3", "main"));
-        assert_eq!(staat.voor_venster("main").len(), 1);
+        let aangeboden = staat.voor_venster("main");
+        assert_eq!(aangeboden.len(), 1);
+        assert!(aangeboden[0].gekozen);
     }
 
     #[test]

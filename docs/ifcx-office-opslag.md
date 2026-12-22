@@ -27,6 +27,12 @@ bronnen blijven staan zodat onbekende verwijzingen niet stukgaan. Onbekende
 velden, schema's en knooppunten blijven bij opslag behouden. Opslaan als
 verandert de bestandslocatie, niet de identiteit van het ingesloten document.
 
+Nieuwe bestanden en kopieën gebruiken versie `2026.52.0` van het
+[gedeelde OpenAEC-schema](https://github.com/OpenAEC-Foundation/ifcx-schema/releases/tag/v2026.52.0).
+De versie staat in `header.openaecSchema` en de adresverwijzing in `imports`.
+Instellingen → Over toont de versie van Office. Na het kiezen van een
+IFCX-bestand toont het openvenster de versie uit de bestandskop.
+
 Bij een gewone Office-bron zonder enige bewerking gebruikt de eerste
 IFCX-opslag de geopende bronbytes. Na een bewerking wordt de actuele editor
 opgeslagen, ook wanneer tussentijds al normaal is opgeslagen. De bestaande
@@ -56,9 +62,9 @@ herstel de onbekende uitbreidingen niet verwijdert.
 - Hooguit 100 MB JSON, met samen hooguit 70 MB gedecodeerde bronnen en
   maximaal 1.000 knooppunten. Door bronhistorie kan een dossier groeien; als
   de grens wordt bereikt, mislukt opslaan zonder het oude bestand te vervangen.
-- Alleen het zelfdragende Office-profiel: geen externe imports, overerving
-  of compositie van dubbele nodefragmenten. Er worden geen bronnen van het
-  netwerk opgehaald.
+- Het zelfdragende Office-profiel gebruikt de ingebedde definities. De
+  schemaverwijzing dient als metadata. De lezer ondersteunt oude bestanden
+  met lege `imports` en haalt geen bronnen van het netwerk op.
 - De ingebedde Office-schema's moeten overeenkomen met het vastgelegde
   profiel. Bronhash, byte-aantal, canonieke base64, verwijzingen,
   documentsoort en inhoudstype worden vóór de editor gecontroleerd.

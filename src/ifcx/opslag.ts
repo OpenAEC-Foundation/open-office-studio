@@ -25,6 +25,7 @@ export async function bereidIfcxOpslag(opties: {
   bron?: Bronkenmerken | null;
   wachtwoord?: string;
   ongewijzigd?: boolean;
+  nieuweKopie?: boolean;
 }) {
   const vorige = opties.bron?.ifcx;
   // Een ongewijzigd geopend IFCX-bestand blijft letterlijk gelijk, ook met

@@ -6,6 +6,7 @@ import * as pptx from "@betteroffice/pptx";
 import { createYrsSession, saveYrsDocx } from "@betteroffice/docx/yrs";
 import { ATTR, maakIfcx, openIfcx, SCHEMAS } from "./dossier";
 import { bereidIfcxOpslag } from "./opslag";
+import { leesSchemaversie, OPENAEC_SCHEMA, schemaUri } from "./schema";
 import { bereidOpenen } from "../import/openen";
 import { uitvoerformaat, bestandssoort, invoerformaten } from "../formaten";
 import { opslagRapport } from "../import/rapport";
@@ -53,6 +54,9 @@ describe("Office in een zelfdragend IFCX-bestand", () => {
     async (soort) => {
       const gemaakt = await begin(soort);
       const dossier = decode(gemaakt.bytes);
+      expect(dossier.header.openaecSchema).toBe(OPENAEC_SCHEMA);
+      expect(dossier.imports).toEqual([{ uri: schemaUri(OPENAEC_SCHEMA) }]);
+      expect(leesSchemaversie(gemaakt.bytes)).toBe(OPENAEC_SCHEMA);
       const payload = dossier.data.find(
         (n: any) => n.attributes[ATTR + "payload"],
       ).attributes[ATTR + "payload"];
@@ -228,6 +232,43 @@ describe("Office in een zelfdragend IFCX-bestand", () => {
       ongewijzigd: true,
     });
     expect(terug.bytes).toEqual(bytes);
+  });
+
+  it("behoudt een ongewijzigd oud werkbestand en voorziet een nieuwe kopie van het schema", async () => {
+    const dossier = decode((await begin()).bytes);
+    delete dossier.header.openaecSchema;
+    dossier.imports = [];
+    dossier.onbekend = { behouden: true };
+    const oud = encode(dossier);
+    expect(leesSchemaversie(oud)).toBeNull();
+    const geopend = await openIfcx(oud);
+    const opties = {
+      soort: "docx" as const,
+      naam: "Proef",
+      bytes: geopend.bytes,
+      bron: { ifcx: geopend.bron },
+      ongewijzigd: true,
+    };
+    expect((await bereidIfcxOpslag(opties)).bytes).toEqual(oud);
+    const kopie = await bereidIfcxOpslag({ ...opties, nieuweKopie: true });
+    expect(decode(kopie.bytes)).toMatchObject({
+      header: { openaecSchema: OPENAEC_SCHEMA },
+      imports: [{ uri: schemaUri(OPENAEC_SCHEMA) }],
+      onbekend: dossier.onbekend,
+      data: dossier.data,
+    });
+    expect((await openIfcx(kopie.bytes)).bytes).toEqual(geopend.bytes);
+    const revisie = await bereidIfcxOpslag({ ...opties, ongewijzigd: false });
+    expect(leesSchemaversie(revisie.bytes)).toBe(OPENAEC_SCHEMA);
+  });
+
+  it("toont alleen de schemaversie uit de kop, ook vóór een grote bron", () => {
+    const bytes = encode({
+      header: { onbekend: { tekst: '" } \\' }, openaecSchema: OPENAEC_SCHEMA },
+      data: ["x".repeat(32 * 1024)],
+    });
+    expect(leesSchemaversie(bytes)).toBe(OPENAEC_SCHEMA);
+    expect(leesSchemaversie(encode({ header: {}, data: [{ openaecSchema: OPENAEC_SCHEMA }] }))).toBeNull();
   });
 
   it("heeft native opslag zonder conversie en bewaart de oorspronkelijke bron bij een vensterverhuizing", async () => {
@@ -451,6 +492,18 @@ describe("beschadigde of niet ondersteunde IFCX", () => {
       "externe import",
       (d: any) => {
         d.imports.push({ uri: "https://example.invalid/source.ifcx" });
+      },
+    ],
+    [
+      "schemaverwijzing hoort niet bij de kop",
+      (d: any) => {
+        d.imports = [{ uri: schemaUri("2026.51.0") }];
+      },
+    ],
+    [
+      "schemaverwijzing met extra compositievelden",
+      (d: any) => {
+        d.imports[0].alias = "andere-laag";
       },
     ],
     [
