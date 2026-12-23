@@ -2,10 +2,15 @@
 import { Buffer } from "buffer";
 import type { Soort } from "../editors";
 import i18next from "../i18n/config";
-import { geldigeSchemaversie, OPENAEC_SCHEMA, schemaUri } from "./schema";
+import { OPENAEC_SCHEMA, schemaUri, schemaversie } from "./schema";
 
 export const PROFIEL = "0.1.0-draft.1";
 export const ATTR = "openaec::office::";
+/** Het gedeelde begrip voor een ingesloten bestand; de definitie staat in het schema uit `imports`. */
+export const BRON = "openaec::source::embeddedFile";
+/** Zo heette de bron tot en met schema 2026.52.0, met `content` in plaats van `data`. */
+export const OUDE_BRON = ATTR + "payload";
+const BRONPAD = "/office/payload/";
 export const MAX_IFCX = 100 * 1024 * 1024;
 export const MAX_BRONNEN = 70 * 1024 * 1024;
 export const MIME = "application/json";
@@ -34,15 +39,15 @@ export const SCHEMAS = {
     title: string,
     source: { dataType: "Reference" },
   }),
-  [ATTR + "payload"]: object({
-    fileName: string,
-    mediaType: string,
-    byteLength: { dataType: "Integer" },
-    sha256: string,
-    encoding: { dataType: "Enum", enumRestrictions: { options: ["base64"] } },
-    content: string,
-  }),
 };
+const OUD_BRONSCHEMA = object({
+  fileName: string,
+  mediaType: string,
+  byteLength: { dataType: "Integer" },
+  sha256: string,
+  encoding: { dataType: "Enum", enumRestrictions: { options: ["base64"] } },
+  content: string,
+});
 const DOCUMENTEN = {
   docx: {
     kind: "writer",
@@ -79,6 +84,8 @@ export interface IfcxDocument {
   naam: string;
   bytes: Uint8Array;
   bron: IfcxBron;
+  /** De versie in de kop, als `imports` een andere noemt; `imports` geldt. */
+  afwijkendeKopversie?: string;
 }
 
 function fout(
@@ -126,6 +133,22 @@ function nodesVan(dossier: Objectwaarde): Objectwaarde[] {
   return dossier.data.map(obj);
 }
 
+/** De Office-bronnen op een knooppunt, onder de huidige en de oude naam. */
+export function bronnenVan(node: Objectwaarde): { meta: Objectwaarde; inhoud: string }[] {
+  const attributes = obj(node.attributes ?? {});
+  const bronnen = [];
+  if (Object.hasOwn(attributes, OUDE_BRON)) {
+    const meta = obj(attributes[OUDE_BRON]);
+    bronnen.push({ meta, inhoud: tekst(meta.content) });
+  }
+  // Op een ander pad is het een bestand van een andere tool; dat blijft onaangeroerd.
+  if (Object.hasOwn(attributes, BRON) && tekst(node.path).startsWith(BRONPAD)) {
+    const meta = obj(attributes[BRON]);
+    bronnen.push({ meta, inhoud: tekst(meta.data) });
+  }
+  return bronnen;
+}
+
 function controleerGetallen(tekst: string) {
   // Ook onbekende extensies mogen bij een latere JSON-opslag niet door
   // afronding veranderen. Sla tekenreeksen over (waaronder de base64-bron).
@@ -162,15 +185,18 @@ export async function openIfcx(invoer: Uint8Array): Promise<IfcxDocument> {
   for (const key of ["id", "dataVersion", "author", "timestamp"])
     tekst(header[key]);
   if (!Array.isArray(dossier.imports)) throw fout("composition");
-  // De vaste schemaverwijzing is metadata. De controle gebruikt uitsluitend de ingebedde definities.
-  if (header.openaecSchema === undefined) {
-    if (dossier.imports.length) throw fout("composition");
-  } else {
-    const versie = header.openaecSchema;
-    if (!geldigeSchemaversie(versie) || dossier.imports.length !== 1)
-      throw fout("composition");
+  // De vaste schemaverwijzing is metadata en wordt niet opgehaald.
+  const versie = schemaversie(dossier);
+  const kopversie = header.openaecSchema;
+  if (kopversie !== undefined && !versie) throw fout("composition");
+  if (dossier.imports.length) {
     const verwijzing = obj(dossier.imports[0]);
-    if (Object.keys(verwijzing).length !== 1 || verwijzing.uri !== schemaUri(versie))
+    if (
+      !versie ||
+      dossier.imports.length !== 1 ||
+      Object.keys(verwijzing).length !== 1 ||
+      verwijzing.uri !== schemaUri(versie)
+    )
       throw fout("composition");
   }
   const schemas = obj(dossier.schemas);
@@ -201,30 +227,34 @@ export async function openIfcx(invoer: Uint8Array): Promise<IfcxDocument> {
     const attributes = obj(node.attributes ?? {});
     if (Object.hasOwn(attributes, ATTR + "collection")) roots.push(node);
     if (Object.hasOwn(attributes, ATTR + "document")) documenten.push(node);
-    if (!Object.hasOwn(attributes, ATTR + "payload")) continue;
-    const meta = obj(attributes[ATTR + "payload"]);
-    const content = tekst(meta.content);
     if (
-      meta.encoding !== "base64" ||
-      !Number.isSafeInteger(meta.byteLength) ||
-      (meta.byteLength as number) <= 0
+      Object.hasOwn(attributes, OUDE_BRON) &&
+      canon(schemas[OUDE_BRON]) !== canon(OUD_BRONSCHEMA)
     )
-      throw fout("invalid");
-    if (content.length > Math.ceil(MAX_BRONNEN / 3) * 4) throw fout("size");
-    const bytes = new Uint8Array(Buffer.from(content, "base64"));
-    totaal += bytes.byteLength;
-    if (totaal > MAX_BRONNEN) throw fout("size");
-    if (
-      Buffer.from(bytes).toString("base64") !== content ||
-      bytes.byteLength !== meta.byteLength
-    )
-      throw fout("integrity");
-    const hash = await sha256(bytes);
-    if (meta.sha256 !== hash || node.path !== `/office/payload/${hash}`)
-      throw fout("integrity");
-    tekst(meta.fileName);
-    tekst(meta.mediaType);
-    bronnen.set(tekst(node.path), { bytes, meta });
+      throw fout("profile");
+    for (const { meta, inhoud } of bronnenVan(node)) {
+      if (
+        meta.encoding !== "base64" ||
+        !Number.isSafeInteger(meta.byteLength) ||
+        (meta.byteLength as number) <= 0
+      )
+        throw fout("invalid");
+      if (inhoud.length > Math.ceil(MAX_BRONNEN / 3) * 4) throw fout("size");
+      const bytes = new Uint8Array(Buffer.from(inhoud, "base64"));
+      totaal += bytes.byteLength;
+      if (totaal > MAX_BRONNEN) throw fout("size");
+      if (
+        Buffer.from(bytes).toString("base64") !== inhoud ||
+        bytes.byteLength !== meta.byteLength
+      )
+        throw fout("integrity");
+      const hash = await sha256(bytes);
+      if (meta.sha256 !== hash || node.path !== BRONPAD + hash)
+        throw fout("integrity");
+      tekst(meta.fileName);
+      tekst(meta.mediaType);
+      bronnen.set(tekst(node.path), { bytes, meta });
+    }
   }
   if (
     roots.length !== 1 ||
@@ -261,6 +291,7 @@ export async function openIfcx(invoer: Uint8Array): Promise<IfcxDocument> {
     naam,
     bytes: bron.bytes,
     bron: { documentPad: tekst(node.path), bronPad, origineel },
+    ...(kopversie !== undefined && kopversie !== versie && { afwijkendeKopversie: String(kopversie) }),
   };
 }
 
@@ -282,7 +313,7 @@ export async function maakIfcx(opties: {
     if (gecontroleerd.soort !== opties.soort) throw fout("documents");
     if (!opties.nieuweKopie) return { bytes, bron: gecontroleerd.bron };
     const dossier = obj(JSON.parse(opties.vorige.origineel.replace(/^\uFEFF/, "")));
-    if (obj(dossier.header).openaecSchema === OPENAEC_SCHEMA)
+    if (schemaversie(dossier) === OPENAEC_SCHEMA)
       return { bytes, bron: gecontroleerd.bron };
     const kopie = schrijfIfcx(dossier);
     return { bytes: kopie, bron: (await openIfcx(kopie)).bron };
@@ -290,7 +321,7 @@ export async function maakIfcx(opties: {
   if (!opties.bytes.length || opties.bytes.length > MAX_BRONNEN)
     throw fout("size");
   const hash = await sha256(opties.bytes);
-  const bronPad = `/office/payload/${hash}`;
+  const bronPad = BRONPAD + hash;
   const uuid = crypto.randomUUID();
   const id = uuid.replaceAll("-", "");
   const documentPad = opties.vorige?.documentPad ?? `/office/document/${id}`;
@@ -341,13 +372,13 @@ export async function maakIfcx(opties: {
     nodes.push({
       path: bronPad,
       attributes: {
-        [ATTR + "payload"]: {
+        [BRON]: {
           fileName: `${opties.naam.replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_") || "Document"}.${opties.macro ? formaat.macro : opties.soort}`,
           mediaType: opties.macro ? formaat.macroMime : formaat.mediaType,
           byteLength: opties.bytes.length,
           sha256: hash,
           encoding: "base64",
-          content: Buffer.from(opties.bytes).toString("base64"),
+          data: Buffer.from(opties.bytes).toString("base64"),
         },
       },
     });
@@ -360,11 +391,11 @@ export async function maakIfcx(opties: {
 }
 
 function schrijfIfcx(dossier: Objectwaarde) {
-  const { header, ...inhoud } = dossier;
-  obj(header).openaecSchema = OPENAEC_SCHEMA;
-  return new TextEncoder().encode(JSON.stringify({
-    header,
-    ...inhoud,
-    imports: [{ uri: schemaUri(OPENAEC_SCHEMA) }],
-  }));
+  dossier.imports = [{ uri: schemaUri(OPENAEC_SCHEMA) }];
+  // Een ouder bestand houdt het versieveld in de kop, gelijk aan `imports`.
+  const kop = obj(dossier.header);
+  if (kop.openaecSchema !== undefined) kop.openaecSchema = OPENAEC_SCHEMA;
+  // `header` en `imports` vooraan: het openvenster leest alleen het begin.
+  const { header, imports, ...inhoud } = dossier;
+  return new TextEncoder().encode(JSON.stringify({ header, imports, ...inhoud }));
 }

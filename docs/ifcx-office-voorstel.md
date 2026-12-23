@@ -8,6 +8,8 @@ De installers van 2026-W44.8 behouden hun bestaande bestandsopslag.
 op de bestaande Tauri/websuite. Zie [opslag en begrenzing](ifcx-office-opslag.md).
 De hieronder beschreven mail-, notitie- en inhoudelijke modellen blijven een
 voorstel; de bronlaag betekent niet dat al die onderdelen zijn geïmplementeerd.
+De app schrijft de bron sinds schema 2026.52.1 als `openaec::source::embeddedFile`
+in plaats van het `openaec::office::payload` uit dit voorstel.
 
 ## Doel en uitgangspunt
 

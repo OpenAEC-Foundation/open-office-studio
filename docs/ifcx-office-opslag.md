@@ -16,6 +16,9 @@ download; de browser bevestigt geen schrijfactie naar het oorspronkelijke pad.
 Dit implementeert de **bronlaag** van het
 [Office-profiel 0.1.0-draft.1](ifcx-office-voorstel.md): de volledige DOCX-,
 XLSX- of PPTX-bron, met bestandsnaam, inhoudstype, byte-aantal en SHA-256.
+De bron staat in het gedeelde begrip `openaec::source::embeddedFile`, met de
+inhoud als base64 in `data`. SHA-256 en byte-aantal gaan over de oorspronkelijke
+bytes; klopt een van beide niet, dan weigert de app het bestand.
 Macrobestanden gebruiken de overeenkomstige DOCM-, XLSM- of PPTM-bron. VBA
 blijft bewaard en wordt niet uitgevoerd. Formules blijven onderdeel van het
 werkboek; ze worden niet door alleen hun zichtbare uitkomst vervangen.
@@ -27,11 +30,20 @@ bronnen blijven staan zodat onbekende verwijzingen niet stukgaan. Onbekende
 velden, schema's en knooppunten blijven bij opslag behouden. Opslaan als
 verandert de bestandslocatie, niet de identiteit van het ingesloten document.
 
-Nieuwe bestanden en kopieën gebruiken versie `2026.52.0` van het
-[gedeelde OpenAEC-schema](https://github.com/OpenAEC-Foundation/ifcx-schema/releases/tag/v2026.52.0).
-De versie staat in `header.openaecSchema` en de adresverwijzing in `imports`.
-Instellingen → Over toont de versie van Office. Na het kiezen van een
-IFCX-bestand toont het openvenster de versie uit de bestandskop.
+Nieuwe bestanden en kopieën gebruiken versie `2026.52.1` van het
+[gedeelde OpenAEC-schema](https://github.com/OpenAEC-Foundation/ifcx-schema/releases/tag/v2026.52.1).
+De versie staat alleen in `imports`. Een ouder bestand met
+`header.openaecSchema` houdt dat veld; opslaan na een bewerking zet daar dezelfde
+versie in. Noemt een bestand twee verschillende versies, dan geldt `imports` en
+meldt de app dat bij het openen. Instellingen → Over toont de versie van Office.
+Na het kiezen van een IFCX-bestand toont het openvenster de versie van dat
+bestand.
+
+Tot en met schema `2026.52.0` heette de bron `openaec::office::payload`, met de
+inhoud in `content`. Zulke bestanden blijven te openen en op te slaan. Bestaande
+bronnen houden hun oude naam en definitie; alleen een nieuwe bron krijgt de
+nieuwe naam. Office tot en met versie 2026.52.1 kan bestanden met de nieuwe naam
+niet openen en meldt dat.
 
 Bij een gewone Office-bron zonder enige bewerking gebruikt de eerste
 IFCX-opslag de geopende bronbytes. Na een bewerking wordt de actuele editor
@@ -62,7 +74,8 @@ herstel de onbekende uitbreidingen niet verwijdert.
 - Hooguit 100 MB JSON, met samen hooguit 70 MB gedecodeerde bronnen en
   maximaal 1.000 knooppunten. Door bronhistorie kan een dossier groeien; als
   de grens wordt bereikt, mislukt opslaan zonder het oude bestand te vervangen.
-- Het zelfdragende Office-profiel gebruikt de ingebedde definities. De
+- De eigen Office-definities staan in het bestand; de definitie van
+  `openaec::source::embeddedFile` staat in het gedeelde schema. De
   schemaverwijzing dient als metadata. De lezer ondersteunt oude bestanden
   met lege `imports` en haalt geen bronnen van het netwerk op.
 - De ingebedde Office-schema's moeten overeenkomen met het vastgelegde
