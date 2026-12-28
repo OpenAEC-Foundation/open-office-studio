@@ -73,7 +73,7 @@ function teken(model: GrafiekModel) {
   let boven = 10;
   if (model.titel) {
     delen.push(
-      <text key="t" x={B / 2} y={boven + 13} textAnchor="middle" fontSize="14" fontWeight="600" fill="#36363e">
+      <text key="t" x={B / 2} y={boven + 13} textAnchor="middle" fontSize="14" fontWeight="600" fill="#1C1917">
         {afkorten(model.titel, 50)}
       </text>,
     );

@@ -189,7 +189,7 @@ export function OpdrachtKleur({
     typeof opdracht.state.value === "string"
       ? opdracht.state.value.replace(/^#/, "")
       : "";
-  const kleur = bevestigen ? markeerKleur(opdracht.state.value) : /^[0-9a-f]{6}$/i.test(waarde) ? `#${waarde}` : "#36363e";
+  const kleur = bevestigen ? markeerKleur(opdracht.state.value) : /^[0-9a-f]{6}$/i.test(waarde) ? `#${waarde}` : "#1C1917";
   if (bevestigen)
     return <BevestigdeKleur naam={naam} icoon={Icoon} kleur={kleur} beschikbaar={opdracht.state.enabled} toepassen={(nieuw) => uitvoeren(args(nieuw))} />;
   return (

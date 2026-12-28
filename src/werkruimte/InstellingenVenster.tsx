@@ -45,9 +45,9 @@ type Tab = (typeof TABS)[number];
 
 /** Thema's met vier kleurstalen (achtergrond, paneel, accent, tekst) zoals in het Style Book. */
 const THEMAS: { waarde: Instellingen["thema"]; stalen: string[] }[] = [
-  { waarde: "light", stalen: ["#FAFAF9", "#FFFFFF", "#D97706", "#36363E"] },
-  { waarde: "forge", stalen: ["#36363E", "#2A2A32", "#D97706", "#FAFAF9"] },
-  { waarde: "systeem", stalen: ["#FAFAF9", "#36363E", "#D97706", "#A1A1AA"] },
+  { waarde: "light", stalen: ["#FAF4EA", "#FFFFFF", "#F08C0A", "#1C1917"] },
+  { waarde: "forge", stalen: ["#1C1917", "#171412", "#F08C0A", "#EDE4D8"] },
+  { waarde: "systeem", stalen: ["#FAF4EA", "#1C1917", "#F08C0A", "#ABA298"] },
 ];
 
 const FORMATEN: { soort: keyof Instellingen["opslagformaat"]; opties: [string, string][] }[] = [

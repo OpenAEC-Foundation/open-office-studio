@@ -14,7 +14,7 @@
   padding: 0;
   font: inherit;
   font-size: 10px;
-  color: #57534e;
+  color: #5C534B;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -34,7 +34,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #E6D6BE;
   border-radius: 6px;
   background: #fff;
   overflow: hidden;
@@ -71,8 +71,8 @@
   width: 28px;
   height: 28px;
   border-radius: 5px;
-  color: var(--module-kleur, #57534e);
-  background: var(--module-zacht, #f5f5f4);
+  color: var(--module-kleur, #5C534B);
+  background: var(--module-zacht, #FAF4EA);
 }
 .start-recent-tekst {
   min-width: 0;
@@ -88,7 +88,7 @@
 .start-recent-tekst strong {
   font-size: 12px;
   font-weight: 600;
-  color: #36363e;
+  color: #1C1917;
 }
 .start-recent-tekst small {
   margin-top: 2px;
@@ -126,11 +126,11 @@
   opacity: 1;
 }
 .start-recent-actie.is-vast {
-  color: #d97706;
+  color: #B45309;
 }
 .start-recent-actie:hover:not(:disabled) {
-  background: #f5f5f4;
-  color: #36363e;
+  background: #FAF4EA;
+  color: #1C1917;
 }
 @media (max-width: 640px) {
   .start-recent-open time {
@@ -151,7 +151,7 @@
   padding: 0;
   max-height: 46vh;
   overflow: auto;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #E6D6BE;
   border-radius: 8px;
 }
 .office-herstellijst li {
@@ -209,15 +209,15 @@
   gap: 8px;
   width: min(100%, 440px);
   padding: 34px 28px;
-  border: 2px dashed #d97706;
+  border: 2px dashed #F08C0A;
   border-radius: 14px;
   background: #fffbf5;
-  color: #36363e;
+  color: #1C1917;
   text-align: center;
   box-shadow: 0 20px 70px #15233830;
 }
 .office-neerzetzone svg {
-  color: #d97706;
+  color: #B45309;
 }
 .office-neerzetzone strong {
   font-size: 17px;
@@ -225,7 +225,7 @@
 .office-neerzetzone span {
   font-size: 12px;
   line-height: 1.6;
-  color: #57534e;
+  color: #5C534B;
 }
 
 /* Venstermenu in de kopbalk (VensterMenu.tsx) */
@@ -241,11 +241,11 @@
   max-height: 60vh;
   overflow: auto;
   padding: 6px;
-  border: 1px solid var(--oa-shell-border, #e7e5e4);
+  border: 1px solid var(--oa-shell-border, #E6D6BE);
   border-radius: 8px;
   background: var(--oa-shell-surface, #fff);
   box-shadow: var(--oa-shell-popover-shadow, 0 12px 40px #15233833);
-  color: var(--oa-shell-text, #36363e);
+  color: var(--oa-shell-text, #1C1917);
 }
 .office-venstermenu-lijst p {
   margin: 8px;
@@ -284,24 +284,24 @@
 }
 .office-venstermenu-lijst button:hover,
 .office-venstermenu-lijst button:focus-visible {
-  background: var(--oa-shell-hover-strong, #f5f5f4);
+  background: var(--oa-shell-hover-strong, #FAF4EA);
   outline: none;
 }
 .office-venstermenu-lijst button[aria-current="true"] {
   background: var(--oa-shell-accent-soft, #fff7ea);
-  box-shadow: inset 3px 0 var(--oa-shell-accent, #d97706);
+  box-shadow: inset 3px 0 var(--oa-shell-accent, #F08C0A);
 }
 html[dir="rtl"] .office-venstermenu-lijst button[aria-current="true"] {
-  box-shadow: inset -3px 0 var(--oa-shell-accent, #d97706);
+  box-shadow: inset -3px 0 var(--oa-shell-accent, #F08C0A);
 }
 .office-venstermenu-lijst .office-venstermenu-nieuw {
   margin-bottom: 4px;
-  border-bottom: 1px solid var(--oa-shell-border-subtle, #e7e5e4);
+  border-bottom: 1px solid var(--oa-shell-border-subtle, #E6D6BE);
   border-radius: 5px 5px 0 0;
 }
 .office-venstermenu-lijst button i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #d97706;
+  background: #F08C0A;
 }
