@@ -40,7 +40,7 @@ export function Titelbalk({
           aria-label={studio.module ? studio.naam : t("header.homeLabel")}
         >
           {import.meta.env.VITE_DATABASE_APP === "1"
-            ? <img src={openaecSymbool} alt="" />
+            ? <img className="openaec-symbool" src={openaecSymbool} alt="" />
             : <StudioBeeldmerk studio={studio} />}
         </button>
         <div
