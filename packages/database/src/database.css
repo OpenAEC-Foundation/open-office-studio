@@ -1,7 +1,7 @@
 .database-app {
   font-family: Inter, sans-serif;
-  color: #36363e;
-  background: #fafaf9;
+  color: #1C1917;
+  background: #FAF4EA;
   font-synthesis: none;
 }
 .database-app * {
@@ -23,11 +23,11 @@
   padding: 10px 14px;
 }
 .database-app button:hover {
-  border-color: #d97706;
+  border-color: #F08C0A;
 }
 .database-app button:focus-visible,
 .database-app input:focus-visible {
-  outline: 3px solid #f59e0b;
+  outline: 3px solid #FF9F1C;
   outline-offset: 2px;
 }
 .database-app button:disabled {
@@ -36,11 +36,11 @@
 }
 .database-app {
   --surface: #fff;
-  --bg: #fafaf9;
-  --text: #36363e;
-  --muted: #57534e;
-  --border: #e7e5e4;
-  --soft: #f5f5f4;
+  --bg: #FAF4EA;
+  --text: #1C1917;
+  --muted: #5C534B;
+  --border: #E6D6BE;
+  --soft: #FAF4EA;
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
@@ -49,12 +49,12 @@
 }
 .database-app[data-theme="dark"] {
   color-scheme: dark;
-  --surface: #36363e;
-  --bg: #2a2a32;
-  --text: #fafaf9;
+  --surface: #1C1917;
+  --bg: #171412;
+  --text: #EDE4D8;
   --muted: #c1c1c8;
   --border: #52525b;
-  --soft: #303038;
+  --soft: #1F1B19;
 }
 .database-app header {
   height: 60px;
@@ -71,7 +71,7 @@
   align-items: center;
 }
 .database-app .merk svg {
-  color: #d97706;
+  color: #B45309;
 }
 .database-app .merk span {
   font-size: 11px;
@@ -89,7 +89,7 @@
   font-size: 11px;
   letter-spacing: 2px;
   font-weight: 600;
-  color: #d97706;
+  color: #B45309;
 }
 .database-app h1,
 .database-app h2,
@@ -135,9 +135,9 @@
   background: var(--surface);
 }
 .database-app .primary {
-  background: #d97706;
-  color: white;
-  border-color: #d97706;
+  background: #F08C0A;
+  color: var(--oa-text-on-accent, #1C1917);
+  border-color: #F08C0A;
 }
 .database-app .local {
   margin-inline-start: auto;
@@ -183,7 +183,7 @@
 }
 .database-app aside .selected {
   background: var(--soft);
-  border-inline-start: 3px solid #d97706;
+  border-inline-start: 3px solid #F08C0A;
 }
 .database-app .muted {
   font-size: 12px;
@@ -219,7 +219,7 @@
   background: var(--soft);
   border-radius: 24px;
   margin: 0 auto;
-  color: #d97706;
+  color: #B45309;
 }
 .database-app .welkom h2 {
   font-size: 27px;
@@ -238,7 +238,7 @@
   background: var(--surface);
 }
 .database-app .kaarten svg {
-  color: #d97706;
+  color: #B45309;
 }
 .database-app .kaarten p {
   font-size: 13px;
@@ -246,7 +246,7 @@
 }
 .database-app .melding {
   padding: 14px 18px;
-  border-inline-start: 3px solid #d97706;
+  border-inline-start: 3px solid #F08C0A;
   background: var(--soft);
   font-size: 13px;
   line-height: 1.7;
@@ -535,10 +535,10 @@
   color: #7c3aed;
 }
 .database-app .syntax-naam {
-  color: #1d4ed8;
+  color: #B45309;
 }
 .database-app[data-theme="dark"] .syntax-sleutelwoord {
-  color: #fbbf24;
+  color: #FFB547;
 }
 .database-app[data-theme="dark"] .syntax-tekst {
   color: #86efac;
@@ -648,7 +648,7 @@
 .database-app select:focus-visible,
 .database-app textarea:focus-visible,
 .database-app td:focus-visible {
-  outline: 3px solid #f59e0b;
+  outline: 3px solid #FF9F1C;
   outline-offset: -2px;
 }
 .database-app .is-gevaar {
@@ -732,7 +732,7 @@
 }
 .database-app aside button.selected {
   background: var(--soft);
-  box-shadow: inset 3px 0 #d97706;
+  box-shadow: inset 3px 0 #F08C0A;
 }
 
 /* Werkbalken */
@@ -777,7 +777,7 @@
 }
 .database-app [aria-pressed="true"]:not(.ribbon-actie) {
   background: #d9770614;
-  border-color: #d97706;
+  border-color: #F08C0A;
 }
 .database-app .database-paginering {
   align-items: center;
@@ -830,7 +830,7 @@
   background: #d977060a;
 }
 .database-app .database-raster td.is-cel {
-  box-shadow: inset 0 0 0 2px #d97706;
+  box-shadow: inset 0 0 0 2px #F08C0A;
 }
 .database-app .database-raster td.is-fout {
   box-shadow: inset 0 0 0 2px #dc2626;
@@ -1190,7 +1190,7 @@
   width: 100%;
   height: 10px;
   margin: 12px 0 16px;
-  accent-color: #d97706;
+  accent-color: #B45309;
 }
 .database-app .database-overzicht h3 {
   font-size: 14px;
@@ -1273,7 +1273,7 @@
 }
 .database-app .database-msgbox-tekst svg {
   flex: none;
-  color: #d97706;
+  color: #B45309;
 }
 
 /* Rapport: afdrukvoorbeeld op papier */
@@ -1305,7 +1305,7 @@
 }
 .database-app .database-afdruk header p {
   margin: 0 0 12px;
-  color: #57534e;
+  color: #5C534B;
 }
 .database-app .database-afdruk table {
   background: #fff;
@@ -1314,11 +1314,11 @@
 .database-app .database-afdruk th,
 .database-app .database-afdruk td {
   padding: 4px 8px;
-  border-bottom: 1px solid #e7e5e4;
+  border-bottom: 1px solid #E6D6BE;
   color: #1c1917;
 }
 .database-app .database-afdruk thead th {
-  background: #f5f5f4;
+  background: #FAF4EA;
   border-bottom: 2px solid #a8a29e;
 }
 .database-app .database-afdruk .is-getal {
@@ -1337,13 +1337,13 @@
   border-bottom: 0;
 }
 .database-app .database-afdruk tfoot td {
-  border-top: 2px solid #57534e;
+  border-top: 2px solid #5C534B;
 }
 .database-app .database-afdruk .database-totaal small {
   display: inline;
   margin: 0;
   font-size: 10px;
-  color: #57534e;
+  color: #5C534B;
   font-weight: 400;
 }
 .database-app .database-afdruk > .database-afdrukvoet,
@@ -1355,8 +1355,8 @@
   justify-content: space-between;
   margin-top: 18px;
   padding: 8px 0 0;
-  border-top: 1px solid #d6d3d1;
-  color: #57534e;
+  border-top: 1px solid #E0CFB4;
+  color: #5C534B;
   font-size: 10px;
 }
 
@@ -1458,7 +1458,7 @@
   font-size: 13px;
 }
 .database-app .database-ontwerp tr.is-gewijzigd td {
-  background: color-mix(in srgb, var(--accent, #d97706) 10%, transparent);
+  background: color-mix(in srgb, var(--accent, #F08C0A) 10%, transparent);
 }
 .database-app .database-ontwerp td:first-child {
   white-space: nowrap;
@@ -1500,8 +1500,8 @@
   position: absolute;
   inset-inline-start: 0;
   inset-inline-end: 0;
-  background: color-mix(in srgb, #f59e0b 22%, transparent);
-  border-inline-start: 3px solid #d97706;
+  background: color-mix(in srgb, #FF9F1C 22%, transparent);
+  border-inline-start: 3px solid #F08C0A;
   pointer-events: none;
 }
 .database-app .database-extern {
@@ -1572,7 +1572,7 @@
   border-inline-start-color: #16a34a;
 }
 .database-app .database-extern-tegels .tegel-deels {
-  border-inline-start-color: #d97706;
+  border-inline-start-color: #F08C0A;
 }
 .database-app .database-extern-tegels .tegel-niet {
   border-inline-start-color: #dc2626;
@@ -1649,7 +1649,7 @@
 .database-app .database-extern-voortgang progress {
   width: 100%;
   height: 10px;
-  accent-color: #d97706;
+  accent-color: #B45309;
 }
 .database-app .database-extern-tabs {
   display: flex;
@@ -1674,7 +1674,7 @@
   border-bottom-color: var(--bg);
   background: var(--bg);
   font-weight: 600;
-  box-shadow: inset 0 2px 0 #d97706;
+  box-shadow: inset 0 2px 0 #F08C0A;
 }
 .database-app .database-extern-aantal {
   min-width: 18px;
@@ -1893,7 +1893,7 @@
   background: #fdf0d9;
 }
 .database-app .database-raster tr.is-actief .database-rijkiezer {
-  box-shadow: inset -3px 0 #d97706;
+  box-shadow: inset -3px 0 #F08C0A;
 }
 .database-app[data-theme="dark"] .database-raster tr.is-gekozen .database-rijkiezer,
 .database-app[data-theme="dark"] .database-raster th.is-gekozen {

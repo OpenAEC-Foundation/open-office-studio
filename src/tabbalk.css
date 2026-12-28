@@ -12,7 +12,7 @@
   min-width: 0;
   position: relative;
   z-index: 28;
-  background: var(--oa-shell-bg, #fafaf9);
+  background: var(--oa-shell-bg, #FAF4EA);
 }
 .office-lintvlak[hidden],
 .office-lintplek[hidden] {
@@ -29,9 +29,9 @@
   align-items: flex-end;
   gap: 2px;
   padding: 0 4px;
-  background: var(--oa-shell-docbar-bg, #f5f5f4);
-  border-top: 1px solid rgba(217, 119, 6, 0.15);
-  border-bottom: 1px solid var(--oa-shell-border, rgba(54, 54, 62, 0.12));
+  background: var(--oa-shell-docbar-bg, #FAF4EA);
+  border-top: 1px solid rgba(240, 140, 10, 0.15);
+  border-bottom: 1px solid var(--oa-shell-border, rgba(28, 25, 23, 0.12));
   z-index: 27;
   user-select: none;
 }
@@ -59,25 +59,25 @@
   align-items: center;
   gap: 6px;
   padding-inline: 10px 4px;
-  border: 1px solid var(--oa-shell-border, rgba(54, 54, 62, 0.12));
+  border: 1px solid var(--oa-shell-border, rgba(28, 25, 23, 0.12));
   border-bottom: 0;
   border-radius: 3px 3px 0 0;
-  color: var(--oa-shell-text-muted, rgba(54, 54, 62, 0.5));
+  color: var(--oa-shell-text-muted, rgba(28, 25, 23, 0.5));
   font-size: 12px;
   cursor: default;
   touch-action: none;
 }
 .office-tab:hover {
-  color: var(--oa-shell-text, #36363e);
+  color: var(--oa-shell-text, #1C1917);
   background: var(--oa-shell-hover, #d9770614);
 }
 .office-tab.is-actief {
-  color: var(--oa-shell-accent, #d97706);
-  border-color: var(--oa-shell-accent, #d97706);
-  background: var(--oa-shell-accent-soft, rgba(217, 119, 6, 0.08));
+  color: var(--oa-shell-accent, #B45309);
+  border-color: var(--oa-shell-accent, #F08C0A);
+  background: var(--oa-shell-accent-soft, rgba(240, 140, 10, 0.08));
 }
 .office-tab:focus-visible {
-  outline: 2px solid var(--oa-shell-focus-color, #d97706);
+  outline: 2px solid var(--oa-shell-focus-color, #F08C0A);
   outline-offset: -2px;
 }
 .office-starttab {
@@ -85,7 +85,7 @@
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
-  background: var(--oa-shell-docbar-bg, #f5f5f4);
+  background: var(--oa-shell-docbar-bg, #FAF4EA);
   flex: 0 0 auto;
   min-width: 0;
   padding-inline-end: 12px;
@@ -93,17 +93,17 @@
 }
 .office-starttab.is-actief {
   background: linear-gradient(
-      var(--oa-shell-accent-soft, rgba(217, 119, 6, 0.08)),
-      var(--oa-shell-accent-soft, rgba(217, 119, 6, 0.08))
+      var(--oa-shell-accent-soft, rgba(240, 140, 10, 0.08)),
+      var(--oa-shell-accent-soft, rgba(240, 140, 10, 0.08))
     ),
-    var(--oa-shell-docbar-bg, #f5f5f4);
+    var(--oa-shell-docbar-bg, #FAF4EA);
 }
 .office-tabicoon {
   flex-shrink: 0;
   opacity: 0.8;
 }
 .office-tab.is-actief .office-tabicoon {
-  color: var(--oa-shell-accent, #d97706);
+  color: var(--oa-shell-accent, #B45309);
   opacity: 1;
 }
 .office-tabnaam {
@@ -142,7 +142,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--oa-shell-accent, #d97706);
+  background: var(--oa-shell-accent, #F08C0A);
 }
 .office-tab.is-gewijzigd .office-tabstip {
   display: block;
@@ -167,7 +167,7 @@
   bottom: 4px;
   width: 2px;
   border-radius: 1px;
-  background: var(--oa-shell-accent, #d97706);
+  background: var(--oa-shell-accent, #F08C0A);
 }
 .office-tab.sleepdoel-links::before {
   inset-inline-start: -2px;
@@ -189,7 +189,7 @@
   color: var(--oa-shell-text-secondary, #6d7785);
 }
 .office .office-tabknop:hover {
-  color: var(--oa-shell-text, #36363e);
+  color: var(--oa-shell-text, #1C1917);
   background: var(--oa-shell-hover-strong, #d9770626);
 }
 .office-tabvoorvertoning {
@@ -203,7 +203,7 @@
   border-radius: 6px;
   border: 1px solid var(--oa-shell-border, #36363e1f);
   background: var(--oa-shell-bg-lighter, #fff);
-  color: var(--oa-shell-text, #36363e);
+  color: var(--oa-shell-text, #1C1917);
   box-shadow: var(--oa-shell-popover-shadow, 0 8px 24px #00000026);
   font-size: 12px;
   white-space: nowrap;
@@ -215,13 +215,13 @@
   gap: 6px;
 }
 .office-tabvoorvertoning.is-buiten {
-  border-color: var(--oa-shell-accent, #d97706);
+  border-color: var(--oa-shell-accent, #F08C0A);
   box-shadow:
     0 0 0 2px var(--oa-shell-accent-soft, #d9770614),
     var(--oa-shell-popover-shadow, 0 8px 24px #00000026);
 }
 .office-tabvoorvertoning small {
-  color: var(--oa-shell-accent, #d97706);
+  color: var(--oa-shell-accent, #B45309);
   font-size: 11px;
 }
 .office-tabmenu {
@@ -236,7 +236,7 @@
   border-radius: 6px;
   border: 1px solid var(--oa-shell-border, #36363e1f);
   background: var(--oa-shell-surface, #fff);
-  color: var(--oa-shell-text, #36363e);
+  color: var(--oa-shell-text, #1C1917);
   box-shadow: var(--oa-shell-popover-shadow, 0 8px 24px #00000026);
 }
 .office .office-tabmenu button {
