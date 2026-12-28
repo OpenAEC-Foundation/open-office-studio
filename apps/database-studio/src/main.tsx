@@ -109,7 +109,7 @@ function ZelfstandigeDatabaseStudio() {
       <header className="office-header">
         <div className="database-eigen-merk">
           <span className="office-beeldmerk">
-            <img src={openaecSymbool} alt="" />
+            <img className="openaec-symbool" src={openaecSymbool} alt="" />
           </span>
           <strong>
             OpenAEC <span>Database Studio</span>

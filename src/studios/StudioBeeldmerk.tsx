@@ -13,5 +13,6 @@ export function StudioBeeldmerk({ studio, module, grootte = 24 }: {
   const src = app?.beeldmerk
     ? `${import.meta.env.BASE_URL}${app.beeldmerk.bestand}`
     : openaecSymbool;
-  return <img className="studio-beeldmerk" src={src} width={grootte} height={grootte} alt="" draggable={false} />;
+  const klasse = app?.beeldmerk ? "studio-beeldmerk" : "studio-beeldmerk openaec-symbool";
+  return <img className={klasse} src={src} width={grootte} height={grootte} alt="" draggable={false} />;
 }
