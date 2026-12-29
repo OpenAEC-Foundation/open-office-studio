@@ -33,7 +33,7 @@ describe("Excel-toetsen", () => {
       ["=A1*2", "=B1*2"],
       ["=A2*2", "=B2*2"],
     ]);
-    expect(invoerVoorBereik("12,5", { top: 0, left: 0, bottom: 0, right: 1 }, { row: 0, col: 0 })).toEqual([["12.5", "12.5"]]);
+    expect(invoerVoorBereik("12,5", { top: 0, left: 0, bottom: 0, right: 1 }, { row: 0, col: 0 })).toEqual([["12,5", "12,5"]]);
   });
 
   it("vult de selectie in één stap en springt naar de gegevensrand", async () => {
